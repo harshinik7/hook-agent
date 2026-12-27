@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hook Agent</title>
+<style>
+:root { --bg:#f4f6f5; --card:#fff; --ink:#17211d; --soft:#56645e; --line:#d5ddd9; --yes:#12694a; --on:#fff; --no:#a8322a; --warn:#704500; --warnbg:#fff1d6; --bar:#b9c6c0 }
+@media (prefers-color-scheme:dark) { :root { --bg:#121816; --card:#1b2320; --ink:#eaf0ed; --soft:#a3b1ab; --line:#35413c; --yes:#5cc79c; --on:#0d1512; --no:#f08c82; --warn:#ffd58a; --warnbg:#3b2d10; --bar:#4c5a54 } }
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,sans-serif }
+main, .top { max-width:760px; margin:0 auto; padding:0 16px }
+.top { padding-top:20px; display:flex; justify-content:space-between; align-items:center; gap:12px }
+h1 { font-size:18px; margin:0 } h2 { font-size:24px; line-height:1.25; margin:28px 0 6px } h3 { font-size:17px; margin:0 0 4px }
+.soft { color:var(--soft) } .small { font-size:14px }
+.tag { background:var(--warnbg); color:var(--warn); border-radius:6px; padding:3px 10px; font-size:14px; font-weight:600 }
+nav { display:grid; grid-template-columns:repeat(4,1fr); max-width:760px; margin:16px auto 0; padding:0 16px; gap:4px }
+nav button { border:0; border-bottom:3px solid var(--line); border-radius:0; background:none; color:var(--soft); padding:8px 2px; min-height:44px }
+nav button[aria-current=step] { border-color:var(--yes); color:var(--ink) }
+nav button:disabled { opacity:.45 }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px; margin:16px 0 }
+button { font:inherit; font-weight:600; min-height:46px; padding:8px 16px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer }
+button:disabled { cursor:default; opacity:.55 }
+.yes { background:var(--yes); border-color:var(--yes); color:var(--on) } .no { color:var(--no); border-color:var(--no) }
+:is(button,textarea,select,a,summary):focus-visible { outline:3px solid var(--yes); outline-offset:2px }
+textarea, select { width:100%; font:inherit; padding:12px; border:1px solid var(--soft); border-radius:8px; background:var(--bg); color:var(--ink) }
+textarea { resize:vertical } label { font-weight:600; display:block; margin:12px 0 6px }
+a { color:var(--yes) }
+.hook { font-size:27px; line-height:1.28; font-weight:650; margin:8px 0 14px; overflow-wrap:anywhere }
+.edit { font-size:20px; margin:8px 0 14px }
+.three { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:18px }
+.row { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px }
+.warn, .bad { border-radius:8px; padding:10px 12px; margin:10px 0; background:var(--warnbg); color:var(--warn); font-size:15px }
+.bad { background:none; border:1px solid var(--no); color:var(--no); font-weight:600 }
+progress { width:100%; height:8px; accent-color:var(--yes) }
+.list { list-style:none; padding:0; margin:8px 0 }
+.list li { display:flex; gap:12px; align-items:center; border-top:1px solid var(--line); padding:8px 0 }
+.list span { flex:1; overflow-wrap:anywhere } .list b { width:32px } .list .approved { color:var(--yes) } .list .rejected { color:var(--no) }
+.list button { min-height:40px; font-size:14px; padding:4px 12px }
+.pat { display:grid; grid-template-columns:minmax(120px,200px) 1fr; gap:4px 14px; align-items:center; margin:12px 0; font-size:14px }
+.bars { display:grid; gap:3px } .bars div { display:flex; align-items:center; gap:8px } .bars i { height:9px; border-radius:2px; background:var(--bar); min-width:2px } .bars .s i { background:var(--yes) }
+.real { border-top:1px solid var(--line); padding:12px 0 } .real p { margin:2px 0; overflow-wrap:anywhere }
+summary { cursor:pointer; font-weight:600; min-height:32px }
+.spin { width:22px; height:22px; border:3px solid var(--line); border-top-color:var(--yes); border-radius:50%; animation:s 1s linear infinite; display:inline-block; vertical-align:middle; margin-right:10px }
+@keyframes s { to { transform:rotate(360deg) } } @media (prefers-reduced-motion:reduce) { .spin { animation-duration:4s } }
+footer { height:56px }
+</style>
+</head>
+<body>
+<div class="top"><h1>Hook Agent</h1><span class="tag" id="demo" hidden>Demo: made-up coach</span></div>
+<nav aria-label="Steps" id="nav"></nav>
+<main><div id="msg" role="alert"></div><div id="view"></div></main><footer></footer>
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props || {}); n.append(...kids.filter(k => k != null)); return n; };
+const p = (text, cls = "") => el("p", { textContent: text, className: cls });
+const words = o => o.replaceAll("_", " ");
+const steps = ["1. Learn", "2. Offer", "3. Approve", "4. Top 3"];
+let s = null, step = null, editing = false, sending = false, problem = "", draft = null;
+
+const waiting = () => s.hooks.filter(h => h.status === "waiting");
+const approved = () => s.hooks.filter(h => h.status === "approved");
+const real = id => s.real.find(r => r.id === id);
+
+async function call(path, body) {
+  const res = await fetch(path, body && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error);
+  return data;
+}
+async function send(path, body) {
+  if (sending) return false;
+  sending = true; problem = "";
+  try { s = await call(path, body); editing = false; return true; }
+  catch (e) { problem = e instanceof TypeError ? "Not saved. The Hook Agent window was closed. Start it again, then refresh this page." : e.message; return false; }
+  finally { sending = false; draw(); if (s && s.busy) poll(); }
+}
+async function poll() {
+  try {
+    const was = s.busy; s = await call("/state");
+    if (s.busy) { if (s.busy !== was) draw(); return setTimeout(poll, 1500); }
+    if (!s.error) step = 2;
+    draw();
+  } catch (e) { problem = "Lost contact with the Hook Agent. Check that its window is still open, then refresh this page."; draw(); }
+}
+function go(n) { step = n; editing = false; problem = ""; draw(); scrollTo(0, 0); }
+
+function learn() {
+  const total = s.patterns, pct = (n, t) => t ? Math.round(100 * n / t) : 0;
+  const bar = (cls, n, t) => el("div", { className: cls }, el("i", { style: `width:${pct(n, t) * .7}%` }), `${n} of ${t}`);
+  const seen = s.real.filter(r => r.recent).length;
+  const out = [el("h2", { textContent: "What real coach ads teach us" }),
+    p(`${s.real.length} first lines from ads live in India. ${seen} of the ads started in the last 90 days.`, "soft")];
+  s.insights.forEach(i => out.push(el("div", { className: "card" }, el("h3", { textContent: i.title }), p(i.finding), p("Use it: " + i.use, "soft"),
+    el("details", {}, el("summary", { textContent: "See examples" }), ...i.examples.map(real).filter(Boolean).map(realHook)))));
+  out.push(el("div", { className: "card" }, el("h3", { textContent: "Strong hooks compared with the rest" }),
+    p(`Strong means running ${s.rule.days}+ days or used in ${s.rule.live}+ live ads. Green is strong, grey is the rest. Meta does not publish clicks, so this is a clue, not proof.`, "soft small"),
+    ...total.rows.map(r => el("div", { className: "pat" }, el("span", { textContent: r.name }),
+      el("div", { className: "bars" }, bar("s", r.strong, total.strong_total), bar("", r.other, total.other_total))))));
+  out.push(el("div", { className: "card" }, el("details", {}, el("summary", { textContent: `See all ${s.real.length} real hooks and labels` }), ...s.real.map(realHook))));
+  out.push(el("button", { className: "yes", textContent: "Next: offer sheet", onclick: () => go(1) }));
+  return out;
+}
+function realHook(r) {
+  const label = [["Pain", r.pain], ["Promise", r.promise], ["Number", r.number], ["Curiosity", r.curiosity], ["For", r.target]].filter(x => x[1]).map(x => x.join(": ")).join(" · ");
+  return el("div", { className: "real" }, p(r.hook), p(label, "small"),
+    el("p", { className: "small soft" }, `${r.strong ? "Strong · " : ""}${r.days} days, ${r.live_ads} live · `, el("a", { href: r.ad_url, target: "_blank", rel: "noopener", textContent: r.advertiser })));
+}
+function offer() {
+  const out = [el("h2", { textContent: "The offer sheet" })];
+  if (s.busy) return [...out, el("div", { className: "card" }, el("p", {}, el("span", { className: "spin" }), el("b", { textContent: s.busy })), p("This can take a few minutes. Keep this page open.", "soft"))];
+  if (s.error) out.push(el("div", { className: "bad", textContent: s.error }));
+  if (!s.demo && s.claude === "none") out.push(el("div", { className: "bad", textContent: "Claude was not found. Install Claude Code and log in, or set ANTHROPIC_API_KEY. Then start the Hook Agent again." }));
+  if (s.offer_changed) out.push(el("div", { className: "warn", textContent: "The offer sheet changed after these hooks were written. Write new hooks to match it." }));
+  const box = el("textarea", { id: "offer", rows: 14, value: draft ?? s.offer, readOnly: s.demo, placeholder: "Who it is for, what the free webinar teaches, the price, and the 3 student results" });
+  box.oninput = () => { draft = box.value; };
+  out.push(p(s.demo ? "This sheet is invented for testing." : "Paste the whole sheet. Every hook is checked against it.", "soft"),
+    el("label", { htmlFor: "offer", textContent: "Offer sheet" }), box);
+  const write = () => {
+    if (s.hooks.some(h => h.status !== "waiting") && !confirm("Write a new set of 15? Your current choices will be moved to output/history.")) return;
+    send("/offer", { text: box.value }).then(ok => { if (ok) draft = null; });
+  };
+  out.push(el("div", { className: "row" },
+    s.demo ? null : el("button", { className: "yes", textContent: "Save and write 15 hooks", disabled: s.claude === "none", onclick: write }),
+    s.hooks.length ? el("button", { className: s.demo ? "yes" : "", textContent: "Go to approve", onclick: () => go(2) }) : null));
+  return out;
+}
+function approve() {
+  const h = waiting()[0], done = s.hooks.filter(x => x.status !== "waiting"), no = s.hooks.filter(x => x.status === "rejected").length;
+  const out = [el("h2", { textContent: h ? "Would you run this hook?" : "All reviewed" }), p(`${done.length} of ${s.hooks.length} reviewed, ${approved().length} approved`, "soft"),
+    el("progress", { max: s.hooks.length, value: done.length, ariaLabel: "Hooks reviewed" })];
+  if (h) {
+    const card = el("section", { className: "card" }, el("div", { className: "small soft", textContent: `${words(h.opener)} · Claude's score ${h.strength}/10` }));
+    if (editing) {
+      const box = el("textarea", { value: h.text, rows: 3, className: "edit", ariaLabel: "Edit hook" });
+      const ok = () => send("/decide", { id: h.id, status: "approved", text: box.value });
+      box.onkeydown = e => { if (e.key === "Escape") { editing = false; draw(); } if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); ok(); } };
+      card.append(box, el("div", { className: "row" }, el("button", { className: "yes", textContent: "Save and approve", onclick: ok }),
+        el("button", { textContent: "Cancel", onclick: () => { editing = false; draw(); } })));
+      setTimeout(() => box.focus());
+    } else {
+      card.append(p(h.text, "hook"), p(h.why), ...h.warnings.map(w => el("div", { className: "warn", textContent: "Check: " + w })),
+        el("div", { className: "three" },
+          el("button", { className: "yes", textContent: "Yes", onclick: () => send("/decide", { id: h.id, status: "approved" }) }),
+          el("button", { textContent: "Edit", onclick: () => { editing = true; draw(); } }),
+          el("button", { className: "no", textContent: "No", onclick: () => send("/decide", { id: h.id, status: "rejected" }) })),
+        el("details", { style: "margin-top:14px" }, el("summary", { className: "small", textContent: "Real ads it learned from" }), ...h.based_on.map(real).filter(Boolean).map(realHook)));
+    }
+    out.push(card, p("Keys: Y yes, E edit, N no. Every choice saves at once.", "soft small"));
+  } else {
+    const few = approved().length < 3;
+    if (few) out.push(p("You need at least 3 approved hooks for the top 3. Undo a choice below, or replace the rejected ones."));
+    if (s.error) out.push(el("div", { className: "bad", textContent: s.error }));
+    out.push(el("div", { className: "row" }, few ? null : el("button", { className: "yes", textContent: "Next: top 3", onclick: () => go(3) }),
+      no && !s.demo ? el("button", { textContent: `Replace ${no} rejected with new ones`, onclick: () => send("/write", { more: true }) }) : null));
+  }
+  if (done.length) out.push(el("ul", { className: "list" }, ...done.map(x => el("li", {}, el("b", { className: x.status, textContent: x.status === "approved" ? "Yes" : "No" }),
+    el("span", { textContent: x.text }), el("button", { textContent: "Undo", ariaLabel: "Undo: " + x.text, onclick: () => send("/decide", { id: x.id, status: "waiting" }) })))));
+  return out;
+}
+let picks = null;
+function top3() {
+  const yes = approved();
+  if (!picks || picks.some(x => !yes.find(h => h.id === x.id))) picks = s.top.map(x => ({ ...x }));
+  const out = [el("h2", { textContent: "Your top 3" }), p("Claude suggests these. Swap any of them, and write why in your own words.", "soft")];
+  picks.forEach((x, n) => {
+    const sel = el("select", { id: "pick" + n }, ...yes.map(h => el("option", { value: h.id, textContent: h.text, selected: h.id === x.id })));
+    sel.onchange = () => { x.id = +sel.value; x.why = yes.find(h => h.id === x.id).why; draw(); };
+    const why = el("textarea", { id: "why" + n, rows: 2, value: x.why }); why.oninput = () => { x.why = why.value; };
+    out.push(el("div", { className: "card" }, el("p", { className: "hook", style: "font-size:21px", textContent: `${n + 1}. ${yes.find(h => h.id === x.id).text}` }),
+      el("label", { htmlFor: "pick" + n, textContent: "Hook" }), sel, el("label", { htmlFor: "why" + n, textContent: "Why this one" }), why));
+  });
+  out.push(el("button", { className: "yes", textContent: "Save my top 3", onclick: () => send("/top", { top: picks }) }));
+  const folder = s.demo ? "output-demo" : "output";
+  if (s.top_is_mine) out.push(el("div", { className: "card", role: "status" }, el("h3", { textContent: "Saved" }), p(`${folder}/report.md has your top 3 and reasons. ${folder}/approved_hooks.csv has all ${yes.length} approved hooks, ready for ads.`)));
+  return out;
+}
+function draw() {
+  if (!s) { $("msg").replaceChildren(problem ? el("div", { className: "bad", textContent: problem }) : ""); return; }
+  if (step === 3 && approved().length < 3) step = 2;
+  if (step === 2 && !s.hooks.length || s.busy && step > 1) step = 1;
+  $("demo").hidden = !s.demo;
+  const locked = [false, false, !s.hooks.length || !!s.busy, approved().length < 3 || !!s.busy];
+  $("nav").replaceChildren(...steps.map((t, n) => { const b = el("button", { textContent: t, disabled: locked[n], onclick: () => go(n) }); if (n === step) b.setAttribute("aria-current", "step"); return b; }));
+  $("msg").replaceChildren(...[problem && el("div", { className: "bad", textContent: problem }), s.notice && el("div", { className: "warn", textContent: s.notice })].filter(Boolean));
+  $("view").replaceChildren(...[learn, offer, approve, top3][step]());
+}
+document.addEventListener("keydown", e => {
+  if (step !== 2 || !s || editing || e.repeat || e.ctrlKey || e.metaKey || e.altKey || /TEXTAREA|SELECT|INPUT/.test(e.target.tagName)) return;
+  const h = waiting()[0], k = e.key.toLowerCase();
+  if (!h) return;
+  if (k === "y") send("/decide", { id: h.id, status: "approved" });
+  if (k === "n") send("/decide", { id: h.id, status: "rejected" });
+  if (k === "e") { e.preventDefault(); editing = true; draw(); }
+});
+call("/state").then(d => { s = d; step = s.busy ? 1 : waiting().length && !s.demo ? 2 : 0; draw(); if (s.busy) poll(); })
+  .catch(e => { problem = "Could not start. " + e.message; draw(); });
+</script>
+</body>
+</html>

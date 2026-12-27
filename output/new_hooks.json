@@ -1,0 +1,287 @@
+{
+ "offer": "# Offer sheet: Speak Up at Work\n\nSynthetic data, written for this challenge. The coach, students and results are not real.\n\n**Coach:** Ananya Rao, spoken English coach for working professionals. 9 years as a corporate trainer.\n\n## Who it is for\n- Working professionals in India, 25 to 40, in IT, banking and operations\n- They read, write and understand English well, but go quiet when they have to speak\n- Hard moments: a manager's sudden question, client calls, interviews, team meetings\n- Already tried: grammar apps, YouTube videos, English movies\n- What they say: \"I know the answer, but the words don't come\"\n\n## Free webinar\n\"Speak Up at Work\": live on Zoom, Sunday 11 AM, 90 minutes, in Hinglish\n\nWhat it teaches:\n1. Point, Reason, Example: a 3-part way to answer any question at work\n2. How to stop translating from Hindi in your head\n3. A 15-minute daily speaking practice you can do alone\n\n## Paid program\n\"Speak Up in 8 Weeks\": ₹12,999. Two live classes a week and a daily practice group.\n\n## Student results\n1. Priya, software tester: rejected in 4 interviews. She learned the 3-part answer and got a job in week 6.\n2. Rahul, operations executive: stayed silent on client calls for 2 years. After 8 weeks he leads the weekly client call.\n3. Sneha, bank officer: avoided every presentation. She gave her first one to 20 people in week 5.\n\n## Rules for ads\n- No guarantees. Results depend on practice.\n- Do not make people feel ashamed of their English.",
+ "hooks": [
+  {
+   "id": 1,
+   "status": "approved",
+   "text": "Rahul 2 saal client calls pe chup raha. 8 weeks baad, weekly client call wahi lead karta hai.",
+   "original": "Rahul 2 saal client calls pe chup raha. 8 weeks baad, weekly client call wahi lead karta hai.",
+   "opener": "story",
+   "strength": 9,
+   "why": "A real student result with a sharp before and after, and it leaves the reader asking how he did it.",
+   "based_on": [
+    "h38",
+    "h34"
+   ],
+   "warnings": []
+  },
+  {
+   "id": 2,
+   "status": "approved",
+   "text": "4 interviews. 4 rejections. Phir Priya ne jawab dene ka tareeka badla. Week 6 mein job.",
+   "original": "4 interviews. 4 rejections. Phir Priya ne 3-part answer seekha. Week 6 mein job.",
+   "opener": "number_statement",
+   "strength": 9,
+   "why": "Every number is in the offer sheet, and the unexplained 3-part answer earns the click.",
+   "based_on": [
+    "h34",
+    "h46"
+   ],
+   "warnings": []
+  },
+  {
+   "id": 3,
+   "status": "approved",
+   "text": "You made the whole deck. Someone else presented it to the client.",
+   "original": "You made the whole deck. Someone else presented it to the client.",
+   "opener": "empathy_statement",
+   "strength": 8,
+   "why": "It is a familiar office sting that credits their work and never shames their English.",
+   "based_on": [
+    "h17",
+    "h47"
+   ],
+   "warnings": []
+  },
+  {
+   "id": 5,
+   "status": "approved",
+   "text": "Naye saal ki pehli meeting. Apna point bologe, ya phir se \"No updates from my side\"?",
+   "original": "Naye saal ki pehli team meeting: apna point bologe, ya phir se \"No updates from my side\"?",
+   "opener": "timely_question",
+   "strength": 7,
+   "why": "It ties the new year to a line people really say in team meetings, but it should only run until early January.",
+   "based_on": [
+    "h09",
+    "h53"
+   ],
+   "warnings": []
+  },
+  {
+   "id": 6,
+   "status": "approved",
+   "text": "Sneha avoided every presentation at the bank. In week 5, she gave her first one, to 20 people.",
+   "original": "Sneha avoided every presentation at the bank. In week 5, she gave her first one, to 20 people.",
+   "opener": "story",
+   "strength": 8,
+   "why": "It is a true, believable result that bank staff can picture for themselves.",
+   "based_on": [
+    "h38",
+    "h73"
+   ],
+   "warnings": []
+  },
+  {
+   "id": 7,
+   "status": "approved",
+   "text": "Client call khatam. Laptop band. Aur tabhi perfect answer yaad aata hai. There's a reason.",
+   "original": "Client call khatam. Laptop band. Aur tabhi perfect answer yaad aata hai. There's a reason.",
+   "opener": "curiosity_statement",
+   "strength": 7,
+   "why": "It turns a common after-call regret into a scene and holds back the reason.",
+   "based_on": [
+    "h22",
+    "h49"
+   ],
+   "warnings": []
+  },
+  {
+   "id": 8,
+   "status": "approved",
+   "text": "Client asked, \"Any concerns?\" Aapne unmute kiya, socha, phir mute kar diya.",
+   "original": "Client asked, \"Any concerns?\" Aapne unmute kiya, socha, phir mute kar diya.",
+   "opener": "story",
+   "strength": 7,
+   "why": "The unmute-then-mute detail is instantly recognisable, though it shows no result yet.",
+   "based_on": [
+    "h73",
+    "h47"
+   ],
+   "warnings": []
+  },
+  {
+   "id": 9,
+   "status": "approved",
+   "text": "For everyone who says \"I'll email you\" when the client wants the answer now.",
+   "original": "For everyone who says \"I'll share it on email\" when the client wants the answer on the call.",
+   "opener": "callout",
+   "strength": 7,
+   "why": "It picks out the right people by a habit they will recognise instead of a job title.",
+   "based_on": [
+    "h15",
+    "h39"
+   ],
+   "warnings": []
+  },
+  {
+   "id": 11,
+   "status": "approved",
+   "text": "Client ne English mein pucha. Aap Hindi se translate karte rahe, aur topic badal gaya.",
+   "original": "Client ne English mein pucha. Aap Hindi se translate kar hi rahe the, aur topic change ho gaya?",
+   "opener": "pain_question",
+   "strength": 7,
+   "why": "It shows the translation habit costing them their turn, which the session directly addresses.",
+   "based_on": [
+    "h16",
+    "h53"
+   ],
+   "warnings": []
+  },
+  {
+   "id": 13,
+   "status": "approved",
+   "text": "Grammar app, YouTube, English movies. Sab try kiya. Phir bhi client call pe chup?",
+   "original": "Grammar app, YouTube, English movies, sab try kiya. Phir bhi client ke \"Any questions?\" pe chup?",
+   "opener": "pain_question",
+   "strength": 7,
+   "why": "It lists exactly what they have already tried and hints that something else is missing.",
+   "based_on": [
+    "h45",
+    "h56"
+   ],
+   "warnings": []
+  },
+  {
+   "id": 14,
+   "status": "approved",
+   "text": "What if your manager said, \"Quick update?\" and you already knew your first line?",
+   "original": "What if your manager said, \"Quick update?\" and you already knew your first line?",
+   "opener": "what_if",
+   "strength": 7,
+   "why": "It turns a dreaded moment into a small win the reader can picture.",
+   "based_on": [
+    "h46",
+    "h38"
+   ],
+   "warnings": []
+  },
+  {
+   "id": 16,
+   "status": "approved",
+   "text": "Aap mann mein line banate rahe. Meeting mein kisi aur ne wahi point bol diya.",
+   "original": "Aap mann mein line banate rahe. Meeting mein kisi aur ne wahi point bol diya.",
+   "opener": "story",
+   "strength": 8,
+   "why": "It replays one painful meeting moment this audience knows well, without shaming their English.",
+   "based_on": [
+    "h73",
+    "h16"
+   ],
+   "warnings": []
+  },
+  {
+   "id": 17,
+   "status": "approved",
+   "text": "For everyone on the team call thinking, \"Please, mera naam mat lena.\"",
+   "original": "For everyone on the team call thinking, \"Please, mera naam mat lena.\"",
+   "opener": "callout",
+   "strength": 8,
+   "why": "It picks out the right people through a private thought they would recognise at once, not a job title.",
+   "based_on": [
+    "h15",
+    "h39"
+   ],
+   "warnings": []
+  },
+  {
+   "id": 18,
+   "status": "approved",
+   "text": "Chai break pe poora issue samjha diya. Meeting mein wahi baat English mein atak gayi.",
+   "original": "Chai break pe poora issue samjha diya. Meeting mein wahi baat English mein atak gayi.",
+   "opener": "empathy_statement",
+   "strength": 8,
+   "why": "The chai break contrast shows they know their work and only the speaking gets stuck.",
+   "based_on": [
+    "h17",
+    "h19"
+   ],
+   "warnings": []
+  },
+  {
+   "id": 19,
+   "status": "approved",
+   "text": "What if \"Tell me about yourself\" pe ratta hua answer nahi, apni asli baat nikle?",
+   "original": "What if \"Tell me about yourself\" sunke ratta hua answer nahi, seedha apni baat nikle?",
+   "opener": "what_if",
+   "strength": 6,
+   "why": "It adds an interview moment and a result they can picture, but it is the least distinctive of the four.",
+   "based_on": [
+    "h38",
+    "h46"
+   ],
+   "warnings": []
+  }
+ ],
+ "replaced": [
+  {
+   "id": 4,
+   "status": "rejected",
+   "text": "Manager asks, \"Why is this delayed?\" Aapka pehla sentence: reason ya point?",
+   "original": "Manager asks, \"Why is this delayed?\" Aapka pehla sentence: reason ya point?",
+   "opener": "curiosity_question",
+   "strength": 8,
+   "why": "It sets a quick puzzle that the Point, Reason, Example method answers.",
+   "based_on": [
+    "h44",
+    "h53"
+   ],
+   "warnings": []
+  },
+  {
+   "id": 10,
+   "status": "rejected",
+   "text": "Client ko email ekdum clear. Phir call pe \"Can you explain?\" sunte hi pause kyun?",
+   "original": "Client ko email ekdum clear. Phir call pe \"Can you explain?\" sunte hi pause kyun?",
+   "opener": "curiosity_question",
+   "strength": 7,
+   "why": "It credits their good written English and asks a question they already ask themselves.",
+   "based_on": [
+    "h44",
+    "h53"
+   ],
+   "warnings": []
+  },
+  {
+   "id": 12,
+   "status": "rejected",
+   "text": "Manager ne achanak pucha, \"What do you think?\" Answer pata tha. Bas words nahi aaye.",
+   "original": "Manager ne achanak pucha, \"What do you think?\" Answer pata tha. Bas words nahi aaye.",
+   "opener": "empathy_statement",
+   "strength": 7,
+   "why": "It puts the audience's own complaint inside one specific moment.",
+   "based_on": [
+    "h17",
+    "h47"
+   ],
+   "warnings": []
+  },
+  {
+   "id": 15,
+   "status": "rejected",
+   "text": "Monday meeting mein apna idea khud bolna hai, chat box mein type nahi karna?",
+   "original": "Monday meeting mein apna idea khud bolna hai, chat box mein type nahi karna?",
+   "opener": "dream_question",
+   "strength": 6,
+   "why": "The wish is small and easy to picture, but it is softer than the student results.",
+   "based_on": [
+    "h34",
+    "h32"
+   ],
+   "warnings": []
+  }
+ ],
+ "top": [
+  {
+   "id": 18,
+   "why": "It shows the same person explaining the same thing, easily at chai and badly in the meeting. So the reader sees the problem is speaking English, not knowledge."
+  },
+  {
+   "id": 1,
+   "why": "It shows a big change with a clear time, from silent for 2 years to leading the call. It doesn't say how, so people will want to know."
+  },
+  {
+   "id": 17,
+   "why": "Everyone has thought this on a call. It's a little funny, so it doesn't make people feel bad about their English."
+  }
+ ]
+}

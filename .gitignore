@@ -1,0 +1,5 @@
+output-demo/
+__pycache__/
+.env
+.venv/
+*.tmp

@@ -1,0 +1,148 @@
+[
+ {
+  "text": "Know the answer in the meeting, but someone else says it first?",
+  "opener": "pain_question",
+  "strength": 9,
+  "why": "A painful moment, asked as a question the reader already asks.",
+  "based_on": [
+   "h36",
+   "h43"
+  ]
+ },
+ {
+  "text": "Good at your job, but quiet the moment the call switches to English?",
+  "opener": "pain_question",
+  "strength": 9,
+  "why": "Protects their pride first, then names the exact problem.",
+  "based_on": [
+   "h36",
+   "h20"
+  ]
+ },
+ {
+  "text": "Failed 3 interviews. Then she changed how she answered, and got the job.",
+  "opener": "story",
+  "strength": 9,
+  "why": "A real result from the offer sheet. What she changed is left open.",
+  "based_on": [
+   "h22",
+   "h38"
+  ]
+ },
+ {
+  "text": "Working professionals: your English isn't the problem. Translating in your head is.",
+  "opener": "callout",
+  "strength": 8,
+  "why": "Calls out the audience and gives them a new reason.",
+  "based_on": [
+   "h01",
+   "h16"
+  ]
+ },
+ {
+  "text": "What if 15 minutes a day could make your next client call easier?",
+  "opener": "what_if",
+  "strength": 8,
+  "why": "A small effort against a result they can picture.",
+  "based_on": [
+   "h46",
+   "h38"
+  ]
+ },
+ {
+  "text": "Meeting mein sab samajh aata hai, par bolte waqt words nahi aate?",
+  "opener": "pain_question",
+  "strength": 8,
+  "why": "The same pain in Hinglish, the way people say it.",
+  "based_on": [
+   "h34",
+   "h45"
+  ]
+ },
+ {
+  "text": "Silent in every meeting. 8 weeks later, he was leading one.",
+  "opener": "story",
+  "strength": 8,
+  "why": "A sharp before and after, with the how left open.",
+  "based_on": [
+   "h38",
+   "h34"
+  ]
+ },
+ {
+  "text": "Why do some people sound confident in English even with simple words?",
+  "opener": "curiosity_question",
+  "strength": 7,
+  "why": "Sets up a comparison the reader wants explained.",
+  "based_on": [
+   "h44"
+  ]
+ },
+ {
+  "text": "Only for professionals who type perfect emails but avoid phone calls.",
+  "opener": "callout",
+  "strength": 7,
+  "why": "A narrow callout makes the right person feel seen.",
+  "based_on": [
+   "h01",
+   "h15"
+  ]
+ },
+ {
+  "text": "Ready to speak in your next team meeting without rehearsing it first?",
+  "opener": "dream_question",
+  "strength": 7,
+  "why": "A small, believable win instead of fluent English.",
+  "based_on": [
+   "h32"
+  ]
+ },
+ {
+  "text": "5 lines are enough to answer any question in a meeting. Which 5?",
+  "opener": "number_statement",
+  "strength": 7,
+  "why": "A small number makes it feel easy, and the question stays open.",
+  "based_on": [
+   "h34",
+   "h22"
+  ]
+ },
+ {
+  "text": "Grammar books, apps, YouTube. Still blank when your manager asks a question?",
+  "opener": "pain_question",
+  "strength": 7,
+  "why": "Lists what they already tried, so this feels different.",
+  "based_on": [
+   "h45"
+  ]
+ },
+ {
+  "text": "Imagine ending a client call without replaying your mistakes all evening.",
+  "opener": "what_if",
+  "strength": 7,
+  "why": "Sells the relief, not the lesson.",
+  "based_on": [
+   "h38"
+  ]
+ },
+ {
+  "text": "Your work is strong. So why does nobody hear about it in meetings?",
+  "opener": "curiosity_question",
+  "strength": 6,
+  "why": "Praise first, then a question they want answered.",
+  "based_on": [
+   "h18",
+   "h23"
+  ]
+ },
+ {
+  "text": "Interview kal hai, aur 'Tell me about yourself' se hi darr lagta hai?",
+  "opener": "pain_question",
+  "strength": 6,
+  "why": "One very specific night before an interview.",
+  "based_on": [
+   "h20",
+   "h43"
+  ]
+ }
+]

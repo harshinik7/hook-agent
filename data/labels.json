@@ -1,0 +1,732 @@
+[
+ {
+  "id": "h01",
+  "opener": "callout",
+  "pain": "Chasing goals without getting there",
+  "promise": "Build the career you want",
+  "number": "",
+  "curiosity": "Tells you to stop doing something normally praised",
+  "target": "Working professionals",
+  "names_audience": true
+ },
+ {
+  "id": "h02",
+  "opener": "dream_question",
+  "pain": "",
+  "promise": "Higher pay and global roles",
+  "number": "",
+  "curiosity": "",
+  "target": "IT professionals",
+  "names_audience": false
+ },
+ {
+  "id": "h03",
+  "opener": "curiosity_question",
+  "pain": "",
+  "promise": "",
+  "number": "",
+  "curiosity": "An unusual tool most people have not seen",
+  "target": "People curious about energy healing",
+  "names_audience": false
+ },
+ {
+  "id": "h04",
+  "opener": "curiosity_question",
+  "pain": "",
+  "promise": "",
+  "number": "",
+  "curiosity": "Have you ever noticed your mindset doing this?",
+  "target": "Telugu speakers interested in growth",
+  "names_audience": false
+ },
+ {
+  "id": "h05",
+  "opener": "callout",
+  "pain": "",
+  "promise": "Inner power and a changed life",
+  "number": "",
+  "curiosity": "",
+  "target": "Women",
+  "names_audience": true
+ },
+ {
+  "id": "h06",
+  "opener": "callout",
+  "pain": "",
+  "promise": "",
+  "number": "",
+  "curiosity": "",
+  "target": "Indian women with thyroid concerns",
+  "names_audience": true
+ },
+ {
+  "id": "h07",
+  "opener": "empathy_statement",
+  "pain": "Everyone else comes first",
+  "promise": "",
+  "number": "",
+  "curiosity": "Next line turns to her own hidden wish",
+  "target": "Women juggling work and family",
+  "names_audience": false
+ },
+ {
+  "id": "h08",
+  "opener": "what_if",
+  "pain": "Fear of being a beginner",
+  "promise": "Own an Amazon business",
+  "number": "",
+  "curiosity": "",
+  "target": "Beginners",
+  "names_audience": true
+ },
+ {
+  "id": "h09",
+  "opener": "timely_question",
+  "pain": "",
+  "promise": "",
+  "number": "2027",
+  "curiosity": "Next lines turn a resolution into a diabetes question",
+  "target": "Telugu speakers with diabetes",
+  "names_audience": false
+ },
+ {
+  "id": "h10",
+  "opener": "pain_question",
+  "pain": "Weight gain, belly fat and low energy",
+  "promise": "",
+  "number": "",
+  "curiosity": "",
+  "target": "Women after menopause",
+  "names_audience": true
+ },
+ {
+  "id": "h11",
+  "opener": "empathy_statement",
+  "pain": "One income carrying every bill",
+  "promise": "",
+  "number": "",
+  "curiosity": "",
+  "target": "Salaried people with EMIs",
+  "names_audience": false
+ },
+ {
+  "id": "h12",
+  "opener": "pain_question",
+  "pain": "Bored of the usual fitness options",
+  "promise": "",
+  "number": "",
+  "curiosity": "Next line teases a 3,000-year-old martial art",
+  "target": "People tired of gyms",
+  "names_audience": false
+ },
+ {
+  "id": "h13",
+  "opener": "callout",
+  "pain": "",
+  "promise": "Overall health and fitness, not only weight loss",
+  "number": "45",
+  "curiosity": "",
+  "target": "Tamil women over 45",
+  "names_audience": true
+ },
+ {
+  "id": "h14",
+  "opener": "offer_statement",
+  "pain": "",
+  "promise": "Better English",
+  "number": "",
+  "curiosity": "",
+  "target": "English learners",
+  "names_audience": false
+ },
+ {
+  "id": "h15",
+  "opener": "callout",
+  "pain": "",
+  "promise": "",
+  "number": "",
+  "curiosity": "",
+  "target": "Working professionals, jobseekers, business owners",
+  "names_audience": true
+ },
+ {
+  "id": "h16",
+  "opener": "pain_question",
+  "pain": "Translating in the head before speaking",
+  "promise": "",
+  "number": "",
+  "curiosity": "",
+  "target": "People who translate before speaking",
+  "names_audience": false
+ },
+ {
+  "id": "h17",
+  "opener": "empathy_statement",
+  "pain": "",
+  "promise": "",
+  "number": "",
+  "curiosity": "Sets up a 'but' that comes next",
+  "target": "Capable professionals",
+  "names_audience": false
+ },
+ {
+  "id": "h18",
+  "opener": "empathy_statement",
+  "pain": "",
+  "promise": "",
+  "number": "",
+  "curiosity": "Then what is the problem?",
+  "target": "Capable professionals",
+  "names_audience": false
+ },
+ {
+  "id": "h19",
+  "opener": "empathy_statement",
+  "pain": "Knowing but not being able to express it",
+  "promise": "",
+  "number": "",
+  "curiosity": "",
+  "target": "Professionals who stay quiet",
+  "names_audience": false
+ },
+ {
+  "id": "h20",
+  "opener": "pain_question",
+  "pain": "Has a degree but fears interviews",
+  "promise": "",
+  "number": "",
+  "curiosity": "",
+  "target": "Graduates",
+  "names_audience": false
+ },
+ {
+  "id": "h21",
+  "opener": "offer_statement",
+  "pain": "",
+  "promise": "Low-cost English and accent class",
+  "number": "₹47",
+  "curiosity": "",
+  "target": "English learners",
+  "names_audience": false
+ },
+ {
+  "id": "h22",
+  "opener": "empathy_statement",
+  "pain": "Stuck at the basic level",
+  "promise": "",
+  "number": "Level 1",
+  "curiosity": "What are the higher levels?",
+  "target": "Business owners",
+  "names_audience": true
+ },
+ {
+  "id": "h23",
+  "opener": "empathy_statement",
+  "pain": "",
+  "promise": "",
+  "number": "",
+  "curiosity": "Hints that something is off",
+  "target": "Office workers",
+  "names_audience": false
+ },
+ {
+  "id": "h24",
+  "opener": "empathy_statement",
+  "pain": "Knowing but not acting",
+  "promise": "",
+  "number": "",
+  "curiosity": "",
+  "target": "People who procrastinate",
+  "names_audience": false
+ },
+ {
+  "id": "h25",
+  "opener": "empathy_statement",
+  "pain": "Hard work without growth",
+  "promise": "",
+  "number": "",
+  "curiosity": "What is the real bottleneck?",
+  "target": "Business owners",
+  "names_audience": true
+ },
+ {
+  "id": "h26",
+  "opener": "callout",
+  "pain": "",
+  "promise": "",
+  "number": "",
+  "curiosity": "",
+  "target": "Women business owners",
+  "names_audience": true
+ },
+ {
+  "id": "h27",
+  "opener": "callout",
+  "pain": "Staff leave and the owner does everything",
+  "promise": "",
+  "number": "",
+  "curiosity": "The line stops before the answer",
+  "target": "Salon owners",
+  "names_audience": true
+ },
+ {
+  "id": "h28",
+  "opener": "curiosity_statement",
+  "pain": "",
+  "promise": "",
+  "number": "",
+  "curiosity": "How is it a game?",
+  "target": "People who want more money",
+  "names_audience": false
+ },
+ {
+  "id": "h29",
+  "opener": "offer_statement",
+  "pain": "",
+  "promise": "Learn content creation fast",
+  "number": "2 hours",
+  "curiosity": "",
+  "target": "Beginner creators",
+  "names_audience": false
+ },
+ {
+  "id": "h30",
+  "opener": "offer_statement",
+  "pain": "",
+  "promise": "",
+  "number": "90 minutes",
+  "curiosity": "",
+  "target": "",
+  "names_audience": false
+ },
+ {
+  "id": "h31",
+  "opener": "offer_statement",
+  "pain": "Delaying action",
+  "promise": "Stop delaying",
+  "number": "",
+  "curiosity": "",
+  "target": "",
+  "names_audience": false
+ },
+ {
+  "id": "h32",
+  "opener": "dream_question",
+  "pain": "",
+  "promise": "Own a fashion brand, run from home",
+  "number": "",
+  "curiosity": "",
+  "target": "People who want a home fashion business",
+  "names_audience": false
+ },
+ {
+  "id": "h33",
+  "opener": "curiosity_question",
+  "pain": "",
+  "promise": "A fast-growing field to work in",
+  "number": "",
+  "curiosity": "Did you know demand is growing this fast?",
+  "target": "People considering parent coaching",
+  "names_audience": false
+ },
+ {
+  "id": "h34",
+  "opener": "dream_question",
+  "pain": "",
+  "promise": "Launch a digital business",
+  "number": "90 days",
+  "curiosity": "Next line says only 3 things are needed",
+  "target": "People who want to start a digital business",
+  "names_audience": false
+ },
+ {
+  "id": "h35",
+  "opener": "pain_question",
+  "pain": "Anger, relationship trouble, feeling shut down",
+  "promise": "",
+  "number": "",
+  "curiosity": "Next line says these are not random problems",
+  "target": "People struggling emotionally",
+  "names_audience": false
+ },
+ {
+  "id": "h36",
+  "opener": "pain_question",
+  "pain": "Career gap, lost identity",
+  "promise": "",
+  "number": "",
+  "curiosity": "",
+  "target": "Women with a career gap",
+  "names_audience": true
+ },
+ {
+  "id": "h37",
+  "opener": "pain_question",
+  "pain": "Confused about the first step",
+  "promise": "Start a coaching business",
+  "number": "",
+  "curiosity": "",
+  "target": "New coaches",
+  "names_audience": true
+ },
+ {
+  "id": "h38",
+  "opener": "what_if",
+  "pain": "Singing feels like a distant dream",
+  "promise": "Sing confidently with simple daily practice",
+  "number": "90 days",
+  "curiosity": "",
+  "target": "Aspiring singers",
+  "names_audience": false
+ },
+ {
+  "id": "h39",
+  "opener": "callout",
+  "pain": "",
+  "promise": "",
+  "number": "",
+  "curiosity": "Next lines tease a hack",
+  "target": "Class 11 and 12 students",
+  "names_audience": true
+ },
+ {
+  "id": "h40",
+  "opener": "callout",
+  "pain": "",
+  "promise": "",
+  "number": "",
+  "curiosity": "",
+  "target": "Artists, healers, coaches, mothers, teachers",
+  "names_audience": true
+ },
+ {
+  "id": "h41",
+  "opener": "pain_question",
+  "pain": "Stress, uncertainty, disconnection",
+  "promise": "",
+  "number": "",
+  "curiosity": "Next line says the answer is within you",
+  "target": "Stressed adults",
+  "names_audience": false
+ },
+ {
+  "id": "h42",
+  "opener": "empathy_statement",
+  "pain": "Guilt after yelling at a child",
+  "promise": "",
+  "number": "",
+  "curiosity": "Next line names the question she asks herself at night",
+  "target": "Mothers",
+  "names_audience": true
+ },
+ {
+  "id": "h43",
+  "opener": "pain_question",
+  "pain": "Getting stuck again and again in health, career, relationships or money",
+  "promise": "",
+  "number": "",
+  "curiosity": "Next line says it is not your fault",
+  "target": "Marathi speakers who feel stuck",
+  "names_audience": false
+ },
+ {
+  "id": "h44",
+  "opener": "curiosity_question",
+  "pain": "Self-doubt while others succeed",
+  "promise": "Achieve what you set your mind to",
+  "number": "",
+  "curiosity": "What do those people do differently?",
+  "target": "People with self-doubt",
+  "names_audience": false
+ },
+ {
+  "id": "h45",
+  "opener": "pain_question",
+  "pain": "Tried diet, exercise and YouTube advice, belly fat stays",
+  "promise": "",
+  "number": "",
+  "curiosity": "Why has nothing worked?",
+  "target": "Gujarati speakers trying to lose fat",
+  "names_audience": false
+ },
+ {
+  "id": "h46",
+  "opener": "what_if",
+  "pain": "",
+  "promise": "A transformation from changing food",
+  "number": "6 days",
+  "curiosity": "So little change for a big result",
+  "target": "People who want better health",
+  "names_audience": false
+ },
+ {
+  "id": "h47",
+  "opener": "empathy_statement",
+  "pain": "Always meeting other people's expectations",
+  "promise": "",
+  "number": "",
+  "curiosity": "Next lines ask what you actually want",
+  "target": "Marathi speakers who put others first",
+  "names_audience": false
+ },
+ {
+  "id": "h48",
+  "opener": "offer_statement",
+  "pain": "",
+  "promise": "A coaching certificate",
+  "number": "",
+  "curiosity": "",
+  "target": "People who want to become coaches",
+  "names_audience": false
+ },
+ {
+  "id": "h49",
+  "opener": "curiosity_statement",
+  "pain": "",
+  "promise": "A far more capable brain",
+  "number": "100x",
+  "curiosity": "What is holding it back?",
+  "target": "Anyone who wants a sharper mind",
+  "names_audience": false
+ },
+ {
+  "id": "h50",
+  "opener": "curiosity_statement",
+  "pain": "",
+  "promise": "",
+  "number": "",
+  "curiosity": "In what way is it a business?",
+  "target": "People interested in stocks",
+  "names_audience": false
+ },
+ {
+  "id": "h51",
+  "opener": "dream_question",
+  "pain": "Depending on tips and news",
+  "promise": "Become a disciplined trader",
+  "number": "",
+  "curiosity": "",
+  "target": "Traders",
+  "names_audience": false
+ },
+ {
+  "id": "h52",
+  "opener": "offer_statement",
+  "pain": "",
+  "promise": "Learn to read the market",
+  "number": "",
+  "curiosity": "",
+  "target": "Stock market beginners",
+  "names_audience": false
+ },
+ {
+  "id": "h53",
+  "opener": "pain_question",
+  "pain": "He stops listening when she reacts",
+  "promise": "",
+  "number": "",
+  "curiosity": "Is my reaction the real problem?",
+  "target": "Women in relationships",
+  "names_audience": false
+ },
+ {
+  "id": "h54",
+  "opener": "offer_statement",
+  "pain": "",
+  "promise": "Launch a baking business",
+  "number": "90 min",
+  "curiosity": "",
+  "target": "People who bake",
+  "names_audience": false
+ },
+ {
+  "id": "h55",
+  "opener": "pain_question",
+  "pain": "Long cases and self-doubt",
+  "promise": "",
+  "number": "60-90 minutes",
+  "curiosity": "",
+  "target": "Homeopathic doctors",
+  "names_audience": false
+ },
+ {
+  "id": "h56",
+  "opener": "pain_question",
+  "pain": "Endless exam study",
+  "promise": "",
+  "number": "",
+  "curiosity": "",
+  "target": "People preparing for PMP",
+  "names_audience": true
+ },
+ {
+  "id": "h57",
+  "opener": "pain_question",
+  "pain": "Years of study without success",
+  "promise": "",
+  "number": "1, 2 or 3 years",
+  "curiosity": "",
+  "target": "Doctors preparing for NEET-SS",
+  "names_audience": true
+ },
+ {
+  "id": "h58",
+  "opener": "pain_question",
+  "pain": "Learning but cannot apply it",
+  "promise": "",
+  "number": "",
+  "curiosity": "",
+  "target": "People learning AI",
+  "names_audience": true
+ },
+ {
+  "id": "h59",
+  "opener": "pain_question",
+  "pain": "Child studies but marks stay low",
+  "promise": "",
+  "number": "",
+  "curiosity": "Why do the marks stay low?",
+  "target": "Parents",
+  "names_audience": true
+ },
+ {
+  "id": "h60",
+  "opener": "offer_statement",
+  "pain": "Relying on one income",
+  "promise": "Build an online side hustle",
+  "number": "",
+  "curiosity": "",
+  "target": "People with one income",
+  "names_audience": true
+ },
+ {
+  "id": "h61",
+  "opener": "pain_question",
+  "pain": "No steady clients or income",
+  "promise": "",
+  "number": "",
+  "curiosity": "",
+  "target": "Freelancers",
+  "names_audience": true
+ },
+ {
+  "id": "h62",
+  "opener": "pain_question",
+  "pain": "Does not know where to begin",
+  "promise": "",
+  "number": "",
+  "curiosity": "",
+  "target": "New business owners",
+  "names_audience": true
+ },
+ {
+  "id": "h63",
+  "opener": "offer_statement",
+  "pain": "",
+  "promise": "A 7-figure coaching business",
+  "number": "3 steps, 7 figures",
+  "curiosity": "What is the V-I-P framework?",
+  "target": "Coaches",
+  "names_audience": false
+ },
+ {
+  "id": "h64",
+  "opener": "dream_question",
+  "pain": "Wishing she could draw like that",
+  "promise": "",
+  "number": "",
+  "curiosity": "",
+  "target": "Women who like art",
+  "names_audience": false
+ },
+ {
+  "id": "h65",
+  "opener": "curiosity_question",
+  "pain": "",
+  "promise": "",
+  "number": "",
+  "curiosity": "Does it really work?",
+  "target": "People who doubt manifestation",
+  "names_audience": false
+ },
+ {
+  "id": "h66",
+  "opener": "dream_question",
+  "pain": "",
+  "promise": "Own an export-import business",
+  "number": "",
+  "curiosity": "",
+  "target": "People who want an export business",
+  "names_audience": false
+ },
+ {
+  "id": "h67",
+  "opener": "curiosity_question",
+  "pain": "Hard work without results",
+  "promise": "",
+  "number": "",
+  "curiosity": "Why does hard work not pay off?",
+  "target": "People who feel stuck",
+  "names_audience": false
+ },
+ {
+  "id": "h68",
+  "opener": "offer_statement",
+  "pain": "",
+  "promise": "A structured way to study charts",
+  "number": "",
+  "curiosity": "",
+  "target": "People who study charts",
+  "names_audience": false
+ },
+ {
+  "id": "h69",
+  "opener": "dream_question",
+  "pain": "",
+  "promise": "Start freelance accounting",
+  "number": "",
+  "curiosity": "",
+  "target": "Accountants",
+  "names_audience": false
+ },
+ {
+  "id": "h70",
+  "opener": "pain_question",
+  "pain": "Small complaints become fights",
+  "promise": "",
+  "number": "",
+  "curiosity": "",
+  "target": "Married women",
+  "names_audience": true
+ },
+ {
+  "id": "h71",
+  "opener": "curiosity_statement",
+  "pain": "",
+  "promise": "",
+  "number": "",
+  "curiosity": "Is it true that nature cannot change?",
+  "target": "Marathi speakers",
+  "names_audience": false
+ },
+ {
+  "id": "h72",
+  "opener": "dream_question",
+  "pain": "",
+  "promise": "Become a certified coach",
+  "number": "",
+  "curiosity": "",
+  "target": "People who want to become coaches",
+  "names_audience": false
+ },
+ {
+  "id": "h73",
+  "opener": "story",
+  "pain": "",
+  "promise": "",
+  "number": "",
+  "curiosity": "What happened to the patient?",
+  "target": "Doctors",
+  "names_audience": false
+ }
+]
