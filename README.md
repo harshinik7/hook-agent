@@ -216,5 +216,3 @@ The next step is to connect actual campaign performance data, such as leads, cos
 This would allow Hook Agent to move beyond identifying promising patterns in advertisements and learn which hooks perform best in real campaigns.
 
 ---
-
-**Built as a 48-hour engineering challenge.**
