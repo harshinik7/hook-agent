@@ -9,7 +9,7 @@ Instead of accepting AI-generated copy blindly, every hook goes through a human 
 
 ## What It Does
 
-- **Research:** Collects real coach advertising hooks from Meta Ad Library.
+- **Research:** Collected real coach advertising hooks from Meta Ad Library.
 - **Analyze:** Uses Claude to identify the patterns in each hook.
 - **Generate:** Creates 15 new hooks based on the research and a sample coach offer.
 - **Review:** Lets a human approve, edit, or reject every generated hook.
