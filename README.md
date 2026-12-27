@@ -1,7 +1,7 @@
 
 # Hook Agent
 
-**Turn real advertising research into better hooks — with AI and human approval.**
+Turn real advertising research into better hooks , with AI and human approval.**
 
 Hook Agent studies real coach advertisements, identifies the patterns behind effective hooks, and generates new hooks for a sample coaching offer.
 
