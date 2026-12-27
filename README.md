@@ -1,66 +1,80 @@
-# The Hook Agent
+# Hook Agent
 
-It learns from real coach ads, writes 15 new hooks for a coach, and lets a person approve each one.
+An AI-powered tool that studies real coaching ads, identifies patterns in their opening lines, and generates new advertising hooks for a sample coach. Every generated hook goes through human review before approval.
 
-## Try it (no Claude needed)
+**[View Top 3 Hooks] · [View All Approved Hooks]**
 
-Python 3.9 or newer is enough.
+## Setup & Run
 
-```
-python agent.py demo
-```
+1. Download or clone this repository.
+2. Navigate to the project directory in Terminal.
+3. Create and activate a virtual environment:
 
-A page opens with a **made-up** coach. If `python` is not found, use `python3`.
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
 
-## Run it for a real coach
+4. Install dependencies:
 
-1. Log in to Claude Code. Or run `pip install -r requirements.txt` and set `ANTHROPIC_API_KEY`.
-2. Check that everything is ready: `python agent.py check`
-3. Open the app: `python agent.py`
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-The page guides you through four steps:
+5. Start the application:
 
-| Step | What you do |
-|---|---|
-| 1. Learn | See what strong real hooks have in common |
-| 2. Offer | Check or paste the offer sheet and press the button |
-| 3. Approve | Press Yes, Edit or No on each hook |
-| 4. Top 3 | Pick your best three and say why |
+   ```bash
+   python3 agent.py
+   ```
 
-Results:
-- `output/approved_hooks.csv`: approved hooks, ready for ads
-- `output/report.md`: top 3 and the reasons
+6. Open the local URL displayed in the terminal in your browser.
 
-The offer sheet in `data/offer.md` is **synthetic**: the coach, students and results are invented for this challenge. The app opens with it filled in. Paste a real sheet to replace it, and do not run hooks built on invented results.
+   **Windows:** Use `python` instead of `python3`, and activate the environment with `.venv\Scripts\activate`.
 
-## How it writes hooks
+## Using the Application
 
-1. Claude drafts more hooks than it needs, using the offer sheet and the patterns.
-2. A second pass acts as a strict editor and keeps the best 15.
-3. Code checks each hook. Problems go back to Claude once to be fixed. Any that remain are shown to the reviewer.
+The application has four main sections:
 
-The checks look for numbers that are not in the offer sheet, guarantees, health or money call-outs, copies of real ads, repeats and long lines. They cannot judge everything, so a person always decides.
+1. **Learn:** Explore the collected advertisements, their AI-generated breakdowns, and the patterns identified across them.
+2. **Offer:** Review or edit the sample coach's offer details, including the target audience, webinar, program price, and student results.
+3. **Approve:** Generate 15 hooks and review each one using Yes, Edit, or No. Approved hooks are saved for export.
+4. **Top 3:** Review the three recommended hooks and the reasoning behind their selection. View and export all approved hooks.
 
-When you replace rejected hooks, Claude sees what you approved, edited and rejected.
+### Generating New Hooks
 
-## What the real ads showed
+Hook generation requires Claude Code to be installed and authenticated.
 
-73 first lines from ads that were live in India on 26 Dec 2026, from coaches, trainers and mentors who teach through a live class. 49 of the ads started in the last 90 days. The other 24 are older ads still running, kept to show what lasts.
+1. Install [Claude Code](https://code.claude.com/docs/en/setup) and complete authentication.
+2. Open the project directory in your terminal and start Claude Code.
+3. Navigate to the Offer section in the application.
+4. Select **Save and write 15 hooks**.
 
-- Strong hooks more often promise a clear result (12 of 24, against 15 of 49).
-- They more often leave a question open (13 of 24, against 20 of 49).
-- Naming a pain is just as common in both groups, so pain alone is not enough.
+Claude uses the coach's offer details and patterns learned from the collected advertisements to generate new hooks.
 
-**How they were found:** searches of the public Ad Library site, sorted by most views. We searched for free webinars, masterclasses and workshops by coaches and mentors, plus business, stock market, weight loss, English speaking, digital marketing and relationships. Two searches were in Hindi and Hinglish. Ads that were not for a coach-style class were left out.
+## Research & Findings
 
-**Limits:** "Strong" means running 180+ days or used in 4+ of the live ads we saw. Meta does not publish clicks or lead cost, so this is a clue, not proof. The gaps are small and so is the sample. We read the top results of each search, not all of them. Some classes are low-priced, not free. Hooks are the first line of ad text, not the words in the video.
+I collected and analyzed **73 real coaching advertisements from India's Meta Ad Library**.
 
-The included labels and insights were made with Claude. `python agent.py label` makes them again.
+- 49 advertisements started within the last 90 days.
+- 24 older advertisements were still active, providing additional examples of longer-running creative approaches.
 
-## Tests
+### Patterns Identified
 
-`python tests.py` covers bad replies, failed logins, damaged files, double clicks and wrong input. It does not call Claude.
+- **Audience specificity:** Among newer ads, 6 of 7 strong hooks explicitly identified their audience, compared with 12 of 42 other hooks.
+- **Problem-focused openings:** 6 of 7 strong newer hooks named a specific problem, compared with 20 of 42 other hooks.
+- **Clear outcomes:** Across the full dataset, 12 of 24 strong hooks communicated a clear result, compared with 15 of 49 other hooks.
 
-## What I would build next
+For this analysis, a hook was classified as strong if its advertisement had been running for at least 180 days or the hook appeared in at least four active ads.
 
-Bring in our own hook rate and cost per lead for each approved hook. Then the agent learns from what worked for us, not only from how long other ads ran.
+These are indicators of creative patterns, not proof of advertising performance. Meta does not publicly disclose conversion rates or lead costs for these ordinary commercial ads.
+
+## Notes & Limitations
+
+- Advertising examples were collected from the public Meta Ad Library.
+- Claude performed the hook analysis and generation.
+- Human review is required before a hook is approved.
+- The sample coach and all student results are synthetic and created for demonstration purposes. They must not be represented as real testimonials or used as factual advertising claims.
+
+## What I'd Build Next
+
+Integrate actual campaign performance data, particularly cost per lead and conversion rates, so the system can learn which hook patterns generate measurable business results rather than relying only on advertising longevity and creative analysis.
