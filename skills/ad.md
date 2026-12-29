@@ -6,7 +6,8 @@ Turns one approved hook into a full ad with three parts: Hook, Body and CTA. CTA
 
 ## What it needs from you
 
-- One hook you said Yes to
+- One hook you said Yes to. It takes 5 seconds or less to say: 12 words or fewer, at about 2.5 words a second
+- The idea it belongs to, and who that idea speaks to
 - The offer sheet
 - What people should do next, such as join a free webinar
 
@@ -17,11 +18,13 @@ If something is missing, ask for it.
 1. Copy the approved hook. Do not change a word.
 2. Write the Body in 2 to 5 short sentences. Show you understand the problem. Then say what they will learn.
 3. Write the CTA. Ask for one action only. Say when and where.
-4. Check every fact and number against the offer sheet.
+4. Check every price, date, number, name and promise against the offer sheet. If one does not match, fix it. An ad with a wrong fact cannot get a Yes. Check again after every edit.
 5. Show the ad. A person says Yes, Edit or No.
 
 ## Rules
 
+- Stay with one idea from the plan. Together, the 15 ads must cover all 3 to 5 ideas.
+- Learn from the breakdowns of competitor ads: their idea, what to learn, what to avoid. Never copy their words.
 - Use only facts from the offer sheet. If a fact is not there, leave it out or ask.
 - Never invent reviews, results, discounts or "only a few seats left".
 - No guarantees.

@@ -1,8 +1,8 @@
-# Report: AI at Work
+# Your ads: AI at Work
 
 This is an example. The course is invented, so please do not run these ads.
 
-## Your top 3, and why
+## Your first 3 ads, and why
 
 These are our best guesses, not results.
 

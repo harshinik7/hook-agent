@@ -6,12 +6,21 @@ It works for any field, like AI courses or skincare. The first example is AI coa
 
 ## The 4 steps
 
-1. **Offer.** Fill in a short form, or paste an offer sheet and check what Claude filled in. If something is missing, the page asks. It never guesses.
-2. **Competitors.** Claude looks for up to 8 real brands with web search, and each one it finds has a source link. You can add or remove brands. Then get their live ads with Apify, or paste ads yourself. The same page shows the 3 to 5 clearest patterns in those ads.
-3. **Approve.** A list of 15 ads. Each has a hook, a body and a CTA. The hook is the first line. The CTA tells people what to do next. Press Yes, Edit or No. You can undo.
-4. **Report.** It opens when every ad has a Yes or a No. Claude suggests 3 ads to run first, with one reason for each. You can swap an ad or change a reason. These are best guesses, not results. You can copy the ads, download them or print the report.
+1. **Research.** Fill in a short form, or paste an offer sheet and check what Claude filled in. If something is missing, the page asks. It never guesses. Then a panel opens under the form with up to 8 real brands in your field. Claude finds them with web search, and each one has a source link. You can add or remove brands. Get their live ads with Apify, or paste ads yourself. Press **See their ads** to open the ads. Each studied ad shows their idea, what to learn and what to avoid.
+2. **Strategy.** The page shows 3 to 5 patterns that work in your field, each with one real ad. Then it shows our plan: 3 to 5 different ideas, who each idea speaks to, and why it fits your offer.
+3. **Create.** 15 ads that cover all the ideas. Each has a hook, a body and a CTA. The hook is the first line. The CTA tells people what to do next. Press Yes, Edit or No. You can undo. Each ad shows its idea, how long the hook takes to say, and a fact check.
+4. **Launch.** It opens when every ad has a Yes or a No. Claude suggests your first 3 ads, with one reason for each. They come from 3 different ideas where possible. You can swap an ad or change a reason. These are best guesses, not results. You can copy the ads, download them or print the page. Hook Agent does not publish or run ads.
 
 Everything saves by itself.
+
+### The timing and the fact check
+
+- **Timing.** We count 2.5 words a second. This is an estimate. Over 5 seconds means more than 12 words, and the page suggests how many words to cut.
+- **Fact check.** Every price, date, time, number, name and promise in an ad is compared with your offer sheet. The page says "Facts match your offer", or says exactly what does not match.
+- An ad with a wrong fact cannot get a Yes until you fix it. We check again after every edit, also on the client link.
+- If the fact is right but not in your offer, add it to your offer, or press **This is right**.
+- If you change your offer later, a saved Yes is never taken away. The page shows a warning.
+- **It has limits.** It is a simple word check, not Claude. It cannot tell if a sentence is true. It also misses some names, such as a place name at the start of a sentence. Names it is not sure about are only shown, so please read them.
 
 ## Run it on your Mac
 
@@ -31,8 +40,8 @@ If a step fails, press **Try again**. Your work is kept.
 
 Each client has a folder, `projects/<client-name>/`. The app keeps two files there up to date:
 
-- `approved_ads.csv`: all approved ads, with the top 3 first. It opens in Excel or Google Sheets.
-- `report.md`: the top 3 and why, in plain words.
+- `approved_ads.csv`: all approved ads, with your first 3 first. It opens in Excel or Google Sheets.
+- `report.md`: your first 3 ads and why, in plain words.
 
 The `projects/` folder stays out of Git. Only the AI at Work example is also copied to [`example/`](example/), so you can see both files on GitHub.
 
@@ -49,7 +58,7 @@ python3 agent.py
 - One run can never cost more than $0.25. Apify is told to stop at the cost you saw.
 - At most 15 ads for each brand and 100 for each client. The same brand is not looked up twice in one day.
 - It uses the Actor `curious_coder/facebook-ads-library-scraper`.
-- No token or no credit? Press **See their ads** next to a brand, copy the ads you like and paste them into the box.
+- No token or no credit? Open **Paste ads yourself**, press **Open Meta Ad Library**, copy the ads you like and paste them into the box.
 
 **Not tested yet:** the Apify part was tested with made-up replies only. Check the first real pull against Meta Ad Library.
 
@@ -72,22 +81,25 @@ The website is the same page with the finished AI coaching example. It has no ke
 Only what a person approved goes public. All 15 ads are approved now. If you change one, do this again.
 
 1. Run `python3 agent.py` and open the client **AI at Work (example)**.
-2. In **Approve**, press Yes, Edit or No for each ad. In **Report**, check the top 3.
-3. Run `python3 build_site.py`. It copies the approved ads and the top 3 to the website folder.
+2. In **Create**, press Yes, Edit or No for each ad. In **Launch**, check your first 3 ads.
+3. Run `python3 build_site.py`. It copies the approved ads and the first 3 to the website folder.
 
 ## Private client links
 
 Your client needs no app, no Terminal and no login. They open a private link on any phone or laptop and choose their ads.
 
-1. In **Approve**, press **Share with client**. The page shows every word that will go online. Nothing is shared until you press **Put these ads online**.
-2. Send the link to your client. They choose Yes, Edit or No. Then they see the report on the same page and pick their top 3. Every change saves by itself.
-3. Press **See their choices** to bring them back into the app. This also updates your two files. If you both changed an ad, or you each have a top 3, you see both and pick one.
+1. In **Create**, press **Share with client**. The page shows every word that will go online. Nothing is shared until you press **Put these ads online**.
+2. Send the link to your client. They choose Yes, Edit or No. Then they see Launch on the same page and pick their first 3 ads. Every change saves by itself.
+3. Press **See their choices** to bring them back into the app. This also updates your two files. If you both changed an ad, or you each chose a first 3, you see both and pick one.
 4. You can turn the link off or delete it at any time. It stops by itself after 30 days.
 
 **Good to know**
 
 - Anyone who has the link can open it and change those ads. Send it only to your client.
-- The link shows only the ads: hook, body and CTA. Not the offer, competitors, costs, notes, or your own choices and top 3.
+- The link shows only Create and Launch, with hook, body and CTA. Not the offer sheet, competitors, strategy, costs, notes, or your own choices and first 3.
+- For the fact check, the numbers, days, names and promises from your offer are also kept in the database. The page never sends that list to your client.
+- An ad with a wrong fact cannot be shared. Fix it first.
+- Links made before the fact check still work, but without the check.
 - If the internet drops, the change stays on their device and is sent later. If two devices changed the same ad, the page asks which one to keep.
 - We store no names, emails, phone numbers or visitor addresses. The database holds only a one-way fingerprint of the link.
 - The link itself is saved on your Mac in `projects/`, so you can copy it again. That folder stays out of Git.
@@ -104,7 +116,7 @@ python3 links.py setup        # makes the database, once
 python3 links.py live         # puts the page, the links and the API online
 ```
 
-Run the last command again each time you change the public example. Use it in place of `wrangler deploy`, because it also remembers your web address for client links.
+Run the last command again each time you change the page or the public example. It also adds new tables to the database, and does not change saved links. Use it in place of `wrangler deploy`, because it also remembers your web address for client links.
 
 `setup` writes the database id in `wrangler.jsonc`. The id is not a secret. It works only with your Cloudflare login.
 
@@ -275,6 +287,7 @@ hook-agent/
 │
 ├── agent.py          # Starts the app. Also holds the older app
 ├── studio.py         # The 4 steps for each client
+├── facts.py          # The fact check and the timing. site/facts.js does the same on the website
 ├── apify.py          # Gets live ads, with cost limits
 ├── links.py          # Client links: makes them and brings choices back
 ├── worker.js         # Runs on Cloudflare: client links and the API

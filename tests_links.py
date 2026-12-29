@@ -17,6 +17,7 @@ from unittest import mock
 
 import agent
 import build_site
+import facts
 import links
 import studio
 
@@ -62,13 +63,16 @@ def call(method, path, body=None, **headers):
     return r.status, json.loads(text) if "json" in (r.getheader("Content-Type") or "") else text, r
 
 
+KNOWN = facts.facts_of({"name": "Asha", "price": "Rs 4,999", "get": "SECRETWORD 4 weeks", "first_step_more": "Sunday 11 AM"}, [str(n) for n in range(100)])
+
+
 def some_ads(word, count=15):
     return [{"id": n, "hook": f"{word} hook {n}", "body": f"{word} body {n}; it's \"fine\" -- ok", "cta": f"{word} cta {n}"} for n in range(1, count + 1)]
 
 
 def new_link(word="Asha", days=30):
     code = links.new_code()
-    links.make(code, some_ads(word), int((time.time() + days * 86400) * 1000))
+    links.make(code, some_ads(word), int((time.time() + days * 86400) * 1000), KNOWN)
     return code
 
 
@@ -89,10 +93,32 @@ class ClientLinks(unittest.TestCase):
     def test_a_link_shows_only_its_own_ads(self):
         code, got, reply = call("GET", f"/c/{self.a}/data")
         self.assertEqual((code, len(got["written"]), set(got)), (200, 15, {"written", "top", "topRev"}))
-        self.assertEqual(set(got["written"][0]), {"id", "hook", "body", "cta", "status", "draft", "rev"})
+        self.assertEqual(set(got["written"][0]), {"id", "hook", "body", "cta", "status", "draft", "rev", "check"})
         self.assertIn("it's \"fine\" -- ok", got["written"][0]["body"])
         self.assertNotIn("Bina", json.dumps(got))
         self.assertEqual((reply.getheader("Cache-Control"), "noindex" in reply.getheader("X-Robots-Tag")), ("no-store", True))
+
+    def test_a_wrong_fact_cannot_get_a_yes(self):
+        code, got, _ = call("POST", f"/c/{self.a}/ad", change(9, "fact0001", body="Only Rs 999 on Monday"))
+        self.assertEqual((code, [w["say"] for w in got["check"]["wrong"]]), (422, ["“Rs 999” is not in your offer.", "“Monday” is not in your offer."]))
+        self.assertEqual(call("GET", f"/c/{self.a}/data")[1]["written"][8]["status"], "waiting")
+        self.assertEqual(call("POST", f"/c/{self.a}/ad", change(9, "fact0002", body="Only Rs 999", status="no"))[1], {"saved": "fact0002"})
+        self.assertEqual(call("POST", f"/c/{self.a}/ad", change(9, "fact0003", ("start", "fact0002"), body="Only Rs 4,999 on Sunday"))[1], {"saved": "fact0003"})
+
+    def test_the_check_shows_only_your_own_words(self):
+        code = new_link("Dev")
+        status, got, _ = call("POST", f"/c/{code}/check", {"hook": "In 9 days", "body": "", "cta": ""})
+        self.assertEqual((status, got), (200, {"check": {"wrong": [{"say": "“9 days” is not in your offer.", "fact": ""}], "names": []}}))
+        self.assertNotRegex(json.dumps(call("GET", f"/c/{code}/data")[1]).lower(), "4,?999|secretword|sunday")
+        for body in ({"hook": "x"}, {"hook": 1, "body": "", "cta": ""}, {"hook": "x", "body": "", "cta": "", "more": 1}):
+            self.assertEqual(call("POST", f"/c/{code}/check", body)[0], 400)
+        self.assertEqual(call("GET", f"/c/{code}/check")[0], 405)
+
+    def test_a_link_from_before_the_fact_check_still_works(self):
+        code = new_link("Old")
+        links.sql(f"DELETE FROM facts WHERE link = {links.text(links.fingerprint(code))}")
+        self.assertIsNone(call("GET", f"/c/{code}/data")[1]["written"][0]["check"])
+        self.assertEqual(call("POST", f"/c/{code}/ad", change(1, "old00001", body="Only Rs 999"))[0], 200)
 
     def test_two_clients_cannot_change_each_other(self):
         self.assertEqual(call("POST", f"/c/{self.a}/ad", change(3, "asha0001", hook="Only Asha"))[1], {"saved": "asha0001"})
@@ -164,7 +190,7 @@ class ClientLinks(unittest.TestCase):
         self.assertEqual(call("GET", f"/c/{self.b}/data")[1]["written"][6]["hook"], evil)
         self.assertEqual(links.look(self.b)["ads"]["7"]["hook"], evil)
         code = links.new_code()
-        links.make(code, [{**some_ads("x", 1)[0], "hook": evil}], int((time.time() + 99) * 1000))
+        links.make(code, [{**some_ads("x", 1)[0], "hook": evil}], int((time.time() + 99) * 1000), KNOWN)
         self.assertEqual(call("GET", f"/c/{code}/data")[1]["written"][0]["hook"], evil)
 
     def test_no_edit_is_lost(self):
@@ -248,6 +274,7 @@ class FromTheApp(unittest.TestCase):
         patch.start()
         self.addCleanup(patch.stop)
         self.c = studio.Studio().client(studio.EXAMPLE)
+        self.c.change(lambda s: s.update(allowed=["10 years", "6 PM", "Monday"]))
 
     def done(self):
         for _ in range(600):

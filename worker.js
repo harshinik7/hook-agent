@@ -1,6 +1,7 @@
 // Runs on Cloudflare. It serves private client links (/c/<code>) and a small read-only API of the public example (/api).
 // All other pages are plain files from site/.
 import example from "./site/data.json";
+import { checkFacts } from "./site/facts.js";
 
 const LIMITS = { hook: 300, body: 1200, cta: 200 };
 const WHY = 200, BIGGEST = 40_000, PER_MINUTE = 120;
@@ -9,7 +10,7 @@ const SAFE = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-refer
 const PRIVATE = { ...SAFE, "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow, noarchive" };
 const SAY = {
   400: "We could not read that change.", 403: "This page can only be used from its own link.", 404: "This link does not work. Please check it, or ask for a new one.",
-  405: "This cannot be done here.", 410: "This link has stopped working. Please ask for a new one.", 413: "That text is too long.", 429: "That was very fast. Please wait a minute.",
+  405: "This cannot be done here.", 410: "This link has stopped working. Please ask for a new one.", 413: "That text is too long.", 422: "Something in this ad does not match the offer.", 429: "That was very fast. Please wait a minute.",
   500: "Something went wrong. Please try again.",
 };
 
@@ -37,7 +38,8 @@ async function client(request, env, url, parts) {
     if (wantsPage) return await clientPage(request, env, url);
     if (what === "data" && request.method === "GET") return json(await allAds(env.DB, link));
     if ((what === "ad" || what === "top") && request.method === "POST") return json(await (what === "ad" ? saveAd : saveTop)(env.DB, link, await readBody(request, url)));
-    throw new Stop(["data", "ad", "top"].includes(what) ? 405 : 404);
+    if (what === "check" && request.method === "POST") { const body = await readBody(request, url); only(body, Object.keys(LIMITS)); return json({ check: check(words(body, true), await knownFacts(env.DB, link)) }); }
+    throw new Stop(["data", "ad", "top", "check"].includes(what) ? 405 : 404);
   } catch (e) {
     const code = e instanceof Stop ? e.code : 500;
     if (code === 500) console.error("Problem:", e.name);   // never the text or the link
@@ -69,10 +71,14 @@ async function clientPage(request, env, url) {
 }
 
 const parsed = (text, other) => { try { return JSON.parse(text) ?? other; } catch { return other; } };
-const adOut = a => ({ id: a.id, hook: a.hook, body: a.body, cta: a.cta, status: a.status, draft: parsed(a.draft, null), rev: a.rev });
+// The facts of the offer stay here. The page gets only the answer for its own words. Links made before the fact check have none
+const knownFacts = async (db, link) => parsed((await db.prepare("SELECT facts FROM facts WHERE link = ?1").bind(link.link).first().catch(() => null))?.facts, null);
+const check = (ad, known) => { const found = known && checkFacts(ad, known); return found && { wrong: found.wrong.map(w => ({ say: w.say, fact: "" })), names: found.names }; };
+const adOut = (a, known) => ({ id: a.id, hook: a.hook, body: a.body, cta: a.cta, status: a.status, draft: parsed(a.draft, null), rev: a.rev, check: check(a, known) });
 async function allAds(db, link) {
   const { results } = await db.prepare("SELECT * FROM ads WHERE link = ?1 ORDER BY id").bind(link.link).all();
-  return { written: results.map(adOut), top: parsed(link.top, []), topRev: link.top_rev };
+  const known = await knownFacts(db, link);
+  return { written: results.map(a => adOut(a, known)), top: parsed(link.top, []), topRev: link.top_rev };
 }
 
 /* ---------- reading what a visitor sends ---------- */
@@ -108,14 +114,16 @@ async function saveAd(db, link, body) {
   if (!Number.isSafeInteger(body.id) || !["yes", "no", "waiting"].includes(body.status)) throw new Stop(400);
   const said = words(body), seen = revs(body);
   if (body.draft !== null) only(body.draft, Object.keys(LIMITS));
-  const draft = body.draft && JSON.stringify(words(body.draft, true));
+  const draft = body.draft && JSON.stringify(words(body.draft, true)), known = await knownFacts(db, link);
+  const wrong = body.status === "yes" && check(said, known)?.wrong;
+  if (wrong?.length) throw new Stop(422, { check: check(said, known) });   // a wrong fact cannot get a Yes
   const done = await db.prepare("UPDATE ads SET hook = ?1, body = ?2, cta = ?3, status = ?4, draft = ?5, rev = ?6 WHERE link = ?7 AND id = ?8 AND rev IN (SELECT value FROM json_each(?9))")
     .bind(said.hook, said.body, said.cta, body.status, draft, body.rev, link.link, body.id, seen).run();
   if (done.meta.changes) return { saved: body.rev };
   const now = await db.prepare("SELECT * FROM ads WHERE link = ?1 AND id = ?2").bind(link.link, body.id).first();
   if (!now) throw new Stop(404);
   if (["hook", "body", "cta"].every(k => now[k] === said[k]) && now.status === body.status && now.draft === draft) return { saved: now.rev };
-  return conflict(adOut(now));
+  return conflict(adOut(now, known));
 }
 
 async function saveTop(db, link, body) {
@@ -152,17 +160,16 @@ function api(request, url, parts) {
 }
 
 /* ---------- two small pages ---------- */
-const LOOK = `@font-face{font-family:Inter;src:url(/fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--page:#fff;--soft:#F6F7F9;--ink:#0B0D12;--grey:#5B6270;--line:#E3E6EB;--blue:#1D4ED8}@media(prefers-color-scheme:dark){:root{--page:#0B0D12;--soft:#13161D;--ink:#F3F5F8;--grey:#A3ABBA;--line:#272C36;--blue:#7AA2FF}}
-*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif;padding:clamp(40px,8vh,80px) clamp(20px,5vw,40px)}
-main{max-width:760px;margin:auto}h1{font-size:clamp(26px,3vw,32px);line-height:1.2;letter-spacing:-.02em;font-weight:650;margin:0 0 12px;text-wrap:balance}h2{font-size:19px;line-height:1.3;font-weight:650;margin:32px 0 8px;padding-top:32px;border-top:1px solid var(--line)}p{margin:0 0 12px;color:var(--grey)}a{color:var(--blue);font-weight:600;text-underline-offset:3px;overflow-wrap:anywhere}
-pre{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:16px;margin:0;font:500 14px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}ul{margin:0;padding-left:20px}li{margin:6px 0}`;
-const frame = (title, inside) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>${title}</title><style>${LOOK}</style></head><body><main>${inside}</main></body></html>`;
-const plainPage = (say, more = "") => frame("Hook Agent", `<h1>${escape(say)}</h1><p>${more}</p>`);
+const LOOK = `@font-face{font-family:Newsreader;src:url(/fonts/newsreader-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}@font-face{font-family:Inter;src:url(/fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:"Plex Mono";src:url(/fonts/plex-mono-latin.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#0B0D12;color:#F5F7FC;font:400 16px/1.6 Inter,system-ui,sans-serif;padding:clamp(12px,1.6vw,24px)}h1,h2{font-family:Newsreader,Georgia,serif;font-weight:300;letter-spacing:-.025em;line-height:1.04;margin:0 0 16px;text-wrap:balance}h1{font-size:clamp(42px,6vw,84px)}h2{font-size:clamp(28px,3.4vw,42px);margin-top:44px;padding-top:44px;border-top:1px solid #262C3B}
+.top{background:radial-gradient(90% 70% at 85% 105%,#A9C4FF 0,transparent 70%),linear-gradient(#fff 12%,#E4EDFF 62%,#C3D6FF);color:#0B0D12;border-radius:clamp(26px,3vw,44px);padding:clamp(48px,9vw,120px) clamp(22px,4.5vw,68px)}.top p{color:#333B4D;font-size:18px;margin:0;max-width:34em}.top a{color:#2348D8}.rest{max-width:900px;margin:auto;padding:0 clamp(4px,2vw,24px) 72px}.rest h2:first-child{border:0}
+p{margin:0 0 14px;color:#AAB3C5}a{color:#A3B9FF;font-weight:550;text-underline-offset:4px;overflow-wrap:anywhere}a:focus-visible{outline:2px solid currentColor;outline-offset:3px}pre{background:#12151E;border:1px solid #262C3B;border-radius:20px;padding:22px;margin:0;font:400 14px/1.6 "Plex Mono",ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}ul{margin:0;padding-left:20px}li{margin:8px 0}`;
+const frame = (title, inside) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>${title}</title><style>${LOOK}</style></head><body><main>${inside}</main></body></html>`;
+const plainPage = (say, more = "") => frame("Hook Agent", `<div class="top"><h1>${escape(say)}</h1><p>${more}</p></div>`);
 function apiPage(origin) {
   const first = HOOKS[0], moves = [...new Set(HOOKS.map(h => h.move))], at = escape(origin);
-  return frame("Hook Agent API", `<h1>Hook Agent API</h1><p>Read our example ads with your own code. A person approved each one. It is free and needs no key.</p>
+  return frame("Hook Agent API", `<div class="top"><h1>Hook Agent API</h1><p>Read our example ads with your own code. A person approved each one. It is free and needs no key.</p></div><div class="rest">
 <h2>Example</h2><p>Open <a href="/api/hooks/${first?.id ?? 1}">${at}/api/hooks/${first?.id ?? 1}</a> and you get:</p><pre>${escape(JSON.stringify(first ?? {}, null, 2))}</pre>
 <h2>Addresses</h2><ul><li><a href="/api/hooks">/api/hooks</a> gives all ${HOOKS.length} ads.</li><li><a href="/api/hooks?word=email">/api/hooks?word=email</a> gives the ads with that word.</li>${moves[0] ? `<li><a href="/api/hooks?move=${encodeURIComponent(moves[0])}">/api/hooks?move=${escape(moves[0])}</a> gives the ads that use that move.</li>` : ""}</ul>
-<h2>Moves</h2><p>A move is the way a hook starts.</p><ul>${moves.map(m => `<li>${escape(m)}</li>`).join("")}</ul><p>The course in these ads is invented. Please do not run them.</p>`);
+<h2>Moves</h2><p>A move is the way a hook starts.</p><ul>${moves.map(m => `<li>${escape(m)}</li>`).join("")}</ul><p>The course in these ads is invented. Please do not run them.</p></div>`);
 }

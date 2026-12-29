@@ -3,141 +3,171 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="We write 15 ads for your offer. You approve the ones you want to run.">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme:light)">
-<meta name="theme-color" content="#0B0D12" media="(prefers-color-scheme:dark)">
+<meta name="description" content="Tell us what you sell. Get 15 ads made for your customers.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0D12">
 <title>Hook Agent</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231D4ED8'/%3E%3Cpath d='M10 8v16M22 8v16M10 16h12' fill='none' stroke='%23fff' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%232F5BFF'/%3E%3Cpath d='M11 8v16M21 8v16M11 16h10' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face { font-family:Newsreader; src:url(/fonts/newsreader-latin.woff2) format("woff2"); font-weight:200 800; font-display:swap }
 @font-face { font-family:Inter; src:url(/fonts/inter-latin.woff2) format("woff2"); font-weight:100 900; font-display:swap }
+@font-face { font-family:"Plex Mono"; src:url(/fonts/plex-mono-latin.woff2) format("woff2"); font-weight:400; font-display:swap }
 :root {
-  --page:#FFFFFF; --soft:#F6F7F9; --ink:#0B0D12; --grey:#5B6270; --line:#E3E6EB; --edge:#8A919E;
-  --blue:#1D4ED8; --on-blue:#FFFFFF; --blue-soft:#EEF3FE; --bad:#B42318; --gap:clamp(20px,4vw,40px);
+  --page:#0B0D12; --card:#12151E; --field:#0E1118; --ink:#F5F7FC; --grey:#AAB3C5; --line:#262C3B; --edge:#6B7690; --blue:#2F5BFF; --link:#A3B9FF; --soft:#1A2036; --bad:#FFA69C;
+  --serif:Newsreader,"Iowan Old Style",Georgia,serif; --mono:"Plex Mono",ui-monospace,Menlo,monospace; --gap:clamp(12px,1.6vw,24px); --ease:cubic-bezier(.2,.7,.2,1);
 }
-@media (prefers-color-scheme:dark) { :root {
-  --page:#0B0D12; --soft:#13161D; --ink:#F3F5F8; --grey:#A3ABBA; --line:#272C36; --edge:#6B7382;
-  --blue:#7AA2FF; --on-blue:#0B0D12; --blue-soft:#151E33; --bad:#FF9A8F;
-} }
+/* Ads and the top panel sit on light surfaces */
+.light, .paper { --page:#fff; --card:#fff; --field:#fff; --ink:#0B0D12; --grey:#4D5669; --line:#DDE3EF; --edge:#7C869B; --link:#2348D8; --soft:#EAF0FF; --bad:#B3261E; color:var(--ink) }
+.light { background:radial-gradient(90% 70% at 85% 105%,#A9C4FF 0,transparent 70%),radial-gradient(80% 60% at 10% 110%,#D6E8FF 0,transparent 70%),linear-gradient(#fff 12%,#E4EDFF 62%,#C3D6FF); border-radius:clamp(26px,3vw,44px) }
+.paper { background:#fff; border-radius:clamp(20px,2vw,28px) }
+
 * { box-sizing:border-box }
 [hidden] { display:none !important }
-html { -webkit-text-size-adjust:100%; scroll-padding-top:150px }
-body { margin:0; background:var(--page); color:var(--ink); font:400 16px/1.55 Inter,system-ui,sans-serif; -webkit-font-smoothing:antialiased }
-h1, h2, h3, p, ul, ol, fieldset, legend { margin:0; padding:0; border:0 } ul, ol { list-style:none }
-h1 { font-size:clamp(26px,3vw,32px); line-height:1.2; font-weight:650; letter-spacing:-.02em; text-wrap:balance }
-h2 { font-size:19px; line-height:1.3; font-weight:650; letter-spacing:-.01em } h3 { font-size:16px; line-height:1.4; font-weight:600 }
+html { -webkit-text-size-adjust:100%; background:var(--page); scroll-padding-top:150px }
+body { margin:0; background:var(--page); color:var(--ink); font:400 16px/1.6 Inter,system-ui,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:clip }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, legend, blockquote { margin:0; padding:0; border:0 } ul, ol { list-style:none }
+h1, h2, .serif { font-family:var(--serif); font-weight:300; letter-spacing:-.025em; text-wrap:balance; font-optical-sizing:auto }
+h1 { font-size:clamp(46px,7vw,92px); line-height:1 } h2 { font-size:clamp(34px,4.4vw,58px); line-height:1.06 }
+h3 { font:300 clamp(23px,2.2vw,30px)/1.2 var(--serif); letter-spacing:-.015em }
 :is(h1,h2):focus { outline:none } button, input, textarea, select { font:inherit; color:inherit }
-a { color:var(--blue); text-underline-offset:3px; text-decoration-thickness:1px }
-:is(a,button,summary,input,textarea,select,li):focus-visible { outline:2px solid var(--blue); outline-offset:2px }
+a { color:var(--link); text-underline-offset:4px; text-decoration-thickness:1px }
+:is(a,button,summary,input,textarea,select,li):focus-visible { outline:2px solid var(--link); outline-offset:3px }
 .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
-.wrap { max-width:1080px; margin:0 auto; padding-left:max(var(--gap),env(safe-area-inset-left)); padding-right:max(var(--gap),env(safe-area-inset-right)) }
-.grey { color:var(--grey) } .small { font-size:14px; line-height:1.5 }
+.mono { font:400 13px/1.5 var(--mono); letter-spacing:0; color:var(--grey) } .grey { color:var(--grey) } .small { font-size:14px; line-height:1.55 }
 
-/* Top bar */
-header { position:sticky; top:0; z-index:5; background:var(--page); border-bottom:1px solid var(--line); padding-top:env(safe-area-inset-top) }
-header .wrap { display:flex; align-items:center; gap:32px; height:60px }
-.logo { display:flex; align-items:center; gap:10px; color:var(--ink); font-weight:650; text-decoration:none; white-space:nowrap } .logo svg { width:24px; height:24px }
-.steps { display:flex; gap:28px; height:100% } .steps li { display:flex }
-.steps button { border:0; background:none; padding:2px 0 0; color:var(--grey); font-size:15px; font-weight:500; cursor:pointer; border-bottom:2px solid transparent; white-space:nowrap } .steps button:hover { color:var(--ink) }
-.steps [aria-current] { color:var(--blue); border-color:var(--blue); font-weight:600 }
-.saved { margin-left:auto; font-size:14px; color:var(--grey); white-space:nowrap } .saved.bad { color:var(--bad); font-weight:600; margin-top:0 }
+/* Glass: only for bars, and for panels over the colour fade */
+.glass { position:relative; border:1px solid rgba(255,255,255,.16); background:#151926; border-radius:999px }
+.light .mono { color:#333B4D } .light .glass { border-color:rgba(255,255,255,.9); background:#F7FAFF; border-radius:28px }
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .glass { background:linear-gradient(rgba(40,48,72,.8),rgba(15,19,30,.84)); -webkit-backdrop-filter:blur(22px) saturate(1.7); backdrop-filter:blur(22px) saturate(1.7); box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.05),0 12px 32px -12px rgba(0,0,0,.55) }
+  .light .glass { background:linear-gradient(rgba(255,255,255,.72),rgba(255,255,255,.4)); box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.35),0 28px 60px -28px rgba(30,60,160,.4) }
+}
+@media (prefers-reduced-transparency:reduce) { .glass { background:#151926 !important; backdrop-filter:none !important } .light .glass { background:#F7FAFF !important } }
+
+/* Top bar and step bar */
+header { position:sticky; top:0; z-index:5; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; padding:max(12px,env(safe-area-inset-top)) max(var(--gap),env(safe-area-inset-right)) 12px max(var(--gap),env(safe-area-inset-left)); pointer-events:none } header > * { pointer-events:auto }
+.logo { justify-self:start; display:flex; align-items:center; gap:10px; height:52px; padding:0 20px 0 12px; color:#F5F7FC; font-weight:550; font-size:15px; text-decoration:none; white-space:nowrap } .logo svg { width:28px; height:28px }
+.steps { padding:5px } .steps ol { position:relative; display:flex } .steps li { position:relative; z-index:1 }
+.steps button { display:flex; align-items:center; gap:8px; height:42px; padding:0 18px; border:0; border-radius:999px; background:none; color:#EDF1FA; font-size:15px; font-weight:500; white-space:nowrap; cursor:pointer; transition:color .2s } .steps button:hover { color:#fff } .steps [aria-current] { color:#0B0D12 !important }
+.steps i { font:400 12px/1 var(--mono); font-style:normal } .steps svg { width:13px; height:13px }
+.glide { position:absolute; top:0; left:0; height:42px; border-radius:999px; background:#fff; box-shadow:0 4px 14px rgba(0,0,0,.35); transition:transform .45s var(--ease),width .45s var(--ease) }
+.saved { justify-self:end; padding:9px 18px; font-size:14px; line-height:1.4; color:#E3E8F4; text-align:right } .saved:empty { visibility:hidden } .saved.bad { color:#FFC0B8; font-weight:550; margin:0 }
 
 /* Buttons and fields */
-.btn, .go { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 18px; border:1px solid var(--edge); border-radius:6px; background:var(--page); font-size:15px; font-weight:600; line-height:1.2; text-align:center; text-decoration:none; color:var(--ink); cursor:pointer; transition:background-color .12s,border-color .12s }
-.btn:hover { background:var(--soft) } .go { background:var(--blue); border-color:var(--blue); color:var(--on-blue) } .go:hover { opacity:.92 } .go:disabled { opacity:.45; cursor:default }
-.btn.slim { min-height:36px; padding:0 12px; font-size:14px }
-.plain { border:0; background:none; padding:6px 0; min-height:36px; color:var(--blue); font-size:14px; font-weight:600; cursor:pointer } .plain:hover { text-decoration:underline } .plain:disabled { color:var(--grey); opacity:.55; cursor:default; text-decoration:none }
+.btn, .go { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:0 22px; border:1px solid var(--edge); border-radius:999px; background:transparent; font-size:15px; font-weight:550; line-height:1.2; text-align:center; text-decoration:none; color:var(--ink); cursor:pointer; transition:background-color .18s,border-color .18s,transform .18s var(--ease),color .18s }
+.btn:hover { background:var(--soft); border-color:var(--link) } .go { background:var(--blue); border-color:var(--blue); color:#fff } .go:hover { background:#2149E0 } :is(.btn,.go):active { transform:scale(.97) } .go:disabled { opacity:.5; cursor:default }
+.go.big { min-height:60px; padding:0 34px; font-size:17px } .slim { min-height:40px; padding:0 16px; font-size:14px }
+.plain { border:0; background:none; padding:6px 0; min-height:40px; color:var(--link); font-size:14px; font-weight:550; cursor:pointer; text-align:left } .plain:hover { text-decoration:underline; text-underline-offset:4px } .plain:disabled { color:var(--grey); opacity:.6; cursor:default; text-decoration:none }
 .row { display:flex; flex-wrap:wrap; align-items:center; gap:12px }
-label, .label { display:block; font-size:14px; font-weight:600; line-height:1.4; margin-bottom:6px } label small, .label small { font-size:14px; font-weight:400; color:var(--grey) }
-.in { display:block; width:100%; min-width:0; min-height:44px; margin:0; padding:9px 12px; border:1px solid var(--edge); border-radius:6px; background:var(--page); line-height:1.5; resize:none; overflow:hidden; -webkit-appearance:none; appearance:none } .in:focus { outline:2px solid var(--blue); outline-offset:0; border-color:var(--blue) }
-.in[readonly] { background:var(--soft); border-color:var(--line) } .in::placeholder { color:var(--grey); opacity:1 }
-select.in { padding-right:34px; text-overflow:ellipsis; background:var(--page) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23808896' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center/12px; cursor:pointer } select.in option { color:#0B0D12; background:#fff }
-.bad { color:var(--bad); font-size:14px; font-weight:600; margin-top:6px } .bad:empty { display:none }
-summary { cursor:pointer; color:var(--blue); font-weight:600; font-size:15px; padding:6px 0 }
-
-/* Pages */
-main .wrap { padding-top:clamp(32px,5vw,56px); padding-bottom:96px }
-.head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px 32px; margin-bottom:32px } .head .lead { color:var(--grey); margin-top:6px; max-width:42em }
-.part { padding:32px 0; border-top:1px solid var(--line) } .part > h2 + .grey { margin-top:4px; max-width:44em } .part > h2 ~ .body { margin-top:20px }
-.box { border:1px solid var(--line); border-radius:8px; padding:20px } .box + .box, .box.after { margin-top:16px } .box.alert { border-color:var(--ink) } .box p { max-width:46em }
-.next { margin-top:32px }
-.busy { display:grid; gap:2px; margin-bottom:32px } .track { height:3px; border-radius:2px; overflow:hidden; background:var(--line); margin-top:14px } .track i { display:block; width:30%; height:100%; background:var(--blue); animation:run 1.4s ease-in-out infinite alternate } @keyframes run { to { transform:translateX(233%) } }
-.alert { margin-bottom:32px } .alert .row { margin-top:14px }
-.wait { opacity:.45; pointer-events:none }
-.howto ol { list-style:decimal; padding-left:20px; margin-top:8px } .howto li { margin-top:8px } .howto code, .url { display:block; margin-top:4px; padding:8px 12px; border-radius:6px; background:var(--soft); font:500 14px/1.5 ui-monospace,Menlo,monospace; overflow-wrap:anywhere; user-select:all }
+label, .label { display:block; font-size:14px; font-weight:550; line-height:1.4; margin-bottom:8px } label small, .label small { font-size:14px; font-weight:400; color:var(--grey) }
+.in { display:block; width:100%; min-width:0; min-height:50px; margin:0; padding:12px 16px; border:1px solid var(--edge); border-radius:14px; background:var(--field); line-height:1.5; resize:none; overflow:hidden; -webkit-appearance:none; appearance:none; transition:border-color .18s } .in:focus { outline:2px solid var(--link); outline-offset:0; border-color:transparent } .in[readonly] { border-color:var(--line) } .in::placeholder { color:var(--grey); opacity:1 }
+select.in { padding-right:40px; text-overflow:ellipsis; background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237C869B' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 16px center/12px; cursor:pointer } select.in option { color:#0B0D12; background:#fff }
+.bad { color:var(--bad); font-size:14px; font-weight:550; margin-top:8px } .bad:empty { display:none }
+summary { cursor:pointer; color:var(--link); font-weight:550; font-size:15px; padding:8px 0; width:fit-content }
 
 /* Home */
-.home { display:grid; gap:48px } .home h1 { font-size:clamp(34px,5vw,52px); line-height:1.1; letter-spacing:-.03em } .home .lead { font-size:18px; color:var(--grey); margin:14px 0 26px }
-.home .show { border:1px solid var(--line); border-radius:8px; padding:0 clamp(16px,2.5vw,28px); overflow:hidden; max-height:560px } .home .show .bar { position:static; padding-top:18px }
+main { padding:0 var(--gap) 56px } .hero { padding:clamp(56px,10vh,120px) clamp(20px,4vw,56px) clamp(28px,4vw,52px); display:grid; justify-items:center; text-align:center } .hero h1 { font-size:clamp(54px,9.2vw,138px); line-height:.94; letter-spacing:-.04em; max-width:9em; margin:18px 0 26px }
+.hero .lead { font-size:clamp(17px,1.5vw,21px); line-height:1.5; margin-bottom:32px; text-wrap:balance }
+.word { display:inline-block; animation:word .9s var(--ease) both } @keyframes word { from { opacity:0; transform:translateY(.35em); filter:blur(8px) } }
+.hooks { width:min(100%,860px); margin-top:clamp(44px,7vh,84px); padding:18px 18px 18px 28px; text-align:left; overflow:hidden } .hooks .top { display:flex; justify-content:space-between; align-items:center; gap:16px } .hooks .stack { display:grid; align-items:center; padding:14px 0 18px } .hooks .stack p { grid-area:1/1; font-size:clamp(25px,3.3vw,42px); line-height:1.14; opacity:0; visibility:hidden; transform:translateY(12px); transition:opacity .7s,transform .7s var(--ease),visibility 0s .7s; padding-right:10px } .hooks .stack p.on { opacity:1; visibility:visible; transform:none; transition-delay:.25s,.25s,0s }
+.hooks .btn { border-color:rgba(11,13,18,.35) }
+.home section:not(.light) { max-width:1240px; margin:0 auto; padding:clamp(88px,14vh,168px) clamp(4px,2vw,32px) 0 }
+.story { display:grid; grid-template-columns:repeat(4,1fr); margin-top:clamp(48px,8vh,88px); position:relative } .story::before { content:""; position:absolute; left:28px; right:calc(25% - 28px); top:28px; height:1px; background:linear-gradient(90deg,var(--blue),var(--link)); transform-origin:left } .story li { position:relative; padding-right:32px } .story li > .mono { display:grid; place-items:center; width:57px; height:57px; border:1px solid var(--link); border-radius:50%; background:var(--page); color:var(--link); font-size:15px } .story h3 { font-size:clamp(32px,3.2vw,46px); line-height:1.05; letter-spacing:-.025em; margin:26px 0 12px } .story p:last-child { color:var(--grey); font-size:17px; max-width:14em }
+.rise .story::before { transform:scaleX(0) } .rise.in .story::before { transform:none; transition:transform 1.6s .25s var(--ease) }
+.finished { margin-top:clamp(36px,6vh,64px); padding:clamp(28px,5vw,72px) } .finished div { display:grid; grid-template-columns:120px minmax(0,1fr); gap:8px 24px; padding:30px 0; border-top:1px solid var(--line) } .finished div:first-child { border:0; padding-top:0 } .finished div:last-child { padding-bottom:0 } .finished dt { padding-top:6px } .finished dd { font-size:clamp(18px,1.7vw,23px); line-height:1.5; max-width:32em; text-wrap:pretty } .finished .serif { font-size:clamp(36px,5.6vw,80px); line-height:1.02; letter-spacing:-.035em }
+.end { margin-top:clamp(88px,14vh,168px); padding:clamp(56px,11vh,130px) 24px; text-align:center; display:grid; justify-items:center; gap:34px; background:radial-gradient(90% 80% at 12% -10%,#A9C4FF 0,transparent 70%),linear-gradient(#CFDEFF,#fff 85%) } .end h2 { font-size:clamp(42px,6.6vw,92px); line-height:1 }
 
-/* Offer */
-.group { display:grid; grid-template-columns:200px minmax(0,1fr); gap:24px 48px; padding:32px 0; border-top:1px solid var(--line) }
-.fields { display:grid; grid-template-columns:1fr 1fr; gap:20px 24px } .wide { grid-column:1/-1 }
-.pick { display:flex; flex-wrap:wrap; gap:8px } .pick label { margin:0; cursor:pointer } .pick input { position:absolute; opacity:0 } .pick span { display:flex; align-items:center; min-height:44px; padding:0 16px; border:1px solid var(--edge); border-radius:6px; font-size:15px }
-.pick input:checked + span { border-color:var(--blue); background:var(--blue-soft); color:var(--blue); box-shadow:inset 0 0 0 1px var(--blue) } .pick input:focus-visible + span { outline:2px solid var(--blue); outline-offset:2px } .pick input:disabled + span { cursor:default }
-.client { min-width:min(100%,320px) } .client .row { flex-wrap:nowrap } .client .btn, .client .go { flex:none }
+/* Steps */
+.wrap { display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(16px,1.6vw,24px) } .head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:24px 40px; padding:clamp(36px,6vw,84px) clamp(22px,4.5vw,68px) clamp(28px,4vw,54px) } .head h1 { margin:14px 0 14px -.04em } .head .lead { font-size:18px; color:#333B4D; max-width:34em }
+.sheet { background:var(--card); border:1px solid var(--line); border-radius:clamp(20px,2vw,28px); padding:clamp(22px,4vw,56px) } .paper.sheet { background:#fff; border:0 } .sheet > h2 + .grey { margin-top:12px; max-width:40em } .sheet > .body { margin-top:clamp(26px,3vw,40px) } .sub { border-top:1px solid var(--line); margin-top:36px; padding-top:30px } .sub > h3 { margin-bottom:12px }
+.next { padding:16px 0 0 } .next:has(> :only-child) { justify-content:center }
+.busy { display:grid; gap:2px } .busy b, .alert b { font-weight:550 } .track { height:2px; border-radius:2px; overflow:hidden; background:var(--line); margin-top:16px } .track i { display:block; width:30%; height:100%; background:var(--link); animation:run 1.4s ease-in-out infinite alternate } @keyframes run { to { transform:translateX(233%) } }
+.box { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:24px clamp(20px,3vw,32px) } .alert { border-color:var(--edge) } .box .row { margin-top:18px } .paste { padding-block:10px } .paste[open] { padding-bottom:24px } .note { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px 32px } .note .row { margin:0 } .box h2 { font-size:clamp(28px,3vw,38px); margin-bottom:10px } .box p { max-width:46em } .wait { opacity:.4; pointer-events:none }
+.howto ol { list-style:decimal; padding-left:20px; margin-top:8px } .howto li { margin-top:10px } .howto code, .url { display:block; margin-top:6px; padding:12px 16px; border-radius:12px; background:var(--field); border:1px solid var(--line); font:400 14px/1.5 var(--mono); overflow-wrap:anywhere; user-select:all }
 
-/* Tables */
-table { width:100%; border-collapse:collapse; font-size:15px } th { text-align:left; font-size:14px; font-weight:600; color:var(--grey); padding:0 16px 10px 0; white-space:nowrap } td { border-top:1px solid var(--line); padding:12px 16px 12px 0; vertical-align:top; overflow-wrap:anywhere } :is(th,td):last-child { padding-right:0; text-align:right }
-td:first-child { font-weight:600 } td.nowrap { white-space:nowrap } .links { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:2px 18px; align-items:center } .links a { font-size:14px; font-weight:600 }
-.patterns li { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px 40px; padding:18px 0; border-top:1px solid var(--line) } .patterns li:first-child { border-top:0; padding-top:0 } .patterns .said { font-weight:500 }
+/* 1 Research */
+.group { display:grid; grid-template-columns:minmax(140px,240px) minmax(0,1fr); gap:20px 48px; padding:clamp(28px,3vw,44px) 0; border-top:1px solid var(--line) } .group:first-of-type { border:0; padding-top:0 } .group:last-of-type { padding-bottom:0 } .fields { display:grid; grid-template-columns:1fr 1fr; gap:22px 24px } .wide { grid-column:1/-1 }
+.pick { display:flex; flex-wrap:wrap; gap:8px } .pick label { margin:0; cursor:pointer } .pick input { position:absolute; opacity:0 } .pick span { display:flex; align-items:center; min-height:48px; padding:0 20px; border:1px solid var(--edge); border-radius:999px; font-size:15px; font-weight:450; transition:background-color .18s,color .18s } .pick input:checked + span { border-color:#fff; background:#fff; color:#0B0D12; font-weight:550 } .pick input:focus-visible + span { outline:2px solid var(--link); outline-offset:3px } .pick input:disabled + span { cursor:default }
+.client { width:min(100%,400px); padding:16px 18px 18px } .client .row { flex-wrap:nowrap; gap:8px } .client .in { min-height:46px; background-color:#fff } .client :is(.btn,.go) { flex:none; padding:0 18px }
+.opens { animation:opens .6s var(--ease) } @keyframes opens { from { opacity:0; transform:translateY(-14px); clip-path:inset(0 0 60% 0 round 28px) } to { clip-path:inset(0 0 0 0 round 28px) } }
+.brands { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr)); gap:12px; grid-auto-flow:dense } .brand { display:grid; gap:2px; align-content:space-between; padding:20px 20px 12px; border:1px solid var(--line); border-radius:18px; background:var(--field); min-width:0; transition:border-color .2s } .brand:hover, .brand.on { border-color:var(--link) } .brand h3 { overflow-wrap:anywhere } .links { display:flex; flex-wrap:wrap; gap:0 18px; align-items:center; margin-top:14px } .links a { font-size:14px; font-weight:550; padding:8px 0 }
+.seen { grid-column:1/-1; padding:8px clamp(18px,3vw,36px); border-radius:20px } .seen li { padding:28px 0; border-top:1px solid var(--line) } .seen li:first-child { border:0 } .quote { font:300 clamp(23px,2.4vw,32px)/1.2 var(--serif); letter-spacing:-.015em; overflow-wrap:anywhere; max-width:26em } .meta { display:flex; flex-wrap:wrap; gap:2px 20px; margin-top:10px; align-items:center } .meta a { font-size:14px; font-weight:550 }
+.three { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px 36px; margin-top:20px } .three dt { margin-bottom:4px } .three dd { font-size:15px; line-height:1.55 }
+.chips { display:flex; flex-wrap:wrap; gap:8px } .chips .btn { font-weight:450 }
 
-/* Approve */
-.bar { position:sticky; top:calc(var(--head,61px) - 1px); z-index:4; background:var(--page); display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px; padding:12px 0; border-bottom:1px solid var(--line) } .bar b { font-weight:600; font-variant-numeric:tabular-nums } .bar .plain { margin-left:auto }
-.filters { display:flex; gap:4px } .filters button { min-height:36px; padding:0 12px; border:0; border-radius:6px; background:none; color:var(--grey); font-size:14px; font-weight:600; cursor:pointer; white-space:nowrap } .filters button:hover { background:var(--soft) } .filters [aria-pressed=true] { background:var(--blue-soft); color:var(--blue) }
-.ads > li { display:grid; grid-template-columns:28px minmax(0,1fr) auto; gap:8px 20px; padding:22px 0; border-bottom:1px solid var(--line); scroll-margin-top:140px } .ads > li:focus { outline:none } .ads > li:focus::before { content:""; position:absolute; margin:-22px 0 0 -14px; width:3px; height:var(--h,60px); background:var(--blue) }
-.num { color:var(--grey); font-variant-numeric:tabular-nums; line-height:1.4 } .text { max-width:44em; min-width:0; overflow-wrap:anywhere } .text > p + p { margin-top:6px } .hook { font-size:17px; font-weight:600; line-height:1.4 } .cta { font-weight:500; font-size:15px } .cta span, .grey span { color:var(--grey); font-weight:400 } .no .hook { color:var(--grey); font-weight:500 }
-.acts { display:flex; gap:6px; align-items:flex-start } .acts .btn { min-width:60px; min-height:40px; padding:0 14px } .acts [aria-pressed=true].y { background:var(--blue); border-color:var(--blue); color:var(--on-blue) } .acts [aria-pressed=true].n { background:var(--ink); border-color:var(--ink); color:var(--page) }
-.edit { display:grid; gap:14px } .warn { margin-top:10px; padding-left:12px; border-left:2px solid var(--edge); font-size:14px } .keys { margin-top:14px } @media (hover:none) { .keys { display:none } }
+/* 2 Strategy */
+.patterns li { display:grid; grid-template-columns:56px minmax(0,1fr) minmax(0,1.1fr); gap:10px 28px; padding:30px 0; border-top:1px solid var(--line) } .patterns li:last-child { padding-bottom:0 } .patterns .mono:first-child { padding-top:8px } .patterns h3 + p { margin:8px 0 } .patterns blockquote { padding-left:28px; border-left:1px solid var(--edge); align-self:start } .patterns .quote { font-size:clamp(20px,1.8vw,25px); margin-bottom:8px }
+.ideas li { padding:34px 0; border-top:1px solid var(--line) } .ideas li:last-child { padding-bottom:0 } .ideas .name { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 20px } .ideas h3 { font-size:clamp(30px,3.4vw,46px); line-height:1.06; letter-spacing:-.025em } .ideas .name .mono:last-child { margin-left:auto }
 
-/* Report */
-.top > li { display:grid; grid-template-columns:28px minmax(0,1fr) minmax(0,320px); gap:12px 32px; padding:24px 0; border-top:1px solid var(--line) } .top > li:first-child { border-top:0; padding-top:0 } .top .num { font-weight:600; color:var(--blue) } .top .side { display:grid; gap:12px; align-content:start } .paper { display:none }
-.two { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:24px } .two .box { margin:10px 0 14px } .two .box p + p { margin-top:8px }
-.done { padding:14px 16px; border-radius:6px; background:var(--blue-soft); color:var(--blue); font-weight:600; margin-bottom:32px }
-footer { border-top:1px solid var(--line); background:var(--soft) } footer .wrap { padding-top:28px; padding-bottom:28px } footer b { font-weight:600 }
+/* 3 Create */
+.bar { position:sticky; top:calc(var(--head,76px) - 2px); z-index:4; display:flex; flex-wrap:wrap; align-items:center; gap:4px 18px; padding:7px 22px; min-height:58px; justify-self:center; width:min(100%,760px) } .bar b { font-weight:550; font-variant-numeric:tabular-nums; white-space:nowrap } .bar .plain { margin-left:auto; color:#C6D3FF } .bar .plain:disabled { color:#AAB3C5 }
+.filters { display:flex; gap:2px } .filters button { min-height:42px; padding:0 14px; border:0; border-radius:999px; background:none; color:#D3DAE8; font-size:14px; font-weight:500; cursor:pointer; white-space:nowrap } .filters button:hover { color:#fff } .filters [aria-pressed=true] { background:rgba(255,255,255,.94); color:#0B0D12 }
+.ads { display:grid; gap:12px } .ad { display:grid; grid-template-columns:44px minmax(0,1fr) 124px; gap:12px clamp(16px,2.4vw,36px); padding:clamp(22px,3vw,44px); scroll-margin-top:calc(var(--head,76px) + 74px); overflow-wrap:anywhere; transition:background-color .3s,color .3s } .ad:focus { outline:3px solid var(--link); outline-offset:-3px }
+.ad .hook { font:300 clamp(29px,3.7vw,50px)/1.06 var(--serif); letter-spacing:-.028em; max-width:19em; margin:12px 0 18px; text-wrap:pretty } .ad .say { font-size:17px; max-width:38em; text-wrap:pretty } .cta .mono { flex:none } .cta { display:flex; gap:14px; align-items:baseline; margin-top:14px; font-weight:550; max-width:38em } .num { padding-top:1px }
+.ad.no { --card:#12151E; --ink:#AAB3C5; --grey:#98A2B6; --line:#262C3B; --edge:#6B7690; --link:#A3B9FF; --soft:#1A2036; --bad:#FFA69C; background:#12151E; color:var(--ink); box-shadow:inset 0 0 0 1px var(--line) } .ad.no .hook { font-size:clamp(23px,2.2vw,30px) }
+.acts { display:grid; gap:8px; align-content:start } .acts .btn { width:100% } .acts [aria-pressed=true].y { background:var(--blue); border-color:var(--blue); color:#fff } .acts [aria-pressed=true].n { background:#F5F7FC; border-color:#F5F7FC; color:#0B0D12 } .ad .acts .y[aria-disabled=true] { opacity:.5 }
+.checks { grid-column:2/-1; display:flex; flex-wrap:wrap; gap:8px 32px; padding-top:16px; margin-top:8px; border-top:1px solid var(--line); font-size:14px; line-height:1.5 } .checks > div { display:flex; gap:9px; align-items:flex-start } .checks svg { flex:none; width:17px; height:17px; margin-top:2px } .fit { color:var(--link) } .fit span { color:var(--grey) } .off { color:var(--bad) } .off b { font-weight:550 } .off .plain { min-height:32px; padding:0 0 0 8px } .checks .full { width:100% }
+.edit { display:grid; gap:18px } .edit .in { font-size:17px } .edit .hookbox { font:300 clamp(25px,3vw,38px)/1.14 var(--serif); letter-spacing:-.02em; padding:14px 18px }
+.keys { text-align:center } @media (hover:none) { .keys { display:none } }
 
-@media (max-width:760px) {
-  html { scroll-padding-top:170px } header .wrap { flex-wrap:wrap; gap:0 16px; height:auto; padding-top:10px } .steps { order:3; width:100%; height:44px; justify-content:space-between; gap:8px } .steps button { font-size:15px } header.bare .wrap { padding-bottom:10px }
-  .saved { font-size:13px; white-space:normal; text-align:right; line-height:1.25; max-width:calc(100% - 160px) }
-  .group { grid-template-columns:1fr; gap:16px; padding:24px 0 } .fields { grid-template-columns:1fr } .patterns li { grid-template-columns:1fr } .head .row, .client { width:100% }
-  thead { display:none } table, tbody { display:block } tr { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 16px; padding:14px 0; border-top:1px solid var(--line) } td { display:block; border:0; padding:0 !important } .rivals td:nth-child(2) { grid-column:1/-1; order:3 } .rivals td:nth-child(3) { text-align:right } .rivals td:nth-child(4) { grid-column:1/-1; order:4; text-align:left } .brands td:nth-child(2) { text-align:right } .brands td:nth-child(3) { grid-column:1/-1 } .links { justify-content:flex-start }
-  .bar { gap:4px 12px } .filters { order:3; width:100%; justify-content:space-between } .filters button { padding:0 8px }
-  .ads > li { grid-template-columns:22px minmax(0,1fr); gap:12px 10px; padding:20px 0; scroll-margin-top:190px } .acts { grid-column:1/-1 } .acts .btn { flex:1; min-height:46px } .ads .acts.slim { grid-column:2 }
-  .top > li { grid-template-columns:22px minmax(0,1fr); gap:12px 10px } .top .side { grid-column:2 }
+/* 4 Launch */
+.first { display:grid; gap:16px; margin-top:28px } .first > li { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr); border:1px solid var(--line); border-radius:clamp(22px,2.4vw,34px); overflow:hidden; background:var(--card) } .show { display:grid; align-content:space-between; gap:36px; padding:clamp(24px,3.6vw,56px); border-radius:0; overflow-wrap:anywhere } .first li:nth-child(2) .show { background:radial-gradient(100% 80% at 0 100%,#A9C4FF 0,transparent 70%),linear-gradient(200deg,#fff 30%,#DCE8FF) } .first li:nth-child(3) .show { background:radial-gradient(90% 90% at 100% 0,#B9CFFF 0,transparent 70%),linear-gradient(20deg,#fff 30%,#E4EDFF) }
+.show .hook { font:300 clamp(36px,4.5vw,68px)/1 var(--serif); letter-spacing:-.035em; text-wrap:balance; margin:0 0 22px } .show .say { font-size:18px; max-width:31em; text-wrap:pretty } .show .cta { padding-top:16px; border-top:1px solid rgba(11,13,18,.22); margin:0; max-width:none }
+.side { display:grid; gap:18px; align-content:center; padding:clamp(22px,2.6vw,40px) } .why { font-size:16px } .printwhy { display:none }
+.list li { display:grid; grid-template-columns:44px minmax(0,1fr) auto; gap:8px 20px; padding:24px 0; border-top:1px solid var(--line); overflow-wrap:anywhere } .list li:last-child { padding-bottom:0 } .list .btn { align-self:start } .list .hook { font:300 clamp(22px,2vw,28px)/1.2 var(--serif); letter-spacing:-.015em; margin-bottom:6px } .list .say { color:var(--grey); max-width:44em } .list .cta { font-size:15px; margin-top:8px }
+.two { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:16px } .two .paper { padding:28px; margin:14px 0 } .two .hook { font:300 28px/1.15 var(--serif); margin-bottom:10px } .two p + p { margin-top:10px } .two h2 { font-size:30px }
+.done { padding:18px 26px; border-radius:18px; background:#fff; color:#0B0D12; font-weight:550 }
+footer { padding:0 var(--gap) 40px; text-align:center }
+
+/* Movement */
+.rise { opacity:0; transform:translateY(28px) } .rise.in { opacity:1; transform:none; transition:opacity .8s var(--ease),transform .8s var(--ease) }
+
+@media (max-width:1020px) { .first > li { grid-template-columns:1fr } .steps button { padding:0 14px } .steps i { display:none } }
+@media (max-width:820px) {
+  body { padding-bottom:calc(84px + env(safe-area-inset-bottom)) } body.bare { padding-bottom:0 }
+  header { grid-template-columns:auto minmax(0,1fr) } .logo { height:46px } .saved { font-size:13px; padding:7px 14px; border-radius:18px }
+  .steps { position:fixed; z-index:6; left:12px; right:12px; bottom:max(12px,env(safe-area-inset-bottom)); max-width:520px; margin:auto } .steps li { flex:1 } .steps button { width:100%; height:48px; padding:0 4px; justify-content:center; font-size:14px } .steps button svg { display:none } .glide { height:48px }
+  .story { grid-template-columns:1fr; gap:36px } .story::before { left:23px; right:auto; top:24px; bottom:60px; width:1px; height:auto; background:linear-gradient(var(--blue),var(--link)); transform-origin:top } .rise .story::before { transform:scaleY(0) } .story li { display:grid; grid-template-columns:48px 1fr; gap:4px 20px; padding:0 } .story li > .mono { width:47px; height:47px; grid-row:1/3 } .story h3 { margin:4px 0 0 } .story p:last-child { grid-column:2; max-width:none; font-size:16px }
+  .finished div { grid-template-columns:1fr; padding:22px 0 } .hooks { padding:14px 14px 14px 20px }
+  .group, .fields, .three { grid-template-columns:1fr } .patterns li { grid-template-columns:1fr } .patterns .mono:first-child { padding:0 } .patterns blockquote { padding-left:18px } .three { gap:14px }
+  .bar { padding:8px 16px 6px; border-radius:24px } .filters { order:3; width:100%; justify-content:space-between } .filters button { padding:0 11px } .bar .plain { min-height:36px }
+  .ad { grid-template-columns:minmax(0,1fr) } .num { display:none } .acts { grid-template-columns:repeat(3,1fr); grid-row:3 } .acts .btn { min-height:50px; padding:0 8px } .acts.slim { display:block; grid-row:auto; padding:0; min-height:0 } .checks { grid-column:1; grid-row:2; margin:6px 0 4px } .edit ~ .acts { grid-template-columns:1.6fr 1fr } .ad .say { font-size:16px }
+  .list li { grid-template-columns:minmax(0,1fr) } .list .num { display:none } .list .btn { width:fit-content }
 }
-@media (prefers-reduced-motion:reduce) { *, *::before, *::after { transition:none !important; animation:none !important } }
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { transition:none !important; animation:none !important } .rise { opacity:1; transform:none } }
 
-/* The printed report: always black on white */
+/* Paper: always black on white */
 @page { margin:14mm }
 @media print {
-  :root { --page:#fff; --soft:#fff; --ink:#000; --grey:#444; --line:#ccc; --edge:#999; --blue:#1D4ED8 } body { font-size:9.5pt; line-height:1.4 }
-  header, footer, .screen, .btn, .plain, #live, .done { display:none !important } .paper { display:block } main .wrap { max-width:none; padding:0 } h1 { font-size:17pt } h2 { font-size:12pt } .head { margin-bottom:10pt } .part { padding:10pt 0; break-inside:auto } .part > h2 ~ .body { margin-top:6pt }
-  .top > li { grid-template-columns:14pt minmax(0,1fr); padding:7pt 0; gap:2pt 6pt; break-inside:avoid } .hook { font-size:10.5pt } .cta { font-size:9.5pt } .text { max-width:none } .text > p + p { margin-top:2pt }
-  .ads { columns:2; column-gap:22pt } .ads > li { grid-template-columns:16pt minmax(0,1fr); gap:2pt 4pt; padding:6pt 0; font-size:8.5pt; line-height:1.35; break-inside:avoid } .ads .hook { font-size:9.25pt } .ads .cta { font-size:8.5pt } h2 { break-after:avoid }
+  :root, .light, .paper, .ad.no { --page:#fff; --card:#fff; --ink:#000; --grey:#444; --line:#ccc; --edge:#999; --link:#2348D8 } html, body { background:#fff; color:#000; font-size:9.5pt; line-height:1.4; padding:0 }
+  header, footer, .steps, .screen, button, .list .num, #live, .done, .box { display:none !important } main { padding:0 } .rise { opacity:1; transform:none } .light, .show, .sheet { background:none !important; border:0 !important; padding:0 !important; border-radius:0 !important } .wrap { display:block } .head { display:block; margin-bottom:12pt } .head h1 { font-size:24pt; margin:2pt 0 } .head .lead { font-size:10pt } h2 { font-size:15pt; break-after:avoid }
+  .launch, .first { border:0 !important; border-radius:0 !important; padding:0 !important } .first { display:block; margin:4pt 0 12pt } .first > li { display:block; border:0; border-top:1px solid #ccc; border-radius:0; padding:8pt 0; break-inside:avoid } .show { display:block } .show .hook { font-size:16pt; line-height:1.15; margin:0 0 4pt } .show .say { font-size:9.5pt; max-width:none } .show .cta { border:0; padding:0; margin-top:3pt } .side { display:block; padding:3pt 0 0 } .printwhy { display:block }
+  .sheet > .body { margin-top:4pt } .list { columns:2; column-gap:22pt } .list li { display:block; padding:6pt 0; font-size:8.5pt; line-height:1.35; break-inside:avoid } .list .hook { font-size:11.5pt; margin-bottom:2pt } .list .cta { font-size:8.5pt; margin-top:2pt } .mono { font-size:7.5pt }
 }
 </style>
 </head>
 <body>
-<header id="top"><div class="wrap">
-  <a class="logo" id="logo" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#1D4ED8"/><path d="M10 8v16M22 8v16M10 16h12" fill="none" stroke="#fff" stroke-width="3.5"/></svg><span>Hook Agent</span></a>
-  <nav aria-label="Steps" style="display:contents"><ol class="steps" id="steps"></ol></nav>
-  <span class="saved" id="saved" role="status"></span>
-</div></header>
+<header id="top">
+  <a class="logo glass" id="logo" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="16" fill="#2F5BFF"/><path d="M11.5 9v14M20.5 9v14M11.5 16h9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><span>Hook Agent</span></a>
+  <nav class="steps glass" id="nav" aria-label="Steps" hidden><ol id="steps"></ol></nav>
+  <span class="saved glass" id="saved" role="status"></span>
+</header>
 <div id="live" class="sr" aria-live="polite"></div>
 <main id="work"></main>
-<footer id="ask" hidden><div class="wrap"><b>This is an example.</b> Want this for your product? We'll run it for you.</div></footer>
+<footer id="ask" hidden><p class="small grey">This is an example. The course is invented, and nothing you do here is saved.</p></footer>
 
 <script>
 const MODE = document.documentElement.dataset.mode;   // "app" on the Mac, "client" on a private client link, "example" on the public website
-const APP = MODE === "app", CLIENT = MODE === "client";
+const APP = MODE === "app", CLIENT = MODE === "client", CALM = matchMedia("(prefers-reduced-motion:reduce)");
 const $ = id => document.getElementById(id);
 const el = (tag, props, ...kids) => {
   const n = document.createElement(tag);
   for (const [k, v] of Object.entries(props || {})) if (k in n && k !== "list") n[k] = v; else n.setAttribute(k, v);
-  n.append(...kids.flat().filter(x => x !== null && x !== undefined && x !== false)); return n;
+  n.append(...kids.flat().filter(x => x !== null && x !== undefined && x !== false && x !== "")); return n;
 };
-let S = null, step = 0;   // S is what we know about this client
+let S = null, step = 0, CHECK = null;   // S is what we know about this client. CHECK is the fact check on the public website
 
 /* ---------- talking to the app on the Mac ---------- */
 const clientNow = () => new URLSearchParams(location.search).get("client") || "";
@@ -165,7 +195,7 @@ function watch() {   // ask how it is going while Claude, Apify or Cloudflare wo
     try {
       const got = await ask(), was = S.busy; S = got;
       if (S.busy) { const b = $("busysay"); if (b) { b.textContent = S.busy.say; $("busytime").textContent = howLong(S.busy.seconds); } if (was.say !== S.busy.say) say(S.busy.say); }
-      else { picks = null; reasons = {}; drawStep(true); say(S.error ? S.error.say : "Done."); }
+      else { picks = null; reasons = {}; drawStep(); say(S.error ? S.error.say : "Done."); }
     } catch (e) { alertBox(e.message); return; }
     watch();
   }, 1000);
@@ -175,39 +205,56 @@ const say = text => { $("live").textContent = text; };
 function alertBox(text) { $("oops")?.remove(); $("work").querySelector(".head")?.after(el("div", { className: "box alert", id: "oops", role: "alert" }, el("p", { textContent: text }))); }
 
 /* ---------- small parts ---------- */
-const NAMES = ["", "Offer", "Competitors", "Approve", "Report"];
+const NAMES = ["", "Research", "Strategy", "Create", "Launch"];
 const button = (text, onclick, className = "btn") => el("button", { type: "button", className, textContent: text, onclick });
 const problem = () => el("p", { className: "bad", role: "alert" });
+const mono = (text, tag = "p") => el(tag, { className: "mono", textContent: text });
 const outside = (href, text, label) => { const a = el("a", { href, target: "_blank", rel: "noopener noreferrer", textContent: text }); if (label) a.setAttribute("aria-label", label); return a; };
 const many = (n, one, more = one + "s") => `${n} ${n === 1 ? one : more}`;
+const two = n => String(n).padStart(2, "0");
+const icon = path => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS("http://www.w3.org/2000/svg", "path"); s.setAttribute("viewBox", "0 0 18 18"); s.setAttribute("aria-hidden", "true"); for (const [k, v] of Object.entries({ d: path, fill: "none", stroke: "currentColor", "stroke-width": "1.7", "stroke-linecap": "round", "stroke-linejoin": "round" })) p.setAttribute(k, v); s.append(p); return s; };
+const TICK = "M3.5 9.5l3.5 3.5 7.5-8", CLOCK = "M9 16.2a7.2 7.2 0 100-14.4 7.2 7.2 0 000 14.4zM9 5v4.3l2.8 1.6", STOP = "M9 16.2a7.2 7.2 0 100-14.4 7.2 7.2 0 000 14.4zM9 5.2v4.6M9 12.6v.1";
 const grow = box => { const fit = () => { box.style.height = "0"; box.style.height = box.scrollHeight + 2 + "px"; }; box.addEventListener("input", fit); box.fit = fit; return box; };
-const fitAll = () => { document.documentElement.style.setProperty("--head", $("top").offsetHeight + "px"); document.querySelectorAll("textarea").forEach(b => b.fit?.()); document.querySelectorAll(".ads > li").forEach(n => n.style.setProperty("--h", n.offsetHeight + "px")); };
-const stepOf = { sheet: 1, field: 2, brands: 2, ads: 2, paste: 2, study: 2, write: 3, link: 3, top: 4 };
+const fitAll = () => { document.documentElement.style.setProperty("--head", $("top").offsetHeight + "px"); document.querySelectorAll("textarea").forEach(b => b.fit?.()); glide(); };
+const stepOf = { sheet: 1, brands: 1, ads: 1, paste: 1, study: 2, plan: 2, write: 3, link: 3, top: 4 };
 function statusPanel() {
   if (S.busy) return el("div", { className: "box busy" }, el("b", { id: "busysay", textContent: S.busy.say }), el("span", { className: "small grey", id: "busytime", textContent: howLong(S.busy.seconds) }), el("div", { className: "track" }, el("i", {})));
   if (S.error && stepOf[S.error.job] === step) return el("div", { className: "box alert", id: "oops", role: "alert" }, el("p", { textContent: S.error.say }), el("div", { className: "row" }, button("Try again", () => run("retry"), "go")));
   return S.note ? el("div", { className: "box alert", role: "alert" }, el("p", { textContent: S.note })) : null;
 }
-const page = (title, lead, side, ...kids) => el("div", { className: "wrap" }, el("div", { className: "head" }, el("div", {}, el("h1", { tabIndex: -1, textContent: title }), lead && el("p", { className: "lead", textContent: lead })), side), statusPanel(), ...kids);
-const part = (title, lead, ...kids) => el("section", { className: "part" }, el("h2", { textContent: title }), lead && el("p", { className: "grey" }, ...[lead].flat()), el("div", { className: "body" }, ...kids));
+const page = (title, lead, side, ...kids) => el("div", { className: "wrap" }, el("div", { className: "light head" }, el("div", {}, mono(CLIENT ? `Step ${step - 2} of 2` : `Step ${step} of 4`), el("h1", { tabIndex: -1, textContent: title }), lead && el("p", { className: "lead", textContent: lead })), side), statusPanel(), ...kids);
+const sheet = (title, lead, look, ...kids) => el("section", { className: "sheet " + look }, el("h2", { textContent: title }), lead && el("p", { className: "grey" }, ...[lead].flat()), el("div", { className: "body" }, ...kids));
 
 /* ---------- home ---------- */
+let turning = 0;
 function home() {
-  const ads = S.preview || S.written.slice(0, 4), n = S.written.length || 15;
-  const show = el("div", { className: "show", ariaHidden: "true" }, el("div", { className: "bar" }, el("b", { textContent: `2 of ${n} done` })), el("ol", { className: "ads" }, ...ads.map((a, i) => adRow({ ...a, status: i < 2 ? "yes" : "waiting" }, i))));
-  show.inert = true;
-  return el("div", { className: "wrap home" }, el("div", {}, el("h1", { tabIndex: -1, textContent: "Ads that stop the scroll." }), el("p", { className: "lead", textContent: "We write 15 ads for your offer. You approve the ones you want to run." }), button(APP ? "Start with your offer" : "See the example", () => go(1), "go")), show);
+  const ads = (S.preview || S.written).filter(a => a.body), first = APP ? ads[0] : ads.find(a => a.id === S.ready?.[0]?.id) || ads[0];
+  const start = () => button("See an example", () => { const example = APP && S.clients.find(c => c.example); if (example && example.slug !== S.client) location.href = "/?client=" + example.slug + "#1"; else go(1); }, "go big");
+  const words = "Ads that stop the scroll.".split(" ").flatMap((w, i) => [i ? " " : "", el("span", { className: "word", textContent: w, style: `animation-delay:${i * 90}ms` })]);
+  return el("div", { className: "home" },
+    el("section", { className: "light hero" }, mono("Hook Agent"), el("h1", { tabIndex: -1 }, ...words), el("p", { className: "lead", textContent: "Tell us what you sell. Get 15 ads made for your customers." }), start(), hookPanel([...ads].sort((a, b) => a.id - b.id))),
+    el("section", { "data-rise": "" }, el("h2", { textContent: "How it works" }), el("ol", { className: "story" }, ...[["Research", "Fill in your offer, and we study the ads in your field."], ["Strategy", "We choose 3 to 5 different ideas for your ads."], ["Create", "We write 15 ads, and you say Yes, Edit or No."], ["Launch", "You get your first 3 ads, ready to copy."]].map(([name, text], i) => el("li", {}, mono(two(i + 1)), el("h3", { textContent: name }), el("p", { textContent: text }))))),
+    el("section", { "data-rise": "" }, el("h2", { textContent: "One finished ad" }), el("dl", { className: "paper finished" }, ...[["Hook", first.hook, "serif"], ["Body", first.body, ""], ["CTA", first.cta, ""]].map(([k, v, look]) => el("div", {}, mono(k, "dt"), el("dd", { className: look, textContent: v })))), el("p", { className: "small grey", style: "margin-top:18px", textContent: "From our example. The course is invented." })),
+    el("section", { className: "light end", "data-rise": "" }, el("h2", { textContent: "See all 4 steps." }), start()));
+}
+function hookPanel(ads) {
+  clearInterval(turning); let at = 0, still = CALM.matches;
+  const lines = ads.map((a, i) => el("p", { className: "serif" + (i ? "" : " on"), textContent: a.hook, ariaHidden: String(i > 0) })), count = mono(""), press = button("", () => { still = !still; draw(); }, "btn slim");
+  const draw = () => { count.textContent = `Example hook ${two(at + 1)} of ${ads.length}`; press.textContent = still ? "Play" : "Pause"; press.setAttribute("aria-label", still ? "Play the example hooks" : "Pause the example hooks"); lines.forEach((l, i) => { l.classList.toggle("on", i === at); l.ariaHidden = String(i !== at); }); };
+  turning = setInterval(() => { if (still || document.hidden) return; at = (at + 1) % lines.length; draw(); }, 5500); draw();
+  return el("div", { className: "glass hooks", role: "group", ariaLabel: "Example hooks" }, el("div", { className: "top" }, count, press), el("div", { className: "stack" }, ...lines));
 }
 
-/* ---------- 1. offer ---------- */
+/* ---------- 1. research ---------- */
 const FORM = [["Product", [["name", "Brand name", 1], ["price", "Price", 1], ["sell", "What do you sell?", 2], ["get", "What does the customer get?", 2]]],
   ["Customer", [["who", "Who is it for?", 2], ["problem", "What is their biggest problem?", 2], ["city", "City", 1], ["language", "Language of the ads", 1]]],
   ["Offer", [["first_step", "What should people do first?"], ["first_step_more", "Day, time or place", 2, 1], ["results", "Real customer results", 2, 1], ["rivals", "Competitors you know", 2, 1]]]];
 const NEED = { name: "Add your brand name.", sell: "Add what you sell.", who: "Add who it is for.", problem: "Add their biggest problem.", get: "Add what the customer gets.", price: "Add the price.", first_step: "Choose what people should do first.", city: "Add your city.", language: "Add the language of the ads." };
-let asked = false;
+let asked = false, looking = "";   // the brand whose ads are open
+const complete = () => !S.missing?.length;
 function readForm() { const f = $("form"), o = {}; for (const [, fields] of FORM) for (const [k] of fields) o[k] = k === "first_step" ? f.querySelector("[name=first_step]:checked")?.value || "" : f.elements[k].value; return o; }
 function step1() {
-  const o = S.offer, form = el("form", { id: "form", noValidate: true, autocomplete: "off" });
+  const o = S.offer, form = el("form", { id: "form", className: "sheet", noValidate: true, autocomplete: "off" });
   for (const [title, fields] of FORM) {
     const box = el("div", { className: "fields" });
     for (const [k, label, size, optional] of fields) {
@@ -218,70 +265,71 @@ function step1() {
       }
       const input = el(size === 2 ? "textarea" : "input", { className: "in", id: "f-" + k, name: k, value: o[k] || "", readOnly: !APP, maxLength: 2000 });
       if (size === 2) { input.rows = 1; grow(input); }
+      if (!APP && !o[k]) input.placeholder = "Nothing added";
       input.setAttribute("aria-describedby", lack.id);
       box.append(el("div", { className: size === 2 ? "wide" : "" }, el("label", { htmlFor: input.id }, label, optional && el("small", { textContent: " (optional)" })), input, lack));
     }
-    form.append(el("section", { className: "group" }, el("h2", { textContent: title }), box));
+    if (title === "Offer" && S.allowed?.length) box.append(el("div", { className: "wide" }, el("p", { className: "label", textContent: "Facts you said are right" }), el("div", { className: "chips" }, ...S.allowed.map(f => { const b = button(f + " \u00d7", () => allow(f, true), "btn slim"); b.setAttribute("aria-label", "Remove " + f); return b; }))));
+    form.append(el("section", { className: "group" }, el("h3", { textContent: title }), box));
   }
-  form.oninput = () => later("offer", async () => { if (!$("form")) return; const offer = readForm(); await change("offer", { offer, typing: true }); });
-  form.onsubmit = e => { e.preventDefault(); toBrands(); };
+  form.oninput = () => later("offer", async () => { if (!$("form")) return; const offer = readForm(), was = complete(); await change("offer", { offer, typing: true }); if (was !== complete()) $("rivals")?.replaceWith(rivalPanel(true)); });
+  form.onsubmit = e => { e.preventDefault(); findBrands(); };
   const paste = grow(el("textarea", { className: "in", id: "sheet", rows: 5, value: S.sheet || "", maxLength: 20000, style: "min-height:140px" })), wrong = problem();
   paste.setAttribute("aria-label", "Your offer sheet");
-  return page("Offer", APP ? "Tell us what you sell and who it is for." : "Everything we need to know fits on one page.", APP && clientPicker(),
-    APP && el("details", { style: "margin-bottom:24px", ontoggle: fitAll }, el("summary", { textContent: "Paste an offer sheet instead" }), paste, wrong, el("div", { className: "row", style: "margin-top:12px" }, button("Fill in the form", () => { asked = true; run("sheet", { text: paste.value }, wrong); }))),
-    form, el("div", { className: "row" }, button("Continue to competitors", toBrands, "go")));
+  const ready = S.ads.length || S.ideas.length || (APP && S.brands.length);
+  return page("Research", APP ? "Tell us what you sell. Then see who else is talking to your customers." : "What we sell, who it is for, and who else is talking to them.", APP && clientPicker(),
+    APP && el("details", { className: "box paste", ontoggle: fitAll }, el("summary", { textContent: "Paste an offer sheet instead" }), paste, wrong, el("div", { className: "row" }, button("Fill in the form", () => { asked = true; run("sheet", { text: paste.value }, wrong); }))),
+    form, rivalPanel(), ready && el("div", { className: "row next" }, button("Continue to strategy", toStrategy, "go big")));
 }
-async function toBrands() {
-  if (!APP) return go(2);
-  if (S.busy) return;
+async function sendOffer() {   // false when something is missing
   asked = true; forget("offer");
-  if (!await run("offer", { offer: readForm() })) return;
-  if (S.missing.length) { const first = S.missing[0]; (first === "first_step" ? document.querySelector("[name=first_step]") : $("f-" + first)).focus(); return say(NEED[first]); }
-  go(2); if (!S.field) run("field");
+  if (!await run("offer", { offer: readForm() })) return false;
+  if (S.missing.length) { const first = S.missing[0]; (first === "first_step" ? document.querySelector("[name=first_step]") : $("f-" + first)).focus(); say(NEED[first]); return false; }
+  return true;
+}
+async function findBrands() { if (!APP || S.busy) return; const field = $("field")?.value || ""; if (await sendOffer()) run("brands", { field }); }
+async function toStrategy() {
+  if (!APP) return go(2);
+  if (S.busy || !await sendOffer()) return;
+  go(2); if (!S.ideas.length) run(S.ads.some(a => a.hook) ? "study" : "plan");
 }
 function clientPicker() {
   const pick = el("select", { className: "in", id: "client", onchange: () => { location.href = "/?client=" + pick.value + "#1"; } }, ...S.clients.map(c => el("option", { value: c.slug, textContent: c.name + (c.example ? " (example)" : ""), selected: c.slug === S.client })));
-  return el("div", { className: "client" }, el("label", { htmlFor: "client", textContent: "Client" }), el("div", { className: "row" }, pick, button("New client", newClient)));
+  return el("div", { className: "glass client" }, el("label", { htmlFor: "client", textContent: "Client" }), el("div", { className: "row" }, pick, button("New client", newClient)));
 }
 function newClient() {
   const box = el("input", { className: "in", id: "newname", maxLength: 80 }), wrong = problem();
   const make = async () => { try { const got = await ask("new", { name: box.value }); location.href = "/?client=" + got.client + "#1"; } catch (e) { wrong.textContent = e.message; } };
-  document.querySelector(".client").replaceWith(el("form", { className: "client", onsubmit: e => { e.preventDefault(); make(); } }, el("label", { htmlFor: "newname", textContent: "Brand name" }), el("div", { className: "row" }, box, button("Add", make, "go"), button("Cancel", () => drawStep())), wrong)); box.focus();
+  document.querySelector(".client").replaceWith(el("form", { className: "glass client", onsubmit: e => { e.preventDefault(); make(); } }, el("label", { htmlFor: "newname", textContent: "Brand name" }), el("div", { className: "row" }, box, button("Add", make, "go"), button("Cancel", () => drawStep())), wrong)); box.focus();
 }
-
-/* ---------- 2. competitors: brands, their ads and the patterns ---------- */
-let showAll = false, cost = null;
-function step2() {
-  const kids = [], wrong = problem(), field = el("input", { className: "in", id: "field", value: S.field, readOnly: !APP, maxLength: 80 }), find = () => run("brands", { field: field.value }, wrong);
-  field.onkeydown = e => { if (e.key === "Enter" && APP) find(); };
-  kids.push(el("div", { style: "max-width:620px;margin-bottom:32px" }, el("label", { htmlFor: "field", textContent: "Your field" }), el("div", { className: "row" }, el("div", { style: "flex:1 1 240px" }, field), APP && button(S.brands.length ? "Find more brands" : "Find competitors", find, S.brands.length ? "btn" : "go")), APP && el("p", { className: "small grey", style: "margin-top:6px", textContent: "Correct this first if it is not right." }), wrong));
-  if (S.brands.length || (APP && S.field)) kids.push(part("Brands", "Companies that sell to the same people.", brandList()));
-  if (APP && S.unsure.length) kids.push(unsurePages());
-  if (APP && S.brands.length) kids.push(getAds());
-  if (S.ads.length) {
-    const shown = showAll ? S.ads : S.ads.slice(0, 10);
-    kids.push(part("Their ads", "Ads that have run longest or have the most copies come first.", el("table", { className: "rivals" }, el("thead", {}, el("tr", {}, ...["Brand", "First line", "Running for", "Link"].map(t => el("th", { textContent: t, scope: "col" })))), el("tbody", {}, ...shown.map(a => el("tr", {},
-      el("td", { textContent: a.brand }), el("td", { textContent: a.hook || "No text in this ad" }), el("td", { className: "nowrap" }, a.days === null ? "Not known" : many(a.days, "day"), a.copies > 1 && el("div", { className: "small grey", textContent: many(a.copies, "copy", "copies") })),
-      el("td", { className: "nowrap" }, a.link && outside(a.link, "View ad", "View ad by " + a.brand)))))),
-      S.ads.length > shown.length && el("div", { className: "row", style: "margin-top:16px" }, button(`Show all ${S.ads.length} ads`, () => { showAll = true; stay(); }))));
-  }
-  if (S.ads.length) kids.push(patterns());
-  if (S.ads.length || (APP && S.brands.length)) kids.push(el("div", { className: "row" }, button(S.written.length ? "Continue to approve" : "Write 15 ads", () => { go(3); if (APP && !S.busy && !S.written.length) run("write"); }, S.patterns.length || S.written.length ? "go" : "btn")));
-  return page("Competitors", "Who else is advertising to your customers, and what they say.", null, ...kids);
+function rivalPanel(opens) {
+  if (!complete() && !S.brands.length) return el("section", { className: "box", id: "rivals" }, el("p", { textContent: "Fill in your offer. Then we look for other brands in your field." }), APP && el("div", { className: "row" }, button("Find competitors", findBrands, "go")));
+  const wrong = problem(), add = APP && addBrand();
+  const box = sheet("In your field, we're looking at these", "", opens && !CALM.matches ? "opens" : "",
+    APP ? el("div", { style: "max-width:660px;margin-bottom:28px" }, el("label", { htmlFor: "field" }, "Your field", el("small", { textContent: S.field ? " (correct it if it is not right)" : " (leave it empty and we work it out)" })), el("div", { className: "row" }, el("div", { style: "flex:1 1 260px" }, el("input", { className: "in", id: "field", value: S.field, maxLength: 80, onkeydown: e => { if (e.key === "Enter") findBrands(); } })), button(S.brands.length ? "Find more brands" : "Find competitors", findBrands, S.brands.length ? "btn" : "go")), wrong)
+      : el("p", { className: "grey", style: "margin:-20px 0 28px", textContent: "Field: " + S.field }),
+    S.brands.length > 0 && el("ul", { className: "brands" }, ...S.brands.flatMap(brandCard)), add, APP && S.unsure.length > 0 && unsurePages(), APP && S.brands.length > 0 && getAds());
+  box.id = "rivals"; return box;
 }
-function brandList() {
-  const list = el("table", { className: "brands" }, el("thead", {}, el("tr", {}, ...["Brand", "Where", "Links"].map(t => el("th", { textContent: t, scope: "col" })))), el("tbody", {}, ...S.brands.map(b => el("tr", {}, el("td", { textContent: b.name }), el("td", { className: "grey", textContent: b.from === "you" ? "Added by you" : b.local ? S.offer.city : "India" }),
-    el("td", {}, el("div", { className: "links" }, b.link && outside(b.link, "Source", "Source for " + b.name), b.page && outside(b.page, "Facebook page", "Facebook page of " + b.name), outside(b.look, "See their ads", "See the ads of " + b.name + " in Meta Ad Library"), APP && el("button", { type: "button", className: "plain", textContent: "Remove", ariaLabel: "Remove " + b.name, onclick: () => run("drop-brand", { name: b.name }) })))))));
-  if (!APP) return list;
+function brandCard(b) {
+  const ads = S.ads.filter(a => a.brand === b.name), on = looking === b.name && ads.length > 0;
+  const see = ads.length ? el("button", { type: "button", className: "plain", textContent: on ? "Close" : `See their ads (${ads.length})`, ariaExpanded: String(on), ariaLabel: `${on ? "Close" : "See"} the ads of ${b.name}`, "data-brand": b.name, onclick: () => { looking = on ? "" : b.name; stay(); document.querySelector(`[data-brand="${CSS.escape(b.name)}"]`)?.focus({ preventScroll: true }); } }) : outside(b.look, "Look on Meta", `Look for ads of ${b.name} in Meta Ad Library`);
+  const card = el("li", { className: "brand" + (on ? " on" : "") }, el("div", {}, el("h3", { textContent: b.name }), el("p", { className: "small grey", textContent: b.from === "you" ? "Added by you" : b.local ? S.offer.city : "India" })),
+    el("div", { className: "links" }, see, b.link && outside(b.link, "Source", "Source for " + b.name), b.page && outside(b.page, "Facebook", "Facebook page of " + b.name), APP && el("button", { type: "button", className: "plain", textContent: "Remove", ariaLabel: "Remove " + b.name, onclick: () => run("drop-brand", { name: b.name }) })));
+  return on ? [card, el("li", { className: "paper seen" }, el("ul", {}, ...ads.map(theirAd)))] : [card];
+}
+const theirAd = a => el("li", {}, el("p", { className: "quote", textContent: a.hook || "No text in this ad" }), el("div", { className: "meta" }, mono(a.days === null ? "Start date not known" : `Running for ${many(a.days, "day")}`), a.copies > 1 && mono(many(a.copies, "copy", "copies")), a.link && outside(a.link, "View ad", "View ad by " + a.brand)),
+  a.breakdown ? el("dl", { className: "three" }, ...[["Their idea", "idea"], ["What to learn", "learn"], ["What to avoid", "avoid"]].map(([k, v]) => el("div", {}, mono(k, "dt"), el("dd", { textContent: a.breakdown[v] })))) : el("p", { className: "small grey", style: "margin-top:12px", textContent: "We study this ad when you continue to Strategy." }));
+function addBrand() {
   const name = el("input", { className: "in", id: "addname", maxLength: 80 }), link = el("input", { className: "in", id: "addpage", inputMode: "url", maxLength: 300 }), wrong = problem(), add = () => run("add-brand", { name: name.value, page: link.value.trim() }, wrong);
-  return el("div", {}, S.brands.length > 0 && list, el("details", { open: !S.brands.length, style: "margin-top:16px" }, el("summary", { textContent: "Add a brand" }), el("form", { className: "fields", style: "margin-top:8px", onsubmit: e => { e.preventDefault(); add(); } }, el("div", {}, el("label", { htmlFor: "addname", textContent: "Brand name" }), name), el("div", {}, el("label", { htmlFor: "addpage" }, "Facebook page link", el("small", { textContent: " (optional)" })), link),
-    el("div", { className: "wide" }, el("button", { className: "btn", textContent: "Add brand" }), wrong))));
+  return el("details", { style: "margin-top:18px" }, el("summary", { textContent: "Add a brand" }), el("form", { className: "fields", style: "margin-top:10px", onsubmit: e => { e.preventDefault(); add(); } }, el("div", {}, el("label", { htmlFor: "addname", textContent: "Brand name" }), name), el("div", {}, el("label", { htmlFor: "addpage" }, "Facebook page link", el("small", { textContent: " (optional)" })), link), el("div", { className: "wide" }, el("button", { className: "btn", textContent: "Add brand" }), wrong)));
 }
+const sub = (title, ...kids) => el("div", { className: "sub" }, el("h3", { textContent: title }), ...kids);
 function unsurePages() {
-  return part("Same brand?", "We found pages with similar names. Tell us which ones belong to your competitors.", el("table", { className: "brands" }, el("tbody", {}, ...S.unsure.map(u => el("tr", {}, el("td", { textContent: u.page }), el("td", { className: "grey" }, `Is this ${u.brand}? `, u.link && outside(u.link, "View ad")),
-    el("td", {}, el("div", { className: "links" }, button("Yes, same brand", () => run("page", { brand: u.brand, page: u.page, ours: true }), "btn slim"), button("No", () => run("page", { brand: u.brand, page: u.page, ours: false }), "btn slim"))))))));
+  return sub("Is this the same brand?", ...S.unsure.map(u => el("div", { className: "row", style: "padding:8px 0" }, el("p", { style: "flex:1 1 260px" }, el("b", { style: "font-weight:550", textContent: u.page }), ` Is this ${u.brand}? `, u.link && outside(u.link, "View ad")), button("Yes, same brand", () => run("page", { brand: u.brand, page: u.page, ours: true }), "btn slim"), button("No", () => run("page", { brand: u.brand, page: u.page, ours: false }), "btn slim"))));
 }
 const steps = list => el("div", { className: "howto" }, el("ol", {}, ...list.map(([words, type]) => el("li", {}, words, type && el("code", { textContent: type })))));
+let cost = null;
 function getAds() {
   const box = el("div", { id: "getads" }), wrong = problem(), paste = pasteBox(S.error?.job === "ads");
   if (S.got_today && !S.waiting_run) box.append(el("p", { textContent: "You already have today's ads. You can get new ones tomorrow." }));
@@ -293,65 +341,116 @@ function getAds() {
     if (!S.busy) ask("cost", {}).then(r => { cost = r.cost; if (cost.usd) { text.textContent = `Up to ${cost.ads} live ads from ${many(cost.brands, "brand")}. The cost is $${cost.usd.toFixed(2)} at most.`; press.disabled = false; } else text.textContent = "Refresh this page to see the cost."; })
       .catch(e => { text.textContent = e.message; paste.open = true; });
   }
-  return part("Get their ads", "", box, paste);
+  return sub("Get their live ads", box, paste);
 }
 function pasteBox(open) {
   const brand = el("select", { className: "in", id: "pastebrand" }, ...S.brands.map(b => el("option", { value: b.name, textContent: b.name }))), text = grow(el("textarea", { className: "in", id: "pastetext", rows: 5, maxLength: 40000, value: S.pasted || "", style: "min-height:140px" })), wrong = problem();
-  return el("details", { open: open || !!S.pasted, style: "margin-top:16px", ontoggle: fitAll }, el("summary", { textContent: "Paste ads yourself" }), el("p", { className: "small grey", style: "margin-bottom:12px", textContent: "Open \u201cSee their ads\u201d next to a brand, copy the ads and paste them here." }), el("div", { className: "fields" }, el("div", {}, el("label", { htmlFor: "pastebrand", textContent: "Brand" }), brand),
-    el("div", { className: "wide" }, el("label", { htmlFor: "pastetext", textContent: "One or more ads" }), text)), wrong, el("div", { className: "row", style: "margin-top:12px" }, button("Add these ads", () => run("paste", { brand: brand.value, text: text.value }, wrong))));
-}
-function patterns() {
-  const count = S.ads.filter(a => a.hook).length, few = APP && count < 10, look = APP && count > 0 && (!S.patterns.length || S.stale);
-  return part("Patterns", "What these ads have in common. These are clues, not proof. Only the brand knows what an ad sells.", few && el("p", { style: "margin-bottom:16px" }, el("b", { textContent: `Only ${many(count, "ad")} so far, so the patterns are weak. ` }), "Add more ads. 10 or more is better."),
-    S.patterns.length > 0 && el("ol", { className: "patterns" }, ...S.patterns.map(p => { const ad = S.ads.find(a => a.key === p.example);
-      return el("li", {}, el("div", {}, el("h3", { textContent: p.title }), el("p", { textContent: p.text }), el("p", { className: "small grey", textContent: `Seen in ${p.ids.length} of ${many(count, "ad")}` })), el("div", {}, el("p", { className: "said", textContent: `\u201c${ad.hook}\u201d` }), el("p", { className: "small grey" }, ad.brand, ad.days !== null && `, running for ${many(ad.days, "day")}`))); })),
-    look && el("div", { className: "row" }, button(S.patterns.length ? "Update the patterns" : "Find the patterns", () => run("study"), S.patterns.length ? "btn" : "go")));
+  return el("details", { open: open || !!S.pasted, style: "margin-top:10px", ontoggle: fitAll }, el("summary", { textContent: "Paste ads yourself" }), el("p", { className: "small grey", style: "margin-bottom:14px" }, "Copy ads from Meta Ad Library and paste them here. ", S.brands[0] && outside(S.brands[0].look, "Open Meta Ad Library")), el("div", { className: "fields" }, el("div", {}, el("label", { htmlFor: "pastebrand", textContent: "Brand" }), brand),
+    el("div", { className: "wide" }, el("label", { htmlFor: "pastetext", textContent: "One or more ads" }), text)), wrong, el("div", { className: "row", style: "margin-top:14px" }, button("Add these ads", () => run("paste", { brand: brand.value, text: text.value }, wrong))));
 }
 
-/* ---------- 3. approve ---------- */
+/* ---------- 2. strategy ---------- */
+function step2() {
+  const count = S.ads.filter(a => a.hook).length, few = APP && count > 0 && count < 10, kids = [];
+  if (S.patterns.length || (APP && count)) kids.push(sheet("What works in your field", "Clues from their ads, not proof. Only the brand knows what an ad sells.", "",
+    few && el("p", { style: "margin-bottom:20px" }, `Only ${many(count, "ad")} so far, so these clues are weak. Add more ads in Research. 10 or more is better.`),
+    S.patterns.length > 0 && el("ol", { className: "patterns" }, ...S.patterns.map((p, i) => { const ad = S.ads.find(a => a.key === p.example);
+      return el("li", {}, mono(two(i + 1)), el("div", {}, el("h3", { textContent: p.title }), el("p", { className: "grey", textContent: p.text }), mono(`Seen in ${p.ids.length} of ${many(count, "ad")}`)), el("blockquote", {}, el("p", { className: "quote", textContent: ad.hook }), mono(ad.brand + (ad.days === null ? "" : `, running for ${many(ad.days, "day")}`)))); })),
+    APP && (!S.patterns.length || S.stale) && el("div", { className: "row", style: "margin-top:28px" }, button(S.patterns.length ? "Study the new ads" : "Study their ads", () => run("study"), S.patterns.length ? "btn" : "go"))));
+  if (S.ideas.length) kids.push(sheet("Our plan for your ads", `${S.ideas.length} different ideas. Your 15 ads cover all of them.`, "paper", el("ol", { className: "ideas" }, ...S.ideas.map((idea, i) => { const n = S.written.filter(a => a.idea === idea.id).length;
+    return el("li", {}, el("div", { className: "name" }, mono(two(i + 1), "span"), el("h3", { textContent: idea.title }), n > 0 && mono(many(n, "ad"), "span")), el("dl", { className: "three" }, ...[["The idea", "idea"], ["Who it speaks to", "who"], ["Why it fits", "why"]].map(([k, v]) => el("div", {}, mono(k, "dt"), el("dd", { textContent: idea[v] }))))); })),
+    APP && el("div", { className: "row", style: "margin-top:28px" }, button("Make a new plan", () => run("plan"), "btn slim"))));
+  else if (APP) kids.push(sheet("Our plan for your ads", "3 to 5 different ideas, made for your offer.", "", el("div", { className: "row" }, button("Make the plan", () => run("plan"), S.patterns.length || !count ? "go" : "btn"))));
+  if (S.ideas.length) kids.push(el("div", { className: "row next" }, button(S.written.length ? "Continue to create" : "Write 15 ads", () => { go(3); if (APP && !S.busy && !S.written.length) run("write"); }, "go big")));
+  return page("Strategy", "What we learned, and the ideas we will use.", null, ...kids);
+}
+
+/* ---------- 3. create ---------- */
 let filter = "all", sharing = false, deleting = false;
-const open = new Set(), typed = {};   // rows being edited, and words not saved yet
-const KEYS = ["hook", "body", "cta"], FIELD = { hook: ["Hook", 300], body: ["Body", 1200], cta: ["Call to action", 200] };
+const open = new Set(), typed = {};   // ads being edited, and words not saved yet
+const KEYS = ["hook", "body", "cta"], FIELD = { hook: ["Hook", 300], body: ["Body", 1200], cta: ["CTA", 200] };
 const FILTERS = [["all", "All", () => true], ["waiting", "To do", a => a.status === "waiting"], ["yes", "Yes", a => a.status === "yes"], ["no", "No", a => a.status === "no"]];
 const waiting = () => S.written.filter(a => a.status === "waiting").length;
 const isOpen = ad => open.has(ad.id) || !!ad.draft;
+const wrongFacts = ad => ad.check?.wrong || [];
 function step3() {
-  const two = bothChanged(); if (two) return two;
-  if (!S.written.length) return page("Approve", APP ? "We write 15 ads from your offer and the patterns. Then you choose." : "Your ads will be here once they are written.", null, APP && el("div", { className: "row" }, button("Write 15 ads", () => run("write"), "go")));
-  return page(CLIENT ? "Your ads" : "Approve", "Choose Yes, Edit or No for each ad.", APP && S.link && !S.link.url && !sharing && button("Share with client", () => { sharing = true; drawStep(); $("linkbox").querySelector("h2").focus(); }), linkPanel(),
-    el("div", { className: "bar" }, el("b", { id: "count" }), el("div", { className: "filters", id: "filters", role: "group", ariaLabel: "Show" }), button("Undo", undo, "plain")), el("ol", { className: "ads", id: "list" }),
+  const both = bothChanged(); if (both) return both;
+  if (!S.written.length) return page("Create", APP ? "We write 15 ads from your plan. Then you choose." : "Your ads will be here once they are written.", null, APP && el("div", { className: "row next" }, S.ideas.length ? button("Write 15 ads", () => run("write"), "go big") : button("Make your plan first", () => go(2), "go big")));
+  return page(CLIENT ? "Your ads" : "Create", "Choose Yes, Edit or No for each ad.", APP && S.link && !S.link.url && !sharing && button("Share with client", () => { sharing = true; drawStep(); $("linkbox").querySelector("h2").focus(); }), linkPanel(),
+    el("div", { className: "bar glass" }, el("b", { id: "count" }), el("div", { className: "filters", id: "filters", role: "group", ariaLabel: "Show" }), button("Undo", undo, "plain")), el("ol", { className: "ads", id: "list" }),
     el("p", { className: "small grey keys", textContent: "Keyboard: Y yes, E edit, N no, U undo, up and down arrows to move." }),
-    el("div", { className: "row next" }, el("span", { id: "ready" }, button("Open the report", () => go(4), "go")), APP && !S.link?.url && S.written.some(a => a.status === "no") && button("Replace the rest with new ads", () => run("write"))));
+    el("div", { className: "row next" }, el("span", { id: "ready" }, button("Continue to launch", () => go(4), "go big")), APP && !S.link?.url && S.written.some(a => a.status === "no") && button("Replace the rest with new ads", () => run("write"))));
 }
-function drawList() {   // the rows that fit the filter. The place of the cursor stays
+function drawList() {   // the ads that fit the filter. The place of the cursor stays
   const list = $("list"); if (!list) return;
   const at = document.activeElement?.closest?.("#list > li"), id = at?.dataset.id, act = document.activeElement?.dataset.act, from = document.activeElement?.selectionStart, n = S.written.length;
   $("count").textContent = `${n - waiting()} of ${n} done`; $("ready").hidden = waiting() > 0;
   $("work").querySelector(".bar .plain").disabled = !S.undo;
   $("filters").replaceChildren(...FILTERS.map(([key, name, fits]) => { const b = button(`${name} ${S.written.filter(fits).length}`, () => { filter = key; drawList(); $("filters").querySelector("[aria-pressed=true]").focus(); }, ""); b.setAttribute("aria-pressed", String(filter === key)); return b; }));
   const fits = FILTERS.find(f => f[0] === filter)[2], rows = S.written.filter(a => fits(a) || isOpen(a) && filter !== "all" && open.has(a.id));
-  list.replaceChildren(...(rows.length ? rows.map(a => adRow(a, S.written.indexOf(a), true)) : [el("li", {}, el("span", {}), el("p", { className: "grey", textContent: filter === "waiting" ? "Nothing left to do." : "No ads here." }))]));
-  fitAll();
+  list.replaceChildren(...(rows.length ? rows.map(a => adCard(a, S.written.indexOf(a))) : [el("li", { className: "box" }, el("p", { className: "grey", textContent: filter === "waiting" ? "Nothing left to do." : "No ads here." }))]));
+  marks(); fitAll();
   const back = id && $("ad-" + id); if (!back) return;
   const to = act && back.querySelector(`[data-act="${act}"]`) || back; to.focus({ preventScroll: true }); if (from !== undefined && to.setSelectionRange) to.setSelectionRange(from, from);
 }
-const sayAd = ad => [el("p", { className: "hook", textContent: ad.hook }), ad.body && el("p", { textContent: ad.body }), ad.cta && el("p", { className: "cta" }, el("span", { textContent: "Call to action: " }), ad.cta)];
-function adRow(ad, n, live) {
+const ctaLine = text => el("p", { className: "cta" }, mono("CTA", "span"), el("span", { textContent: text }));
+const sayAd = ad => [el("p", { className: "hook", textContent: ad.hook }), ad.body && el("p", { className: "say", textContent: ad.body }), ad.cta && ctaLine(ad.cta)];
+function adCard(ad, n) {
   const act = (name, text, cls, onclick, pressed) => { const b = button(text, onclick, "btn " + cls); b.dataset.act = name; b.setAttribute("aria-label", `${text}: ad ${n + 1}`); if (pressed !== undefined) b.setAttribute("aria-pressed", String(pressed)); return b; };
-  const editing = live && isOpen(ad), li = el("li", { className: ad.status, tabIndex: -1 }, el("span", { className: "num", textContent: n + 1 }));
-  if (live) { li.id = "ad-" + ad.id; li.dataset.id = ad.id; li.setAttribute("aria-label", `Ad ${n + 1}, ${{ yes: "Yes", no: "No", waiting: "to do" }[ad.status]}`); }
+  const editing = isOpen(ad), idea = S.ideas?.find(i => i.id === ad.idea), words = typed[ad.id] || ad.draft || ad, label = idea && mono("Idea: " + idea.title);
+  const li = el("li", { className: `ad paper ${editing ? "" : ad.status}`, tabIndex: -1, id: "ad-" + ad.id }, el("span", { className: "mono num", textContent: two(n + 1) }));
+  li.dataset.id = ad.id; li.setAttribute("aria-label", `Ad ${n + 1}, ${{ yes: "Yes", no: "No", waiting: "to do" }[ad.status]}`);
   if (editing) {
-    const words = typed[ad.id] || ad.draft || ad;
-    li.append(el("div", { className: "text edit" }, ...KEYS.filter(k => k === "hook" || ad[k]).map(k => {
-      const box = grow(el("textarea", { className: "in", id: `e-${k}-${ad.id}`, rows: 1, value: words[k], maxLength: FIELD[k][1] })); box.dataset.act = k;
-      box.oninput = () => { typed[ad.id] = editWords(ad); const draft = typed[ad.id]; later("draft" + ad.id, () => change("draft", { id: ad.id, draft })); };
+    li.append(el("div", { className: "edit" }, label, ...KEYS.filter(k => k === "hook" || ad[k]).map(k => {
+      const box = grow(el("textarea", { className: "in" + (k === "hook" ? " hookbox" : ""), id: `e-${k}-${ad.id}`, rows: 1, value: words[k], maxLength: FIELD[k][1] })); box.dataset.act = k;
+      box.oninput = () => { typed[ad.id] = editWords(ad); const draft = typed[ad.id]; later("draft" + ad.id, () => change("draft", { id: ad.id, draft })); lookAgain(ad); };
       box.onkeydown = e => { if (e.key === "Escape") { e.preventDefault(); stopEdit(ad.id); } if (e.key === "Enter" && !e.isComposing && !e.shiftKey) { e.preventDefault(); saveEdit(ad.id); } };
       return el("div", {}, el("label", { htmlFor: box.id, textContent: FIELD[k][0] }), box); }), el("p", { className: "bad", role: "alert" })),
-      el("div", { className: "acts" }, act("done", "Yes, use this", "go y", () => saveEdit(ad.id)), act("cancel", "Cancel", "", () => stopEdit(ad.id))));
-  } else li.append(el("div", { className: "text" }, ...sayAd(ad), live && APP && ad.hook_ok && ad.status === "waiting" && el("p", { className: "small grey", textContent: "You already approved this hook." }), live && ad.warnings?.length > 0 && el("ul", { className: "warn" }, ...ad.warnings.map(w => el("li", { textContent: w }))), el("p", { className: "bad", role: "alert" })),
-    el("div", { className: "acts" }, act("yes", "Yes", "y", () => decide(ad.id, "yes"), ad.status === "yes"), act("edit", "Edit", "", () => startEdit(ad.id)), act("no", "No", "n", () => decide(ad.id, "no"), ad.status === "no")));
+      el("div", { className: "acts" }, act("done", "Yes, use this", "go y", () => saveEdit(ad.id)), act("cancel", "Cancel", "", () => stopEdit(ad.id))), checksLine(ad, words, draftChecks[ad.id] === undefined ? ad.check : draftChecks[ad.id]));
+    if (ad.draft && draftChecks[ad.id] === undefined) lookAgain(ad);
+  } else {
+    const yes = act("yes", "Yes", "y", () => decide(ad.id, "yes"), ad.status === "yes"); if (wrongFacts(ad).length && ad.status !== "yes") yes.setAttribute("aria-disabled", "true");
+    li.append(el("div", {}, label, ...sayAd(ad), el("p", { className: "bad", role: "alert" })), el("div", { className: "acts" }, yes, act("edit", "Edit", "", () => startEdit(ad.id)), act("no", "No", "n", () => decide(ad.id, "no"), ad.status === "no")), checksLine(ad, ad, ad.check));
+  }
   return li;
 }
+
+/* ---------- timing and the fact check ---------- */
+const draftChecks = {}, lookTimers = {};
+function timing(hook) {   // 2.5 words a second, so this is only an estimate
+  const n = hook.split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length, s = n / 2.5, near = Math.max(1, Math.round(s));
+  return { long: s > 5, text: s > 5 ? `${near > 5 ? `About ${near} seconds` : "Just over 5 seconds"} to say (estimate). Make the hook shorter by ${many(n - 12, "word")}.` : `About ${many(near, "second")} to say (estimate)` };
+}
+function checksLine(ad, words, check) {
+  const t = timing(words.hook), line = el("div", { className: "checks" }, el("div", { className: t.long ? "off" : "fit" }, icon(CLOCK), el("span", { textContent: t.text })));
+  if (check) {
+    const bad = check.wrong;
+    if (!bad.length) line.append(el("div", { className: "fit" }, icon(TICK), el("span", { textContent: "Facts match your offer" })));
+    else line.append(el("div", { className: "off full" }, icon(STOP), el("div", {}, el("b", { textContent: CLIENT ? "Please change this before you say Yes." : "This does not match your offer." }), ...bad.map(w => el("p", {}, w.say, w.fact && !CLIENT && (() => { const b = button("This is right", () => allow(w.fact), "plain"); b.setAttribute("aria-label", `${w.fact} is right`); return b; })())))));
+    if (check.names.length) line.append(el("div", { className: "full grey" }, `Not in your offer: ${check.names.join(", ")}. Make sure ${check.names.length === 1 ? "this name is" : "these names are"} right.`));
+  }
+  if (ad.warnings?.length) line.append(...ad.warnings.map(w => el("div", { className: "full grey" }, w)));
+  return line;
+}
+function setChecks() { if (CHECK) { const known = CHECK.factsOf(S.offer, S.allowed), rivals = S.brands.map(b => b.name); S.written.forEach(a => { a.check = CHECK.checkFacts(a, known, rivals); }); } }
+async function factCheck(words) {   // the same check everywhere: on the Mac, on the client link, and here for the public example
+  if (CHECK) return CHECK.checkFacts(words, CHECK.factsOf(S.offer, S.allowed), S.brands.map(b => b.name));
+  if (APP) return (await ask("check", words)).check;
+  const r = await fetch(HOME + "/check", { method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(15000), body: JSON.stringify(words) }).catch(() => { throw new Error("We need the internet to check the facts. Your words are kept."); });
+  if (!r.ok) throw new Error("We could not check the facts now. Your words are kept. Please try again."); return (await r.json()).check;
+}
+function lookAgain(ad) {   // while a person types
+  const words = editWords(ad), show = check => { const old = $("ad-" + ad.id)?.querySelector(".checks"); if (old && isOpen(ad)) old.replaceWith(checksLine(ad, editWords(ad), check)); };
+  show(draftChecks[ad.id] === undefined ? ad.check : draftChecks[ad.id]); clearTimeout(lookTimers[ad.id]);
+  lookTimers[ad.id] = setTimeout(async () => { try { const now = $(`e-hook-${ad.id}`) ? editWords(ad) : words; draftChecks[ad.id] = await factCheck(now); if (JSON.stringify(now) === JSON.stringify(editWords(ad))) show(draftChecks[ad.id]); } catch { /* checked again before Yes */ } }, 500);
+}
+const allow = (fact, remove = false) => inTurn(async () => {
+  if (APP) S = await ask("allow", { fact, remove }); else { S.allowed = remove ? S.allowed.filter(f => f !== fact) : [...S.allowed, fact]; setChecks(); }
+  for (const id in draftChecks) { const ad = adNow(+id); if (ad && $(`e-hook-${id}`)) draftChecks[id] = await factCheck(editWords(ad)); }
+  if (step === 3) drawList(); else stay(); if (APP) saved("Saved"); say(remove ? "Removed." : `${fact} is now part of your offer.`);
+});
+
+/* ---------- choosing ---------- */
 const adNow = id => S.written.find(a => a.id === id);
 const editWords = ad => Object.fromEntries(KEYS.map(k => [k, $(`e-${k}-${ad.id}`) ? $(`e-${k}-${ad.id}`).value : ad[k]]));
 function wrongIn(id, text) { say(text); const spot = $("ad-" + id)?.querySelector(".bad"); if (spot) spot.textContent = text; else alertBox(text); }
@@ -360,8 +459,14 @@ const inTurn = (work, id) => (queue = queue.then(work).catch(e => { wrongIn(id, 
 const decide = (id, status, words, move) => inTurn(() => decideNow(id, status, words, move), id);
 async function decideNow(id, status, words, move) {
   const ad = adNow(id), left = waiting(); if (!ad) return; if (ad.status === status && !words) { if (move) nextTo(id); return; }
+  if (status === "yes") {
+    let check = ad.check;
+    if (words) { try { check = draftChecks[id] = await factCheck({ hook: ad.hook, body: ad.body, cta: ad.cta, ...words }); } catch (e) { return wrongIn(id, e.message); } $("ad-" + id)?.querySelector(".checks")?.replaceWith(checksLine(ad, { ...ad, ...words }, check)); }
+    if (check?.wrong.length) return wrongIn(id, "Fix the facts first. " + check.wrong.map(w => w.say).join(" "));
+    if (words && !APP) ad.check = check;
+  }
   forget("draft" + id); await change("choose", { id, status, ...words });
-  open.delete(id); delete typed[id]; say(`Ad ${S.written.indexOf(adNow(id)) + 1}: ${status === "yes" ? "Yes" : "No"}. ${S.written.length - waiting()} of ${S.written.length} done.`);
+  open.delete(id); delete typed[id]; delete draftChecks[id]; say(`Ad ${S.written.indexOf(adNow(id)) + 1}: ${status === "yes" ? "Yes" : "No"}. ${S.written.length - waiting()} of ${S.written.length} done.`);
   if (step !== 3) return;
   if (left && !waiting()) { filter = "all"; return go(4); }
   const gone = !$("list") || (filter !== "all" && filter !== status);
@@ -370,7 +475,7 @@ async function decideNow(id, status, words, move) {
 function nextTo(id) {   // the next ad without a choice, after this one
   const from = S.written.findIndex(a => a.id === id), order = [...S.written.slice(from + 1), ...S.written.slice(0, from)], next = order.find(a => a.status === "waiting") || order[0]; focusRow(next?.id);
 }
-function focusRow(id) { const row = id && $("ad-" + id); if (row) { row.focus({ preventScroll: true }); const r = row.getBoundingClientRect(), top = parseFloat(getComputedStyle(row).scrollMarginTop); if (r.top < top || r.bottom > innerHeight - 20) row.scrollIntoView({ block: "start" }); } }
+function focusRow(id) { const row = id && $("ad-" + id); if (row) { row.focus({ preventScroll: true }); const r = row.getBoundingClientRect(), top = parseFloat(getComputedStyle(row).scrollMarginTop); if (r.top < top || r.bottom > innerHeight - 90) row.scrollIntoView({ block: "start", behavior: CALM.matches ? "instant" : "smooth" }); } }
 const undo = () => inTurn(async () => {
   if (!S.undo) return;
   const was = JSON.stringify(S.written), before = new Map(S.written.map(a => [a.id, JSON.stringify([a.hook, a.body, a.cta, a.status])]));
@@ -380,7 +485,7 @@ const undo = () => inTurn(async () => {
   drawList(); focusRow(ad?.id); say("Undone.");
 });
 function startEdit(id) { open.add(id); drawList(); const b = $("e-hook-" + id); b.focus(); b.setSelectionRange(b.value.length, b.value.length); }
-const stopEdit = id => { forget("draft" + id); delete typed[id]; return inTurn(async () => { if (adNow(id)?.draft) await change("draft", { id, draft: null }); open.delete(id); drawList(); focusRow(id); }, id); };
+const stopEdit = id => { forget("draft" + id); delete typed[id]; clearTimeout(lookTimers[id]); delete draftChecks[id]; return inTurn(async () => { if (adNow(id)?.draft) await change("draft", { id, draft: null }); open.delete(id); drawList(); focusRow(id); }, id); };
 function saveEdit(id) {
   const ad = adNow(id), words = editWords(ad); for (const k in words) words[k] = words[k].trim().replace(/\s+/g, " ");
   if (KEYS.some(k => $(`e-${k}-${id}`) && !words[k])) return wrongIn(id, "Fill in every field, or cancel.");
@@ -410,12 +515,13 @@ function linkPanel() {
     return panel("Client link", el("p", { className: "grey", textContent: L.off ? "The link is off. Your client cannot open it." : L.expired ? "The link has stopped working. It was open for 30 days." : `Works until ${day(L.expires)}. Anyone with this link can open it and change these ads.` }),
       works && el("p", { className: "url", textContent: L.url }), L.looked > 0 && el("p", { className: "small grey", style: "margin-top:8px", textContent: `When you last checked, ${L.chosen} of ${L.of} ads were done.` }), wrong,
       el("div", { className: "row" }, works && copier("Copy link", () => L.url, "go"), button("See their choices", () => run("look", {}, wrong)), !L.expired && button(L.off ? "Turn on" : "Turn off", () => run("turn-link", { off: !L.off }, wrong)), !deleting && button("Delete", () => { deleting = true; stay(); })),
-      deleting && el("div", {}, el("p", { style: "margin-top:16px;font-weight:600", textContent: "Delete the link and every choice your client made on it? See their choices first." }), el("div", { className: "row" }, button("Delete the link", () => { deleting = false; run("delete-link", {}, wrong); }), button("Cancel", () => { deleting = false; stay(); }))));
+      deleting && el("div", {}, el("p", { style: "margin-top:18px;font-weight:550", textContent: "Delete the link and every choice your client made on it? See their choices first." }), el("div", { className: "row" }, button("Delete the link", () => { deleting = false; run("delete-link", {}, wrong); }), button("Cancel", () => { deleting = false; stay(); }))));
   }
   const cancel = button("Cancel", () => { sharing = false; stay(); });
   if (!L.online) return panel("First, put the page online", steps(L.steps), el("div", { className: "row" }, cancel));
-  return panel("Check what your client will see", el("p", { className: "grey", textContent: `${many(L.share.length, "ad")} with hook, body and call to action. Nothing else is shared: no offer sheet, competitors, costs, notes, top 3 or choices of yours.` }),
-    el("ol", { className: "ads", style: "margin-top:12px;max-height:420px;overflow:auto;border:1px solid var(--line);border-width:1px 0" }, ...L.share.map((a, i) => el("li", { style: "grid-template-columns:28px minmax(0,1fr)" }, el("span", { className: "num", textContent: i + 1 }), el("div", { className: "text" }, ...sayAd(a))))), el("p", { style: "margin-top:16px", textContent: `The link works for ${L.days} days. Anyone with the link can open it and change these ads.` }), wrong,
+  return panel("Check what your client will see", el("p", { className: "grey", textContent: `${many(L.share.length, "ad")} with hook, body and CTA. They do not see your offer sheet, competitors, strategy, costs, notes, first 3 or your choices.` }),
+    el("ol", { className: "list", style: "margin-top:18px;max-height:420px;overflow:auto;border:1px solid var(--line);border-width:1px 0" }, ...L.share.map((a, i) => el("li", {}, el("span", { className: "mono num", textContent: two(i + 1) }), el("div", {}, ...sayAd(a))))),
+    el("p", { style: "margin-top:18px", textContent: `The link works for ${L.days} days. Anyone with the link can open it and change these ads.` }), el("p", { className: "small grey", style: "margin-top:8px", textContent: "For the fact check, the numbers, days, names and promises in your offer are also kept in the database. The link never shows them." }), wrong,
     el("div", { className: "row" }, button("Put these ads online", () => run("link", { agreed: L.share }, wrong).then(ok => { if (ok) { sharing = false; drawStep(); scrollTo(0, 0); } }), "go"), cancel));
 }
 function copier(text, what, className) {
@@ -437,10 +543,10 @@ async function change(action, body) {
   const ad = body?.id && adNow(body.id); let id = body?.id;
   if (action === "choose") { const { draft, ...before } = ad; past.push(before); Object.assign(ad, body, { draft: null }); }
   if (action === "draft") ad.draft = body.draft;
-  if (action === "undo") { const before = past.pop(), now = adNow(before.id); id = now.id; Object.assign(now, { hook: before.hook, body: before.body, cta: before.cta, status: before.status, draft: null }); }
+  if (action === "undo") { const before = past.pop(), now = adNow(before.id); id = now.id; Object.assign(now, { hook: before.hook, body: before.body, cta: before.cta, status: before.status, check: before.check, draft: null }); }
   if (id && adNow(id).status !== "yes" && S.top.some(t => t.id === id)) { S.top = S.top.filter(t => t.id !== id); if (CLIENT) keepTop(); }
   if (action === "top") S.top = body.top;
-  S.undo = past.length;
+  S.undo = past.length; setChecks();
   if (CLIENT) action === "top" ? keepTop() : keepAd(id);
 }
 const timers = {};
@@ -484,6 +590,7 @@ async function post() {
       } catch { stuck = 1; break; }
       if (r.status === 404 || r.status === 410) { closed = true; drawStep(); return; }
       if (r.status === 429 || r.status >= 500) { stuck = r.status; break; }
+      if (r.status === 422) { dropItem(key); const ad = adNow(item.data.id); if (ad) { ad.check = got.check; ad.status = "waiting"; keepAd(ad.id); drawStep(); } continue; }   // a wrong fact: the words are kept, the Yes is not
       if (!r.ok) { stuck = r.status; break; }
       if (got.other) { putBox(b => { if (b.todo[key]) b.todo[key].other = got.other; }); drawStep(); say("You changed this on another device too."); continue; }
       if (key === "top") S.topRev = got.saved; else { const ad = S.written.find(a => a.id === item.data.id); if (ad) ad.rev = got.saved; }
@@ -514,10 +621,10 @@ document.addEventListener("visibilitychange", async () => {   // coming back: fi
 /* ---------- two versions of the same ad: you choose ---------- */
 function bothChanged() {
   const side = (title, version, act) => {
-    const card = el("div", { className: "box" }, ...(version.top ? version.top.length ? version.top.map((t, i) => el("p", {}, el("b", { textContent: `${i + 1}. ${adNow(t.id)?.hook || ""}` }), el("br", {}), t.why)) : [el("p", { textContent: "Nothing chosen." })] : [...sayAd(version), el("p", { className: "small grey", textContent: { yes: "Choice: Yes", no: "Choice: No", waiting: "No choice yet" }[version.status] })]));
-    return el("div", {}, el("h2", { textContent: title }), card, button("Keep this one", act));
+    const card = el("div", { className: "paper" }, ...(version.top ? version.top.length ? version.top.map((t, i) => el("p", {}, el("b", { textContent: `${i + 1}. ${adNow(t.id)?.hook || ""}` }), el("br", {}), t.why)) : [el("p", { textContent: "Nothing chosen." })] : [...sayAd(version), el("p", { className: "small grey", textContent: { yes: "Choice: Yes", no: "Choice: No", waiting: "No choice yet" }[version.status] })]));
+    return el("div", { className: "box" }, el("h2", { textContent: title }), card, button("Keep this one", act, "go"));
   };
-  const draw = (lead, isTop, a, b) => page(isTop ? "Two versions of the top 3" : "Two versions of one ad", lead, null, el("div", { className: "two" }, a, b));
+  const draw = (lead, isTop, a, b) => page(isTop ? "Two versions of the first 3" : "Two versions of one ad", lead, null, el("div", { className: "two" }, a, b));
   if (closed) return page("This link has stopped working.", "Please ask for a new one." + (Object.keys(box().todo).length ? " Your last changes were not saved online. They are still on this device." : ""));
   if (CLIENT) {
     const found = Object.entries(box().todo).find(([, t]) => t.other); if (!found) return null;
@@ -530,11 +637,11 @@ function bothChanged() {
   const link = APP && !S.busy && S.link; if (!link?.url) return null;
   const pick = (which, whose) => () => run("keep", { which, whose }).then(() => { picks = null; reasons = {}; drawStep(); });
   if (link.both.length) { const x = link.both[0]; return draw("You and your client both changed this ad. Which one do you want to keep?", false, side("Yours", x.mine, pick(x.id, "mine")), side("Your client's", x.theirs, pick(x.id, "theirs"))); }
-  if (link.top_both) return draw("You and your client each have a top 3. Which one do you want to keep?", true, side("Yours", { top: link.top_both.mine }, pick("top", "mine")), side("Your client's", { top: link.top_both.theirs }, pick("top", "theirs")));
+  if (link.top_both) return draw("You and your client each chose a first 3. Which one do you want to keep?", true, side("Yours", { top: link.top_both.mine }, pick("top", "mine")), side("Your client's", { top: link.top_both.theirs }, pick("top", "theirs")));
   return null;
 }
 
-/* ---------- 4. report ---------- */
+/* ---------- 4. launch ---------- */
 let picks = null, reasons = {}, changedTop = false;
 const topDone = () => S.top.length === 3 && S.top.every(t => t.why.trim());
 const approved = () => { const yes = S.written.filter(a => a.status === "yes"), first = S.top.map(t => yes.find(a => a.id === t.id)).filter(Boolean); return [...first, ...yes.filter(a => !first.includes(a))]; };
@@ -545,33 +652,35 @@ function showDone() {   // the client sees this only when the database has every
   if (was && !n.hidden) say(n.textContent);
 }
 function step4() {
-  const two = bothChanged(); if (two) return two;
+  const both = bothChanged(); if (both) return both;
   const n = S.written.length, left = waiting(); let yes = approved();
-  if (!n || left) return page("Report", n ? `${n - left} of ${n} ads done. The report opens when every ad has a Yes or a No.` : "The report opens when your ads are written and approved.", null, el("div", { className: "row" }, button(n ? "Continue to approve" : "Go to approve", () => go(3), "go")));
+  if (!n || left) return page("Launch", n ? `${n - left} of ${n} ads done. This page opens when every ad has a Yes or a No.` : "This page opens when your ads are written and approved.", null, el("div", { className: "row next" }, button("Go to create", () => go(3), "go big")));
   if (MODE === "example" && !changedTop && !S.top.length) { S.top = S.ready.filter(t => yes.some(a => a.id === t.id)); yes = approved(); }
   if (!picks) { picks = [0, 1, 2].map(i => S.top[i]?.id || null); S.top.forEach(t => { reasons[t.id] = t.why; }); }
   if (APP && S.claude && yes.length >= 3 && !S.top.length && !S.busy && !S.error) setTimeout(() => { if (step === 4 && !S.busy && !S.top.length) run("suggest"); });
   const tools = yes.length > 0 && el("div", { className: "row screen" }, button("Download file", download, "btn slim"), button("Print or save as PDF", () => print(), "btn slim"));
-  const lead = !yes.length ? "No ads are approved. Go back to approve and change a No to Yes." : `${yes.length} of ${n} ads approved.`;
-  const choosing = S.busy?.job === "top", whose = APP ? S.offer.name : "";
-  const top = yes.length < 3 ? yes.length > 0 && part("Your top 3, and why", `You approved ${many(yes.length, "ad")}. A top 3 needs at least 3.`)
-    : part("Your top 3, and why", choosing ? "We are choosing 3 ads to suggest." : S.top.length ? ["These are our best guesses, not results.", el("span", { className: "screen", textContent: " You can swap an ad or change the reason." })] : "Choose the 3 ads to run first, and say why.", !choosing && el("ol", { className: "top", id: "top3" }, ...picks.map((id, i) => slot(yes, id, i))), el("p", { className: "bad", id: "topbad", role: "alert" }));
+  const lead = !yes.length ? "No ads are approved. Go back to Create and change a No to Yes." : `Ready to copy into your ads. ${yes.length} of ${n} approved.`, choosing = S.busy?.job === "top", unsure = APP ? yes.filter(a => wrongFacts(a).length).length : 0;
+  const first = yes.length > 0 && el("section", { className: "launch", style: "padding:clamp(28px,4vw,60px) 0 8px" }, el("h2", { textContent: "Your first 3 ads" }),
+    el("p", { className: "grey", style: "margin-top:12px" }, ...(yes.length < 3 ? [`You approved ${many(yes.length, "ad")}. This part needs at least 3.`] : choosing ? ["We are choosing 3 ads to suggest."] : S.top.length ? ["These are our best guesses, not results.", el("span", { className: "screen", textContent: " You can swap an ad or change the reason." })] : ["Choose the 3 ads to start with, and say why."])),
+    yes.length >= 3 && !choosing && el("ol", { className: "first", id: "top3" }, ...picks.map((id, i) => slot(yes, id, i))), el("p", { className: "bad", id: "topbad", role: "alert" }));
   setTimeout(showDone);
-  return page(whose ? `Report for ${whose}` : "Report", lead, tools, el("p", { className: "done", id: "alldone", hidden: true, textContent: "All done. We have your choices." }), top,
-    yes.length > 0 && part("All approved ads", "", el("ol", { className: "ads" }, ...yes.map((a, i) => el("li", { className: "yes" }, el("span", { className: "num", textContent: i + 1 }), el("div", { className: "text" }, ...sayAd(a)), el("div", { className: "acts slim" }, copyButton(a)))))));
+  return page("Launch", lead, tools, el("p", { className: "done", id: "alldone", hidden: true, textContent: "All done. We have your choices." }),
+    unsure > 0 && el("div", { className: "box screen note" }, el("p", { textContent: `${many(unsure, "approved ad has", "approved ads have")} something that is not in your offer. Your Yes is kept. Please check before you use ${unsure === 1 ? "it" : "them"}.` }), el("div", { className: "row" }, button("Check in Create", () => { filter = "all"; go(3); setTimeout(() => focusRow(yes.map(a => a.id).sort((a, b) => a - b).find(id => wrongFacts(adNow(id)).length)), 400); }))),
+    first, yes.length > 0 && sheet("All approved ads", "", "", el("ol", { className: "list" }, ...yes.map((a, i) => el("li", {}, el("span", { className: "mono num", textContent: two(i + 1) }), el("div", {}, ...sayAd(a)), copyButton(a, "btn slim"))))));
 }
 function slot(yes, id, i) {
-  const ad = yes.find(a => a.id === id), free = yes.filter(a => a.id !== id && !picks.includes(a.id));
+  const ad = yes.find(a => a.id === id), free = yes.filter(a => a.id !== id && !picks.includes(a.id)), idea = ad && S.ideas?.find(x => x.id === ad.idea);
   const swap = el("select", { className: "in", id: "swap-" + i, onchange: () => { if (!swap.value) return; picks[i] = +swap.value; forget("top"); inTurn(keepPicks).then(() => { stay(); $("why-" + i)?.focus({ preventScroll: true }); }); } }, el("option", { value: "", textContent: ad ? "Swap for another ad" : "Choose an ad" }), ...free.map(a => el("option", { value: a.id, textContent: a.hook })));
-  swap.setAttribute("aria-label", ad ? `Swap ad ${i + 1} of your top 3` : `Choose ad ${i + 1} of your top 3`);
-  if (!ad) return el("li", { className: "screen" }, el("span", { className: "num", textContent: i + 1 }), el("div", {}, swap));
-  const paper = el("p", { className: "paper" }), show = () => { paper.textContent = reasons[id]?.trim() ? "Why: " + reasons[id].trim() : ""; }; show();
-  const why = grow(el("textarea", { className: "in", id: "why-" + i, rows: 2, value: reasons[id] || "", placeholder: "One plain sentence", maxLength: 200, oninput: () => { reasons[id] = why.value; show(); later("top", keepPicks); showDone(); }, onblur: () => saveNow("top") }));
+  swap.setAttribute("aria-label", ad ? `Swap ad ${i + 1} of your first 3` : `Choose ad ${i + 1} of your first 3`);
+  if (!ad) return el("li", { className: "screen", style: "display:block;padding:clamp(22px,3vw,40px)" }, mono(`Ad ${i + 1}`), el("div", { style: "margin-top:12px;max-width:560px" }, swap));
+  const paper = el("p", { className: "printwhy" }), show = () => { paper.textContent = reasons[id]?.trim() ? "Why: " + reasons[id].trim() : ""; }; show();
+  const why = grow(el("textarea", { className: "in why", id: "why-" + i, rows: 2, value: reasons[id] || "", placeholder: "One plain sentence", maxLength: 200, oninput: () => { reasons[id] = why.value; show(); later("top", keepPicks); showDone(); }, onblur: () => saveNow("top") }));
   why.onkeydown = e => { if (e.key === "Enter") e.preventDefault(); };
-  return el("li", {}, el("span", { className: "num", textContent: i + 1 }), el("div", { className: "text" }, ...sayAd(ad), paper), el("div", { className: "side screen" }, el("div", {}, el("label", { htmlFor: why.id, textContent: "Why this ad" }), why), free.length > 0 && swap));
+  return el("li", {}, el("div", { className: "light show" }, mono(S.offer?.name || `Ad ${i + 1}`), el("div", {}, el("p", { className: "hook", textContent: ad.hook }), el("p", { className: "say", textContent: ad.body })), ctaLine(ad.cta)),
+    el("div", { className: "side" }, idea && el("div", { className: "screen" }, mono("Idea"), el("p", { textContent: idea.title })), paper, el("div", { className: "screen" }, el("label", { htmlFor: why.id, textContent: "Why we picked it" }), why), copyButton(ad, "go"), free.length > 0 && el("div", { className: "screen" }, swap)));
 }
 const keepPicks = () => { changedTop = true; return change("top", { top: picks.filter(Boolean).map(id => ({ id, why: (reasons[id] || "").trim().replace(/\s+/g, " ") })) }).then(() => { if ($("topbad")) $("topbad").textContent = ""; showDone(); }, e => { if ($("topbad")) $("topbad").textContent = e.message; }); };
-function copyButton(ad) { const b = copier("Copy", () => KEYS.map(k => ad[k]).filter(Boolean).join("\n\n"), "btn slim"); b.setAttribute("aria-label", "Copy ad: " + ad.hook); return b; }
+function copyButton(ad, look) { const b = copier("Copy", () => KEYS.map(k => ad[k]).filter(Boolean).join("\n\n"), look); b.setAttribute("aria-label", "Copy ad: " + ad.hook); return b; }
 function download() {
   const safe = t => /^\s*([=@]|[+-](?![\d\s]))/.test(t) ? "'" + t : t;   // a spreadsheet must never run ad text as a formula
   const cell = t => '"' + safe(t || "").replaceAll('"', '""') + '"', rows = [KEYS, ...approved().map(a => KEYS.map(k => a[k]))].map(r => r.map(cell).join(","));
@@ -580,33 +689,42 @@ function download() {
 }
 
 /* ---------- moving between steps ---------- */
-const SHOWN = CLIENT ? [3, 4] : [1, 2, 3, 4];
-$("steps").append(...SHOWN.map(n => el("li", {}, button(NAMES[n], () => go(n), ""))));
+const SHOWN = CLIENT ? [3, 4] : [1, 2, 3, 4], slide = el("span", { className: "glide", ariaHidden: "true" });
+$("steps").append(...SHOWN.map((n, i) => { const b = button("", () => go(n), ""); b.append(el("i", { textContent: i + 1 }), NAMES[n]); return el("li", {}, b); })); $("nav").prepend(slide);
+const finished = n => n === 1 ? (APP ? complete() && S.brands.length > 0 : true) : n === 2 ? S.ideas?.length > 0 : n === 3 ? S.written.length > 0 && !waiting() : !waiting() && S.top.length === 3;
+function marks() {   // a tick on every finished step
+  [...$("steps").children].forEach((li, i) => { const n = SHOWN[i], b = li.firstChild, done = finished(n) && n !== step && (n < step || APP || CLIENT); if (n === step) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); b.firstChild.replaceWith(done ? icon(TICK) : el("i", { textContent: i + 1 })); b.setAttribute("aria-label", NAMES[n] + (done ? ", finished" : "")); });
+}
+function glide() { const b = $("steps").querySelector("[aria-current]"); slide.hidden = !b; if (b) { const from = $("nav").getBoundingClientRect(), to = b.getBoundingClientRect(); slide.style.width = to.width + "px"; slide.style.transform = `translate(${to.left - from.left - 1}px,${to.top - from.top - 1}px)`; } }
 const go = n => { if (location.hash === "#" + n) show(true); else location.hash = n || "home"; };
+const rising = new IntersectionObserver(seen => seen.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); rising.unobserve(x.target); } }), { rootMargin: "0px 0px -8% 0px" });
 function show(move) {
-  Object.keys(timers).forEach(saveNow);
-  const asks = /^#[1-4]$/.test(location.hash) ? +location.hash[1] : 0;
+  Object.keys(timers).forEach(saveNow); clearInterval(turning);
+  const was = step, asks = /^#[1-4]$/.test(location.hash) ? +location.hash[1] : 0;
   step = CLIENT ? (asks > 2 ? asks : waiting() ? 3 : 4) : asks; picks = null; reasons = {};
-  $("steps").hidden = !step; $("top").classList.toggle("bare", !step); $("ask").hidden = MODE !== "example" || !step;
+  $("nav").hidden = !step; document.body.classList.toggle("bare", !step); $("ask").hidden = MODE !== "example" || !step;
   document.title = CLIENT ? "Your ads" : step ? `${NAMES[step]} \u00b7 Hook Agent` : "Hook Agent";
-  [...$("steps").children].forEach((li, i) => { if (SHOWN[i] === step) li.firstChild.setAttribute("aria-current", "step"); else li.firstChild.removeAttribute("aria-current"); });
   drawStep(); scrollTo(0, 0);
+  if (!CALM.matches) {
+    $("work").querySelectorAll("[data-rise], .wrap > .sheet, .launch, .ads").forEach(n => { n.classList.add("rise"); rising.observe(n); });
+    if (move && step && was) $("work").firstChild.animate([{ opacity: 0, transform: `translateX(${step < was ? -48 : 48}px)` }, { opacity: 1, transform: "none" }], { duration: 420, easing: "cubic-bezier(.2,.7,.2,1)" });
+  }
   if (move) $("work").querySelector("h1")?.focus({ preventScroll: true });
 }
 function drawStep() {
-  $("work").replaceChildren([home, step1, step2, step3, step4][step]());
+  marks(); $("work").replaceChildren([home, step1, step2, step3, step4][step]());
   if (step && S.busy && S.busy.job !== "top") [...$("work").querySelectorAll(".wrap > *:not(.head):not(.busy)")].forEach(n => { n.classList.add("wait"); n.inert = true; });
   if (step === 3) drawList();
   fitAll();
 }
-if (CLIENT) { $("logo").removeAttribute("href"); $("logo").querySelector("span").textContent = "Hook Agent"; }
+if (CLIENT) $("logo").removeAttribute("href");
 addEventListener("resize", fitAll);
-(APP ? ask() : CLIENT ? loadClient() : fetch("/data.json").then(r => { if (!r.ok) throw new Error("Check your internet, then refresh this page."); return r.json(); })).then(d => {
-  S = d; if (MODE === "example") { S.busy = S.error = null; S.undo = 0; S.unsure = []; S.ready = S.top; S.top = []; }
+(APP ? ask() : CLIENT ? loadClient() : Promise.all([fetch("/data.json").then(r => { if (!r.ok) throw new Error("Check your internet, then refresh this page."); return r.json(); }), import("/facts.js")]).then(([d, check]) => { CHECK = check; return d; })).then(d => {
+  S = d; if (MODE === "example") { S.busy = S.error = null; S.undo = 0; S.unsure = []; S.allowed = []; S.ready = S.top; S.top = []; setChecks(); }
   show(false); watch(); if (CLIENT) { saved(Object.keys(box().todo).length ? "Saving\u2026" : ""); post(); }
   addEventListener("hashchange", () => show(true));
   document.fonts?.ready.then(fitAll);
-}).catch(e => { console.error(e); $("steps").hidden = true; $("work").replaceChildren(el("div", { className: "wrap" }, el("h1", { textContent: "This page could not open." }), el("p", { className: "grey", style: "margin-top:8px", textContent: MODE === "example" ? "Check your internet, then refresh this page." : e.message }))); });
+}).catch(e => { console.error(e); $("nav").hidden = true; $("work").replaceChildren(el("div", { className: "wrap" }, el("div", { className: "light head" }, el("div", {}, el("h1", { textContent: "This page could not open." }), el("p", { className: "lead", textContent: MODE === "example" ? "Check your internet, then refresh this page." : e.message }))))); });
 </script>
 </body>
 </html>

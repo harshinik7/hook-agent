@@ -340,5 +340,181 @@
    ],
    "example": "L1792888555050266"
   }
- ]
+ ],
+ "ideas": [
+  {
+   "id": 1,
+   "title": "Start from zero",
+   "idea": "Say it is fine to know nothing about AI, and that nothing technical is needed.",
+   "who": "People who have never used AI and feel late",
+   "why": "Your offer needs no coding and no AI experience."
+  },
+  {
+   "id": 2,
+   "title": "The same job, again",
+   "idea": "Show one report or email they repeat, and hand that one job to AI.",
+   "who": "People who send the same emails and reports every week",
+   "why": "Emails and reports are two of the three jobs you teach."
+  },
+  {
+   "id": 3,
+   "title": "Get your day back",
+   "idea": "Show a day full of small jobs, with the real work left for the evening.",
+   "who": "People who finish late because of small jobs",
+   "why": "It is the problem in your offer: these jobs take up the day."
+  },
+  {
+   "id": 4,
+   "title": "Your work first, then the tool",
+   "idea": "Skip the tool names. Start with one job they already do.",
+   "who": "People who are confused by all the AI tools",
+   "why": "You teach three jobs, not a long list of tools."
+  },
+  {
+   "id": 5,
+   "title": "AI for the rest of us",
+   "idea": "Speak to people with years of work behind them who are not in tech.",
+   "who": "Working people in Hyderabad outside the tech world",
+   "why": "Your course is made for people who are not from a tech background."
+  }
+ ],
+ "ad_ideas": {
+  "2": 1,
+  "12": 1,
+  "14": 1,
+  "3": 2,
+  "4": 2,
+  "9": 2,
+  "7": 3,
+  "8": 3,
+  "11": 3,
+  "5": 4,
+  "6": 4,
+  "13": 4,
+  "1": 5,
+  "10": 5,
+  "15": 5
+ },
+ "breakdowns": {
+  "L1687226445708974": {
+   "idea": "Name one exact person: in their 30s, working, still doing tasks by hand.",
+   "learn": "Add real details, so the right person knows it is for them.",
+   "avoid": "It is a long line. Most of it comes before the point."
+  },
+  "L1520808323246300": {
+   "idea": "Warn that people who use AI will replace people who don't.",
+   "learn": "Two short sentences are easy to read and hard to miss.",
+   "avoid": "Fear with no way out can push people away. Say what helps."
+  },
+  "L1143563208312443": {
+   "idea": "Tell people to stop doing tasks by hand.",
+   "learn": "A short order is quick to read.",
+   "avoid": "It fits everyone, so nobody feels it is for them. Name the task."
+  },
+  "L998304359504528": {
+   "idea": "Promise a better career, then ask people to join at once.",
+   "learn": "The offer is easy to see: it is an AI tools workshop.",
+   "avoid": "Big words, no real moment. It asks before it helps."
+  },
+  "L999377786117602": {
+   "idea": "Praise the tools with big words.",
+   "learn": "The body names a real wish: automate the tasks you hate.",
+   "avoid": "Words like transformative say nothing. Show one task."
+  },
+  "L1792888555050266": {
+   "idea": "Take away the fear of being new to Claude.",
+   "learn": "Say the worry first, then say it is fine.",
+   "avoid": "It needs people to know the tool's name already."
+  },
+  "L2244490796331489": {
+   "idea": "Show how fast the normal level has moved.",
+   "learn": "Then and now, side by side, makes people check where they stand.",
+   "avoid": "It can make people feel late. Give them an easy first step."
+  },
+  "L2098075420893972": {
+   "idea": "Offer one thing to build: a first AI workflow.",
+   "learn": "One clear thing to finish feels possible.",
+   "avoid": "Workflow is a tech word. Say the job in plain words."
+  },
+  "L2356749258494750": {
+   "idea": "Start with a real moment: tomorrow's meeting.",
+   "learn": "Tie the first try to something already in their calendar.",
+   "avoid": "It names a tool before it names the problem."
+  },
+  "L946000785174880": {
+   "idea": "Compare two skills: one gets the interview, one gets the job.",
+   "learn": "Two matching sentences are easy to remember.",
+   "avoid": "It speaks about jobs. Do not promise a job you cannot give."
+  },
+  "L1124736259103044": {
+   "idea": "Promise a place in the top 1% of marketers.",
+   "learn": "It names the job, so marketers look up.",
+   "avoid": "A big claim with no reason to believe it."
+  },
+  "L628263286337560": {
+   "idea": "Promise better product management skills.",
+   "learn": "It names one job, so the right people notice.",
+   "avoid": "Supercharge is a worn word. Say what gets better."
+  },
+  "L1432489690847350": {
+   "idea": "Promise a place in the top 1% of professionals.",
+   "learn": "It speaks to people who want to do well at work.",
+   "avoid": "Professional could be anyone. The line has no real moment."
+  },
+  "L1539865097982092": {
+   "idea": "Promise a short time: build with AI in 7 days.",
+   "learn": "A clear end makes it easy to start.",
+   "avoid": "It does not say what they will build."
+  },
+  "L1721285512923235": {
+   "idea": "Announce a 7-day challenge.",
+   "learn": "A challenge gives people a start and an end.",
+   "avoid": "It is news about the brand. It is not about the reader."
+  },
+  "L4558961427678382": {
+   "idea": "Ask people to join a 7-day challenge.",
+   "learn": "The second line has the real idea: the hype is tiring, the skill is not.",
+   "avoid": "The best idea is hidden. Put it first."
+  },
+  "L1689732419524382": {
+   "idea": "Offer a skill that top companies look for.",
+   "learn": "It links the skill to what an employer wants.",
+   "avoid": "Long and formal. It is hard to say in one breath."
+  },
+  "L1565895485467630": {
+   "idea": "Ask if your career in cybersecurity is safe for the future.",
+   "learn": "A question they already ask themselves is a good start.",
+   "avoid": "Future-proof is vague. Say what may change."
+  },
+  "L1319297410248736": {
+   "idea": "Invite people to a live demo that helps with an IT job.",
+   "learn": "A free demo is a small first step.",
+   "avoid": "It starts with the class, not with the person."
+  },
+  "L1180387721044130": {
+   "idea": "Let students picture being first in their family to get an early internship.",
+   "learn": "A proud family moment is easy to picture.",
+   "avoid": "The line is long, and it hints at a result."
+  },
+  "L4310705169074475": {
+   "idea": "Ask people to book a free demo. The video does the rest.",
+   "learn": "One action, and it is clear.",
+   "avoid": "It gives no reason to stop."
+  },
+  "L2020006605595943": {
+   "idea": "Tell the story of a student who got a job.",
+   "learn": "Real people make a course easier to trust.",
+   "avoid": "Use a story only if it is true and you may share it."
+  },
+  "L1198823739246059": {
+   "idea": "Show a path from electronics to data science.",
+   "learn": "From here to there helps people see themselves.",
+   "avoid": "Too many big words for one line."
+  },
+  "L1342113251332893": {
+   "idea": "List every topic, then promise a job placement.",
+   "learn": "It says exactly what is taught.",
+   "avoid": "A long list and a 100% promise are hard to believe."
+  }
+ }
 }

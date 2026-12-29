@@ -21,3 +21,8 @@ CREATE TABLE IF NOT EXISTS ads (
   rev TEXT NOT NULL DEFAULT 'start',
   PRIMARY KEY (link, id)
 );
+-- What the fact check may compare with: the numbers, days and names of the offer. The client link never shows it.
+CREATE TABLE IF NOT EXISTS facts (
+  link TEXT PRIMARY KEY,
+  facts TEXT NOT NULL
+);

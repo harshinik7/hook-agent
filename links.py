@@ -117,6 +117,7 @@ def tables():
 def live():
     if '"database_id": "not-made-yet"' in CONFIG.read_text(encoding="utf-8"):
         raise AgentError("Make the database first: python3 links.py setup")
+    tables()  # adds what is new. It never removes or changes a saved link
     with tempfile.TemporaryDirectory() as folder:
         report = Path(folder) / "report"
         wrangler("deploy", show=True, more_env={"WRANGLER_OUTPUT_FILE_PATH": str(report)})
@@ -140,10 +141,12 @@ def fingerprint(code):
     return hashlib.sha256(code.encode()).hexdigest()
 
 
-def make(code, ads, expires):
+def make(code, ads, expires, known):
+    """known: the numbers, days and names of the offer, for the fact check. They stay in the database and the link never shows them."""
     link = text(fingerprint(code))
     rows = [f"INSERT INTO ads (link, id, hook, body, cta, art) VALUES ({link}, {int(a['id'])}, {', '.join(text(a[k]) for k in WORDS)}, '')" for a in ads]
-    sql(f"DELETE FROM links WHERE link = {link}", f"DELETE FROM ads WHERE link = {link}", *rows,
+    sql(f"DELETE FROM links WHERE link = {link}", f"DELETE FROM ads WHERE link = {link}", f"DELETE FROM facts WHERE link = {link}", *rows,
+        f"INSERT INTO facts (link, facts) VALUES ({link}, {text(json.dumps(known))})",
         f"INSERT INTO links (link, expires) SELECT {link}, {int(expires)} WHERE (SELECT count(*) FROM ads WHERE link = {link}) = {len(ads)}")  # last, so a half-made link never opens
     if len(sql(f"SELECT 1 FROM links WHERE link = {link}")[0]) != 1:
         raise AgentError("The link was not made. Try again.")
@@ -155,7 +158,7 @@ def turn(code, off):
 
 def delete(code):
     link = text(fingerprint(code))
-    sql(f"DELETE FROM links WHERE link = {link}", f"DELETE FROM ads WHERE link = {link}")
+    sql(f"DELETE FROM links WHERE link = {link}", f"DELETE FROM ads WHERE link = {link}", f"DELETE FROM facts WHERE link = {link}")
 
 
 def look(code):

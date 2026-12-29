@@ -15,11 +15,23 @@ If something is missing, ask for it.
 ## Steps
 
 1. Read the offer sheet. Find one moment this person knows well.
-2. Pick one move or one pattern from the lists below.
+2. Pick one idea from the plan (see below), then one move or one pattern.
 3. Write the hook the way this person talks.
-4. Say it out loud with a timer. If it takes more than 5 seconds, cut words.
-5. Check every fact against the offer sheet.
+4. Count the words. We say about 2.5 words a second, so 12 words take about 5 seconds. This is an estimate. If the hook has more than 12 words, cut some.
+5. Check every fact against the offer sheet (see below).
 6. Show the hooks. A person says Yes, Edit or No.
+
+**Study an ad first.** For each competitor ad, write one short sentence for each part. Use only what the ad says.
+
+- **Their idea:** what the ad says or does.
+- **What to learn:** one thing it does well.
+- **What to avoid:** one thing we should not copy, such as a vague word or a big claim.
+
+Never say an ad is winning. Nobody outside the brand knows what it sells.
+
+**Use different ideas.** Plan 3 to 5 clearly different ideas before you write. For each one, say who it speaks to and why it fits the offer. Different means a different reason to care or a different person, not the same idea in new words. The 15 hooks must cover all the ideas.
+
+**Check the facts.** Compare every price, date, number, name and promise with the offer sheet. If it is not there, change the hook or ask. This also counts for small details in a story, such as "10 years" or "6 PM".
 
 **10 moves we learned from competitor ads.** Each example is our own hook, for an invented coach:
 
@@ -56,7 +68,7 @@ If something is missing, ask for it.
 
 ## Rules
 
-- 5 seconds or less when you say it out loud.
+- 12 words or fewer, so it takes about 5 seconds to say.
 - Never copy a real ad. Learn the move, then write your own words.
 - Never invent a result, a number or a student.
 - Use an emoji only if it shows a feeling.

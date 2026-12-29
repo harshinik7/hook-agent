@@ -1,0 +1,128 @@
+// The fact check for the website. facts.py is the same check for the Mac app. A test compares the two.
+// It looks for prices, dates, numbers, names and promises that the offer does not have. It never calls Claude.
+
+const WORDS = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, ninety: 90 };
+const NUM = "\\d[\\d,]*(?:\\.\\d+)?", BIG = "(?:\\s*(k|lakhs?|crores?)\\b)?", WORD = Object.keys(WORDS).join("|");
+const MONTH = "jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?";
+const UNITS = { sec: "second", min: "minute", hr: "hour", yr: "year", families: "family" };
+const FIND = [
+  ["time", new RegExp("\\b(\\d{1,2})(?:[:.](\\d{2}))?\\s*([ap])\\.?m\\b\\.?", "gi")],
+  ["clock", new RegExp("\\b(\\d{1,2}):(\\d{2})\\b", "g")],
+  ["price", new RegExp(`(?:₹|\\brs\\.?|\\binr|[$€£])\\s*(${NUM})${BIG}`, "gi")],
+  ["price", new RegExp(`\\b(${NUM})${BIG}\\s*(?:rupees\\b|rs\\b|/-)`, "gi")],
+  ["percent", new RegExp(`\\b(${NUM})\\s*(?:%|percent\\b|per cent\\b)`, "gi")],
+  ["date", new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?(${MONTH})\\b`, "gi")],
+  ["date2", new RegExp(`\\b(${MONTH})\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b`, "gi")],
+  ["month", new RegExp("\\b(january|february|april|june|july|august|september|october|november|december)\\b", "gi")],
+  ["day", new RegExp("\\b(mon|tues|wednes|thurs|fri|satur|sun)days?\\b", "gi")],
+  ["unit", new RegExp(`\\b(${NUM}|${WORD})${BIG}\\+?[\\s-]*(seconds?|secs?|minutes?|mins?|hours?|hrs?|days?|weeks?|months?|years?|yrs?|students?|customers?|clients?|people|learners?|family|families|seats?|reviews?|stars?|members?)\\b`, "gi")],
+  ["number", new RegExp(`\\b(${NUM}|(?:${WORD})\\b)${BIG}(?:st|nd|rd|th)?`, "gi")],
+];
+const PROMISES = [
+  ["guarantee", /\bguarant\w*/gi],
+  ["quick", /\b(?:overnight|instant(?:ly)?|risk[- ]free|permanent(?:ly)?|cures?)\b/gi],
+  ["free", /\bfree\b/gi],
+  ["result", /\b(?:testimonials?|reviews?|rated|trusted by|loved by|our (?:happy )?(?:students|customers|clients|users)|(?:students|customers|clients) (?:say|love|got|saw))\b/gi],
+  ["certificate", /\b(?:certificat\w*|certified)\b/gi],
+  ["refund", /\b(?:refund\w*|money[- ]back)\b/gi],
+  ["discount", /\b(?:discount\w*|half price)\b|%\s*off\b/gi],
+  ["placement", /\b(?:placements?|internships?|job (?:offer|support))\b/gi],
+  ["seats", /\b(?:limited|few|last) (?:seats?|spots?|slots?)\b|\b(?:seats?|spots?|slots?) left\b/gi],
+  ["bonus", /\bbonus(?:es)?\b/gi],
+  ["lifetime", /\blifetime\b/gi],
+  ["warranty", /\bwarrant(?:y|ies)\b/gi],
+  ["first", /\b(?:no\. ?1|number one|award[- ]winning)\b|#1\b/gi],
+  ["tested", /\b(?:clinically|dermatologist|doctor|lab)[- ](?:tested|proven|approved|recommended)\b/gi],
+];
+const KNOWN = new Set("i ok ai am pm rs inr cta emi faq whatsapp facebook instagram google youtube zoom monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december".split(" "));
+const FULL = ["name", "city", "language", "first_step_more", "results"];   // every word here may be a name
+
+const tidy = text => String(text ?? "").replace(/[०-९]/g, d => String(d.charCodeAt(0) - 0x966)).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim();
+const amount = (raw, big) => {
+  const size = !big ? 1 : /^k/i.test(big) ? 1e3 : /^l/i.test(big) ? 1e5 : 1e7, low = raw.toLowerCase();
+  return String(Math.round((WORDS[low] ?? Number(raw.replaceAll(",", ""))) * size * 100) / 100);
+};
+const show = text => text.trim().replace(/[\s,.-]+$/, "");
+
+function read(text) {   // every number and date in a text, with its kind
+  const found = [];
+  for (const [kind, pattern] of FIND) text = text.replace(pattern, (all, a, b, c) => {
+    const add = (key, ...plain) => found.push({ key, plain, show: show(all) });
+    if (kind === "time") add(`time ${+a}:${b || "00"}${c.toLowerCase()}`, String(+a));
+    if (kind === "clock") add(+a >= 13 ? `time ${+a - 12}:${b}p` : `clock ${+a}:${b}`, String(+a));
+    if (kind === "price") add("price " + amount(a, b), amount(a, b));
+    if (kind === "percent") add("percent " + amount(a), amount(a));
+    if (kind === "date") add(`date ${+a} ${b.slice(0, 3).toLowerCase()}`, String(+a), "month " + b.slice(0, 3).toLowerCase());
+    if (kind === "date2") add(`date ${+b} ${a.slice(0, 3).toLowerCase()}`, String(+b), "month " + a.slice(0, 3).toLowerCase());
+    if (kind === "month") add("month " + a.slice(0, 3).toLowerCase());
+    if (kind === "day") add("day " + a.slice(0, 3).toLowerCase());
+    if (kind === "unit") { const u = c.toLowerCase(), one = UNITS[u] || u.replace(/s$/, ""); add(`unit ${amount(a, b)} ${UNITS[one] || one}`, amount(a, b)); }
+    if (kind === "number") add(amount(a, b), amount(a, b));
+    return " ".repeat(all.length);
+  });
+  return found;
+}
+
+function promises(text) {
+  const found = [];
+  for (const [key, pattern] of PROMISES) for (const m of text.matchAll(pattern)) {
+    const near = text.slice(Math.max(0, m.index - 5), m.index).toLowerCase(), after = text.slice(m.index + m[0].length);
+    if (key === "free" && (/feel $|-$/.test(near) || /^ (?:up|of|from)\b/i.test(after))) continue;   // "feel free", "sugar-free"
+    found.push({ key, show: m[0].trim() });
+  }
+  return found;
+}
+
+export function factsOf(offer, allowed = []) {
+  const parts = Object.entries(offer).filter(([k]) => !["rivals", "first_step"].includes(k)).map(([k, v]) => [k, tidy(v)]).concat(allowed.map(a => ["allowed", tidy(a)]));
+  const keys = new Set(), says = new Set(offer.first_step === "class" ? ["free"] : []), words = new Set();
+  for (const [k, text] of parts) {
+    for (const x of read(text)) for (const key of [x.key, ...x.plain]) { keys.add(key); if (k === "price" && /^[\d.]+$/.test(key)) keys.add("price " + key); }
+    if (k !== "problem") for (const p of promises(text)) says.add(p.key);
+    for (const w of text.match(FULL.includes(k) || k === "allowed" ? /[A-Za-z][A-Za-z0-9]+/g : /\b[A-Z][A-Za-z0-9]+/g) || []) words.add(w.toLowerCase());
+  }
+  if (tidy(offer.results)) says.add("result");
+  return { keys: [...keys].sort(), says: [...says].sort(), words: [...words].sort() };
+}
+
+function people(text, words) {   // names that say who is behind the offer
+  const found = [], knows = name => name.split(" ").every(w => words.has(w.toLowerCase()));
+  for (const m of text.matchAll(/\b(?:Dr|Mr|Mrs|Ms|Prof|Coach)\.? ([A-Z][a-z]+(?: [A-Z][a-z]+)?)|\b(?:with|by|[Mm]eet) ([A-Z][a-z]+ [A-Z][a-z]+)/g)) { const name = m[1] || m[2]; if (!knows(name)) found.push(name); }
+  return found;
+}
+
+function names(text, words) {   // other names, such as places. They are only shown, because we cannot know if they are wrong
+  const all = text.match(/[A-Za-z][A-Za-z0-9']*/g) || [];
+  if (all.length > 3 && all.filter(w => /^[A-Z]/.test(w)).length > all.length * 0.75) return [];   // A Title Written Like This
+  const found = []; let end = -9;
+  for (const m of text.matchAll(/[A-Z][A-Za-z0-9]+/g)) {
+    if (m.index && /[A-Za-z0-9]/.test(text[m.index - 1])) continue;
+    const before = text.slice(0, m.index).replace(/["'(\s]+$/, ""), starts = !before || /[.!?:;]$/.test(before), odd = /[A-Z]/.test(m[0].slice(1));
+    if (KNOWN.has(m[0].toLowerCase()) || words.has(m[0].toLowerCase()) || (starts && !odd)) continue;
+    if (m.index === end + 1 && text[end] === " ") found[found.length - 1] += " " + m[0]; else found.push(m[0]);
+    end = m.index + m[0].length;
+  }
+  return found;
+}
+
+// wrong: what does not match, so the ad cannot get a Yes. "fact" is there when a person may add it to the offer.
+// names: other names the offer does not have. A person should look at them.
+export function checkFacts(ad, facts, rivals = []) {
+  const keys = new Set(facts.keys), says = new Set(facts.says), words = new Set(facts.words), wrong = new Map(), other = new Set();
+  const add = (text, fact) => { if (!wrong.has(text.toLowerCase())) wrong.set(text.toLowerCase(), { say: `“${text}” is not in your offer.`, fact }); };
+  for (const part of ["hook", "body", "cta"]) {
+    const text = tidy(ad[part]);
+    for (const x of read(text)) {
+      const clock = x.key.startsWith("clock ") && x.key.slice(6), fits = clock ? keys.has(x.key) || keys.has(`time ${clock}a`) || keys.has(`time ${clock}p`) : keys.has(x.key);
+      if (!fits) add(x.show, x.key.startsWith("price ") || x.key.startsWith("percent ") ? "" : x.show);
+    }
+    for (const p of promises(text)) if (!says.has(p.key)) add(p.show, "");
+    const who = people(text, words), theirs = rivals.filter(r => r && !r.toLowerCase().split(" ").every(w => words.has(w)) && ` ${text.replace(/[^A-Za-z0-9 ]/g, " ")} `.includes(` ${r} `));
+    who.forEach(n => add(n, n)); theirs.forEach(n => add(n, ""));
+    for (const n of names(text, words)) if (![...who, ...theirs].some(w => w.includes(n) || n.includes(w))) other.add(n);
+  }
+  return { wrong: [...wrong.values()], names: [...other] };
+}
+
+// 2.5 words a second. This is an estimate
+export const wordCount = hook => tidy(hook).split(" ").filter(w => /[\p{L}\p{N}]/u.test(w)).length;

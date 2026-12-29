@@ -3,6 +3,8 @@ import http.client
 import csv
 import io
 import json
+import subprocess
+import shutil
 import re
 import tempfile
 import threading
@@ -18,6 +20,7 @@ from unittest import mock
 import agent
 import apify
 import build_site
+import facts
 import pick_ads
 import links
 import profit
@@ -309,13 +312,13 @@ class PublicSite(unittest.TestCase):
         return re.search(rf"(?<!\w){re.escape(words)}(?!\w)", self.text, re.I)
 
     def test_only_these_files_are_public(self):
-        self.assertEqual(set(self.files), {"index.html", "data.json", "fonts/inter-latin.woff2", "fonts/OFL.txt"})
+        self.assertEqual(set(self.files), {"index.html", "data.json", "facts.js", "fonts/inter-latin.woff2", "fonts/newsreader-latin.woff2", "fonts/plex-mono-latin.woff2", "fonts/OFL.txt"})
 
     def test_the_public_file_has_only_the_agreed_parts(self):
         data = agent.read_json(build_site.SITE_DATA)
-        self.assertEqual(set(data), {"offer", "field", "brands", "ads", "patterns", "written", "top"})
+        self.assertEqual(set(data), {"offer", "field", "brands", "ads", "patterns", "ideas", "written", "top"})
         for ad in data["written"]:
-            self.assertEqual(set(ad), {"id", "hook", "body", "cta", "move", "status"})
+            self.assertEqual(set(ad), {"id", "hook", "body", "cta", "move", "idea", "status"})
         fresh = build_site.public_data(studio.example_state())
         self.assertEqual({k: data[k] for k in ("offer", "field", "brands", "ads", "patterns")}, {k: fresh[k] for k in ("offer", "field", "brands", "ads", "patterns")})
 
@@ -351,9 +354,10 @@ class PublicSite(unittest.TestCase):
             self.assertFalse(self.has(words), words)
 
     def test_the_page_says_the_agreed_words(self):
-        for words in ("Ads that stop the scroll.", "We write 15 ads for your offer. You approve the ones you want to run.", "This is an example.",
-                      "Want this for your product? We'll run it for you."):
+        for words in ("Ads that stop the scroll.", "Tell us what you sell. Get 15 ads made for your customers.", "See an example", "How it works", "This is an example."):
             self.assertIn(words, self.page)
+        for words in ("We'll run it", "Want this for your product", "2 of 15"):
+            self.assertNotIn(words, self.page)
         self.assertIn('<html lang="en" data-mode="example">', self.page)
 
     def test_the_public_page_saves_nothing(self):
@@ -364,14 +368,15 @@ class PublicSite(unittest.TestCase):
         self.assertEqual(len(re.findall(r"\blocalStorage\b", self.page)), 3)
 
     def test_the_4_steps_use_the_agreed_words(self):
-        self.assertIn('const NAMES = ["", "Offer", "Competitors", "Approve", "Report"];', self.page)
-        for words in ("Your top 3, and why", "These are our best guesses, not results.", "All approved ads", "Download file", "Print or save as PDF", "Share with client", "See their choices"):
+        self.assertIn('const NAMES = ["", "Research", "Strategy", "Create", "Launch"];', self.page)
+        for words in ("In your field, we're looking at these", "Their idea", "What to learn", "What to avoid", "What works in your field", "Our plan for your ads", "Facts match your offer", "Your first 3 ads", "Ready to copy into your ads", "These are our best guesses, not results.", "All approved ads", "Download file", "Print or save as PDF", "Share with client", "See their choices"):
             self.assertIn(words, self.page)
 
-    def test_the_look_is_calm(self):
+    def test_the_look_follows_the_rules(self):
         style = self.page[self.page.index("<style>"):self.page.index("</style>")]
-        for words in ("gradient", "backdrop-filter", "rotate(", "uppercase", "blur(", "Anek"):
-            self.assertNotIn(words, style)
+        for words in ("prefers-reduced-motion", "prefers-reduced-transparency", "@supports", "backdrop-filter", "#0B0D12", "#2F5BFF", "@media print"):
+            self.assertIn(words, style)
+        self.assertNotIn("uppercase", style)
         self.assertIsNone(re.search("[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50]", self.page))  # emoji
 
     def test_the_public_page_never_asks_claude(self):
@@ -561,7 +566,12 @@ WORDS = "mango neem tulsi rose lemon mint honey aloe turmeric sandal papaya coco
 
 def my_ads(count, start=0):
     return [{"hook": f"{IDEAS[(n + start) % len(IDEAS)]} today", "body": f"{IDEAS[(n + start) % len(IDEAS)]}, we know. It smells of {WORDS[(n + start) % len(IDEAS)]}. Pick the {WORDS[(n + start) % len(IDEAS)]} one.", "cta": "Buy it now.",
-             "move": "Name the moment"} for n in range(count)]
+             "move": "Name the moment", "idea": n % 3 + 1} for n in range(count)]
+
+
+IDEAS_FOR_US = [{"title": "The noon shine", "idea": "Show the moment the skin turns oily.", "who": "People with oily skin", "why": "It is the problem in the offer."},
+                {"title": "Made from neem", "idea": "Say what is inside, in plain words.", "who": "People who read the label", "why": "The offer names the plant."},
+                {"title": "Buy it once", "idea": "Make the first step feel small.", "who": "People who are not sure yet", "why": "They can buy it directly."}]
 
 
 class Offers(ClientBase):
@@ -816,26 +826,49 @@ class WhatWorks(ClientBase):
         self.brands("Plum")
         self.pull(FakeApify([ad_item(100000000 + n, "Plum", text=f"{IDEAS[n]}\nMore.") for n in range(4)]))
         self.keys = [a["key"] for a in self.c.state()["ads"]]
-        self.labels = [{"id": k, "pain": "x", "promise": "", "number": "", "curiosity": "", "who": ""} for k in self.keys]
+        self.labels = [{"id": k, "pain": "x", "promise": "", "number": "", "curiosity": "", "who": "", "idea": "It names a moment.", "learn": "Be plain.", "avoid": "A slow start."} for k in self.keys]
 
     def patterns(self, **extra):
         return [{"title": f"Move {n}", "text": "They say it plainly.", "ids": self.keys[:n + 1], "example": self.keys[0], **extra} for n in range(3)]
 
     def test_patterns_use_real_ads_only(self):
-        with self.claude(self.labels, self.patterns(ids=["L999"], example="L999"), self.patterns(text="A winning move."), self.patterns()):
+        with self.claude([{**self.labels[0], "learn": "It is a winning ad."}] + self.labels[1:], self.labels, self.patterns(ids=["L999"], example="L999"), self.patterns(text="A winning move."), self.patterns(), IDEAS_FOR_US):
             self.c.study()
             self.assertIsNone(self.done())
         self.assertEqual([len(p["ids"]) for p in self.c.view()["patterns"]], [3, 2, 1])
         self.assertFalse(self.c.view()["stale"])
+        self.assertEqual({a["breakdown"]["learn"] for a in self.c.view()["ads"]}, {"Be plain."})
+        self.assertEqual([i["id"] for i in self.c.view()["ideas"]], [1, 2, 3])
+
+    def test_a_plan_needs_different_and_true_ideas(self):
+        same = [IDEAS_FOR_US[0], IDEAS_FOR_US[0], IDEAS_FOR_US[2]]
+        wrong = [{**IDEAS_FOR_US[0], "why": "It costs only Rs 99."}] + IDEAS_FOR_US[1:]
+        with self.claude(IDEAS_FOR_US[:2], same, IDEAS_FOR_US) as m:
+            self.c.plan()
+            self.assertIsNone(self.done())
+        self.assertIn("3 to 5 ideas", m.call_args_list[1][0][0])
+        self.assertIn("nearly the same", m.call_args_list[2][0][0])
+        with self.claude(wrong, IDEAS_FOR_US) as m:
+            self.c.plan()
+            self.assertIsNone(self.done())
+        self.assertIn("Rs 99", m.call_args_list[1][0][0])
+        with self.claude(my_ads(15, 4)):
+            self.c.write()
+            self.assertIsNone(self.done())
+        ids = [a["id"] for a in self.c.state()["written"]]
+        with self.claude(IDEAS_FOR_US, [{"id": i, "idea": 2} for i in ids]):  # a new plan keeps the ads and matches them again
+            self.c.plan()
+            self.assertIsNone(self.done())
+        self.assertEqual([(a["id"], a["idea"]) for a in self.c.state()["written"]], [(i, 2) for i in ids])
 
     def test_labels_are_kept_when_the_second_part_fails(self):
         with self.claude(self.labels, agent.AgentError("Stopped")):
             self.c.study()
             self.assertEqual(self.done(), "Stopped")
-        with self.claude(self.patterns()) as m:
+        with self.claude(self.patterns(), IDEAS_FOR_US) as m:
             self.c.retry()
             self.assertIsNone(self.done())
-        self.assertEqual(m.call_count, 1)
+        self.assertEqual(m.call_count, 2)
 
     def test_longest_or_most_copied_come_first(self):
         ads = [{"seen_on": "2026-12-29", "started": d, "copies": c, "n": n} for n, (d, c) in enumerate((("2026-12-20", 1), ("2026-09-01", 1), ("2026-12-20", 9), ("", None)))]
@@ -843,6 +876,19 @@ class WhatWorks(ClientBase):
 
 
 class Fifteen(ClientBase):
+    def setUp(self):
+        super().setUp()
+        self.c.change(lambda s: s.update(ideas=[{"id": n, **i} for n, i in enumerate(IDEAS_FOR_US, 1)]))
+
+    def test_the_15_ads_cover_every_idea(self):
+        one = [{**a, "idea": 1} for a in my_ads(15)]
+        m = self.write_ads(one, [{**a, "idea": 9} for a in one], my_ads(15))
+        self.assertIn("cover all these ideas", m.call_args_list[1][0][0])
+        self.assertEqual({a["idea"] for a in self.c.view()["written"]}, {1, 2, 3})
+        self.c.change(lambda s: s.update(ideas=[]))
+        with self.assertRaisesRegex(ValueError, "Make your plan first"):
+            self.c.write()
+
     def write_ads(self, *replies):
         with self.claude(*replies) as m:
             self.c.write()
@@ -857,13 +903,13 @@ class Fifteen(ClientBase):
     def test_problems_are_found(self):
         real = [{"hook": "Oily by noon? You are not alone", "body": ""}]
         def look(hook="Your face at noon", body="It has neem.", cta="Buy it now.", offer=GOOD):
-            return " ".join(studio.check_ad({"hook": hook, "body": body, "cta": cta}, offer, real))
+            ad = {"hook": hook, "body": body, "cta": cta}
+            return " ".join(studio.check_ad(ad, real) + [w["say"] for w in studio.fact_check({"offer": offer, "allowed": [], "brands": []}, ad)["wrong"]])
         self.assertEqual(look(), "")
-        self.assertIn("5 seconds", look(" ".join(["word"] * 16)))
-        self.assertIn("999", look(body="Only Rs 999."))
-        self.assertIn("guarantee", look(body="It cures acne overnight."))
-        self.assertIn("customer result", look(body="Loved by our customers."))
-        self.assertNotIn("customer result", look(body="Loved by our customers.", offer={**GOOD, "results": "Asha: my skin feels fresh"}))
+        self.assertIn("Rs 999", look(body="Only Rs 999."))
+        self.assertIn("overnight", look(body="It cures acne overnight."))
+        self.assertIn("Loved by", look(body="Loved by our customers."))
+        self.assertNotIn("Loved by", look(body="Loved by our customers.", offer={**GOOD, "results": "Asha: my skin feels fresh"}))
         self.assertIn("real ad", look("Oily by noon? You are not alone!"))
 
     def test_the_15_bodies_never_repeat(self):
@@ -968,11 +1014,90 @@ class Fifteen(ClientBase):
             self.assertTrue(2 <= len(re.findall(r"[.!?](?:\s|$)", a["body"])) <= 5, a["body"])
 
 
+class Facts(ClientBase):
+    """Prices, dates, numbers, names and promises must match the offer."""
+    OFFER = {"name": "AI at Work", "sell": "An AI course", "who": "Working people", "problem": "Reports take 3 hours", "get": "4 weeks, live online", "price": "4,999", "first_step": "class",
+             "first_step_more": "Free 2-hour class, Sunday 11 AM, 5 March", "city": "Hyderabad", "language": "English", "results": "", "rivals": "Be10x"}
+    RIGHT = ("Rs 4,999", "\u20b94999/-", "4 weeks", "four weeks", "2 hours", "a two-hour class", "Sunday, 11 AM", "11:00 a.m.", "March 5", "It is free", "Feel free to ask", "sugar-free", "from Hyderabad", "in may", "an hour")
+    WRONG = {"Rs 999": "Rs 999", "Rs 4": "Rs 4", "4 months": "4 months", "in 9 days": "9 days", "11 PM": "11 PM", "10 AM": "10 AM", "Monday": "Monday", "6th March": "6th March", "50% off": "50%", "1,200 students": "1,200 students",
+             "Guaranteed": "Guaranteed", "Get a certificate": "certificate", "money-back": "money-back", "only a few seats": "few seats", "with Ananya Rao": "Ananya Rao", "Dr. Mehta says": "Mehta", "Not like Be10x": "Be10x", "Loved by many": "Loved by", "\u0967\u0966 weeks": "10 weeks"}
+
+    def test_what_matches_and_what_does_not(self):
+        known = facts.facts_of(self.OFFER)
+        def look(text):
+            return [w["say"] for w in facts.check_facts({"hook": "Look.", "body": f"Now {text}.", "cta": "Go."}, known, ["Be10x"])["wrong"]]
+        for text in self.RIGHT:
+            self.assertEqual(look(text), [], text)
+        for text, part in self.WRONG.items():
+            self.assertIn(f"\u201c{part}\u201d is not in your offer.", look(text), text)
+
+    def test_other_names_are_shown_but_do_not_stop_a_yes(self):
+        got = facts.check_facts({"hook": "Then go get Irani chai.", "body": "Ask in Hyderabad.", "cta": "Go."}, facts.facts_of(self.OFFER))
+        self.assertEqual(got, {"wrong": [], "names": ["Irani"]})
+
+    def test_the_website_checks_the_same_way(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("Node.js is missing")
+        ads = [{"hook": t, "body": f"Now {t}.", "cta": "Go."} for t in (*self.RIGHT, *self.WRONG)] + [{k: h[f] for k, f in (("hook", "text"), ("body", "body"), ("cta", "cta"))} for h in agent.read_json(studio.AI_HOOKS)]
+        cases = [[offer, allowed] for offer in (self.OFFER, GOOD, studio.example_state()["offer"]) for allowed in ([], ["10 years", "6 PM"])]
+        code = """import {factsOf,checkFacts,wordCount} from %s;let t="";for await(const c of process.stdin)t+=c;const [cases,ads]=JSON.parse(t);
+            console.log(JSON.stringify(cases.map(([o,a])=>{const f=factsOf(o,a);return[f,ads.map(d=>[checkFacts(d,f,["Be10x"]),wordCount(d.hook)])]})))""" % json.dumps((studio.SITE / "facts.js").as_uri())
+        done = subprocess.run([node, "--input-type=module", "-e", code], input=json.dumps([cases, ads]), capture_output=True, text=True, encoding="utf-8")
+        ours = [[f, [[facts.check_facts(a, f, ["Be10x"]), facts.word_count(a["hook"])] for a in ads]] for f in (facts.facts_of(*c) for c in cases)]
+        self.assertEqual(json.loads(done.stdout), ours, done.stderr)
+
+    def test_a_wrong_fact_cannot_get_a_yes(self):
+        c = self.studio.client(studio.EXAMPLE)
+        with self.assertRaisesRegex(ValueError, "10 years"):
+            c.choose({"id": 1, "status": "yes"})
+        c.choose({"id": 1, "status": "no"})
+        with self.assertRaisesRegex(ValueError, "Rs 99"):
+            c.choose({"id": 2, "status": "yes", "body": "It costs Rs 99."})
+        self.assertEqual(c.view()["written"][1]["status"], "waiting")
+        c.choose({"id": 1, "status": "yes", "hook": "Good at your job. New to AI? This is for you."})
+        c.undo()
+        with self.assertRaises(ValueError):
+            c.allow("5 years")                       # only something the check has found
+        c.allow("10 years")
+        c.choose({"id": 1, "status": "yes"})
+        c.allow("10 years", remove=True)
+        self.assertEqual(c.state()["written"][0]["status"], "yes")            # a saved Yes is never taken away
+        self.assertTrue(c.view()["written"][0]["check"]["wrong"])             # but the page shows it
+
+    def test_the_offer_can_change_later(self):
+        c = self.studio.client(studio.EXAMPLE)
+        c.choose({"id": 13, "status": "yes"})
+        c.save_offer({**c.state()["offer"], "price": "Rs 5,999"})
+        ad = c.view()["written"][12]
+        self.assertEqual((ad["status"], ad["check"]["wrong"][0]["say"]), ("yes", "\u201cRs 4,999\u201d is not in your offer."))
+
+    def test_five_seconds(self):
+        self.assertEqual((facts.seconds("one two three four five"), facts.word_count("Yes \u2013 it's 6 PM, really?")), (2.0, 5))
+
+    def test_the_example_got_ideas_without_other_changes(self):
+        state = studio.example_state()
+        self.assertEqual({a["idea"] for a in state["written"]}, {i["id"] for i in state["ideas"]})
+        self.assertEqual(set(state["breakdowns"]), {a["key"] for a in state["ads"]})
+        old = json.loads(json.dumps(state))
+        for k in ("ideas", "breakdowns", "allowed"):
+            old.pop(k)
+        for a in old["written"]:
+            a.pop("idea")
+            a["status"] = "yes"
+        c = self.studio.client(studio.EXAMPLE)
+        agent.write_json(c.path, old)
+        now = c.state()
+        self.assertEqual([{k: v for k, v in a.items() if k != "idea"} for a in now["written"]], old["written"])
+        self.assertEqual((now["ideas"], [a["idea"] for a in now["written"]]), (state["ideas"], [a["idea"] for a in state["written"]]))
+
+
 class Report(ClientBase):
     """The top 3, and the two files for each client."""
     def setUp(self):
         super().setUp()
         self.c = self.studio.client(studio.EXAMPLE)
+        self.c.change(lambda s: s.update(allowed=["10 years", "6 PM", "Monday"]))
         self.folder = studio.PROJECTS / studio.EXAMPLE
         self.example = studio.PROJECTS.parent / "example"
 
@@ -1024,12 +1149,12 @@ class Report(ClientBase):
         self.assertIn("could not update", self.c.view()["note"])
 
     def test_the_file_never_runs_a_formula(self):
-        self.c.choose({"id": 1, "status": "yes", "hook": "=1+1 is easy"})
-        self.assertEqual(self.csv()[0]["hook"], "'=1+1 is easy")
+        self.c.choose({"id": 1, "status": "yes", "hook": "=Sum it up is easy"})
+        self.assertEqual(self.csv()[0]["hook"], "'=Sum it up is easy")
 
     def test_fewer_than_3(self):
         self.yes(1, 2)
-        self.assertIn("A top 3 needs at least 3 approved ads.", self.report())
+        self.assertIn("This needs at least 3 approved ads.", self.report())
         with self.assertRaisesRegex(ValueError, "at least 3"):
             self.c.suggest()
 
@@ -1076,8 +1201,9 @@ class Links(ClientBase):
     def setUp(self):
         super().setUp()
         self.c = self.studio.client(studio.EXAMPLE)
+        self.c.change(lambda s: s.update(allowed=["10 years", "6 PM", "Monday"]))
         self.saved = {}
-        for name, work in (("site", lambda: "https://x.workers.dev"), ("make", lambda code, ads, expires: self.saved.update({code: ads})),
+        for name, work in (("site", lambda: "https://x.workers.dev"), ("make", lambda code, ads, expires, known: self.saved.update({code: ads})),
                            ("turn", lambda code, off: None), ("delete", lambda code: self.saved.pop(code)), ("look", lambda code: json.loads(json.dumps(self.theirs)))):
             patch = mock.patch.object(links, name, work)
             patch.start()
@@ -1273,6 +1399,10 @@ class AppServer(ClientBase):
         self.assertEqual((code, got["client"], got["missing"][:2]), (200, "glow", ["sell", "who"]))
         got = self.call("/api/offer", {"client": "glow", "offer": GOOD})[1]
         self.assertEqual(got["missing"], [])
+        with self.claude(IDEAS_FOR_US):
+            self.call("/api/plan", {"client": "glow"})
+            self.done(self.studio.client("glow"))
+        self.assertEqual(self.call("/api/check", {"client": "glow", "hook": "Only Rs 9", "body": "", "cta": ""})[1]["check"]["wrong"][0]["say"], "\u201cRs 9\u201d is not in your offer.")
         with self.claude(my_ads(15)):
             self.call("/api/write", {"client": "glow"})
             self.done(self.studio.client("glow"))
@@ -1290,6 +1420,7 @@ class AppServer(ClientBase):
         self.assertEqual(self.call("/api/undo", {"client": "neem-co"}, **{"Content-Type": "text/plain"})[0], 403)
 
     def test_one_step_at_a_time(self):
+        self.c.change(lambda s: s.update(ideas=[{"id": n, **i} for n, i in enumerate(IDEAS_FOR_US, 1)]))
         gate = threading.Event()
         def slow(*_):
             gate.wait(5)
