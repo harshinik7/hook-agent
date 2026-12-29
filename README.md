@@ -4,13 +4,14 @@ You give an offer. Hook Agent finds the competitors, learns from their ads and w
 
 It works for any field, like AI courses or skincare. The first example is AI coaching in Hyderabad.
 
-## The 5 steps
+## The 4 steps
 
-1. **Your offer.** Fill in a short form, or paste an offer sheet and check what Claude filled in. If something is missing, the page asks. It never guesses.
-2. **Your competitors.** Claude looks for up to 8 real brands with web search, and each one it finds has a source link. You can add or remove brands. Then get their live ads with Apify, or paste ads yourself.
-3. **What works.** The 3 to 5 clearest patterns in those ads, each with a real example.
-4. **Your 15 ads.** Each has a hook, a body and a CTA. The hook is the first line. The CTA tells people what to do next.
-5. **You choose.** Yes, Edit or No, with Undo. Then pick the first 3 to run and copy your ads. Everything saves by itself.
+1. **Offer.** Fill in a short form, or paste an offer sheet and check what Claude filled in. If something is missing, the page asks. It never guesses.
+2. **Competitors.** Claude looks for up to 8 real brands with web search, and each one it finds has a source link. You can add or remove brands. Then get their live ads with Apify, or paste ads yourself. The same page shows the 3 to 5 clearest patterns in those ads.
+3. **Approve.** A list of 15 ads. Each has a hook, a body and a CTA. The hook is the first line. The CTA tells people what to do next. Press Yes, Edit or No. You can undo.
+4. **Report.** It opens when every ad has a Yes or a No. Claude suggests 3 ads to run first, with one reason for each. You can swap an ad or change a reason. These are best guesses, not results. You can copy the ads, download them or print the report.
+
+Everything saves by itself.
 
 ## Run it on your Mac
 
@@ -24,7 +25,16 @@ python3 agent.py
 
 The page opens by itself. It opens only on your computer, not on your network. Press Control and C in Terminal to stop it.
 
-Each client is saved in `projects/<client-name>/`. That folder stays out of Git. If a step fails, press **Try again**. Your work is kept.
+If a step fails, press **Try again**. Your work is kept.
+
+### Your files
+
+Each client has a folder, `projects/<client-name>/`. The app keeps two files there up to date:
+
+- `approved_ads.csv`: all approved ads, with the top 3 first. It opens in Excel or Google Sheets.
+- `report.md`: the top 3 and why, in plain words.
+
+The `projects/` folder stays out of Git. Only the AI at Work example is also copied to [`example/`](example/), so you can see both files on GitHub.
 
 ### Get live ads with Apify (optional)
 
@@ -62,22 +72,22 @@ The website is the same page with the finished AI coaching example. It has no ke
 Only what a person approved goes public. All 15 ads are approved now. If you change one, do this again.
 
 1. Run `python3 agent.py` and open the client **AI at Work (example)**.
-2. In step 5, press Yes, Edit or No for each ad.
-3. Run `python3 build_site.py`. It copies the approved ads to the website folder.
+2. In **Approve**, press Yes, Edit or No for each ad. In **Report**, check the top 3.
+3. Run `python3 build_site.py`. It copies the approved ads and the top 3 to the website folder.
 
 ## Private client links
 
 Your client needs no app, no Terminal and no login. They open a private link on any phone or laptop and choose their ads.
 
-1. In step 5, press **Make client link**. The page shows every word that will go online. Nothing is shared until you say yes.
-2. Send the link to your client. They choose Yes, Edit or No and pick their first 3. Every change saves by itself.
-3. Press **See their choices** to bring them back into the app. If you both changed an ad, you see both versions and pick one.
+1. In **Approve**, press **Share with client**. The page shows every word that will go online. Nothing is shared until you press **Put these ads online**.
+2. Send the link to your client. They choose Yes, Edit or No. Then they see the report on the same page and pick their top 3. Every change saves by itself.
+3. Press **See their choices** to bring them back into the app. This also updates your two files. If you both changed an ad, or you each have a top 3, you see both and pick one.
 4. You can turn the link off or delete it at any time. It stops by itself after 30 days.
 
 **Good to know**
 
 - Anyone who has the link can open it and change those ads. Send it only to your client.
-- The link shows only the ads: hook, text, button and drawing. Not the offer, competitors, costs, notes or your own choices.
+- The link shows only the ads: hook, body and CTA. Not the offer, competitors, costs, notes, or your own choices and top 3.
 - If the internet drops, the change stays on their device and is sent later. If two devices changed the same ad, the page asks which one to keep.
 - We store no names, emails, phone numbers or visitor addresses. The database holds only a one-way fingerprint of the link.
 - The link itself is saved on your Mac in `projects/`, so you can copy it again. That folder stays out of Git.
@@ -264,7 +274,7 @@ No advertisements were published or run as part of this project. Synthetic stude
 hook-agent/
 │
 ├── agent.py          # Starts the app. Also holds the older app
-├── studio.py         # The 5 steps for each client
+├── studio.py         # The 4 steps for each client
 ├── apify.py          # Gets live ads, with cost limits
 ├── links.py          # Client links: makes them and brings choices back
 ├── worker.js         # Runs on Cloudflare: client links and the API
@@ -278,6 +288,7 @@ hook-agent/
 ├── requirements.txt  # Only needed with an API key
 ├── data/             # Real ads, labels, lessons, offer sheets and the AI hooks. Competitor ads are in their own file
 ├── projects/         # One folder for each client. Made by the app, never in Git
+├── example/          # The approved ads and report of the AI at Work example
 ├── output/           # The older app's hooks, approved list and report
 ├── web/              # The older app's page
 ├── site/             # The page, for your Mac and for the website. Only this folder goes online
@@ -290,6 +301,6 @@ hook-agent/
 
 The next step is to connect actual campaign performance data, such as leads, cost per lead, and conversions.
 
-This would allow Hook Agent to move beyond identifying promising patterns in advertisements and learn which hooks perform best in real campaigns.
+That is not built yet. It would allow Hook Agent to move beyond identifying promising patterns in advertisements and learn which hooks perform best in real campaigns.
 
 ---

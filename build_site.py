@@ -11,7 +11,7 @@ SITE_DATA = studio.SITE / "data.json"
 
 
 def public_data(state=None):
-    """Steps 1 to 3 come from our saved files, never from a live pull. Steps 4 and 5 come from the choices made on this Mac."""
+    """Steps 1 and 2 come from our saved files, never from a live pull. Steps 3 and 4 come from the choices made on this Mac."""
     seed = studio.example_state()
     if state is None:
         saved = studio.PROJECTS / studio.EXAMPLE / "project.json"
@@ -22,12 +22,13 @@ def public_data(state=None):
             continue
         full = ad["status"] == "yes"  # a body and a CTA need their own Yes
         ads.append({"id": ad["id"], "hook": ad["hook"], "body": ad["body"] if full else "", "cta": ad["cta"] if full else "",
-                    "move": ad["move"], "art": ad["art"], "status": "waiting"})
+                    "move": ad["move"], "status": "waiting"})
     if len(ads) < 3:
         raise agent.AgentError("Say Yes to at least 3 ads in the app first.")
     view = studio.public_view(seed)
-    return {**{k: view[k] for k in ("offer", "field", "brands", "ads", "patterns")}, "written": ads, "top": [],
-            "phone": [{"hook": a["hook"], "art": a["art"]} for a in ads[:3]]}
+    return {**{k: view[k] for k in ("offer", "field", "brands", "ads", "patterns")}, "written": ads,
+            # the top 3 a person saved, shown when a visitor reaches the report
+            "top": [t for t in state["top"] if any(a["id"] == t["id"] and a["body"] for a in ads)] if len(state["top"]) == 3 else []}
 
 
 def main():

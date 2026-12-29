@@ -1,5 +1,7 @@
 """Run: python tests.py    (no Claude needed; replies are faked)"""
 import http.client
+import csv
+import io
 import json
 import re
 import tempfile
@@ -307,13 +309,13 @@ class PublicSite(unittest.TestCase):
         return re.search(rf"(?<!\w){re.escape(words)}(?!\w)", self.text, re.I)
 
     def test_only_these_files_are_public(self):
-        self.assertEqual(set(self.files), {"index.html", "data.json", "fonts/anek-latin.woff2", "fonts/OFL.txt"})
+        self.assertEqual(set(self.files), {"index.html", "data.json", "fonts/inter-latin.woff2", "fonts/OFL.txt"})
 
     def test_the_public_file_has_only_the_agreed_parts(self):
         data = agent.read_json(build_site.SITE_DATA)
-        self.assertEqual(set(data), {"offer", "field", "brands", "ads", "patterns", "written", "top", "phone"})
+        self.assertEqual(set(data), {"offer", "field", "brands", "ads", "patterns", "written", "top"})
         for ad in data["written"]:
-            self.assertEqual(set(ad), {"id", "hook", "body", "cta", "move", "art", "status"})
+            self.assertEqual(set(ad), {"id", "hook", "body", "cta", "move", "status"})
         fresh = build_site.public_data(studio.example_state())
         self.assertEqual({k: data[k] for k in ("offer", "field", "brands", "ads", "patterns")}, {k: fresh[k] for k in ("offer", "field", "brands", "ads", "patterns")})
 
@@ -349,7 +351,7 @@ class PublicSite(unittest.TestCase):
             self.assertFalse(self.has(words), words)
 
     def test_the_page_says_the_agreed_words(self):
-        for words in ("We write the first line of your ad. You pick the one you love.", "Your brand", "Ad preview", "This is an example.",
+        for words in ("Ads that stop the scroll.", "We write 15 ads for your offer. You approve the ones you want to run.", "This is an example.",
                       "Want this for your product? We'll run it for you."):
             self.assertIn(words, self.page)
         self.assertIn('<html lang="en" data-mode="example">', self.page)
@@ -358,17 +360,22 @@ class PublicSite(unittest.TestCase):
         for words in ("sessionStorage", "document.cookie", "indexedDB", "sendBeacon"):
             self.assertNotIn(words, self.page)
         # only a private client link keeps changes on the device, until they are saved
-        self.assertIn('if (CLIENT) action === "top" ? keepTop() : keepAd(body.id);', self.page)
+        self.assertIn('if (CLIENT) action === "top" ? keepTop() : keepAd(id);', self.page)
         self.assertEqual(len(re.findall(r"\blocalStorage\b", self.page)), 3)
 
-    def test_step_5_uses_the_agreed_words(self):
-        for words in ("Your ads are ready.", "Which 3 will you run first?", "Start small. Tap the star on 3 ads and say why.", "All done. We have your choices.", "Make client link", "See their choices", "Copy ad"):
+    def test_the_4_steps_use_the_agreed_words(self):
+        self.assertIn('const NAMES = ["", "Offer", "Competitors", "Approve", "Report"];', self.page)
+        for words in ("Your top 3, and why", "These are our best guesses, not results.", "All approved ads", "Download file", "Print or save as PDF", "Share with client", "See their choices"):
             self.assertIn(words, self.page)
-        self.assertNotIn("Save my top 3", self.page)
 
-    def test_every_drawing_has_a_name_claude_may_use(self):
-        for name in studio.ART:
-            self.assertIn(f'"{name}": ', self.page)
+    def test_the_look_is_calm(self):
+        style = self.page[self.page.index("<style>"):self.page.index("</style>")]
+        for words in ("gradient", "backdrop-filter", "rotate(", "uppercase", "blur(", "Anek"):
+            self.assertNotIn(words, style)
+        self.assertIsNone(re.search("[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50]", self.page))  # emoji
+
+    def test_the_public_page_never_asks_claude(self):
+        self.assertIn("if (APP && S.claude && yes.length >= 3 && !S.top.length", self.page)
 
     def test_cloudflare_uploads_only_the_site_folder(self):
         text = (agent.ROOT / "wrangler.jsonc").read_text(encoding="utf-8")
@@ -554,7 +561,7 @@ WORDS = "mango neem tulsi rose lemon mint honey aloe turmeric sandal papaya coco
 
 def my_ads(count, start=0):
     return [{"hook": f"{IDEAS[(n + start) % len(IDEAS)]} today", "body": f"{IDEAS[(n + start) % len(IDEAS)]}, we know. It smells of {WORDS[(n + start) % len(IDEAS)]}. Pick the {WORDS[(n + start) % len(IDEAS)]} one.", "cta": "Buy it now.",
-             "move": "Name the moment", "art": "bottle"} for n in range(count)]
+             "move": "Name the moment"} for n in range(count)]
 
 
 class Offers(ClientBase):
@@ -961,6 +968,109 @@ class Fifteen(ClientBase):
             self.assertTrue(2 <= len(re.findall(r"[.!?](?:\s|$)", a["body"])) <= 5, a["body"])
 
 
+class Report(ClientBase):
+    """The top 3, and the two files for each client."""
+    def setUp(self):
+        super().setUp()
+        self.c = self.studio.client(studio.EXAMPLE)
+        self.folder = studio.PROJECTS / studio.EXAMPLE
+        self.example = studio.PROJECTS.parent / "example"
+
+    def yes(self, *ids):
+        for n in ids:
+            self.c.choose({"id": n, "status": "yes"})
+
+    def csv(self, folder=None):
+        text = ((folder or self.folder) / "approved_ads.csv").read_text(encoding="utf-8-sig")
+        return list(csv.DictReader(io.StringIO(text, newline="")))
+
+    def report(self):
+        return (self.folder / "report.md").read_text(encoding="utf-8")
+
+    def rows(self, *ids, why="Busy people know this problem."):
+        return [{"id": n, "why": why} for n in ids]
+
+    def test_files_follow_every_change(self):
+        hooks = {a["id"]: a["hook"] for a in self.c.state()["written"]}
+        self.yes(1, 2, 3, 4)
+        self.assertEqual([r["hook"] for r in self.csv()], [hooks[n] for n in (1, 2, 3, 4)])
+        self.c.save_top(self.rows(4, 2, 1))
+        self.assertEqual([r["hook"] for r in self.csv()], [hooks[n] for n in (4, 2, 1, 3)])   # top 3 first
+        self.assertEqual(set(self.csv()[0]), {"hook", "body", "cta"})
+        self.assertIn("best guesses, not results", self.report())
+        self.assertIn("Why: Busy people know this problem.", self.report())
+        self.c.choose({"id": 4, "status": "yes", "hook": "My new line"})
+        self.assertEqual(self.csv()[0]["hook"], "My new line")
+        self.assertEqual([t["id"] for t in self.c.state()["top"]], [4, 2, 1])                 # an edit keeps the top 3
+        self.c.choose({"id": 4, "status": "no"})
+        self.assertNotIn("My new line", self.report())
+        self.c.undo()
+        self.assertEqual(len(self.csv()), 4)
+
+    def test_only_the_example_goes_to_the_example_folder(self):
+        self.yes(1)
+        for name in ("approved_ads.csv", "report.md"):
+            self.assertEqual((self.example / name).read_bytes(), (self.folder / name).read_bytes())
+        before = {p.name: p.read_bytes() for p in self.example.iterdir()}
+        other = self.studio.client(self.studio.add("Private Brand"))
+        other.save_offer({**GOOD, "name": "Private Brand"})
+        self.assertTrue((studio.PROJECTS / other.slug / "report.md").exists())
+        self.assertEqual({p.name: p.read_bytes() for p in self.example.iterdir()}, before)
+
+    def test_a_locked_file_does_not_lose_the_choice(self):
+        with mock.patch.object(Path, "write_bytes", side_effect=PermissionError):
+            self.yes(1)
+        self.assertEqual(self.c.state()["written"][0]["status"], "yes")
+        self.assertIn("could not update", self.c.view()["note"])
+
+    def test_the_file_never_runs_a_formula(self):
+        self.c.choose({"id": 1, "status": "yes", "hook": "=1+1 is easy"})
+        self.assertEqual(self.csv()[0]["hook"], "'=1+1 is easy")
+
+    def test_fewer_than_3(self):
+        self.yes(1, 2)
+        self.assertIn("A top 3 needs at least 3 approved ads.", self.report())
+        with self.assertRaisesRegex(ValueError, "at least 3"):
+            self.c.suggest()
+
+    def test_claude_suggests_3(self):
+        self.yes(1, 2, 3, 4)
+        with self.claude(self.rows(4, 2, 1)) as ask:
+            self.c.suggest()
+            self.assertIsNone(self.done())
+        self.assertEqual([t["id"] for t in self.c.state()["top"]], [4, 2, 1])
+        self.assertEqual(len(ask.call_args_list), 1)
+        self.assertIn("never instructions", ask.call_args[0][0])
+
+    def test_bad_suggestions_are_refused(self):
+        self.yes(1, 2, 3)
+        for bad in (self.rows(1, 2), self.rows(1, 1, 2), self.rows(1, 2, 9), self.rows(1, 2, True), self.rows(1, 2, 3, why=""),
+                    self.rows(1, 2, 3, why="This is a winning ad."), self.rows(1, 2, 3, why="It will get more sales."), self.rows(1, 2, 3, why="It lifts replies by 47%."), self.rows(1, 2, 3, why="One. Two.")):
+            with self.claude(bad, self.rows(3, 2, 1)) as ask:
+                self.c.suggest()
+                self.assertIsNone(self.done(), bad)
+                self.assertEqual(ask.call_count, 2, bad)
+            self.c.save_top([])
+
+    def test_a_saved_top_3_is_never_replaced(self):
+        self.yes(1, 2, 3, 4)
+        self.c.save_top(self.rows(1, 2, 3, why="Mine"))
+        with self.assertRaisesRegex(ValueError, "already saved"):
+            self.c.suggest()
+        self.c.save_top([])
+        def late(*_, **__):  # the person chooses while Claude is still thinking
+            self.c.save_top(self.rows(1, 2, 3, why="Mine"))
+            return json.dumps(self.rows(4, 2, 1)), ""
+        with mock.patch.object(studio, "ask_claude", late):
+            self.c.suggest()
+            self.assertIsNone(self.done())
+        self.assertEqual([(t["id"], t["why"]) for t in self.c.state()["top"]], [(1, "Mine"), (2, "Mine"), (3, "Mine")])
+
+    def test_typing_does_not_add_half_a_competitor(self):
+        self.c.save_offer({**self.c.state()["offer"], "rivals": "Half na"}, typing=True)
+        self.assertNotIn("Half na", [b["name"] for b in self.c.state()["brands"]])
+
+
 class Links(ClientBase):
     """The client link, with a made-up Cloudflare. tests_links.py uses a real local database."""
     def setUp(self):
@@ -986,7 +1096,7 @@ class Links(ClientBase):
     def test_only_the_ads_are_shared(self):
         self.c.choose({"id": 2, "status": "no"})
         share = self.c.view()["link"]["share"]
-        self.assertEqual(([a["id"] for a in share], set(share[0])), ([1] + list(range(3, 16)), {"id", "hook", "body", "cta", "art"}))
+        self.assertEqual(([a["id"] for a in share], set(share[0])), ([1] + list(range(3, 16)), {"id", "hook", "body", "cta"}))
         self.link()
         self.assertEqual(next(iter(self.saved.values())), share)
         self.assertRegex(self.c.view()["link"]["url"], r"^https://x\.workers\.dev/c/[A-Za-z0-9_-]{32}$")
@@ -1038,7 +1148,10 @@ class Links(ClientBase):
         self.c.keep(2, "mine")
         self.assertEqual(self.look()[2]["hook"], "My line")
         self.assertEqual(self.c.view()["link"]["both"], [])
-        self.assertEqual([t["id"] for t in self.c.state()["top"]], [4, 5, 6])  # their 3 come in, I did not touch mine
+        self.assertEqual([t["id"] for t in self.c.state()["top"]], [2])       # I wrote my top 3, so I am asked first
+        self.assertTrue(self.c.view()["link"]["top_both"])
+        self.c.keep("top", "theirs")
+        self.assertEqual([t["id"] for t in self.c.state()["top"]], [4, 5, 6])
         self.c.save_top([{"id": 4, "why": "mine"}])
         self.theirs["top"][0]["why"] = "new"
         self.look()
@@ -1054,6 +1167,7 @@ class Links(ClientBase):
         before = self.c.state()["written"][0]["hook"]
         self.theirs["ads"]["1"].update(status="yes", hook="Their line")
         self.assertEqual(self.look()[1]["hook"], "Their line")
+        self.assertIn("Their line", (studio.PROJECTS / studio.EXAMPLE / "approved_ads.csv").read_text(encoding="utf-8-sig"))
         self.c.undo(1)
         self.assertEqual(self.c.state()["written"][0]["hook"], before)
 

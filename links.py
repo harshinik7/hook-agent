@@ -126,14 +126,14 @@ def live():
         raise AgentError("The page is online, but we could not read its address. Run it again.")
     site_file().parent.mkdir(exist_ok=True)
     agent.write_json(site_file(), {"site": url})
-    print(f"\nYour page is online: {url}\nThe API: {url}/api\nNow you can make client links in the app.")
+    print(f'\nYour page is online: {url}\nThe API: {url}/api\nNow you can use "Share with client" in the app.')
 
 
 # ---------- one client's link ----------
 
 def share(state):
     """Exactly what a client link shows: every ad you did not say No to."""
-    return [{"id": a["id"], **{k: a[k] for k in WORDS}, "art": a["art"]} for a in state["written"] if a["status"] != "no" and a["body"] and a["cta"]]
+    return [{"id": a["id"], **{k: a[k] for k in WORDS}} for a in state["written"] if a["status"] != "no" and a["body"] and a["cta"]]
 
 
 def fingerprint(code):
@@ -142,7 +142,7 @@ def fingerprint(code):
 
 def make(code, ads, expires):
     link = text(fingerprint(code))
-    rows = [f"INSERT INTO ads (link, id, hook, body, cta, art) VALUES ({link}, {int(a['id'])}, {', '.join(text(a[k]) for k in (*WORDS, 'art'))})" for a in ads]
+    rows = [f"INSERT INTO ads (link, id, hook, body, cta, art) VALUES ({link}, {int(a['id'])}, {', '.join(text(a[k]) for k in WORDS)}, '')" for a in ads]
     sql(f"DELETE FROM links WHERE link = {link}", f"DELETE FROM ads WHERE link = {link}", *rows,
         f"INSERT INTO links (link, expires) SELECT {link}, {int(expires)} WHERE (SELECT count(*) FROM ads WHERE link = {link}) = {len(ads)}")  # last, so a half-made link never opens
     if len(sql(f"SELECT 1 FROM links WHERE link = {link}")[0]) != 1:
@@ -209,10 +209,11 @@ def settle(state, copied):
     if new != base["theirs"] and not both:
         good = [t for t in new if t["id"] in yes]
         now, before = ([t for t in top if t["id"] in yes] for top in (state["top"], base["mine"]))
-        if now != before and now != good:
+        # a top 3 you wrote yourself is never replaced without asking
+        if now and now != good and (now != before or state["top_by"] == "you"):
             link["top_both"] = True
         else:
-            state["top"] = good
+            state["top"], state["top_by"] = good, "client"
             link["top_base"] = {"theirs": new, "mine": copy.deepcopy(good)}
     state["top"] = [t for t in state["top"] if t["id"] in yes]
 
@@ -237,6 +238,7 @@ def keep(state, which, whose, copied):
         new = link["theirs"]["top"]
         if whose == "theirs":
             state["top"] = [t for t in new if any(a["id"] == t["id"] and a["status"] == "yes" for a in state["written"])]
+            state["top_by"] = "client"
         link["top_base"] = {"theirs": new, "mine": copy.deepcopy(state["top"])}
     else:
         ad = next((a for a in state["written"] if a["id"] == which), None)

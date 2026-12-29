@@ -69,7 +69,7 @@ async function clientPage(request, env, url) {
 }
 
 const parsed = (text, other) => { try { return JSON.parse(text) ?? other; } catch { return other; } };
-const adOut = a => ({ id: a.id, hook: a.hook, body: a.body, cta: a.cta, art: a.art, status: a.status, draft: parsed(a.draft, null), rev: a.rev });
+const adOut = a => ({ id: a.id, hook: a.hook, body: a.body, cta: a.cta, status: a.status, draft: parsed(a.draft, null), rev: a.rev });
 async function allAds(db, link) {
   const { results } = await db.prepare("SELECT * FROM ads WHERE link = ?1 ORDER BY id").bind(link.link).all();
   return { written: results.map(adOut), top: parsed(link.top, []), topRev: link.top_rev };
@@ -152,17 +152,17 @@ function api(request, url, parts) {
 }
 
 /* ---------- two small pages ---------- */
-const LOOK = `@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin.woff2) format("woff2");font-weight:100 800;font-display:swap}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#FFC21A;color:#14120F;font:450 19px/1.45 "Anek Latin",system-ui,sans-serif;padding:clamp(48px,12vh,120px) clamp(20px,6vw,96px)}
-main{max-width:820px;margin:auto}h1{font-size:clamp(2.6rem,7vw,5rem);line-height:.96;letter-spacing:-.025em;font-weight:800;margin:0 0 20px;text-wrap:balance}h2{font-size:1.6rem;line-height:1.1;margin:44px 0 10px}p{margin:0 0 12px;max-width:34em}a{color:inherit;font-weight:700}
-pre{background:#fff;border-radius:20px;padding:20px;overflow:auto;font:500 15px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}li{margin:6px 0}
-@media(prefers-color-scheme:dark){body{background:#14120F;color:#fff}h1{color:#FFC21A}pre{background:#26221d}}`;
+const LOOK = `@font-face{font-family:Inter;src:url(/fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--page:#fff;--soft:#F6F7F9;--ink:#0B0D12;--grey:#5B6270;--line:#E3E6EB;--blue:#1D4ED8}@media(prefers-color-scheme:dark){:root{--page:#0B0D12;--soft:#13161D;--ink:#F3F5F8;--grey:#A3ABBA;--line:#272C36;--blue:#7AA2FF}}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif;padding:clamp(40px,8vh,80px) clamp(20px,5vw,40px)}
+main{max-width:760px;margin:auto}h1{font-size:clamp(26px,3vw,32px);line-height:1.2;letter-spacing:-.02em;font-weight:650;margin:0 0 12px;text-wrap:balance}h2{font-size:19px;line-height:1.3;font-weight:650;margin:32px 0 8px;padding-top:32px;border-top:1px solid var(--line)}p{margin:0 0 12px;color:var(--grey)}a{color:var(--blue);font-weight:600;text-underline-offset:3px;overflow-wrap:anywhere}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:16px;margin:0;font:500 14px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}ul{margin:0;padding-left:20px}li{margin:6px 0}`;
 const frame = (title, inside) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>${title}</title><style>${LOOK}</style></head><body><main>${inside}</main></body></html>`;
 const plainPage = (say, more = "") => frame("Hook Agent", `<h1>${escape(say)}</h1><p>${more}</p>`);
 function apiPage(origin) {
   const first = HOOKS[0], moves = [...new Set(HOOKS.map(h => h.move))], at = escape(origin);
-  return frame("Hook Agent API", `<h1>Read our example hooks.</h1><p>A hook is the first line of an ad. A person approved each one here. You can read them with your own code. It is free and you need no key.</p>
-<h2>Try one</h2><p>Open <a href="/api/hooks/${first?.id ?? 1}">${at}/api/hooks/${first?.id ?? 1}</a> and you get:</p><pre>${escape(JSON.stringify(first ?? {}, null, 2))}</pre>
-<h2>Get more</h2><ul><li><a href="/api/hooks">/api/hooks</a> gives all ${HOOKS.length}.</li><li><a href="/api/hooks?word=email">/api/hooks?word=email</a> gives the ads with that word.</li>${moves[0] ? `<li><a href="/api/hooks?move=${encodeURIComponent(moves[0])}">/api/hooks?move=${escape(moves[0])}</a> gives the hooks that use that move.</li>` : ""}</ul>
-<h2>The moves</h2><ul>${moves.map(m => `<li>${escape(m)}</li>`).join("")}</ul><p>These ads are for an invented AI course. Please do not run them as real ads.</p>`);
+  return frame("Hook Agent API", `<h1>Hook Agent API</h1><p>Read our example ads with your own code. A person approved each one. It is free and needs no key.</p>
+<h2>Example</h2><p>Open <a href="/api/hooks/${first?.id ?? 1}">${at}/api/hooks/${first?.id ?? 1}</a> and you get:</p><pre>${escape(JSON.stringify(first ?? {}, null, 2))}</pre>
+<h2>Addresses</h2><ul><li><a href="/api/hooks">/api/hooks</a> gives all ${HOOKS.length} ads.</li><li><a href="/api/hooks?word=email">/api/hooks?word=email</a> gives the ads with that word.</li>${moves[0] ? `<li><a href="/api/hooks?move=${encodeURIComponent(moves[0])}">/api/hooks?move=${escape(moves[0])}</a> gives the ads that use that move.</li>` : ""}</ul>
+<h2>Moves</h2><p>A move is the way a hook starts.</p><ul>${moves.map(m => `<li>${escape(m)}</li>`).join("")}</ul><p>The course in these ads is invented. Please do not run them.</p>`);
 }

@@ -328,3 +328,60 @@ Test everything on my Mac with a local database: two clients who cannot see each
 Update the README in simple words. Add this prompt to PROMPTS.md. Do not commit and do not put anything online.
 At the end, show me: what works, what does not, and the exact commands to make the database and go live.
 ````
+
+## 2026-12-29, prompt 12
+
+`````text
+Make Hook Agent simpler and more professional. It looks childish now. Keep everything that works: saving, client links, API, Apify and safety checks. Apply this to my app, the client link and the public example.
+
+NEW LOOK: WHITE, BLACK AND BLUE
+- White #FFFFFF, soft grey #F6F7F9, near-black #0B0D12, grey text #5B6270, thin lines #E3E6EB, one blue #1D4ED8 for main buttons, links and the current step. Dark mode: near-black with a lighter blue.
+- Remove all yellow, cartoon drawings, smiley stamps, tilted cards, falling cards, spinning stars, piles of tiny cards and glass effects.
+- One clean, professional font with a free licence, saved in the project. Normal heading sizes, not giant. Lots of white space, one grid, small corner radius, thin lines instead of shadows.
+- It should feel like a serious tool a company pays for: calm, clear and fast. Only small, quick movements.
+- No gradients, glowing shapes, emoji, small capital labels, or rows of three identical cards.
+- Home: the headline "Ads that stop the scroll.", one line under it, one blue button, and a real preview of the Approve list. Nothing else.
+
+4 STEPS
+1. Offer: the same form, neater. Group the fields: Product, Customer, Offer.
+2. Competitors: brands, their ads and the 3 to 5 patterns on one page. Show ads in a clean table: brand, first line, how long it has run, link.
+3. Approve: a simple list of all 15 ads. Each row shows the number, hook, body and CTA, with Yes, Edit and No on the right. Edit opens in the same row. Keep Undo. Show "9 of 15 done" and filters: All, To do, Yes, No. It must work well on a phone and with the keyboard.
+4. Report: opens when all ads are chosen. The flow ends here.
+   - "Your top 3, and why": Claude suggests 3 from the approved ads, each with one plain sentence based on the offer and the patterns. The person can swap an ad or change the reason. Say these are our best guesses, not results.
+   - If a top 3 is already saved, show that one. Never replace it with a new suggestion.
+   - "All approved ads", each with Copy.
+   - Two small buttons: "Download file" and "Print or save as PDF". It must print cleanly on one or two pages.
+- If fewer than 3 ads are approved, show what there is and say so simply.
+
+SAVING
+- Save every choice, edit, top 3 and reason by itself. Show a small "Saved". No save button.
+- In my app, also save two files by itself for each client in projects/<client-name>/:
+  - approved_ads.csv: all approved ads, top 3 first, with hook, body and CTA.
+  - report.md: the top 3 and why, in plain words.
+- When choices come back from a client link, update both files.
+- For the AI at Work example only, also copy both files to example/ so they go to GitHub. All other clients stay out of Git.
+- The public example saves nothing.
+
+CLIENT LINK
+- Rename the button to "Share with client". One link: they approve, then see the Report on the same page. If they have no top 3 yet, let them pick it. Do not call Claude from the public site.
+- Show nothing about my offer sheet, competitors, costs or notes.
+- Keep the check before sharing, turn off, delete and the 30-day limit.
+
+DO NOT BUILD NOW
+No results form, profit page or steps for running the ads. Keep profit.py and skills/profit.md as they are.
+
+WORDS
+Short, plain and professional. Not cute. Check every line on every page.
+
+RULES
+- Keep my saved clients, my 15 approved ads, and any top 3 and reasons I saved.
+- Never invent ads, competitors, brands or results.
+- Read the Apify token only from the APIFY_TOKEN environment variable. Never print, save or log it.
+- Do not change the output folder.
+- Do not commit and do not put anything online.
+
+FINISH
+Do the look and the 4 steps first, then saving, then the client link.
+Update the tests and run them all. Check phone and laptop, light and dark, and the printed report. Update the README in simple words. Add this prompt to PROMPTS.md.
+At the end, show me what works, what does not, screenshots of all 4 steps, and the exact commands to go live.
+`````

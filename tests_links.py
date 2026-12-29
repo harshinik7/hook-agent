@@ -63,7 +63,7 @@ def call(method, path, body=None, **headers):
 
 
 def some_ads(word, count=15):
-    return [{"id": n, "hook": f"{word} hook {n}", "body": f"{word} body {n}; it's \"fine\" -- ok", "cta": f"{word} cta {n}", "art": "chai"} for n in range(1, count + 1)]
+    return [{"id": n, "hook": f"{word} hook {n}", "body": f"{word} body {n}; it's \"fine\" -- ok", "cta": f"{word} cta {n}"} for n in range(1, count + 1)]
 
 
 def new_link(word="Asha", days=30):
@@ -89,7 +89,7 @@ class ClientLinks(unittest.TestCase):
     def test_a_link_shows_only_its_own_ads(self):
         code, got, reply = call("GET", f"/c/{self.a}/data")
         self.assertEqual((code, len(got["written"]), set(got)), (200, 15, {"written", "top", "topRev"}))
-        self.assertEqual(set(got["written"][0]), {"id", "hook", "body", "cta", "art", "status", "draft", "rev"})
+        self.assertEqual(set(got["written"][0]), {"id", "hook", "body", "cta", "status", "draft", "rev"})
         self.assertIn("it's \"fine\" -- ok", got["written"][0]["body"])
         self.assertNotIn("Bina", json.dumps(got))
         self.assertEqual((reply.getheader("Cache-Control"), "noindex" in reply.getheader("X-Robots-Tag")), ("no-store", True))
@@ -244,7 +244,7 @@ class FromTheApp(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
-        patch = mock.patch.object(studio, "PROJECTS", Path(folder.name))
+        patch = mock.patch.object(studio, "PROJECTS", Path(folder.name) / "projects")
         patch.start()
         self.addCleanup(patch.stop)
         self.c = studio.Studio().client(studio.EXAMPLE)

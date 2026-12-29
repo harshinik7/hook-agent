@@ -399,7 +399,6 @@
    "body": "You know your job better than any tool does. You just need someone to show you where AI fits in.",
    "cta": "Come and see. Free live class, Sunday, 11 AM.",
    "move": "Call out one exact person",
-   "art": "laptop",
    "status": "waiting"
   },
   {
@@ -408,7 +407,6 @@
    "body": "You don't have to catch up with anyone. We start at the very beginning, in plain words, with no coding.",
    "cta": "Start from zero this Sunday. Free class, 11 AM.",
    "move": "Remove the fear first",
-   "art": "friendly laptop",
    "status": "waiting"
   },
   {
@@ -417,7 +415,6 @@
    "body": "You can't move the traffic. But you can stop building the same report by hand. Let AI write the first draft, then you check it.",
    "cta": "Learn how, free. Live online, Sunday, 11 AM.",
    "move": "Not this, but that",
-   "art": "traffic",
    "status": "waiting"
   },
   {
@@ -426,7 +423,6 @@
    "body": "\"Hope you are doing well.\" \"Please find attached.\" You have typed it so many times. Tell AI what you want to say, and let it do the typing.",
    "cta": "Try it in the free class. Sunday, 11 AM.",
    "move": "Ask a quick yes-or-no question",
-   "art": "email",
    "status": "waiting"
   },
   {
@@ -435,7 +431,6 @@
    "body": "New tools come out all the time. You don't need them all. Pick one boring job, like email, and learn to do it with AI.",
    "cta": "Book your free seat. Sunday, 11 AM.",
    "move": "Name the confusion",
-   "art": "chat",
    "status": "waiting"
   },
   {
@@ -444,7 +439,6 @@
    "body": "Give AI your points. Let it put them in order. Read it, fix it, send it. Then enjoy your chai.",
    "cta": "Join the free live class. Sunday, 11 AM.",
    "move": "Something to do tomorrow",
-   "art": "chai",
    "status": "waiting"
   },
   {
@@ -453,7 +447,6 @@
    "body": "Emails in the morning. Meetings after lunch. Notes in the evening. Your own work waits till last. Learn to hand the small jobs to AI.",
    "cta": "Give us 2 hours. Free class, Sunday, 11 AM.",
    "move": "Ask the painful why",
-   "art": "clock",
    "status": "waiting"
   },
   {
@@ -462,7 +455,6 @@
    "body": "Bag packed. Laptop shut. No \"just one last email\". It starts with knowing which jobs AI can take off your desk.",
    "cta": "Find out in the free class. Sunday, 11 AM.",
    "move": "Be the first",
-   "art": "clock and bag",
    "status": "waiting"
   },
   {
@@ -471,7 +463,6 @@
    "body": "New week, same table, same copy and paste. You do it this way because nobody showed you another way. We will.",
    "cta": "See the other way. Free class, Sunday, 11 AM.",
    "move": "Tired of this?",
-   "art": "report",
    "status": "waiting"
   },
   {
@@ -480,7 +471,6 @@
    "body": "You have learned hard things before. This one is 4 weeks, live online, and you don't need to code.",
    "cta": "Take the first step free. Sunday, 11 AM.",
    "move": "Show the journey",
-   "art": "skyline",
    "status": "waiting"
   },
   {
@@ -489,7 +479,6 @@
    "body": "You listened. You wrote things down. Then you typed it all again. Learn to turn rough notes into clean ones with AI.",
    "cta": "Join us free this Sunday, 11 AM.",
    "move": "Ask the painful why",
-   "art": "clock",
    "status": "waiting"
   },
   {
@@ -498,7 +487,6 @@
    "body": "This is for working people in Hyderabad who don't come from tech. If you write emails at work, you already have something to practise on.",
    "cta": "Try the free class first. Sunday, 11 AM.",
    "move": "Remove the fear first",
-   "art": "friendly laptop",
    "status": "waiting"
   },
   {
@@ -507,7 +495,6 @@
    "body": "These three jobs take up your day, so they are all we teach. 4 weeks, live online, Rs 4,999.",
    "cta": "Try a free class before you pay. Sunday, 11 AM.",
    "move": "Say exactly what they get",
-   "art": "report",
    "status": "waiting"
   },
   {
@@ -516,7 +503,6 @@
    "body": "You type what you need in normal words, and AI writes back. We will show you how to use that for work.",
    "cta": "Join the free live class. Sunday, 11 AM.",
    "move": "Ask a quick yes-or-no question",
-   "art": "chat",
    "status": "waiting"
   },
   {
@@ -525,23 +511,21 @@
    "body": "You don't need to sit in a tech office to use AI. Shops, schools and small offices have emails and reports too.",
    "cta": "Come and see. Free live class, Sunday, 11 AM.",
    "move": "Speak to the person left out",
-   "art": "skyline",
    "status": "waiting"
   }
  ],
- "top": [],
- "phone": [
+ "top": [
   {
-   "hook": "10 years of experience. Zero with AI? This is for you.",
-   "art": "laptop"
+   "id": 3,
+   "why": "Everyone in Hyderabad knows this traffic, so they stop and read."
   },
   {
-   "hook": "Never used AI? Good. No bad habits to fix.",
-   "art": "friendly laptop"
+   "id": 7,
+   "why": "Busy people feel this every day, and they want to know the answer."
   },
   {
-   "hook": "Gachibowli traffic takes an hour. Your weekly report shouldn't.",
-   "art": "traffic"
+   "id": 9,
+   "why": "It is short, and it is about a boring job people repeat every week."
   }
  ]
 }
