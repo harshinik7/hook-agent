@@ -1,0 +1,103 @@
+"""Small commands for Terminal: ads, top3, search and help. They only read files."""
+import ast
+import json
+import re
+
+import agent
+
+HELP = """python3 agent.py                 Open the app: from your offer to 15 ads.
+python3 agent.py ads             Show the approved example ads, top 3 first.
+python3 agent.py top3            Show the saved top 3 and why.
+python3 agent.py search "email"  Find a word in the competitor hooks.
+python3 agent.py help            Show every command.
+python3 agent.py old             Open the older app for the coach hooks.
+python3 agent.py demo            Try the older app with a made-up coach.
+python3 agent.py check           Check the older app's data and the Claude connection.
+python3 agent.py label           Label the 73 coach hooks again with Claude. This replaces the saved labels.
+python3 build_site.py            Update the public example.
+python3 links.py setup           Make the online database, once.
+python3 links.py live            Put the page, the links, the API and MCP online.
+python3 pick_ads.py              Show the 3 highest-scored competitor hooks.
+python3 profit.py 10000 100 30 10 12999   Work out profit from ad spend, cost per lead, % who come, % who buy and price.
+python3 tests.py                 Run the tests.
+python3 tests_links.py           Test client links, the API and MCP on this Mac.
+
+Add --json to ads, top3 or search to get JSON."""
+
+
+def example():
+    """The approved example ads, top 3 first, and the top 3 with reasons. From this Mac, or from the public file in a fresh copy."""
+    import studio
+    saved = studio.PROJECTS / studio.EXAMPLE / "project.json"
+    if saved.exists():
+        state = studio.Client(studio.EXAMPLE).state()
+        ads = studio.approved(state)
+    else:
+        state = agent.read_json(studio.SITE / "data.json")
+        first = [t["id"] for t in state["top"]]
+        ads = sorted((a for a in state["written"] if a["body"]), key=lambda a: first.index(a["id"]) if a["id"] in first else len(first))
+    ads = [{k: a[k] for k in ("id", "hook", "body", "cta")} for a in ads]
+    by_id = {a["id"]: a for a in ads}
+    return ads, [{**by_id[t["id"]], "why": t["why"]} for t in state["top"] if t["id"] in by_id]
+
+
+def search(word):
+    word = " ".join(str(word or "").split())
+    if not word:
+        raise agent.AgentError('Type a word to look for, like this: python3 agent.py search "email"')
+    if len(word) > 100:
+        raise agent.AgentError("Please use 100 letters or fewer.")
+    find = re.compile(r"(?<!\w)" + re.escape(word), re.I)   # the start of a word, so "ai" does not find "said"
+    rows = [{"brand": a["brand"], "hook": a["hook"], "source": a["ads"][0]["link"]} for a in agent.read_json(agent.DATA / "competitor_ads.json")]
+    rows += [{"brand": h["advertiser"], "hook": h["hook"], "source": h["ad_url"]} for h in agent.read_json(agent.DATA / "hooks.json")["hooks"]]
+    return [r for r in rows if find.search(r["hook"])]
+
+
+def show(ad, n):
+    return "\n".join([f"{n}. {ad['hook']}", f"   {ad['body']}", f"   CTA: {ad['cta']}"] + ([f"   Why: {ad['why'] or 'No reason yet.'}"] if "why" in ad else [])) + "\n"
+
+
+def run(step, word="", as_json=False):
+    if step == "help":
+        return HELP
+    if step == "search":
+        rows = search(word)
+        lines = [f"{r['brand']}\n   {r['hook']}\n   {r['source']}\n" for r in rows]
+        none = "No competitor hook has that word."
+    else:
+        ads, top = example()
+        rows = top if step == "top3" else ads
+        lines, none = [show(a, n) for n, a in enumerate(rows, 1)], "There is no saved top 3 yet." if step == "top3" else "There are no approved ads yet."
+    return json.dumps(rows, ensure_ascii=False, indent=1) if as_json else "\n".join(lines).rstrip() or none
+
+
+# ---------- the prompts inside the app, for PROMPTS.md ----------
+
+WHERE = [("studio.py", "read_sheet", "Read a pasted offer sheet"), ("studio.py", "work_out_field", "Name the field"), ("studio.py", "find_brands", "Find competitors"),
+         ("studio.py", "paste_ads", "Split pasted ads"), ("studio.py", "break_down", "Study each competitor ad"), ("studio.py", "study", "Find what works in the field"),
+         ("studio.py", "make_plan", "Plan the ideas, and match ads to them"), ("studio.py", "write", "Write 15 ads, and fix problems"),
+         ("studio.py", "ask_list", "Ask again when an answer cannot be used"),
+         ("agent.py", "label", "Older app: label the hooks and find patterns"), ("agent.py", "ask_for_hooks", "Older app: write, pick and fix hooks"), ("agent.py", "ask_for_list", "Older app: ask again when an answer cannot be used"),
+         ("agent.py", "check", "Older app: test question")]
+
+
+def prompts():
+    """Every prompt exactly as it is in the code. The parts in { } are filled in when the app runs."""
+    out = []
+    for file, name, title in WHERE:
+        source = (agent.ROOT / file).read_text(encoding="utf-8")
+        found = []
+        for node in ast.walk(ast.parse(source)):
+            if isinstance(node, ast.FunctionDef) and node.name == name:
+                inside = [n for n in ast.walk(node) if isinstance(n, (ast.JoinedStr, ast.Constant)) and (isinstance(n, ast.JoinedStr) or isinstance(n.value, str))]
+                doc = ast.get_docstring(node, clean=False)
+                for n in inside:
+                    code = ast.get_source_segment(source, n) or ""
+                    text = re.sub(r'^[rf]*("""|"|\')|("""|"|\')$', "", code)
+                    if isinstance(n, ast.Constant) and (n.value == doc or not code[:1] in "\"'"):
+                        continue
+                    if '"""' in code or re.search(r"Reply with only|Your last reply", text):
+                        found.append((n.lineno, text))
+        if found:
+            out.append((f"{title} ({file}, {name})", [t for _, t in sorted(set(found))]))
+    return out

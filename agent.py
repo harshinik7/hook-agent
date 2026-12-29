@@ -1,6 +1,7 @@
 """The Hook Agent: learn from real ads, write new hooks, let a person approve each one.
 
   python agent.py          open the client app: an offer becomes 15 ads, for any field (see studio.py)
+  python agent.py ads      show the approved example ads. Also: top3, search "word" and help (see commands.py)
   python agent.py old      open the older app for the coach hooks in the output folder
   python agent.py demo     try the older app with a made-up coach; no Claude needed
   python agent.py check    check the data and the Claude connection
@@ -715,11 +716,20 @@ def main():
     if sys.version_info < (3, 9):
         sys.exit("Stopped: this needs Python 3.9 or newer.")
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("step", nargs="?", default="app", choices=["app", "old", "demo", "check", "label"])
+    p.add_argument("step", nargs="?", default="app", choices=["app", "ads", "top3", "search", "help", "old", "demo", "check", "label"])
+    p.add_argument("word", nargs="?", default="", help="the word to look for, with search")
+    p.add_argument("--json", action="store_true", help="for ads, top3 and search")
     p.add_argument("--port", type=int, default=8000)
     p.add_argument("--no-browser", action="store_true")
     a = p.parse_args()
+    if a.word and a.step != "search":
+        p.error(f'"{a.word}" is only for search')
+    if a.json and a.step not in ("ads", "top3", "search"):
+        p.error("--json is only for ads, top3 and search")
     try:
+        if a.step in ("ads", "top3", "search", "help"):
+            import commands
+            return print(commands.run(a.step, a.word, a.json))
         if a.step == "check":
             check()
         elif a.step == "label":

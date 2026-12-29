@@ -127,7 +127,7 @@ def live():
         raise AgentError("The page is online, but we could not read its address. Run it again.")
     site_file().parent.mkdir(exist_ok=True)
     agent.write_json(site_file(), {"site": url})
-    print(f'\nYour page is online: {url}\nThe API: {url}/api\nNow you can use "Share with client" in the app.')
+    print(f'\nYour page is online: {url}\nThe API: {url}/api\nMCP: claude mcp add --transport http hook-agent {url}/mcp\nNow you can use "Share with client" in the app.')
 
 
 # ---------- one client's link ----------

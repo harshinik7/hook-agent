@@ -5,154 +5,169 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Tell us what you sell. Get 15 ads made for your customers.">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0B0D12">
+<meta name="theme-color" content="#171614">
 <title>Hook Agent</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%232F5BFF'/%3E%3Cpath d='M11 8v16M21 8v16M11 16h10' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23CFCFFB'/%3E%3Cpath d='M11 8v16M21 8v16M11 16h10' fill='none' stroke='%23171614' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family:Newsreader; src:url(/fonts/newsreader-latin.woff2) format("woff2"); font-weight:200 800; font-display:swap }
 @font-face { font-family:Inter; src:url(/fonts/inter-latin.woff2) format("woff2"); font-weight:100 900; font-display:swap }
 @font-face { font-family:"Plex Mono"; src:url(/fonts/plex-mono-latin.woff2) format("woff2"); font-weight:400; font-display:swap }
+/* Dark page. --go is the one main button: periwinkle on dark, black on cream */
 :root {
-  --page:#0B0D12; --card:#12151E; --field:#0E1118; --ink:#F5F7FC; --grey:#AAB3C5; --line:#262C3B; --edge:#6B7690; --blue:#2F5BFF; --link:#A3B9FF; --soft:#1A2036; --bad:#FFA69C;
-  --serif:Newsreader,"Iowan Old Style",Georgia,serif; --mono:"Plex Mono",ui-monospace,Menlo,monospace; --gap:clamp(12px,1.6vw,24px); --ease:cubic-bezier(.2,.7,.2,1);
+  --page:#171614; --card:#1F1D1B; --field:#1F1D1B; --ink:#FFFCEE; --grey:#D2CDBE; --line:#35322E; --edge:#8F8878; --link:#CFCFFB; --soft:#2B2926; --bad:#FFB4A6; --go:#CFCFFB; --goink:#171614; --gohover:#E2E2FF;
+  --cream:#FFFCEE; --peri:#CFCFFB; --butter:#F9E9A2; --mint:#CBE9CF;
+  --serif:Newsreader,"Iowan Old Style",Georgia,serif; --mono:"Plex Mono",ui-monospace,Menlo,monospace; --gap:clamp(10px,1.6vw,24px); --ease:cubic-bezier(.2,.7,.2,1);
 }
-/* Ads and the top panel sit on light surfaces */
-.light, .paper { --page:#fff; --card:#fff; --field:#fff; --ink:#0B0D12; --grey:#4D5669; --line:#DDE3EF; --edge:#7C869B; --link:#2348D8; --soft:#EAF0FF; --bad:#B3261E; color:var(--ink) }
-.light { background:radial-gradient(90% 70% at 85% 105%,#A9C4FF 0,transparent 70%),radial-gradient(80% 60% at 10% 110%,#D6E8FF 0,transparent 70%),linear-gradient(#fff 12%,#E4EDFF 62%,#C3D6FF); border-radius:clamp(26px,3vw,44px) }
-.paper { background:#fff; border-radius:clamp(20px,2vw,28px) }
+/* Cream work areas */
+.light, .paper, .cream { --page:#FFFCEE; --card:#FFFCEE; --field:#FFFEF9; --ink:#171614; --grey:#48443A; --line:#E6DFC8; --edge:#857E6B; --link:#403C9C; --soft:#F4EEDB; --bad:#A02A1C; --go:#171614; --goink:#FFFCEE; --gohover:#38352F; color:var(--ink) }
+.light { background:linear-gradient(#FFFCEE 8%,#EDEAF6 52%,#CFCFFB); border-radius:clamp(24px,2.6vw,36px) }
+.paper { background:var(--cream); border-radius:clamp(18px,1.8vw,24px) }
 
 * { box-sizing:border-box }
 [hidden] { display:none !important }
 html { -webkit-text-size-adjust:100%; background:var(--page); scroll-padding-top:150px }
-body { margin:0; background:var(--page); color:var(--ink); font:400 16px/1.6 Inter,system-ui,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:clip }
+body { margin:0; background:var(--page); color:var(--ink); font:400 17px/1.6 Inter,system-ui,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:clip }
 h1, h2, h3, p, ul, ol, dl, dd, fieldset, legend, blockquote { margin:0; padding:0; border:0 } ul, ol { list-style:none }
-h1, h2, .serif { font-family:var(--serif); font-weight:300; letter-spacing:-.025em; text-wrap:balance; font-optical-sizing:auto }
-h1 { font-size:clamp(46px,7vw,92px); line-height:1 } h2 { font-size:clamp(34px,4.4vw,58px); line-height:1.06 }
-h3 { font:300 clamp(23px,2.2vw,30px)/1.2 var(--serif); letter-spacing:-.015em }
+h1, h2, .serif { font-family:var(--serif); font-weight:300; letter-spacing:-.022em; text-wrap:balance; font-optical-sizing:auto }
+h1 { font-size:clamp(44px,5.6vw,76px); line-height:1.06 } h2 { font-size:clamp(34px,3.7vw,50px); line-height:1.12 }
+h3 { font:400 clamp(23px,1.9vw,27px)/1.25 var(--serif); letter-spacing:-.01em }
 :is(h1,h2):focus { outline:none } button, input, textarea, select { font:inherit; color:inherit }
 a { color:var(--link); text-underline-offset:4px; text-decoration-thickness:1px }
-:is(a,button,summary,input,textarea,select,li):focus-visible { outline:2px solid var(--link); outline-offset:3px }
+:is(a,button,summary,input,textarea,select,li):focus-visible { outline:3px solid var(--link); outline-offset:3px }
 .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
-.mono { font:400 13px/1.5 var(--mono); letter-spacing:0; color:var(--grey) } .grey { color:var(--grey) } .small { font-size:14px; line-height:1.55 }
+.mono, .tag { font:400 14px/1.5 var(--mono); text-transform:uppercase; letter-spacing:.02em; color:var(--grey) } .light .mono { color:#38342C } .grey { color:var(--grey) } .small { font-size:17px }
+.tag { display:inline-block; width:fit-content; padding:3px 10px; border-radius:4px; background:var(--soft); color:var(--ink) }
 
-/* Glass: only for bars, and for panels over the colour fade */
-.glass { position:relative; border:1px solid rgba(255,255,255,.16); background:#151926; border-radius:999px }
-.light .mono { color:#333B4D } .light .glass { border-color:rgba(255,255,255,.9); background:#F7FAFF; border-radius:28px }
-@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
-  .glass { background:linear-gradient(rgba(40,48,72,.8),rgba(15,19,30,.84)); -webkit-backdrop-filter:blur(22px) saturate(1.7); backdrop-filter:blur(22px) saturate(1.7); box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.05),0 12px 32px -12px rgba(0,0,0,.55) }
-  .light .glass { background:linear-gradient(rgba(255,255,255,.72),rgba(255,255,255,.4)); box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.35),0 28px 60px -28px rgba(30,60,160,.4) }
-}
-@media (prefers-reduced-transparency:reduce) { .glass { background:#151926 !important; backdrop-filter:none !important } .light .glass { background:#F7FAFF !important } }
+/* Glass: only the top bar and the step bar */
+.glass { border:0 solid rgba(255,252,238,.14); background:#201E1B }
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) { .glass { background:rgba(28,26,24,.86); -webkit-backdrop-filter:blur(20px) saturate(1.5); backdrop-filter:blur(20px) saturate(1.5) } }
+@media (prefers-reduced-transparency:reduce) { .glass { background:#201E1B !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important } }
 
 /* Top bar and step bar */
-header { position:sticky; top:0; z-index:5; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; padding:max(12px,env(safe-area-inset-top)) max(var(--gap),env(safe-area-inset-right)) 12px max(var(--gap),env(safe-area-inset-left)); pointer-events:none } header > * { pointer-events:auto }
-.logo { justify-self:start; display:flex; align-items:center; gap:10px; height:52px; padding:0 20px 0 12px; color:#F5F7FC; font-weight:550; font-size:15px; text-decoration:none; white-space:nowrap } .logo svg { width:28px; height:28px }
-.steps { padding:5px } .steps ol { position:relative; display:flex } .steps li { position:relative; z-index:1 }
-.steps button { display:flex; align-items:center; gap:8px; height:42px; padding:0 18px; border:0; border-radius:999px; background:none; color:#EDF1FA; font-size:15px; font-weight:500; white-space:nowrap; cursor:pointer; transition:color .2s } .steps button:hover { color:#fff } .steps [aria-current] { color:#0B0D12 !important }
-.steps i { font:400 12px/1 var(--mono); font-style:normal } .steps svg { width:13px; height:13px }
-.glide { position:absolute; top:0; left:0; height:42px; border-radius:999px; background:#fff; box-shadow:0 4px 14px rgba(0,0,0,.35); transition:transform .45s var(--ease),width .45s var(--ease) }
-.saved { justify-self:end; padding:9px 18px; font-size:14px; line-height:1.4; color:#E3E8F4; text-align:right } .saved:empty { visibility:hidden } .saved.bad { color:#FFC0B8; font-weight:550; margin:0 }
+header { position:sticky; top:0; z-index:5; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; min-height:66px; padding:max(8px,env(safe-area-inset-top)) max(var(--gap),env(safe-area-inset-right)) 8px max(var(--gap),env(safe-area-inset-left)); border-bottom-width:1px }
+.logo { justify-self:start; display:flex; align-items:center; gap:10px; min-height:44px; padding:0 6px; color:#FFFCEE; font:400 23px/1 var(--serif); letter-spacing:-.01em; text-decoration:none; white-space:nowrap } .logo svg { width:28px; height:28px; flex:none }
+.steps ol { position:relative; display:flex } .steps li { position:relative; z-index:1 }
+.steps button { display:flex; align-items:center; gap:8px; height:44px; padding:0 18px; border:0; border-radius:6px; background:none; color:#FFFCEE; font:400 14px/1 var(--mono); text-transform:uppercase; letter-spacing:.02em; white-space:nowrap; cursor:pointer } .steps button:hover { text-decoration:underline; text-underline-offset:5px } .steps [aria-current] { color:#171614 !important; text-decoration:none !important }
+.steps i { font-style:normal } .steps svg { width:14px; height:14px }
+.steps { position:relative } .glide { position:absolute; top:0; left:0; height:44px; border-radius:6px; background:var(--peri); transition:transform .45s var(--ease),width .45s var(--ease) }
+.right { grid-column:-2; justify-self:end; display:flex; align-items:center; gap:14px } .saved { font-size:17px; line-height:1.35; color:#FFFCEE; text-align:right } .saved.bad { color:#FFB4A6; font-weight:500; margin:0 } .top { min-height:42px !important; padding:0 16px !important }
 
 /* Buttons and fields */
-.btn, .go { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:0 22px; border:1px solid var(--edge); border-radius:999px; background:transparent; font-size:15px; font-weight:550; line-height:1.2; text-align:center; text-decoration:none; color:var(--ink); cursor:pointer; transition:background-color .18s,border-color .18s,transform .18s var(--ease),color .18s }
-.btn:hover { background:var(--soft); border-color:var(--link) } .go { background:var(--blue); border-color:var(--blue); color:#fff } .go:hover { background:#2149E0 } :is(.btn,.go):active { transform:scale(.97) } .go:disabled { opacity:.5; cursor:default }
-.go.big { min-height:60px; padding:0 34px; font-size:17px } .slim { min-height:40px; padding:0 16px; font-size:14px }
-.plain { border:0; background:none; padding:6px 0; min-height:40px; color:var(--link); font-size:14px; font-weight:550; cursor:pointer; text-align:left } .plain:hover { text-decoration:underline; text-underline-offset:4px } .plain:disabled { color:var(--grey); opacity:.6; cursor:default; text-decoration:none }
+.btn, .go { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:48px; padding:0 20px; border:1px solid var(--edge); border-radius:7px; background:transparent; font:400 15px/1.25 var(--mono); text-transform:uppercase; letter-spacing:.01em; text-align:center; text-decoration:none; color:var(--ink); cursor:pointer; transition:background-color .18s,border-color .18s,transform .18s var(--ease) }
+.btn:hover { background:var(--soft); border-color:var(--ink) } .go { background:var(--go); border-color:var(--go); color:var(--goink) } .go:hover { background:var(--gohover) } :is(.btn,.go):active { transform:scale(.98) } :is(.btn,.go):disabled { background:var(--soft); border-color:var(--line); color:var(--grey); cursor:default } .btn svg, .go svg { width:18px; height:18px; flex:none }
+.go.big { min-height:58px; padding:0 26px; font-size:17px } .slim { min-height:44px; padding:0 16px }
+.plain { border:0; background:none; padding:6px 0; min-height:44px; color:var(--link); font-size:17px; font-weight:500; cursor:pointer; text-align:left; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px } .plain:hover { text-decoration-thickness:2px } .plain:disabled { color:var(--grey); opacity:.6; cursor:default; text-decoration:none }
 .row { display:flex; flex-wrap:wrap; align-items:center; gap:12px }
-label, .label { display:block; font-size:14px; font-weight:550; line-height:1.4; margin-bottom:8px } label small, .label small { font-size:14px; font-weight:400; color:var(--grey) }
-.in { display:block; width:100%; min-width:0; min-height:50px; margin:0; padding:12px 16px; border:1px solid var(--edge); border-radius:14px; background:var(--field); line-height:1.5; resize:none; overflow:hidden; -webkit-appearance:none; appearance:none; transition:border-color .18s } .in:focus { outline:2px solid var(--link); outline-offset:0; border-color:transparent } .in[readonly] { border-color:var(--line) } .in::placeholder { color:var(--grey); opacity:1 }
-select.in { padding-right:40px; text-overflow:ellipsis; background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237C869B' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 16px center/12px; cursor:pointer } select.in option { color:#0B0D12; background:#fff }
-.bad { color:var(--bad); font-size:14px; font-weight:550; margin-top:8px } .bad:empty { display:none }
-summary { cursor:pointer; color:var(--link); font-weight:550; font-size:15px; padding:8px 0; width:fit-content }
+label, .label { display:block; font-size:17px; font-weight:500; line-height:1.4; margin-bottom:8px } label small, .label small { font-size:17px; font-weight:400; color:var(--grey) }
+.in { display:block; width:100%; min-width:0; min-height:52px; margin:0; padding:12px 16px; border:1px solid var(--edge); border-radius:8px; background:var(--field); line-height:1.5; resize:none; overflow:hidden; -webkit-appearance:none; appearance:none } .in:focus { outline:3px solid var(--link); outline-offset:0; border-color:transparent } .in[readonly] { background:transparent; border-color:var(--line) } .in::placeholder { color:var(--grey); opacity:1 }
+select.in { padding-right:40px; text-overflow:ellipsis; background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23857E6B' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 16px center/12px; cursor:pointer } select.in option { color:#171614; background:#FFFCEE }
+.bad { color:var(--bad); font-size:17px; font-weight:500; margin-top:8px } .bad:empty { display:none }
+summary { cursor:pointer; color:var(--link); font-weight:500; padding:9px 0; width:fit-content }
 
 /* Home */
-main { padding:0 var(--gap) 56px } .hero { padding:clamp(56px,10vh,120px) clamp(20px,4vw,56px) clamp(28px,4vw,52px); display:grid; justify-items:center; text-align:center } .hero h1 { font-size:clamp(54px,9.2vw,138px); line-height:.94; letter-spacing:-.04em; max-width:9em; margin:18px 0 26px }
-.hero .lead { font-size:clamp(17px,1.5vw,21px); line-height:1.5; margin-bottom:32px; text-wrap:balance }
-.word { display:inline-block; animation:word .9s var(--ease) both } @keyframes word { from { opacity:0; transform:translateY(.35em); filter:blur(8px) } }
-.hooks { width:min(100%,860px); margin-top:clamp(44px,7vh,84px); padding:18px 18px 18px 28px; text-align:left; overflow:hidden } .hooks .top { display:flex; justify-content:space-between; align-items:center; gap:16px } .hooks .stack { display:grid; align-items:center; padding:14px 0 18px } .hooks .stack p { grid-area:1/1; font-size:clamp(25px,3.3vw,42px); line-height:1.14; opacity:0; visibility:hidden; transform:translateY(12px); transition:opacity .7s,transform .7s var(--ease),visibility 0s .7s; padding-right:10px } .hooks .stack p.on { opacity:1; visibility:visible; transform:none; transition-delay:.25s,.25s,0s }
-.hooks .btn { border-color:rgba(11,13,18,.35) }
-.home section:not(.light) { max-width:1240px; margin:0 auto; padding:clamp(88px,14vh,168px) clamp(4px,2vw,32px) 0 }
-.story { display:grid; grid-template-columns:repeat(4,1fr); margin-top:clamp(48px,8vh,88px); position:relative } .story::before { content:""; position:absolute; left:28px; right:calc(25% - 28px); top:28px; height:1px; background:linear-gradient(90deg,var(--blue),var(--link)); transform-origin:left } .story li { position:relative; padding-right:32px } .story li > .mono { display:grid; place-items:center; width:57px; height:57px; border:1px solid var(--link); border-radius:50%; background:var(--page); color:var(--link); font-size:15px } .story h3 { font-size:clamp(32px,3.2vw,46px); line-height:1.05; letter-spacing:-.025em; margin:26px 0 12px } .story p:last-child { color:var(--grey); font-size:17px; max-width:14em }
-.rise .story::before { transform:scaleX(0) } .rise.in .story::before { transform:none; transition:transform 1.6s .25s var(--ease) }
-.finished { margin-top:clamp(36px,6vh,64px); padding:clamp(28px,5vw,72px) } .finished div { display:grid; grid-template-columns:120px minmax(0,1fr); gap:8px 24px; padding:30px 0; border-top:1px solid var(--line) } .finished div:first-child { border:0; padding-top:0 } .finished div:last-child { padding-bottom:0 } .finished dt { padding-top:6px } .finished dd { font-size:clamp(18px,1.7vw,23px); line-height:1.5; max-width:32em; text-wrap:pretty } .finished .serif { font-size:clamp(36px,5.6vw,80px); line-height:1.02; letter-spacing:-.035em }
-.end { margin-top:clamp(88px,14vh,168px); padding:clamp(56px,11vh,130px) 24px; text-align:center; display:grid; justify-items:center; gap:34px; background:radial-gradient(90% 80% at 12% -10%,#A9C4FF 0,transparent 70%),linear-gradient(#CFDEFF,#fff 85%) } .end h2 { font-size:clamp(42px,6.6vw,92px); line-height:1 }
+main { padding:0 var(--gap) 56px } .home { display:grid; grid-template-columns:minmax(0,1fr) }
+.hero { margin-top:14px; min-height:min(76vh,720px); padding:clamp(64px,10vh,110px) clamp(18px,4vw,56px); display:grid; align-content:center; justify-items:center; text-align:center; gap:26px } .hero h1 { font-size:clamp(50px,7.2vw,104px); line-height:1.02; letter-spacing:-.03em; max-width:11em } .hero .lead { font-size:clamp(19px,1.5vw,22px); line-height:1.5; max-width:25em; white-space:pre-line; margin-bottom:10px }
+.word { display:inline-block; animation:word .9s var(--ease) both } @keyframes word { from { opacity:0; transform:translateY(.3em) } }
+.dark { padding:clamp(80px,13vh,140px) clamp(6px,3vw,56px); border-top:1px solid var(--line) } .hero + .dark { border:0 } .dark > * { max-width:1280px; margin-inline:auto } .dark .text { font-size:19px; line-height:1.6; color:var(--grey); max-width:31em; text-wrap:pretty }
+.side2 { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:48px clamp(40px,7vw,120px); align-items:center } .side2 > div:first-child, .mid { display:grid; gap:20px } .mid { justify-items:center; text-align:center }
+.pile { display:grid; gap:0; padding:8px 0 } .hookcard { position:relative; width:86%; padding:34px 28px 38px; border-radius:14px; background:var(--cream); box-shadow:0 18px 40px -18px rgba(0,0,0,.8); --ink:#171614; --grey:#48443A; color:#171614 } .hookcard + .hookcard { margin-top:-6px } .hookcard:nth-child(2) { justify-self:end; z-index:1 } .hookcard:nth-child(3) { z-index:2; margin-left:4%; padding-bottom:28px }
+.hookcard .serif { font-size:clamp(24px,2.1vw,31px); line-height:1.2; font-weight:400; letter-spacing:-.012em } .hookcard .idea { position:absolute; top:-15px; right:24px; padding:5px 14px; border-radius:99px; font-size:17px; line-height:1.4; font-weight:500; background:var(--peri) } .hookcard:nth-child(2) .idea { right:auto; left:24px; background:var(--mint) } .hookcard:nth-child(3) .idea { background:var(--butter) }
+.who { display:flex; gap:9px; align-items:flex-start; width:fit-content; margin-top:18px; padding:7px 12px; border-radius:6px; background:#F1EAD5; color:#171614; font-size:17px; line-height:1.4 } .who svg { width:18px; height:18px; flex:none; margin-top:3px }
+.story { display:grid; grid-template-columns:repeat(4,1fr); gap:44px clamp(24px,3vw,48px); margin-top:clamp(52px,8vh,84px) } .story .tile { position:relative } .story li:not(:last-child) .tile::after { content:""; position:absolute; top:50%; left:76px; right:calc(clamp(24px,3vw,48px) * -1 + 16px); height:1px; background:linear-gradient(90deg,var(--edge),var(--line)); transform-origin:left }
+.tile > span, .icon { display:grid; place-items:center; width:56px; height:56px; border-radius:13px; background:var(--peri); color:#171614 } .story li:nth-child(2) .tile > span { background:var(--butter) } .story li:nth-child(3) .tile > span { background:var(--mint) } .story li:nth-child(4) .tile > span { background:var(--cream) } .tile svg, .icon svg { width:25px; height:25px }
+.story h3 { font:400 19px/1.3 var(--mono); text-transform:uppercase; letter-spacing:.02em; margin:24px 0 10px } .story p { color:var(--grey); font-size:18px; line-height:1.6; max-width:17em }
+.proof { padding:clamp(26px,3vw,44px); border-radius:18px } .proof .serif { font-size:clamp(28px,2.7vw,40px); line-height:1.15; margin:14px 0 22px } .proof .off { display:flex; gap:12px; padding-top:20px; border-top:1px solid var(--line); font-weight:500 } .proof svg { width:22px; height:22px; flex:none; margin-top:3px }
+.cream { margin:0 calc(var(--gap) * -1); padding:clamp(80px,13vh,140px) clamp(18px,4vw,72px); background:var(--cream) } .cream > * { max-width:1180px; margin-inline:auto } .cream + .cream { padding-top:0 }
+.features { display:grid; grid-template-columns:repeat(3,1fr); gap:56px clamp(28px,4vw,64px); margin-top:clamp(48px,7vh,76px) } .features li { display:grid; justify-items:center; text-align:center; align-content:start } .features .icon { background:#F4EEDB; border:1px solid #E6DFC8 } .features h3 { font:400 18px/1.35 var(--mono); text-transform:uppercase; margin:18px 0 8px } .features p { max-width:19em; line-height:1.6 }
+.butter { margin-top:clamp(72px,11vh,120px); padding:clamp(44px,6vw,72px) 24px; border-radius:18px; background:var(--butter); display:grid; justify-items:center; gap:14px; text-align:center } .butter h2 { font-size:clamp(30px,3vw,40px) } .butter .btn { margin-top:12px; border:2px solid #171614 } .butter .btn:hover { background:#171614; color:#FFFCEE }
+.faq { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.75fr); gap:40px clamp(32px,6vw,96px); align-items:start } .faq > div:first-child { display:grid; gap:16px } .faq details { background:#F4EEDB; border-radius:14px } .faq details + details { margin-top:12px } .faq summary { display:flex; justify-content:space-between; align-items:center; gap:20px; width:100%; padding:20px 24px; color:#171614; font-size:19px; line-height:1.4; list-style:none; border-radius:14px } .faq summary::-webkit-details-marker { display:none } .faq summary::after { content:"+"; flex:none; display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:#E6DFC8; font:400 22px/1 var(--mono) } .faq details[open] summary::after { content:"\2212" } .faq details p { padding:0 24px 24px; max-width:40em; font-size:18px }
+.end { text-align:center; display:grid; justify-items:center; gap:22px; border:0; padding-bottom:0 } .end h2 { font-size:clamp(42px,5.6vw,76px); line-height:1.06 } .shot { width:100%; max-width:1180px; margin-top:44px; border:1px solid var(--line); border-radius:16px 16px 0 0; border-bottom:0; display:block; height:auto }
+.foot { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 32px; padding:32px clamp(6px,3vw,56px) 8px; border-top:1px solid var(--line) } .foot nav { display:flex; flex-wrap:wrap; gap:8px 28px }
 
 /* Steps */
-.wrap { display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(16px,1.6vw,24px) } .head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:24px 40px; padding:clamp(36px,6vw,84px) clamp(22px,4.5vw,68px) clamp(28px,4vw,54px) } .head h1 { margin:14px 0 14px -.04em } .head .lead { font-size:18px; color:#333B4D; max-width:34em }
-.sheet { background:var(--card); border:1px solid var(--line); border-radius:clamp(20px,2vw,28px); padding:clamp(22px,4vw,56px) } .paper.sheet { background:#fff; border:0 } .sheet > h2 + .grey { margin-top:12px; max-width:40em } .sheet > .body { margin-top:clamp(26px,3vw,40px) } .sub { border-top:1px solid var(--line); margin-top:36px; padding-top:30px } .sub > h3 { margin-bottom:12px }
-.next { padding:16px 0 0 } .next:has(> :only-child) { justify-content:center }
-.busy { display:grid; gap:2px } .busy b, .alert b { font-weight:550 } .track { height:2px; border-radius:2px; overflow:hidden; background:var(--line); margin-top:16px } .track i { display:block; width:30%; height:100%; background:var(--link); animation:run 1.4s ease-in-out infinite alternate } @keyframes run { to { transform:translateX(233%) } }
-.box { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:24px clamp(20px,3vw,32px) } .alert { border-color:var(--edge) } .box .row { margin-top:18px } .paste { padding-block:10px } .paste[open] { padding-bottom:24px } .note { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px 32px } .note .row { margin:0 } .box h2 { font-size:clamp(28px,3vw,38px); margin-bottom:10px } .box p { max-width:46em } .wait { opacity:.4; pointer-events:none }
-.howto ol { list-style:decimal; padding-left:20px; margin-top:8px } .howto li { margin-top:10px } .howto code, .url { display:block; margin-top:6px; padding:12px 16px; border-radius:12px; background:var(--field); border:1px solid var(--line); font:400 14px/1.5 var(--mono); overflow-wrap:anywhere; user-select:all }
+.wrap { display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(12px,1.4vw,20px); padding-top:14px } .head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:24px 40px; padding:clamp(34px,4.6vw,64px) clamp(20px,4vw,60px) } .head h1 { margin:10px 0 12px } .head .lead { font-size:19px; max-width:34em }
+.sheet { background:var(--card); border-radius:clamp(18px,1.8vw,24px); padding:clamp(22px,4vw,56px) } .sheet > h2 + .grey { margin-top:12px; max-width:40em } .sheet > .body { margin-top:clamp(24px,3vw,38px) } .sub { border-top:1px solid var(--line); margin-top:36px; padding-top:30px } .sub > h3 { margin-bottom:12px }
+.next { padding:18px 0 0 } .next:has(> :only-child) { justify-content:center }
+.busy { display:grid; gap:2px } .busy b, .alert b { font-weight:500 } .track { height:3px; border-radius:2px; overflow:hidden; background:var(--line); margin-top:16px } .track i { display:block; width:30%; height:100%; background:var(--link); animation:run 1.4s ease-in-out infinite alternate } @keyframes run { to { transform:translateX(233%) } }
+.box { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:24px clamp(20px,3vw,32px) } .alert { border-color:var(--edge) } .box .row { margin-top:18px } .paste { padding-block:8px } .paste[open] { padding-bottom:24px } .note { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px 32px } .note .row { margin:0 } .box h2 { font-size:clamp(28px,2.8vw,36px); margin-bottom:10px } .box p { max-width:40em } .wait { opacity:.45; pointer-events:none } .butterbox { background:var(--butter); color:#171614; border:0; --ink:#171614; --go:#171614; --goink:#FFFCEE; --gohover:#38352F; --edge:#5C5534; --soft:#EFDC88; --link:#171614; --grey:#38342C } .butterbox b { font:400 clamp(24px,2.2vw,30px)/1.2 var(--serif) }
+.howto ol { list-style:decimal; padding-left:22px; margin-top:8px } .howto li { margin-top:10px } .howto code, .url { display:block; margin-top:6px; padding:12px 16px; border-radius:8px; background:var(--soft); border:1px solid var(--line); font:400 16px/1.5 var(--mono); overflow-wrap:anywhere; user-select:all }
 
 /* 1 Research */
-.group { display:grid; grid-template-columns:minmax(140px,240px) minmax(0,1fr); gap:20px 48px; padding:clamp(28px,3vw,44px) 0; border-top:1px solid var(--line) } .group:first-of-type { border:0; padding-top:0 } .group:last-of-type { padding-bottom:0 } .fields { display:grid; grid-template-columns:1fr 1fr; gap:22px 24px } .wide { grid-column:1/-1 }
-.pick { display:flex; flex-wrap:wrap; gap:8px } .pick label { margin:0; cursor:pointer } .pick input { position:absolute; opacity:0 } .pick span { display:flex; align-items:center; min-height:48px; padding:0 20px; border:1px solid var(--edge); border-radius:999px; font-size:15px; font-weight:450; transition:background-color .18s,color .18s } .pick input:checked + span { border-color:#fff; background:#fff; color:#0B0D12; font-weight:550 } .pick input:focus-visible + span { outline:2px solid var(--link); outline-offset:3px } .pick input:disabled + span { cursor:default }
-.client { width:min(100%,400px); padding:16px 18px 18px } .client .row { flex-wrap:nowrap; gap:8px } .client .in { min-height:46px; background-color:#fff } .client :is(.btn,.go) { flex:none; padding:0 18px }
-.opens { animation:opens .6s var(--ease) } @keyframes opens { from { opacity:0; transform:translateY(-14px); clip-path:inset(0 0 60% 0 round 28px) } to { clip-path:inset(0 0 0 0 round 28px) } }
-.brands { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr)); gap:12px; grid-auto-flow:dense } .brand { display:grid; gap:2px; align-content:space-between; padding:20px 20px 12px; border:1px solid var(--line); border-radius:18px; background:var(--field); min-width:0; transition:border-color .2s } .brand:hover, .brand.on { border-color:var(--link) } .brand h3 { overflow-wrap:anywhere } .links { display:flex; flex-wrap:wrap; gap:0 18px; align-items:center; margin-top:14px } .links a { font-size:14px; font-weight:550; padding:8px 0 }
-.seen { grid-column:1/-1; padding:8px clamp(18px,3vw,36px); border-radius:20px } .seen li { padding:28px 0; border-top:1px solid var(--line) } .seen li:first-child { border:0 } .quote { font:300 clamp(23px,2.4vw,32px)/1.2 var(--serif); letter-spacing:-.015em; overflow-wrap:anywhere; max-width:26em } .meta { display:flex; flex-wrap:wrap; gap:2px 20px; margin-top:10px; align-items:center } .meta a { font-size:14px; font-weight:550 }
-.three { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px 36px; margin-top:20px } .three dt { margin-bottom:4px } .three dd { font-size:15px; line-height:1.55 }
-.chips { display:flex; flex-wrap:wrap; gap:8px } .chips .btn { font-weight:450 }
+.group { display:grid; grid-template-columns:minmax(130px,220px) minmax(0,1fr); gap:20px 48px; padding:clamp(28px,3vw,44px) 0; border-top:1px solid var(--line) } .group:first-of-type { border:0; padding-top:0 } .group:last-of-type { padding-bottom:0 } .fields { display:grid; grid-template-columns:1fr 1fr; gap:22px 24px } .wide { grid-column:1/-1 }
+.pick { display:flex; flex-wrap:wrap; gap:8px } .pick label { margin:0; cursor:pointer } .pick input { position:absolute; opacity:0 } .pick span { display:flex; align-items:center; min-height:50px; padding:0 18px; border:1px solid var(--edge); border-radius:7px; font-weight:400 } .pick input:checked + span { border-color:#171614; background:var(--peri); color:#171614; font-weight:500; box-shadow:inset 0 0 0 1px #171614 } .pick input:focus-visible + span { outline:3px solid var(--link); outline-offset:3px } .pick input:disabled + span { cursor:default }
+.client { width:min(100%,430px); padding:18px; border-radius:14px; background:#FFFCEE } .client .row { flex-wrap:nowrap; gap:8px } .client :is(.btn,.go) { flex:none; padding:0 16px }
+.opens { animation:opens .6s var(--ease) } @keyframes opens { from { opacity:0; transform:translateY(-14px) } }
+.brands { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr)); gap:12px; grid-auto-flow:dense } .brand { display:grid; gap:2px; align-content:space-between; padding:20px 20px 10px; border:1px solid var(--line); border-radius:12px; background:#F9F4E2; min-width:0 } .brand:hover { border-color:var(--edge) } .brand.on { border-color:#171614; box-shadow:inset 0 0 0 1px #171614 } .brand h3 { overflow-wrap:anywhere } .links { display:flex; flex-wrap:wrap; gap:0 18px; align-items:center; margin-top:12px } .links a { font-weight:500; padding:8px 0 }
+.seen { grid-column:1/-1; padding:8px clamp(18px,3vw,36px); border-radius:14px; background:#F4EEDB; --line:#DCD3B6 } .seen li { padding:28px 0; border-top:1px solid var(--line) } .seen li:first-child { border:0 } .quote { font:400 clamp(23px,2vw,28px)/1.28 var(--serif); letter-spacing:-.01em; overflow-wrap:anywhere; max-width:27em } .meta { display:flex; flex-wrap:wrap; gap:2px 20px; margin-top:10px; align-items:center } .meta a { font-weight:500 }
+.three { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px 36px; margin-top:20px } .three dt { margin-bottom:4px } .three dd { line-height:1.55 }
+.chips { display:flex; flex-wrap:wrap; gap:8px } .chips .btn { text-transform:none }
 
 /* 2 Strategy */
-.patterns li { display:grid; grid-template-columns:56px minmax(0,1fr) minmax(0,1.1fr); gap:10px 28px; padding:30px 0; border-top:1px solid var(--line) } .patterns li:last-child { padding-bottom:0 } .patterns .mono:first-child { padding-top:8px } .patterns h3 + p { margin:8px 0 } .patterns blockquote { padding-left:28px; border-left:1px solid var(--edge); align-self:start } .patterns .quote { font-size:clamp(20px,1.8vw,25px); margin-bottom:8px }
-.ideas li { padding:34px 0; border-top:1px solid var(--line) } .ideas li:last-child { padding-bottom:0 } .ideas .name { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 20px } .ideas h3 { font-size:clamp(30px,3.4vw,46px); line-height:1.06; letter-spacing:-.025em } .ideas .name .mono:last-child { margin-left:auto }
+.patterns li { display:grid; grid-template-columns:44px minmax(0,1fr) minmax(0,1.1fr); gap:10px 28px; padding:30px 0; border-top:1px solid var(--line) } .patterns li:last-child { padding-bottom:0 } .patterns .mono:first-child { padding-top:6px } .patterns h3 + p { margin:8px 0 } .patterns blockquote { padding:4px 0 4px 26px; border-left:3px solid var(--peri); align-self:start } .patterns .quote { font-size:clamp(21px,1.7vw,24px); margin-bottom:8px }
+.ideas li { padding:34px 0; border-top:1px solid var(--line) } .ideas li:first-child { border:0; padding-top:0 } .ideas li:last-child { padding-bottom:0 } .ideas .name { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 20px } .ideas h3 { font-size:clamp(28px,2.9vw,38px); font-weight:300; line-height:1.15 } .ideas .name .mono:last-child { margin-left:auto }
 
 /* 3 Create */
-.bar { position:sticky; top:calc(var(--head,76px) - 2px); z-index:4; display:flex; flex-wrap:wrap; align-items:center; gap:4px 18px; padding:7px 22px; min-height:58px; justify-self:center; width:min(100%,760px) } .bar b { font-weight:550; font-variant-numeric:tabular-nums; white-space:nowrap } .bar .plain { margin-left:auto; color:#C6D3FF } .bar .plain:disabled { color:#AAB3C5 }
-.filters { display:flex; gap:2px } .filters button { min-height:42px; padding:0 14px; border:0; border-radius:999px; background:none; color:#D3DAE8; font-size:14px; font-weight:500; cursor:pointer; white-space:nowrap } .filters button:hover { color:#fff } .filters [aria-pressed=true] { background:rgba(255,255,255,.94); color:#0B0D12 }
-.ads { display:grid; gap:12px } .ad { display:grid; grid-template-columns:44px minmax(0,1fr) 124px; gap:12px clamp(16px,2.4vw,36px); padding:clamp(22px,3vw,44px); scroll-margin-top:calc(var(--head,76px) + 74px); overflow-wrap:anywhere; transition:background-color .3s,color .3s } .ad:focus { outline:3px solid var(--link); outline-offset:-3px }
-.ad .hook { font:300 clamp(29px,3.7vw,50px)/1.06 var(--serif); letter-spacing:-.028em; max-width:19em; margin:12px 0 18px; text-wrap:pretty } .ad .say { font-size:17px; max-width:38em; text-wrap:pretty } .cta .mono { flex:none } .cta { display:flex; gap:14px; align-items:baseline; margin-top:14px; font-weight:550; max-width:38em } .num { padding-top:1px }
-.ad.no { --card:#12151E; --ink:#AAB3C5; --grey:#98A2B6; --line:#262C3B; --edge:#6B7690; --link:#A3B9FF; --soft:#1A2036; --bad:#FFA69C; background:#12151E; color:var(--ink); box-shadow:inset 0 0 0 1px var(--line) } .ad.no .hook { font-size:clamp(23px,2.2vw,30px) }
-.acts { display:grid; gap:8px; align-content:start } .acts .btn { width:100% } .acts [aria-pressed=true].y { background:var(--blue); border-color:var(--blue); color:#fff } .acts [aria-pressed=true].n { background:#F5F7FC; border-color:#F5F7FC; color:#0B0D12 } .ad .acts .y[aria-disabled=true] { opacity:.5 }
-.checks { grid-column:2/-1; display:flex; flex-wrap:wrap; gap:8px 32px; padding-top:16px; margin-top:8px; border-top:1px solid var(--line); font-size:14px; line-height:1.5 } .checks > div { display:flex; gap:9px; align-items:flex-start } .checks svg { flex:none; width:17px; height:17px; margin-top:2px } .fit { color:var(--link) } .fit span { color:var(--grey) } .off { color:var(--bad) } .off b { font-weight:550 } .off .plain { min-height:32px; padding:0 0 0 8px } .checks .full { width:100% }
-.edit { display:grid; gap:18px } .edit .in { font-size:17px } .edit .hookbox { font:300 clamp(25px,3vw,38px)/1.14 var(--serif); letter-spacing:-.02em; padding:14px 18px }
+.bar { position:sticky; top:calc(var(--head,66px) + 8px); z-index:4; display:flex; flex-wrap:wrap; align-items:center; gap:4px 18px; padding:7px 10px 7px 20px; min-height:60px; justify-self:center; width:min(100%,800px); border-radius:12px; background:#2B2926; border:1px solid #4A463F; color:#FFFCEE } .bar b { font-weight:500; font-variant-numeric:tabular-nums; white-space:nowrap } .bar > .plain { margin-left:auto; padding:0 12px; color:#CFCFFB } .bar .plain:disabled { color:#D2CDBE }
+.filters { display:flex; gap:2px } .filters button { min-height:44px; padding:0 14px; border:0; border-radius:7px; background:none; color:#FFFCEE; cursor:pointer; white-space:nowrap } .filters button:hover { background:#3B3833 } .filters [aria-pressed=true] { background:var(--cream) !important; color:#171614 }
+.ads { display:grid; gap:12px } .ad { display:grid; grid-template-columns:40px minmax(0,1fr) 132px; gap:12px clamp(16px,2.4vw,36px); padding:clamp(22px,3vw,42px); scroll-margin-top:calc(var(--head,66px) + 84px); overflow-wrap:anywhere } .ad:focus { outline:3px solid var(--peri); outline-offset:3px }
+.ad .hook { font:300 clamp(29px,3.1vw,43px)/1.14 var(--serif); letter-spacing:-.02em; max-width:20em; margin:12px 0 16px; text-wrap:pretty } .say { font-size:18px; max-width:36em; text-wrap:pretty } .cta .mono { flex:none } .cta { display:flex; gap:14px; align-items:baseline; margin-top:14px; font-weight:500; max-width:36em } .num { padding-top:3px }
+.ad.no { --card:#1F1D1B; --ink:#D2CDBE; --grey:#C5BFAF; --line:#35322E; --edge:#8F8878; --link:#CFCFFB; --soft:#2B2926; --bad:#FFB4A6; background:#1F1D1B; color:var(--ink) } .ad.no .hook { font-size:clamp(23px,2.1vw,28px) } .ad.no .tag { color:#FFFCEE }
+.acts { display:grid; gap:8px; align-content:start } .acts .btn { width:100% } .acts [aria-pressed=true].y { background:var(--peri); border-color:#171614; color:#171614 } .acts [aria-pressed=true].n { background:#FFFCEE; border-color:#FFFCEE; color:#171614 } .ad .acts .y[aria-disabled=true] { opacity:.55 }
+.checks { grid-column:2/-1; display:flex; flex-wrap:wrap; gap:8px 32px; padding-top:16px; margin-top:8px; border-top:1px solid var(--line); line-height:1.5 } .checks > div { display:flex; gap:10px; align-items:flex-start } .checks svg { flex:none; width:19px; height:19px; margin-top:4px } .fit { color:var(--link) } .fit span { color:var(--grey) } .off { color:var(--bad) } .off b { font-weight:500 } .off .plain { min-height:34px; padding:0 0 0 8px } .checks .full { width:100% }
+.edit { display:grid; gap:18px } .edit .in { font-size:18px } .edit .hookbox { font:300 clamp(25px,2.7vw,36px)/1.2 var(--serif); letter-spacing:-.015em; padding:14px 18px }
 .keys { text-align:center } @media (hover:none) { .keys { display:none } }
 
-/* 4 Launch */
-.first { display:grid; gap:16px; margin-top:28px } .first > li { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr); border:1px solid var(--line); border-radius:clamp(22px,2.4vw,34px); overflow:hidden; background:var(--card) } .show { display:grid; align-content:space-between; gap:36px; padding:clamp(24px,3.6vw,56px); border-radius:0; overflow-wrap:anywhere } .first li:nth-child(2) .show { background:radial-gradient(100% 80% at 0 100%,#A9C4FF 0,transparent 70%),linear-gradient(200deg,#fff 30%,#DCE8FF) } .first li:nth-child(3) .show { background:radial-gradient(90% 90% at 100% 0,#B9CFFF 0,transparent 70%),linear-gradient(20deg,#fff 30%,#E4EDFF) }
-.show .hook { font:300 clamp(36px,4.5vw,68px)/1 var(--serif); letter-spacing:-.035em; text-wrap:balance; margin:0 0 22px } .show .say { font-size:18px; max-width:31em; text-wrap:pretty } .show .cta { padding-top:16px; border-top:1px solid rgba(11,13,18,.22); margin:0; max-width:none }
-.side { display:grid; gap:18px; align-content:center; padding:clamp(22px,2.6vw,40px) } .why { font-size:16px } .printwhy { display:none }
-.list li { display:grid; grid-template-columns:44px minmax(0,1fr) auto; gap:8px 20px; padding:24px 0; border-top:1px solid var(--line); overflow-wrap:anywhere } .list li:last-child { padding-bottom:0 } .list .btn { align-self:start } .list .hook { font:300 clamp(22px,2vw,28px)/1.2 var(--serif); letter-spacing:-.015em; margin-bottom:6px } .list .say { color:var(--grey); max-width:44em } .list .cta { font-size:15px; margin-top:8px }
-.two { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:16px } .two .paper { padding:28px; margin:14px 0 } .two .hook { font:300 28px/1.15 var(--serif); margin-bottom:10px } .two p + p { margin-top:10px } .two h2 { font-size:30px }
-.done { padding:18px 26px; border-radius:18px; background:#fff; color:#0B0D12; font-weight:550 }
+/* 4 Launch: three places, then the finished report */
+.places { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px } .place { display:grid; align-content:start; gap:14px; padding:24px; border-radius:14px; background:#F9F4E2; border:1px solid var(--line); min-width:0; overflow-wrap:anywhere } .place.empty { min-height:210px; align-content:center; justify-items:center; text-align:center; background:none; border:2px dashed var(--edge) } .place.on { border-color:#171614; box-shadow:inset 0 0 0 1px #171614; background:var(--peri) } .place .hook { font:400 25px/1.22 var(--serif); letter-spacing:-.01em } .place .tools { display:flex; flex-wrap:wrap; gap:0 18px } .place label { margin-bottom:6px }
+.options { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr)); gap:12px } .option { display:grid; gap:10px; align-content:start; width:100%; height:100%; padding:24px; border:1px solid var(--line); border-radius:12px; background:#F9F4E2; text-align:left; cursor:pointer; overflow-wrap:anywhere } .option:hover:not(:disabled) { border-color:#171614; background:var(--soft) } .option:disabled { cursor:default } .option .hook { font:400 25px/1.22 var(--serif); letter-spacing:-.01em } .option .say { font-size:17px } .option .add { justify-self:start; margin-top:4px; padding:7px 14px; border:1px solid var(--edge); border-radius:6px; font:400 15px/1.4 var(--mono); text-transform:uppercase } .option:disabled .add { border-color:transparent; padding-inline:0 }
+.first { display:grid; gap:14px } .first > li { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr); border-radius:clamp(18px,2vw,26px); overflow:hidden; background:var(--card) } .show { display:grid; align-content:space-between; gap:32px; padding:clamp(24px,3.4vw,50px); border-radius:0; overflow-wrap:anywhere } .first li:nth-child(2) .show { background:linear-gradient(#FFFCEE 20%,#F9E9A2) } .first li:nth-child(3) .show { background:linear-gradient(#FFFCEE 20%,#CBE9CF) }
+.show .hook { font:300 clamp(34px,3.9vw,56px)/1.08 var(--serif); letter-spacing:-.025em; text-wrap:balance; margin:14px 0 18px } .show .cta { padding-top:16px; border-top:1px solid rgba(23,22,20,.3); margin:0; max-width:none }
+.side { display:grid; gap:20px; align-content:center; padding:clamp(22px,2.6vw,40px) } .side .because { font-size:20px; line-height:1.5; margin-top:4px }
+.list li { display:grid; grid-template-columns:40px minmax(0,1fr) auto; gap:8px 20px; padding:24px 0; border-top:1px solid var(--line); overflow-wrap:anywhere } .list li:last-child { padding-bottom:0 } .list .btn { align-self:start } .list .hook { font:400 clamp(22px,1.8vw,26px)/1.25 var(--serif); letter-spacing:-.01em; margin-bottom:6px } .list .say { font-size:17px; color:var(--grey) } .list .cta { margin-top:8px }
+.two { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:16px } .two .paper { padding:28px; margin:14px 0 } .two .hook { font:400 27px/1.2 var(--serif); margin-bottom:10px } .two p + p { margin-top:10px } .two h2 { font-size:30px }
+.done { padding:18px 26px; border-radius:14px; background:var(--mint); color:#171614; font-weight:500 }
 footer { padding:0 var(--gap) 40px; text-align:center }
 
-/* Movement */
-.rise { opacity:0; transform:translateY(28px) } .rise.in { opacity:1; transform:none; transition:opacity .8s var(--ease),transform .8s var(--ease) }
+@media (min-width:821px) { .steps.glass { background:none !important; -webkit-backdrop-filter:none; backdrop-filter:none } }
 
-@media (max-width:1020px) { .first > li { grid-template-columns:1fr } .steps button { padding:0 14px } .steps i { display:none } }
+@media (min-width:1021px) { .side2:has(.proof) { grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) } .side2 .proof { order:-1 } }
+
+/* Movement: sections and columns fade in, one after another */
+.rise { opacity:0; transform:translateY(24px) } .rise.shown { opacity:1; transform:none; transition:opacity .8s var(--late,0s) var(--ease),transform .8s var(--late,0s) var(--ease) }
+
+@media (max-width:1020px) { .first > li { grid-template-columns:1fr } .steps button { padding:0 12px } .steps i { display:none } .places { grid-template-columns:1fr } .place.empty { min-height:92px } .side2, .faq { grid-template-columns:minmax(0,1fr) } .features { grid-template-columns:1fr 1fr } }
 @media (max-width:820px) {
   body { padding-bottom:calc(84px + env(safe-area-inset-bottom)) } body.bare { padding-bottom:0 }
-  header { grid-template-columns:auto minmax(0,1fr) } .logo { height:46px } .saved { font-size:13px; padding:7px 14px; border-radius:18px }
-  .steps { position:fixed; z-index:6; left:12px; right:12px; bottom:max(12px,env(safe-area-inset-bottom)); max-width:520px; margin:auto } .steps li { flex:1 } .steps button { width:100%; height:48px; padding:0 4px; justify-content:center; font-size:14px } .steps button svg { display:none } .glide { height:48px }
-  .story { grid-template-columns:1fr; gap:36px } .story::before { left:23px; right:auto; top:24px; bottom:60px; width:1px; height:auto; background:linear-gradient(var(--blue),var(--link)); transform-origin:top } .rise .story::before { transform:scaleY(0) } .story li { display:grid; grid-template-columns:48px 1fr; gap:4px 20px; padding:0 } .story li > .mono { width:47px; height:47px; grid-row:1/3 } .story h3 { margin:4px 0 0 } .story p:last-child { grid-column:2; max-width:none; font-size:16px }
-  .finished div { grid-template-columns:1fr; padding:22px 0 } .hooks { padding:14px 14px 14px 20px }
-  .group, .fields, .three { grid-template-columns:1fr } .patterns li { grid-template-columns:1fr } .patterns .mono:first-child { padding:0 } .patterns blockquote { padding-left:18px } .three { gap:14px }
-  .bar { padding:8px 16px 6px; border-radius:24px } .filters { order:3; width:100%; justify-content:space-between } .filters button { padding:0 11px } .bar .plain { min-height:36px }
-  .ad { grid-template-columns:minmax(0,1fr) } .num { display:none } .acts { grid-template-columns:repeat(3,1fr); grid-row:3 } .acts .btn { min-height:50px; padding:0 8px } .acts.slim { display:block; grid-row:auto; padding:0; min-height:0 } .checks { grid-column:1; grid-row:2; margin:6px 0 4px } .edit ~ .acts { grid-template-columns:1.6fr 1fr } .ad .say { font-size:16px }
+  header { grid-template-columns:auto minmax(0,1fr) } .right { grid-column:2 } .saved { font-size:15px } .hero { min-height:0; margin-top:10px } .wrap { padding-top:10px }
+  .steps { position:fixed; z-index:6; left:10px; right:10px; bottom:max(10px,env(safe-area-inset-bottom)); max-width:520px; margin:auto; padding:5px; border-width:1px; border-radius:12px } .steps li { flex:1 } .steps button { width:100%; height:50px; padding:0 2px; justify-content:center; letter-spacing:0; font-size:clamp(12px,3.6vw,14px) } .steps button svg { display:none } .glide { height:50px }
+  header.glass:has(nav:not([hidden])) { -webkit-backdrop-filter:none; backdrop-filter:none; background:#201E1B }
+  .story { grid-template-columns:1fr; gap:0 } .story li { position:relative; display:grid; grid-template-columns:56px 1fr; gap:0 22px; padding-bottom:38px } .story li:last-child { padding-bottom:0 } .story .tile { position:static; grid-row:1/3 } .story li:not(:last-child) .tile::after { top:64px; bottom:8px; left:28px; right:auto; width:1px; height:auto; background:var(--edge) } .story h3 { margin:2px 0 6px } .story p { max-width:none }
+  .features { grid-template-columns:1fr; gap:44px } .hookcard { width:94% } .hookcard .idea { right:16px } .faq summary { padding:18px } .faq details p { padding:0 18px 20px }
+  .group, .fields, .three { grid-template-columns:1fr } .patterns li { grid-template-columns:1fr } .patterns .mono:first-child { padding:0 } .patterns blockquote { padding-left:18px } .three { gap:16px }
+  .bar { padding:6px 10px 6px 16px; top:calc(var(--head,66px) + 6px) } .filters { order:3; width:100%; justify-content:space-between } .filters button { padding:0 11px } .bar .plain { min-height:40px }
+  .ad { grid-template-columns:minmax(0,1fr) } .num { display:none } .acts { grid-template-columns:repeat(3,1fr); grid-row:3 } .acts .btn { min-height:52px; padding:0 8px } .checks { grid-column:1; grid-row:2; margin:6px 0 4px } .edit ~ .acts { grid-template-columns:1.6fr 1fr }
   .list li { grid-template-columns:minmax(0,1fr) } .list .num { display:none } .list .btn { width:fit-content }
 }
+@media (max-width:460px) { .logo span { font-size:21px } .top { padding:0 12px !important; font-size:14px } .client .row { flex-wrap:wrap } .go.big { width:100%; padding:0 14px } }
 @media (prefers-reduced-motion:reduce) { *, *::before, *::after { transition:none !important; animation:none !important } .rise { opacity:1; transform:none } }
 
 /* Paper: always black on white */
 @page { margin:14mm }
 @media print {
-  :root, .light, .paper, .ad.no { --page:#fff; --card:#fff; --ink:#000; --grey:#444; --line:#ccc; --edge:#999; --link:#2348D8 } html, body { background:#fff; color:#000; font-size:9.5pt; line-height:1.4; padding:0 }
-  header, footer, .steps, .screen, button, .list .num, #live, .done, .box { display:none !important } main { padding:0 } .rise { opacity:1; transform:none } .light, .show, .sheet { background:none !important; border:0 !important; padding:0 !important; border-radius:0 !important } .wrap { display:block } .head { display:block; margin-bottom:12pt } .head h1 { font-size:24pt; margin:2pt 0 } .head .lead { font-size:10pt } h2 { font-size:15pt; break-after:avoid }
-  .launch, .first { border:0 !important; border-radius:0 !important; padding:0 !important } .first { display:block; margin:4pt 0 12pt } .first > li { display:block; border:0; border-top:1px solid #ccc; border-radius:0; padding:8pt 0; break-inside:avoid } .show { display:block } .show .hook { font-size:16pt; line-height:1.15; margin:0 0 4pt } .show .say { font-size:9.5pt; max-width:none } .show .cta { border:0; padding:0; margin-top:3pt } .side { display:block; padding:3pt 0 0 } .printwhy { display:block }
-  .sheet > .body { margin-top:4pt } .list { columns:2; column-gap:22pt } .list li { display:block; padding:6pt 0; font-size:8.5pt; line-height:1.35; break-inside:avoid } .list .hook { font-size:11.5pt; margin-bottom:2pt } .list .cta { font-size:8.5pt; margin-top:2pt } .mono { font-size:7.5pt }
+  :root, .light, .paper, .ad.no { --page:#fff; --card:#fff; --ink:#000; --grey:#333; --line:#ccc; --edge:#999; --link:#403C9C } html, body { background:#fff; color:#000; font-size:9.5pt; line-height:1.4; padding:0 }
+  header, footer, .steps, .screen, button, .list .num, #live, .done, .box { display:none !important } main { padding:0 } .rise { opacity:1; transform:none } .light, .show, .sheet, .first > li { background:none !important; border:0 !important; padding:0 !important; border-radius:0 !important } .wrap { display:block; padding:0 } .head { display:block; margin-bottom:12pt } .head h1 { font-size:24pt; margin:2pt 0 } .head .lead { font-size:10pt } h2 { font-size:15pt; break-after:avoid }
+  .first { display:block; margin:0 0 12pt } .first > li { display:block; border-top:1px solid #ccc !important; padding:8pt 0 !important; break-inside:avoid } .show { display:block } .show .hook { font-size:16pt; line-height:1.15; margin:0 0 4pt } .say { font-size:9.5pt; max-width:none } .show .cta { border:0; padding:0; margin-top:3pt } .side { display:block; padding:3pt 0 0 } .side .because { font-size:9.5pt; margin:0 }
+  .sheet > .body { margin-top:4pt } .list { columns:2; column-gap:22pt } .list li { display:block; padding:6pt 0; font-size:8.5pt; line-height:1.35; break-inside:avoid } .list .hook { font-size:11.5pt; margin-bottom:2pt } .list .say { font-size:8.5pt } .list .cta { font-size:8.5pt; margin-top:2pt } .mono { font-size:7.5pt }
 }
 </style>
 </head>
 <body>
-<header id="top">
-  <a class="logo glass" id="logo" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="16" fill="#2F5BFF"/><path d="M11.5 9v14M20.5 9v14M11.5 16h9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><span>Hook Agent</span></a>
+<header id="top" class="glass">
+  <a class="logo" id="logo" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#CFCFFB"/><path d="M11.5 9v14M20.5 9v14M11.5 16h9" fill="none" stroke="#171614" stroke-width="2.2" stroke-linecap="round"/></svg><span>Hook Agent</span></a>
   <nav class="steps glass" id="nav" aria-label="Steps" hidden><ol id="steps"></ol></nav>
-  <span class="saved glass" id="saved" role="status"></span>
+  <div class="right"><span class="saved" id="saved" role="status"></span><button class="go top" id="start" type="button" hidden></button></div>
 </header>
 <div id="live" class="sr" aria-live="polite"></div>
 <main id="work"></main>
@@ -160,6 +175,7 @@ footer { padding:0 var(--gap) 40px; text-align:center }
 
 <script>
 const MODE = document.documentElement.dataset.mode;   // "app" on the Mac, "client" on a private client link, "example" on the public website
+const mine = () => APP && !S.example;   // the example is locked, also in the app
 const APP = MODE === "app", CLIENT = MODE === "client", CALM = matchMedia("(prefers-reduced-motion:reduce)");
 const $ = id => document.getElementById(id);
 const el = (tag, props, ...kids) => {
@@ -216,7 +232,7 @@ const icon = path => { const s = document.createElementNS("http://www.w3.org/200
 const TICK = "M3.5 9.5l3.5 3.5 7.5-8", CLOCK = "M9 16.2a7.2 7.2 0 100-14.4 7.2 7.2 0 000 14.4zM9 5v4.3l2.8 1.6", STOP = "M9 16.2a7.2 7.2 0 100-14.4 7.2 7.2 0 000 14.4zM9 5.2v4.6M9 12.6v.1";
 const grow = box => { const fit = () => { box.style.height = "0"; box.style.height = box.scrollHeight + 2 + "px"; }; box.addEventListener("input", fit); box.fit = fit; return box; };
 const fitAll = () => { document.documentElement.style.setProperty("--head", $("top").offsetHeight + "px"); document.querySelectorAll("textarea").forEach(b => b.fit?.()); glide(); };
-const stepOf = { sheet: 1, brands: 1, ads: 1, paste: 1, study: 2, plan: 2, write: 3, link: 3, top: 4 };
+const stepOf = { sheet: 1, brands: 1, ads: 1, paste: 1, study: 2, plan: 2, write: 3, link: 3 };
 function statusPanel() {
   if (S.busy) return el("div", { className: "box busy" }, el("b", { id: "busysay", textContent: S.busy.say }), el("span", { className: "small grey", id: "busytime", textContent: howLong(S.busy.seconds) }), el("div", { className: "track" }, el("i", {})));
   if (S.error && stepOf[S.error.job] === step) return el("div", { className: "box alert", id: "oops", role: "alert" }, el("p", { textContent: S.error.say }), el("div", { className: "row" }, button("Try again", () => run("retry"), "go")));
@@ -226,23 +242,29 @@ const page = (title, lead, side, ...kids) => el("div", { className: "wrap" }, el
 const sheet = (title, lead, look, ...kids) => el("section", { className: "sheet " + look }, el("h2", { textContent: title }), lead && el("p", { className: "grey" }, ...[lead].flat()), el("div", { className: "body" }, ...kids));
 
 /* ---------- home ---------- */
-let turning = 0;
+const ICONS = { go: "M3.5 9h11M10 4.5L14.5 9 10 13.5", find: "M8 3.2a4.8 4.8 0 100 9.6 4.8 4.8 0 000-9.6zM11.5 11.5l3.6 3.6", plan: "M9 2.8v4.4M3.8 15.2v-3.4L9 7.2l5.2 4.6v3.4M7.6 2.8h2.8", pen: "M3 15l.9-3.5 8-8 2.6 2.6-8 8L3 15zM10.3 5.1l2.6 2.6", copy: "M6.5 6.5h8v8h-8zM11.5 6.5v-3h-8v8h3",
+  who: "M9 9a2.7 2.7 0 100-5.4A2.7 2.7 0 009 9zM3.8 15c.4-2.6 2.5-4 5.2-4s4.800 1.400 5.200 4", link: "M7.500 10.500l3-3M8 5.500l1.700-1.700a3 3 0 014.300 4.300L12.300 9.800M10 12.500l-1.700 1.700A3 3 0 014 9.900l1.700-1.700", print: "M5.500 6.500v-4h7v4M5.500 12.500h-2v-6h11v6h-2M5.500 10.500h7v5h-7z" };
+const withIcon = (b, name) => { b.append(icon(ICONS[name])); return b; };
+const card = a => el("li", { className: "hookcard" }, el("span", { className: "idea", textContent: a.tag }), el("p", { className: "serif", textContent: a.hook }), el("p", { className: "who" }, icon(ICONS.who), el("span", { textContent: a.who })));
 function home() {
-  const ads = (S.preview || S.written).filter(a => a.body), first = APP ? ads[0] : ads.find(a => a.id === S.ready?.[0]?.id) || ads[0];
-  const start = () => button("See an example", () => { const example = APP && S.clients.find(c => c.example); if (example && example.slug !== S.client) location.href = "/?client=" + example.slug + "#1"; else go(1); }, "go big");
+  const ideas = new Map((S.ideas || []).map(i => [i.id, i])), all = S.preview || S.written.filter(a => a.body).map(a => ({ ...a, tag: ideas.get(a.idea)?.title || "", who: ideas.get(a.idea)?.who || "" }));
+  const three = []; for (const a of all) if (three.length < 3 && a.tag && !three.some(b => b.tag === a.tag)) three.push(a);   // one hook from each of 3 ideas
+  const open = () => { const example = APP && S.clients.find(c => c.example); if (example && example.slug !== S.client) location.href = "/?client=" + example.slug + "#1"; else go(1); };
+  const start = (look = "go big") => withIcon(button("See an example", open, look), "go"), tag = text => el("p", { className: "tag", textContent: text }), rise = (n, late = 0) => { n.dataset.rise = ""; n.style.setProperty("--late", late * 0.13 + "s"); return n; };
   const words = "Ads that stop the scroll.".split(" ").flatMap((w, i) => [i ? " " : "", el("span", { className: "word", textContent: w, style: `animation-delay:${i * 90}ms` })]);
+  const steps = [["find", "Research", "Fill in a short form. See other brands in your field and the ads they run now."], ["plan", "Strategy", "See what those ads have in common. Get 3 to 5 different ideas for your own ads."], ["pen", "Create", "Read 15 new ads. Say Yes, Edit or No to each one."], ["copy", "Launch", "Pick your top 3 and say why. Then copy them, download them or print them."]];
+  const features = [["find", "Real ads to learn from", "Every brand and ad has a source link, so you can check it yourself."], ["plan", "Different ideas", "The 15 ads cover 3 to 5 ideas. Each idea speaks to a different person."], ["tick", "Fact check", "Every price, date, number and promise is compared with your offer."], ["clock", "Short hooks", "You see how long each hook takes to say. We suggest 5 seconds or less."], ["link", "A private client link", "Your client can choose ads on their phone. They need no login."], ["print", "Ready to use", "Copy one ad, download them all, or print a short report."]];
+  const asks = [["Does Hook Agent publish my ads?", "No. It writes ads that you can copy. You put them in Meta Ads or any other place yourself."], ["Will these ads bring me more sales?", "We cannot promise that. The ads are new and have not run yet. Test a few and see what your own customers do."], ["Where do the competitor ads come from?", "From Meta Ad Library, which is open to everyone. It shows how long an ad has been running, but not what it sells. So a long-running ad is a clue, not proof."], ["Is the example a real business?", "No. The course and its coach are invented. The competitor ads in the example are real, and each one has a link."], ["Can I use it for my own product?", APP ? "Yes. Press \u201cYour own product\u201d at the top of this page and fill in the form." : "Yes, on your own computer. The code is free on GitHub, and it needs Claude Code. This website shows only the example, and nothing you type here is saved."]];
   return el("div", { className: "home" },
-    el("section", { className: "light hero" }, mono("Hook Agent"), el("h1", { tabIndex: -1 }, ...words), el("p", { className: "lead", textContent: "Tell us what you sell. Get 15 ads made for your customers." }), start(), hookPanel([...ads].sort((a, b) => a.id - b.id))),
-    el("section", { "data-rise": "" }, el("h2", { textContent: "How it works" }), el("ol", { className: "story" }, ...[["Research", "Fill in your offer, and we study the ads in your field."], ["Strategy", "We choose 3 to 5 different ideas for your ads."], ["Create", "We write 15 ads, and you say Yes, Edit or No."], ["Launch", "You get your first 3 ads, ready to copy."]].map(([name, text], i) => el("li", {}, mono(two(i + 1)), el("h3", { textContent: name }), el("p", { textContent: text }))))),
-    el("section", { "data-rise": "" }, el("h2", { textContent: "One finished ad" }), el("dl", { className: "paper finished" }, ...[["Hook", first.hook, "serif"], ["Body", first.body, ""], ["CTA", first.cta, ""]].map(([k, v, look]) => el("div", {}, mono(k, "dt"), el("dd", { className: look, textContent: v })))), el("p", { className: "small grey", style: "margin-top:18px", textContent: "From our example. The course is invented." })),
-    el("section", { className: "light end", "data-rise": "" }, el("h2", { textContent: "See all 4 steps." }), start()));
-}
-function hookPanel(ads) {
-  clearInterval(turning); let at = 0, still = CALM.matches;
-  const lines = ads.map((a, i) => el("p", { className: "serif" + (i ? "" : " on"), textContent: a.hook, ariaHidden: String(i > 0) })), count = mono(""), press = button("", () => { still = !still; draw(); }, "btn slim");
-  const draw = () => { count.textContent = `Example hook ${two(at + 1)} of ${ads.length}`; press.textContent = still ? "Play" : "Pause"; press.setAttribute("aria-label", still ? "Play the example hooks" : "Pause the example hooks"); lines.forEach((l, i) => { l.classList.toggle("on", i === at); l.ariaHidden = String(i !== at); }); };
-  turning = setInterval(() => { if (still || document.hidden) return; at = (at + 1) % lines.length; draw(); }, 5500); draw();
-  return el("div", { className: "glass hooks", role: "group", ariaLabel: "Example hooks" }, el("div", { className: "top" }, count, press), el("div", { className: "stack" }, ...lines));
+    el("section", { className: "light hero" }, mono("Hook Agent"), el("h1", { tabIndex: -1 }, ...words), el("p", { className: "lead", textContent: "Tell us what you sell.\nGet 15 ads made for your customers." }), start()),
+    el("section", { className: "dark" }, el("div", { className: "side2" }, rise(el("div", {}, tag("What you get"), el("h2", { textContent: "Hooks for different people, not one line for everyone" }), el("p", { className: "text", textContent: "A hook is the first line of an ad. Each of yours starts from one clear idea and speaks to one kind of person. These 3 are from our example." }))), el("ul", { className: "pile" }, ...three.map((a, i) => rise(card(a), i + 1))))),
+    el("section", { className: "dark" }, rise(el("div", { className: "mid" }, tag("How it works"), el("h2", { textContent: "From your offer to your top 3 ads" }), el("p", { className: "text", textContent: "Four steps. You make every choice." }))), el("ol", { className: "story" }, ...steps.map(([pic, name, say], i) => rise(el("li", {}, el("div", { className: "tile" }, el("span", {}, icon(ICONS[pic]))), el("h3", { textContent: name }), el("p", { textContent: say })), i)))),
+    el("section", { className: "dark" }, el("div", { className: "side2" }, rise(el("div", {}, tag("Fact check"), el("h2", { textContent: "A wrong fact cannot get a Yes" }), el("p", { className: "text", textContent: "Hook Agent compares each ad with your offer and says exactly what does not match. Then you fix it, or confirm that it is right." }))), rise(el("div", { className: "paper proof" }, mono("From our example"), el("p", { className: "serif", textContent: "10 years of experience. Zero with AI? This is for you." }), el("p", { className: "off" }, icon(STOP), el("span", { textContent: "\u201c10 years\u201d is not in your offer." }))), 1))),
+    el("section", { className: "cream" }, rise(el("div", { className: "mid" }, tag("What is inside"), el("h2", { textContent: "Simple tools that help you choose" }))), el("ul", { className: "features" }, ...features.map(([pic, name, say], i) => rise(el("li", {}, el("div", { className: "icon" }, icon({ tick: TICK, clock: CLOCK }[pic] || ICONS[pic])), el("h3", { textContent: name }), el("p", { textContent: say })), i % 3))),
+      rise(el("div", { className: "butter" }, el("h2", { textContent: "Look at a finished example" }), el("p", { textContent: "See the research, the plan and all the ads." }), start("btn")))),
+    el("section", { className: "cream" }, el("div", { className: "faq" }, rise(el("div", {}, tag("Questions"), el("h2", { textContent: "Good to know" }), el("p", { textContent: "Short, honest answers." }))), rise(el("div", {}, ...asks.map(([q, a]) => el("details", {}, el("summary", { textContent: q }), el("p", { textContent: a })))), 1))),
+    el("section", { className: "dark end" }, rise(el("div", { className: "mid" }, tag("Start here"), el("h2", { textContent: "See all 4 steps" }), el("p", { className: "text", textContent: "Open the example. Read the ads, try the buttons and pick your own top 3." }), start())), rise(el("img", { className: "shot", src: "/app.webp", width: 1440, height: 860, alt: "The Create step in Hook Agent, with an ad and the buttons Yes, Edit and No" }), 1)),
+    el("div", { className: "foot" }, el("p", { textContent: "Hook Agent. The example course is invented." }), el("nav", { ariaLabel: "More" }, MODE === "example" && el("a", { href: "/api", textContent: "API and MCP" }), outside("https://github.com/harshinik7/hook-agent", "GitHub"))));
 }
 
 /* ---------- 1. research ---------- */
@@ -253,69 +275,84 @@ const NEED = { name: "Add your brand name.", sell: "Add what you sell.", who: "A
 let asked = false, looking = "";   // the brand whose ads are open
 const complete = () => !S.missing?.length;
 function readForm() { const f = $("form"), o = {}; for (const [, fields] of FORM) for (const [k] of fields) o[k] = k === "first_step" ? f.querySelector("[name=first_step]:checked")?.value || "" : f.elements[k].value; return o; }
+function exampleNote() {   // saved data: nobody can change its offer or field
+  return el("div", { className: "box butterbox note" }, el("div", {}, el("b", { textContent: "This is a saved example." }), el("p", { textContent: APP ? "Its offer and field are locked. You can still choose ads in Create and Launch." : "You can look at everything and try the buttons in Create and Launch." })), APP && el("div", { className: "row" }, button("Start with your own product", ownProduct, "go")));
+}
+function ownProduct() { if (step !== 1) go(1); setTimeout(() => { if (document.querySelector("#client")) newClient(); document.querySelector(".client")?.scrollIntoView({ block: "center" }); }, step === 1 ? 0 : 60); }
+async function saveForm(offer, was) {   // saves while a person types. The brands under the form follow the field and product
+  const before = !!S.moved, field = $("field")?.value; await change("offer", { offer, typing: true, field });
+  if (was === complete() && before === !!S.moved) return;
+  const at = document.activeElement?.id === "field" && document.activeElement.selectionStart; $("rivals")?.replaceWith(rivalPanel(true)); if (at !== false && $("field")) { $("field").focus({ preventScroll: true }); $("field").setSelectionRange(at, at); }
+  document.querySelector(".wrap > .next")?.remove(); marks();
+}
+const fieldTyped = () => later("offer", () => $("form") && saveForm(readForm(), complete()));
+function movedNote() {   // the old brands, ads and ideas are for another field, so they are never shown here
+  const wrong = problem();
+  return el("div", { className: "box butterbox note", role: "status" }, el("div", {}, el("b", { textContent: "Your field changed. Find new competitors?" }), el("p", { textContent: "The last brands, ads and ideas do not fit any more, so we will replace them. Ads you approved stay saved." }), wrong), el("div", { className: "row" }, button("Find new competitors", () => step === 1 ? findBrands() : run("brands", { field: S.field }, wrong), "go")));
+}
 function step1() {
-  const o = S.offer, form = el("form", { id: "form", className: "sheet", noValidate: true, autocomplete: "off" });
+  const o = S.offer, form = el("form", { id: "form", className: "sheet paper", noValidate: true, autocomplete: "off" });
   for (const [title, fields] of FORM) {
     const box = el("div", { className: "fields" });
     for (const [k, label, size, optional] of fields) {
       const lack = el("p", { className: "bad", id: "need-" + k, textContent: asked && S.missing?.includes(k) ? NEED[k] : "" });
       if (k === "first_step") {
         box.append(el("fieldset", { className: "wide" }, el("legend", { className: "label", textContent: label }), el("div", { className: "pick" }, ...[["class", "Join a free class"], ["call", "Call or message"], ["buy", "Buy now"]].map(([v, t]) =>
-          el("label", {}, el("input", { type: "radio", name: k, value: v, checked: o[k] === v, disabled: !APP }), el("span", { textContent: t })))), lack)); continue;
+          el("label", {}, el("input", { type: "radio", name: k, value: v, checked: o[k] === v, disabled: !mine() }), el("span", { textContent: t })))), lack)); continue;
       }
-      const input = el(size === 2 ? "textarea" : "input", { className: "in", id: "f-" + k, name: k, value: o[k] || "", readOnly: !APP, maxLength: 2000 });
+      const input = el(size === 2 ? "textarea" : "input", { className: "in", id: "f-" + k, name: k, value: o[k] || "", readOnly: !mine(), maxLength: 2000 });
       if (size === 2) { input.rows = 1; grow(input); }
-      if (!APP && !o[k]) input.placeholder = "Nothing added";
+      if (!mine() && !o[k]) input.placeholder = "Nothing added";
       input.setAttribute("aria-describedby", lack.id);
       box.append(el("div", { className: size === 2 ? "wide" : "" }, el("label", { htmlFor: input.id }, label, optional && el("small", { textContent: " (optional)" })), input, lack));
     }
     if (title === "Offer" && S.allowed?.length) box.append(el("div", { className: "wide" }, el("p", { className: "label", textContent: "Facts you said are right" }), el("div", { className: "chips" }, ...S.allowed.map(f => { const b = button(f + " \u00d7", () => allow(f, true), "btn slim"); b.setAttribute("aria-label", "Remove " + f); return b; }))));
     form.append(el("section", { className: "group" }, el("h3", { textContent: title }), box));
   }
-  form.oninput = () => later("offer", async () => { if (!$("form")) return; const offer = readForm(), was = complete(); await change("offer", { offer, typing: true }); if (was !== complete()) $("rivals")?.replaceWith(rivalPanel(true)); });
+  if (mine()) form.oninput = () => later("offer", async () => { if (!$("form")) return; const offer = readForm(), was = complete(); await saveForm(offer, was); });
   form.onsubmit = e => { e.preventDefault(); findBrands(); };
   const paste = grow(el("textarea", { className: "in", id: "sheet", rows: 5, value: S.sheet || "", maxLength: 20000, style: "min-height:140px" })), wrong = problem();
   paste.setAttribute("aria-label", "Your offer sheet");
-  const ready = S.ads.length || S.ideas.length || (APP && S.brands.length);
-  return page("Research", APP ? "Tell us what you sell. Then see who else is talking to your customers." : "What we sell, who it is for, and who else is talking to them.", APP && clientPicker(),
-    APP && el("details", { className: "box paste", ontoggle: fitAll }, el("summary", { textContent: "Paste an offer sheet instead" }), paste, wrong, el("div", { className: "row" }, button("Fill in the form", () => { asked = true; run("sheet", { text: paste.value }, wrong); }))),
-    form, rivalPanel(), ready && el("div", { className: "row next" }, button("Continue to strategy", toStrategy, "go big")));
+  const ready = S.ads.length || S.ideas.length || (mine() && S.brands.length);
+  return page("Research", mine() ? "Tell us what you sell. Then see who else is talking to your customers." : "What we sell, who it is for, and who else is talking to them.", APP && clientPicker(),
+    !mine() && exampleNote(), mine() && el("details", { className: "box paste", ontoggle: fitAll }, el("summary", { textContent: "Paste an offer sheet instead" }), paste, wrong, el("div", { className: "row" }, button("Fill in the form", () => { asked = true; run("sheet", { text: paste.value }, wrong); }))),
+    form, rivalPanel(), ready && !S.moved && el("div", { className: "row next" }, button("Continue to strategy", toStrategy, "go big")));
 }
 async function sendOffer() {   // false when something is missing
   asked = true; forget("offer");
-  if (!await run("offer", { offer: readForm() })) return false;
+  if (!await run("offer", { offer: readForm(), field: $("field")?.value })) return false;
   if (S.missing.length) { const first = S.missing[0]; (first === "first_step" ? document.querySelector("[name=first_step]") : $("f-" + first)).focus(); say(NEED[first]); return false; }
   return true;
 }
-async function findBrands() { if (!APP || S.busy) return; const field = $("field")?.value || ""; if (await sendOffer()) run("brands", { field }); }
+async function findBrands() { if (!mine() || S.busy) return; const field = $("field")?.value || ""; if (await sendOffer()) run("brands", { field }); }
 async function toStrategy() {
-  if (!APP) return go(2);
+  if (!mine()) return go(2);
   if (S.busy || !await sendOffer()) return;
   go(2); if (!S.ideas.length) run(S.ads.some(a => a.hook) ? "study" : "plan");
 }
 function clientPicker() {
   const pick = el("select", { className: "in", id: "client", onchange: () => { location.href = "/?client=" + pick.value + "#1"; } }, ...S.clients.map(c => el("option", { value: c.slug, textContent: c.name + (c.example ? " (example)" : ""), selected: c.slug === S.client })));
-  return el("div", { className: "glass client" }, el("label", { htmlFor: "client", textContent: "Client" }), el("div", { className: "row" }, pick, button("New client", newClient)));
+  return el("div", { className: "client" }, el("label", { htmlFor: "client", textContent: "Client" }), el("div", { className: "row" }, pick, button("New client", newClient)));
 }
 function newClient() {
   const box = el("input", { className: "in", id: "newname", maxLength: 80 }), wrong = problem();
   const make = async () => { try { const got = await ask("new", { name: box.value }); location.href = "/?client=" + got.client + "#1"; } catch (e) { wrong.textContent = e.message; } };
-  document.querySelector(".client").replaceWith(el("form", { className: "glass client", onsubmit: e => { e.preventDefault(); make(); } }, el("label", { htmlFor: "newname", textContent: "Brand name" }), el("div", { className: "row" }, box, button("Add", make, "go"), button("Cancel", () => drawStep())), wrong)); box.focus();
+  document.querySelector(".client").replaceWith(el("form", { className: "client", onsubmit: e => { e.preventDefault(); make(); } }, el("label", { htmlFor: "newname", textContent: "Brand name" }), el("div", { className: "row" }, box, button("Add", make, "go"), button("Cancel", () => drawStep())), wrong)); box.focus();
 }
 function rivalPanel(opens) {
-  if (!complete() && !S.brands.length) return el("section", { className: "box", id: "rivals" }, el("p", { textContent: "Fill in your offer. Then we look for other brands in your field." }), APP && el("div", { className: "row" }, button("Find competitors", findBrands, "go")));
-  const wrong = problem(), add = APP && addBrand();
-  const box = sheet("In your field, we're looking at these", "", opens && !CALM.matches ? "opens" : "",
-    APP ? el("div", { style: "max-width:660px;margin-bottom:28px" }, el("label", { htmlFor: "field" }, "Your field", el("small", { textContent: S.field ? " (correct it if it is not right)" : " (leave it empty and we work it out)" })), el("div", { className: "row" }, el("div", { style: "flex:1 1 260px" }, el("input", { className: "in", id: "field", value: S.field, maxLength: 80, onkeydown: e => { if (e.key === "Enter") findBrands(); } })), button(S.brands.length ? "Find more brands" : "Find competitors", findBrands, S.brands.length ? "btn" : "go")), wrong)
+  if (!complete() && !S.brands.length && !S.moved) return el("section", { className: "box", id: "rivals" }, el("p", { textContent: "Fill in your offer. Then we look for other brands in your field." }), mine() && el("div", { className: "row" }, button("Find competitors", findBrands, "go")));
+  const wrong = problem(), add = !S.moved && mine() && addBrand();
+  const box = sheet(S.moved ? "Your field" : "In your field, we're looking at these", "", "paper " + (opens && !CALM.matches ? "opens" : ""),
+    mine() ? el("div", { style: "max-width:760px;margin-bottom:28px" }, el("label", { htmlFor: "field" }, S.moved ? "New field" : "Your field", el("small", { textContent: S.field ? " (correct it if it is not right)" : " (leave it empty and we work it out)" })), el("div", { className: "row" }, el("div", { style: "flex:1 1 260px" }, el("input", { className: "in", id: "field", value: S.field, maxLength: 80, oninput: fieldTyped, onkeydown: e => { if (e.key === "Enter") findBrands(); } })), !S.moved && button(S.brands.length ? "Find more brands" : "Find competitors", findBrands, S.brands.length ? "btn" : "go")), S.moved && el("div", { style: "margin-top:18px" }, movedNote()), wrong)
       : el("p", { className: "grey", style: "margin:-20px 0 28px", textContent: "Field: " + S.field }),
-    S.brands.length > 0 && el("ul", { className: "brands" }, ...S.brands.flatMap(brandCard)), add, APP && S.unsure.length > 0 && unsurePages(), APP && S.brands.length > 0 && getAds());
+    S.brands.length > 0 && el("ul", { className: "brands" }, ...S.brands.flatMap(brandCard)), add, mine() && S.unsure.length > 0 && unsurePages(), mine() && S.brands.length > 0 && getAds());
   box.id = "rivals"; return box;
 }
 function brandCard(b) {
   const ads = S.ads.filter(a => a.brand === b.name), on = looking === b.name && ads.length > 0;
   const see = ads.length ? el("button", { type: "button", className: "plain", textContent: on ? "Close" : `See their ads (${ads.length})`, ariaExpanded: String(on), ariaLabel: `${on ? "Close" : "See"} the ads of ${b.name}`, "data-brand": b.name, onclick: () => { looking = on ? "" : b.name; stay(); document.querySelector(`[data-brand="${CSS.escape(b.name)}"]`)?.focus({ preventScroll: true }); } }) : outside(b.look, "Look on Meta", `Look for ads of ${b.name} in Meta Ad Library`);
   const card = el("li", { className: "brand" + (on ? " on" : "") }, el("div", {}, el("h3", { textContent: b.name }), el("p", { className: "small grey", textContent: b.from === "you" ? "Added by you" : b.local ? S.offer.city : "India" })),
-    el("div", { className: "links" }, see, b.link && outside(b.link, "Source", "Source for " + b.name), b.page && outside(b.page, "Facebook", "Facebook page of " + b.name), APP && el("button", { type: "button", className: "plain", textContent: "Remove", ariaLabel: "Remove " + b.name, onclick: () => run("drop-brand", { name: b.name }) })));
+    el("div", { className: "links" }, see, b.link && outside(b.link, "Source", "Source for " + b.name), b.page && outside(b.page, "Facebook", "Facebook page of " + b.name), mine() && el("button", { type: "button", className: "plain", textContent: "Remove", ariaLabel: "Remove " + b.name, onclick: () => run("drop-brand", { name: b.name }) })));
   return on ? [card, el("li", { className: "paper seen" }, el("ul", {}, ...ads.map(theirAd)))] : [card];
 }
 const theirAd = a => el("li", {}, el("p", { className: "quote", textContent: a.hook || "No text in this ad" }), el("div", { className: "meta" }, mono(a.days === null ? "Start date not known" : `Running for ${many(a.days, "day")}`), a.copies > 1 && mono(many(a.copies, "copy", "copies")), a.link && outside(a.link, "View ad", "View ad by " + a.brand)),
@@ -351,17 +388,17 @@ function pasteBox(open) {
 
 /* ---------- 2. strategy ---------- */
 function step2() {
-  const count = S.ads.filter(a => a.hook).length, few = APP && count > 0 && count < 10, kids = [];
-  if (S.patterns.length || (APP && count)) kids.push(sheet("What works in your field", "Clues from their ads, not proof. Only the brand knows what an ad sells.", "",
+  const count = S.ads.filter(a => a.hook).length, few = mine() && count > 0 && count < 10, kids = S.moved ? [movedNote()] : [];
+  if (S.patterns.length || (mine() && count)) kids.push(sheet("What works in your field", "Clues from their ads, not proof. Only the brand knows what an ad sells.", "paper",
     few && el("p", { style: "margin-bottom:20px" }, `Only ${many(count, "ad")} so far, so these clues are weak. Add more ads in Research. 10 or more is better.`),
     S.patterns.length > 0 && el("ol", { className: "patterns" }, ...S.patterns.map((p, i) => { const ad = S.ads.find(a => a.key === p.example);
       return el("li", {}, mono(two(i + 1)), el("div", {}, el("h3", { textContent: p.title }), el("p", { className: "grey", textContent: p.text }), mono(`Seen in ${p.ids.length} of ${many(count, "ad")}`)), el("blockquote", {}, el("p", { className: "quote", textContent: ad.hook }), mono(ad.brand + (ad.days === null ? "" : `, running for ${many(ad.days, "day")}`)))); })),
-    APP && (!S.patterns.length || S.stale) && el("div", { className: "row", style: "margin-top:28px" }, button(S.patterns.length ? "Study the new ads" : "Study their ads", () => run("study"), S.patterns.length ? "btn" : "go"))));
+    mine() && (!S.patterns.length || S.stale) && el("div", { className: "row", style: "margin-top:28px" }, button(S.patterns.length ? "Study the new ads" : "Study their ads", () => run("study"), S.patterns.length ? "btn" : "go"))));
   if (S.ideas.length) kids.push(sheet("Our plan for your ads", `${S.ideas.length} different ideas. Your 15 ads cover all of them.`, "paper", el("ol", { className: "ideas" }, ...S.ideas.map((idea, i) => { const n = S.written.filter(a => a.idea === idea.id).length;
     return el("li", {}, el("div", { className: "name" }, mono(two(i + 1), "span"), el("h3", { textContent: idea.title }), n > 0 && mono(many(n, "ad"), "span")), el("dl", { className: "three" }, ...[["The idea", "idea"], ["Who it speaks to", "who"], ["Why it fits", "why"]].map(([k, v]) => el("div", {}, mono(k, "dt"), el("dd", { textContent: idea[v] }))))); })),
-    APP && el("div", { className: "row", style: "margin-top:28px" }, button("Make a new plan", () => run("plan"), "btn slim"))));
-  else if (APP) kids.push(sheet("Our plan for your ads", "3 to 5 different ideas, made for your offer.", "", el("div", { className: "row" }, button("Make the plan", () => run("plan"), S.patterns.length || !count ? "go" : "btn"))));
-  if (S.ideas.length) kids.push(el("div", { className: "row next" }, button(S.written.length ? "Continue to create" : "Write 15 ads", () => { go(3); if (APP && !S.busy && !S.written.length) run("write"); }, "go big")));
+    mine() && el("div", { className: "row", style: "margin-top:28px" }, button("Make a new plan", () => run("plan"), "btn slim"))));
+  else if (mine() && !S.moved) kids.push(sheet("Our plan for your ads", "3 to 5 different ideas, made for your offer.", "paper", el("div", { className: "row" }, button("Make the plan", () => run("plan"), S.patterns.length || !count ? "go" : "btn"))));
+  if (S.ideas.length) kids.push(el("div", { className: "row next" }, button(S.written.length ? "Continue to create" : "Write 15 ads", () => { go(3); if (mine() && !S.busy && !S.written.length) run("write"); }, "go big")));
   return page("Strategy", "What we learned, and the ideas we will use.", null, ...kids);
 }
 
@@ -375,11 +412,15 @@ const isOpen = ad => open.has(ad.id) || !!ad.draft;
 const wrongFacts = ad => ad.check?.wrong || [];
 function step3() {
   const both = bothChanged(); if (both) return both;
-  if (!S.written.length) return page("Create", APP ? "We write 15 ads from your plan. Then you choose." : "Your ads will be here once they are written.", null, APP && el("div", { className: "row next" }, S.ideas.length ? button("Write 15 ads", () => run("write"), "go big") : button("Make your plan first", () => go(2), "go big")));
-  return page(CLIENT ? "Your ads" : "Create", "Choose Yes, Edit or No for each ad.", APP && S.link && !S.link.url && !sharing && button("Share with client", () => { sharing = true; drawStep(); $("linkbox").querySelector("h2").focus(); }), linkPanel(),
-    el("div", { className: "bar glass" }, el("b", { id: "count" }), el("div", { className: "filters", id: "filters", role: "group", ariaLabel: "Show" }), button("Undo", undo, "plain")), el("ol", { className: "ads", id: "list" }),
+  if (!S.written.length) return page("Create", APP ? "We write 15 ads from your plan. Then you choose." : "Your ads will be here once they are written.", null, APP && S.moved && movedNote(), APP && !S.moved && el("div", { className: "row next" }, S.ideas.length ? button("Write 15 ads", () => run("write"), "go big") : button("Make your plan first", () => go(2), "go big")));
+  return page(CLIENT ? "Your ads" : "Create", "Choose Yes, Edit or No for each ad.", APP && S.link && !S.link.url && !sharing && button("Share with client", () => { sharing = true; drawStep(); $("linkbox").querySelector("h2").focus(); }), linkPanel(), APP && S.moved && movedNote(), APP && S.last_ads > 0 && lastAds(),
+    el("div", { className: "bar" }, el("b", { id: "count" }), el("div", { className: "filters", id: "filters", role: "group", ariaLabel: "Show" }), button("Undo", undo, "plain")), el("ol", { className: "ads", id: "list" }),
     el("p", { className: "small grey keys", textContent: "Keyboard: Y yes, E edit, N no, U undo, up and down arrows to move." }),
-    el("div", { className: "row next" }, el("span", { id: "ready" }, button("Continue to launch", () => go(4), "go big")), APP && !S.link?.url && S.written.some(a => a.status === "no") && button("Replace the rest with new ads", () => run("write"))));
+    el("div", { className: "row next" }, el("span", { id: "ready" }, button("Continue to launch", () => go(4), "go big")), mine() && !S.moved && !S.last_ads && !S.link?.url && S.written.some(a => a.status === "no" || a.status === "yes" && S.written.length < 15) && button(S.written.length < 15 ? "Write the rest" : "Replace the rest with new ads", () => run("write"))));
+}
+function lastAds() {   // ads with a Yes from before the product changed. A person decides
+  const wrong = problem(), n = S.last_ads, pick = keep => () => run("last-ads", { keep }, wrong);
+  return el("div", { className: "box butterbox note" }, el("div", {}, el("b", { textContent: `You approved ${many(n, "ad")} for your last product.` }), el("p", { textContent: "Do you want to keep them on this page?" }), wrong), el("div", { className: "row" }, button("Remove them", pick(false)), button("Keep them", pick(true))));
 }
 function drawList() {   // the ads that fit the filter. The place of the cursor stays
   const list = $("list"); if (!list) return;
@@ -397,7 +438,7 @@ const ctaLine = text => el("p", { className: "cta" }, mono("CTA", "span"), el("s
 const sayAd = ad => [el("p", { className: "hook", textContent: ad.hook }), ad.body && el("p", { className: "say", textContent: ad.body }), ad.cta && ctaLine(ad.cta)];
 function adCard(ad, n) {
   const act = (name, text, cls, onclick, pressed) => { const b = button(text, onclick, "btn " + cls); b.dataset.act = name; b.setAttribute("aria-label", `${text}: ad ${n + 1}`); if (pressed !== undefined) b.setAttribute("aria-pressed", String(pressed)); return b; };
-  const editing = isOpen(ad), idea = S.ideas?.find(i => i.id === ad.idea), words = typed[ad.id] || ad.draft || ad, label = idea && mono("Idea: " + idea.title);
+  const editing = isOpen(ad), idea = S.ideas?.find(i => i.id === ad.idea), words = typed[ad.id] || ad.draft || ad, label = idea && el("p", { className: "tag", textContent: "Idea: " + idea.title });
   const li = el("li", { className: `ad paper ${editing ? "" : ad.status}`, tabIndex: -1, id: "ad-" + ad.id }, el("span", { className: "mono num", textContent: two(n + 1) }));
   li.dataset.id = ad.id; li.setAttribute("aria-label", `Ad ${n + 1}, ${{ yes: "Yes", no: "No", waiting: "to do" }[ad.status]}`);
   if (editing) {
@@ -519,7 +560,7 @@ function linkPanel() {
   }
   const cancel = button("Cancel", () => { sharing = false; stay(); });
   if (!L.online) return panel("First, put the page online", steps(L.steps), el("div", { className: "row" }, cancel));
-  return panel("Check what your client will see", el("p", { className: "grey", textContent: `${many(L.share.length, "ad")} with hook, body and CTA. They do not see your offer sheet, competitors, strategy, costs, notes, first 3 or your choices.` }),
+  return panel("Check what your client will see", el("p", { className: "grey", textContent: `${many(L.share.length, "ad")} with hook, body and CTA. They do not see your offer sheet, competitors, strategy, costs, notes, top 3 or your choices.` }),
     el("ol", { className: "list", style: "margin-top:18px;max-height:420px;overflow:auto;border:1px solid var(--line);border-width:1px 0" }, ...L.share.map((a, i) => el("li", {}, el("span", { className: "mono num", textContent: two(i + 1) }), el("div", {}, ...sayAd(a))))),
     el("p", { style: "margin-top:18px", textContent: `The link works for ${L.days} days. Anyone with the link can open it and change these ads.` }), el("p", { className: "small grey", style: "margin-top:8px", textContent: "For the fact check, the numbers, days, names and promises in your offer are also kept in the database. The link never shows them." }), wrong,
     el("div", { className: "row" }, button("Put these ads online", () => run("link", { agreed: L.share }, wrong).then(ok => { if (ok) { sharing = false; drawStep(); scrollTo(0, 0); } }), "go"), cancel));
@@ -624,7 +665,7 @@ function bothChanged() {
     const card = el("div", { className: "paper" }, ...(version.top ? version.top.length ? version.top.map((t, i) => el("p", {}, el("b", { textContent: `${i + 1}. ${adNow(t.id)?.hook || ""}` }), el("br", {}), t.why)) : [el("p", { textContent: "Nothing chosen." })] : [...sayAd(version), el("p", { className: "small grey", textContent: { yes: "Choice: Yes", no: "Choice: No", waiting: "No choice yet" }[version.status] })]));
     return el("div", { className: "box" }, el("h2", { textContent: title }), card, button("Keep this one", act, "go"));
   };
-  const draw = (lead, isTop, a, b) => page(isTop ? "Two versions of the first 3" : "Two versions of one ad", lead, null, el("div", { className: "two" }, a, b));
+  const draw = (lead, isTop, a, b) => page(isTop ? "Two versions of the top 3" : "Two versions of one ad", lead, null, el("div", { className: "two" }, a, b));
   if (closed) return page("This link has stopped working.", "Please ask for a new one." + (Object.keys(box().todo).length ? " Your last changes were not saved online. They are still on this device." : ""));
   if (CLIENT) {
     const found = Object.entries(box().todo).find(([, t]) => t.other); if (!found) return null;
@@ -637,12 +678,12 @@ function bothChanged() {
   const link = APP && !S.busy && S.link; if (!link?.url) return null;
   const pick = (which, whose) => () => run("keep", { which, whose }).then(() => { picks = null; reasons = {}; drawStep(); });
   if (link.both.length) { const x = link.both[0]; return draw("You and your client both changed this ad. Which one do you want to keep?", false, side("Yours", x.mine, pick(x.id, "mine")), side("Your client's", x.theirs, pick(x.id, "theirs"))); }
-  if (link.top_both) return draw("You and your client each chose a first 3. Which one do you want to keep?", true, side("Yours", { top: link.top_both.mine }, pick("top", "mine")), side("Your client's", { top: link.top_both.theirs }, pick("top", "theirs")));
+  if (link.top_both) return draw("You and your client each chose a top 3. Which one do you want to keep?", true, side("Yours", { top: link.top_both.mine }, pick("top", "mine")), side("Your client's", { top: link.top_both.theirs }, pick("top", "theirs")));
   return null;
 }
 
-/* ---------- 4. launch ---------- */
-let picks = null, reasons = {}, changedTop = false;
+/* ---------- 4. launch: a person picks the top 3 ---------- */
+let picks = null, reasons = {}, changing = false, swapping = -1;
 const topDone = () => S.top.length === 3 && S.top.every(t => t.why.trim());
 const approved = () => { const yes = S.written.filter(a => a.status === "yes"), first = S.top.map(t => yes.find(a => a.id === t.id)).filter(Boolean); return [...first, ...yes.filter(a => !first.includes(a))]; };
 function showDone() {   // the client sees this only when the database has everything
@@ -653,33 +694,61 @@ function showDone() {   // the client sees this only when the database has every
 }
 function step4() {
   const both = bothChanged(); if (both) return both;
-  const n = S.written.length, left = waiting(); let yes = approved();
+  const n = S.written.length, left = waiting(), yes = approved();
   if (!n || left) return page("Launch", n ? `${n - left} of ${n} ads done. This page opens when every ad has a Yes or a No.` : "This page opens when your ads are written and approved.", null, el("div", { className: "row next" }, button("Go to create", () => go(3), "go big")));
-  if (MODE === "example" && !changedTop && !S.top.length) { S.top = S.ready.filter(t => yes.some(a => a.id === t.id)); yes = approved(); }
-  if (!picks) { picks = [0, 1, 2].map(i => S.top[i]?.id || null); S.top.forEach(t => { reasons[t.id] = t.why; }); }
-  if (APP && S.claude && yes.length >= 3 && !S.top.length && !S.busy && !S.error) setTimeout(() => { if (step === 4 && !S.busy && !S.top.length) run("suggest"); });
-  const tools = yes.length > 0 && el("div", { className: "row screen" }, button("Download file", download, "btn slim"), button("Print or save as PDF", () => print(), "btn slim"));
-  const lead = !yes.length ? "No ads are approved. Go back to Create and change a No to Yes." : `Ready to copy into your ads. ${yes.length} of ${n} approved.`, choosing = S.busy?.job === "top", unsure = APP ? yes.filter(a => wrongFacts(a).length).length : 0;
-  const first = yes.length > 0 && el("section", { className: "launch", style: "padding:clamp(28px,4vw,60px) 0 8px" }, el("h2", { textContent: "Your first 3 ads" }),
-    el("p", { className: "grey", style: "margin-top:12px" }, ...(yes.length < 3 ? [`You approved ${many(yes.length, "ad")}. This part needs at least 3.`] : choosing ? ["We are choosing 3 ads to suggest."] : S.top.length ? ["These are our best guesses, not results.", el("span", { className: "screen", textContent: " You can swap an ad or change the reason." })] : ["Choose the 3 ads to start with, and say why."])),
-    yes.length >= 3 && !choosing && el("ol", { className: "first", id: "top3" }, ...picks.map((id, i) => slot(yes, id, i))), el("p", { className: "bad", id: "topbad", role: "alert" }));
+  if (!picks) { picks = S.top.map(t => t.id); S.top.forEach(t => { reasons[t.id] = t.why; }); }
   setTimeout(showDone);
-  return page("Launch", lead, tools, el("p", { className: "done", id: "alldone", hidden: true, textContent: "All done. We have your choices." }),
-    unsure > 0 && el("div", { className: "box screen note" }, el("p", { textContent: `${many(unsure, "approved ad has", "approved ads have")} something that is not in your offer. Your Yes is kept. Please check before you use ${unsure === 1 ? "it" : "them"}.` }), el("div", { className: "row" }, button("Check in Create", () => { filter = "all"; go(3); setTimeout(() => focusRow(yes.map(a => a.id).sort((a, b) => a - b).find(id => wrongFacts(adNow(id)).length)), 400); }))),
-    first, yes.length > 0 && sheet("All approved ads", "", "", el("ol", { className: "list" }, ...yes.map((a, i) => el("li", {}, el("span", { className: "mono num", textContent: two(i + 1) }), el("div", {}, ...sayAd(a)), copyButton(a, "btn slim"))))));
+  if (!yes.length) return page("Launch", "No ads are approved. Go back to Create and change a No to Yes.", null, el("div", { className: "row next" }, button("Go to create", () => go(3), "go big")));
+  const ready = topDone() && !changing, unsure = APP ? yes.filter(a => wrongFacts(a).length).length : 0;
+  const tools = el("div", { className: "row screen" }, button("Download file", download, "btn slim"), ready && button("Print or save as PDF", () => print(), "btn slim"));
+  const warn = unsure > 0 && el("div", { className: "box screen note" }, el("p", { textContent: `${many(unsure, "approved ad has", "approved ads have")} something that is not in your offer. Your Yes is kept. Please check before you use ${unsure === 1 ? "it" : "them"}.` }), el("div", { className: "row" }, button("Check in Create", () => { filter = "all"; go(3); setTimeout(() => focusRow(yes.map(a => a.id).sort((a, b) => a - b).find(id => wrongFacts(adNow(id)).length)), 400); })));
+  const all = el("p", { className: "done", id: "alldone", hidden: true, textContent: "All done. We have your choices." });
+  if (yes.length < 3) return page("Launch", `Ready to copy into your ads. ${yes.length} of ${n} approved.`, tools, all, warn, el("div", { className: "box" }, el("p", { textContent: `You approved ${many(yes.length, "ad")}. A top 3 needs at least 3.` })), everyAd(yes));
+  if (ready) return page("Your top 3", "Ready to copy into your ads. They have not run yet, so these are your picks, not results.", tools, all, warn,
+    el("section", { className: "launch" }, el("ol", { className: "first", id: "top3" }, ...picks.map(finished4)), el("div", { className: "row next screen" }, button("Change my top 3", () => { changing = true; drawStep(); scrollTo(0, 0); }))), everyAd(yes));
+  return page("Launch", "Pick the 3 ads you want to use first. Then say why.", tools, warn, picker(), options(yes));
 }
-function slot(yes, id, i) {
-  const ad = yes.find(a => a.id === id), free = yes.filter(a => a.id !== id && !picks.includes(a.id)), idea = ad && S.ideas?.find(x => x.id === ad.idea);
-  const swap = el("select", { className: "in", id: "swap-" + i, onchange: () => { if (!swap.value) return; picks[i] = +swap.value; forget("top"); inTurn(keepPicks).then(() => { stay(); $("why-" + i)?.focus({ preventScroll: true }); }); } }, el("option", { value: "", textContent: ad ? "Swap for another ad" : "Choose an ad" }), ...free.map(a => el("option", { value: a.id, textContent: a.hook })));
-  swap.setAttribute("aria-label", ad ? `Swap ad ${i + 1} of your first 3` : `Choose ad ${i + 1} of your first 3`);
-  if (!ad) return el("li", { className: "screen", style: "display:block;padding:clamp(22px,3vw,40px)" }, mono(`Ad ${i + 1}`), el("div", { style: "margin-top:12px;max-width:560px" }, swap));
-  const paper = el("p", { className: "printwhy" }), show = () => { paper.textContent = reasons[id]?.trim() ? "Why: " + reasons[id].trim() : ""; }; show();
-  const why = grow(el("textarea", { className: "in why", id: "why-" + i, rows: 2, value: reasons[id] || "", placeholder: "One plain sentence", maxLength: 200, oninput: () => { reasons[id] = why.value; show(); later("top", keepPicks); showDone(); }, onblur: () => saveNow("top") }));
-  why.onkeydown = e => { if (e.key === "Enter") e.preventDefault(); };
-  return el("li", {}, el("div", { className: "light show" }, mono(S.offer?.name || `Ad ${i + 1}`), el("div", {}, el("p", { className: "hook", textContent: ad.hook }), el("p", { className: "say", textContent: ad.body })), ctaLine(ad.cta)),
-    el("div", { className: "side" }, idea && el("div", { className: "screen" }, mono("Idea"), el("p", { textContent: idea.title })), paper, el("div", { className: "screen" }, el("label", { htmlFor: why.id, textContent: "Why we picked it" }), why), copyButton(ad, "go"), free.length > 0 && el("div", { className: "screen" }, swap)));
+const ideaOf = ad => S.ideas?.find(x => x.id === ad?.idea);
+const everyAd = yes => sheet("All approved ads", "", "paper", el("ol", { className: "list" }, ...yes.map((a, i) => el("li", {}, el("span", { className: "mono num", textContent: two(i + 1) }), el("div", {}, ...sayAd(a)), copyButton(a, "btn slim")))));
+function finished4(id, i) {
+  const ad = adNow(id), idea = ideaOf(ad);
+  return el("li", {}, el("div", { className: "light show" }, el("div", {}, mono(`Ad ${i + 1}`), el("p", { className: "hook", textContent: ad.hook }), el("p", { className: "say", textContent: ad.body })), ctaLine(ad.cta)),
+    el("div", { className: "side" }, el("div", {}, mono("Why you picked it"), el("p", { className: "because", textContent: reasons[id] })), idea && el("div", { className: "screen" }, mono("Idea"), el("p", { textContent: idea.title })), copyButton(ad, "go")));
 }
-const keepPicks = () => { changedTop = true; return change("top", { top: picks.filter(Boolean).map(id => ({ id, why: (reasons[id] || "").trim().replace(/\s+/g, " ") })) }).then(() => { if ($("topbad")) $("topbad").textContent = ""; showDone(); }, e => { if ($("topbad")) $("topbad").textContent = e.message; }); };
+function picker() {   // three places. Tap an ad below to fill one
+  const places = [0, 1, 2].map(i => {
+    const id = picks[i], ad = adNow(id);
+    if (!ad) return el("li", { className: "place empty" }, mono(`Place ${i + 1}`), el("p", { textContent: i === picks.length ? "Tap an ad below to add it here." : "Empty" }));
+    const why = grow(el("textarea", { className: "in", id: "why-" + id, rows: 2, value: reasons[id] || "", maxLength: 200, oninput: () => { reasons[id] = why.value; later("top", keepPicks); showReady(); } }));
+    why.onblur = () => setTimeout(() => { if (step === 4 && $("finish") && allReasons() && swapping < 0 && !document.activeElement?.closest?.("#places,#options")) finish(); }, 250);
+    why.onkeydown = e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); if (allReasons()) finish(); else { const next = picks.find(p => !(reasons[p] || "").trim()); if (next) $("why-" + next).focus(); } } };
+    const tool = (text, label, act, off) => { const b = button(text, act, "plain"); b.disabled = !!off; b.setAttribute("aria-label", label); return b; };
+    const move = by => { const to = i + by;[picks[i], picks[to]] = [picks[to], picks[i]]; swapping = -1; put(id); };
+    return el("li", { className: "place" + (swapping === i ? " on" : "") }, mono(`Place ${i + 1}`), el("p", { className: "hook", textContent: ad.hook }),
+      el("div", {}, el("label", { htmlFor: why.id, textContent: "Why did you pick this one?" }), why),
+      el("div", { className: "tools" }, i > 0 && tool("Move up", `Move ad ${i + 1} up`, () => move(-1)), i < picks.length - 1 && tool("Move down", `Move ad ${i + 1} down`, () => move(1)),
+        tool(swapping === i ? "Keep this one" : "Swap", swapping === i ? `Keep ad ${i + 1}` : `Swap ad ${i + 1} for another`, () => { swapping = swapping === i ? -1 : i; stay(); if (swapping === i) { say("Tap another ad below."); $("options").scrollIntoView({ block: "start", behavior: CALM.matches ? "instant" : "smooth" }); } }),
+        tool("Remove", `Remove ad ${i + 1}`, () => { picks.splice(i, 1); swapping = -1; put(); })));
+  });
+  const done = button("Show my top 3", finish, "go big"); done.id = "finish"; done.disabled = !allReasons();
+  return sheet("Pick your top 3", picks.length ? "Every ad needs a reason. It saves by itself." : "Tap an ad below to add it. You can change the order later.", "paper", el("ol", { className: "places", id: "places" }, ...places), el("p", { className: "bad", id: "topbad", role: "alert" }), el("div", { className: "row", style: "margin-top:24px" }, done));
+}
+const allReasons = () => picks?.length === 3 && picks.every(id => (reasons[id] || "").trim());
+const showReady = () => { if ($("finish")) $("finish").disabled = !allReasons(); showDone(); };
+function options(yes) {
+  const free = yes.filter(a => !picks.includes(a.id)), full = picks.length === 3 && swapping < 0;
+  const box = sheet("Approved ads", full ? "Your 3 places are full. Press Swap or Remove to change one." : swapping >= 0 ? `Tap the ad you want in place ${swapping + 1}.` : "Tap an ad to add it to your top 3.", "paper", el("ul", { className: "options" }, ...free.map(ad => {
+    const b = el("button", { type: "button", className: "option", disabled: full, onclick: () => { if (swapping >= 0) picks[swapping] = ad.id; else picks.push(ad.id); swapping = -1; put(ad.id); } },
+      el("span", { className: "hook", textContent: ad.hook }), el("span", { className: "say", textContent: ad.body }), el("span", { className: "say", style: "font-weight:500", textContent: ad.cta }), !full && el("span", { className: "add", textContent: swapping >= 0 ? "Put it here" : "Add" }));
+    b.dataset.id = ad.id; return el("li", {}, b); })));
+  box.id = "options"; return box;
+}
+const keepPicks = () => change("top", { top: picks.map(id => ({ id, why: (reasons[id] || "").trim().replace(/\s+/g, " ") })) }).then(() => { if ($("topbad")) $("topbad").textContent = ""; showDone(); }, e => { if ($("topbad")) $("topbad").textContent = e.message; });
+function put(id) {   // saves the new order, draws the places again and asks for the reason
+  forget("top"); changing = true;
+  return inTurn(async () => { await keepPicks(); stay(); const why = id && $("why-" + id); if (why) { why.focus({ preventScroll: true }); why.closest("li").scrollIntoView({ block: "center", behavior: CALM.matches ? "instant" : "smooth" }); } else $("places")?.closest("section").querySelector("h2").scrollIntoView({ block: "center" }); });
+}
+const finish = () => { if (!allReasons()) return; forget("top"); return inTurn(async () => { await keepPicks(); if (!topDone()) return; changing = false; swapping = -1; drawStep(); scrollTo(0, 0); $("work").querySelector("h1")?.focus({ preventScroll: true }); say("Your top 3 is ready and saved."); }); };
 function copyButton(ad, look) { const b = copier("Copy", () => KEYS.map(k => ad[k]).filter(Boolean).join("\n\n"), look); b.setAttribute("aria-label", "Copy ad: " + ad.hook); return b; }
 function download() {
   const safe = t => /^\s*([=@]|[+-](?![\d\s]))/.test(t) ? "'" + t : t;   // a spreadsheet must never run ad text as a formula
@@ -697,30 +766,31 @@ function marks() {   // a tick on every finished step
 }
 function glide() { const b = $("steps").querySelector("[aria-current]"); slide.hidden = !b; if (b) { const from = $("nav").getBoundingClientRect(), to = b.getBoundingClientRect(); slide.style.width = to.width + "px"; slide.style.transform = `translate(${to.left - from.left - 1}px,${to.top - from.top - 1}px)`; } }
 const go = n => { if (location.hash === "#" + n) show(true); else location.hash = n || "home"; };
-const rising = new IntersectionObserver(seen => seen.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); rising.unobserve(x.target); } }), { rootMargin: "0px 0px -8% 0px" });
+const rising = new IntersectionObserver(seen => seen.forEach(x => { if (x.isIntersecting) { x.target.classList.add("shown"); rising.unobserve(x.target); } }), { rootMargin: "0px 0px -8% 0px" });
 function show(move) {
-  Object.keys(timers).forEach(saveNow); clearInterval(turning);
+  Object.keys(timers).forEach(saveNow); 
   const was = step, asks = /^#[1-4]$/.test(location.hash) ? +location.hash[1] : 0;
   step = CLIENT ? (asks > 2 ? asks : waiting() ? 3 : 4) : asks; picks = null; reasons = {};
-  $("nav").hidden = !step; document.body.classList.toggle("bare", !step); $("ask").hidden = MODE !== "example" || !step;
+  $("nav").hidden = !step; $("start").hidden = CLIENT || !!step; $("saved").hidden = !step; if (step !== 4) { changing = false; swapping = -1; } document.body.classList.toggle("bare", !step); $("ask").hidden = MODE !== "example" || !step;
   document.title = CLIENT ? "Your ads" : step ? `${NAMES[step]} \u00b7 Hook Agent` : "Hook Agent";
   drawStep(); scrollTo(0, 0);
   if (!CALM.matches) {
-    $("work").querySelectorAll("[data-rise], .wrap > .sheet, .launch, .ads").forEach(n => { n.classList.add("rise"); rising.observe(n); });
+    $("work").querySelectorAll("[data-rise], .wrap > .sheet, .launch").forEach(n => { n.classList.add("rise"); rising.observe(n); });
     if (move && step && was) $("work").firstChild.animate([{ opacity: 0, transform: `translateX(${step < was ? -48 : 48}px)` }, { opacity: 1, transform: "none" }], { duration: 420, easing: "cubic-bezier(.2,.7,.2,1)" });
   }
   if (move) $("work").querySelector("h1")?.focus({ preventScroll: true });
 }
 function drawStep() {
   marks(); $("work").replaceChildren([home, step1, step2, step3, step4][step]());
-  if (step && S.busy && S.busy.job !== "top") [...$("work").querySelectorAll(".wrap > *:not(.head):not(.busy)")].forEach(n => { n.classList.add("wait"); n.inert = true; });
+  if (step && S.busy) [...$("work").querySelectorAll(".wrap > *:not(.head):not(.busy)")].forEach(n => { n.classList.add("wait"); n.inert = true; });
   if (step === 3) drawList();
   fitAll();
 }
 if (CLIENT) $("logo").removeAttribute("href");
+$("start").textContent = APP ? "Your own product" : "See an example"; $("start").onclick = () => APP ? ownProduct() : go(1);
 addEventListener("resize", fitAll);
 (APP ? ask() : CLIENT ? loadClient() : Promise.all([fetch("/data.json").then(r => { if (!r.ok) throw new Error("Check your internet, then refresh this page."); return r.json(); }), import("/facts.js")]).then(([d, check]) => { CHECK = check; return d; })).then(d => {
-  S = d; if (MODE === "example") { S.busy = S.error = null; S.undo = 0; S.unsure = []; S.allowed = []; S.ready = S.top; S.top = []; setChecks(); }
+  S = d; if (MODE === "example") { S.busy = S.error = null; S.undo = 0; S.unsure = []; S.allowed = []; S.example = true; S.top = []; setChecks(); }
   show(false); watch(); if (CLIENT) { saved(Object.keys(box().todo).length ? "Saving\u2026" : ""); post(); }
   addEventListener("hashchange", () => show(true));
   document.fonts?.ready.then(fitAll);

@@ -233,6 +233,47 @@ class ThePublicSite(unittest.TestCase):
             self.assertEqual(call("GET", path)[0], 404, path)
 
 
+def mcp(method, params=None, version="2025-06-18", **headers):
+    body = {"jsonrpc": "2.0", "id": 1, "method": method, "params": params or {}}
+    return call("POST", "/mcp", body, Accept="application/json, text/event-stream", MCP_Protocol_Version=version, **headers)
+
+
+class Mcp(unittest.TestCase):
+    def tool(self, tool, /, **given):
+        code, got, _ = mcp("tools/call", {"name": tool, "arguments": given})
+        self.assertEqual(code, 200)
+        return got["result"].get("isError", False), got["result"]["content"][0]["text"]
+
+    def test_only_4_tools_that_read(self):
+        tools = mcp("tools/list")[1]["result"]["tools"]
+        self.assertEqual([t["name"] for t in tools], ["list_hooks", "get_hook", "get_top3", "get_skill"])
+        self.assertTrue(all(t["annotations"]["readOnlyHint"] for t in tools))
+
+    def test_the_tools(self):
+        saved = agent.read_json(build_site.SITE_DATA)
+        self.assertEqual(json.loads(self.tool("list_hooks", word="CHAI")[1])["count"], 1)
+        self.assertEqual(json.loads(self.tool("get_hook", id=3)[1])["hook"], saved["written"][2]["hook"])
+        self.assertEqual([t["why"] for t in json.loads(self.tool("get_top3")[1])["top3"]], [t["why"] for t in saved["top"]])
+        for name in ("hook", "ad", "profit"):
+            self.assertEqual(self.tool("get_skill", name=name)[1].strip(), (agent.ROOT / "skills" / f"{name}.md").read_text(encoding="utf-8").strip())
+
+    def test_wrong_inputs(self):
+        for name, given in (("get_hook", {"id": 99}), ("get_hook", {"id": "3"}), ("get_hook", {}), ("get_skill", {"name": "../facts"}), ("list_hooks", {"word": "x" * 200}), ("list_hooks", {"word": 5}), ("list_hooks", {"code": "x"}), ("get_top3", {"client": "x"})):
+            self.assertTrue(self.tool(name, **given)[0], (name, given))
+        self.assertEqual([call(m, "/mcp")[0] for m in ("GET", "DELETE", "PUT")], [405] * 3)
+        self.assertEqual(call("POST", "/mcp", b"{bad")[0], 400)
+        self.assertEqual(call("POST", "/mcp", b"[" + b" " * 20000 + b"]")[0], 413)
+        self.assertEqual(mcp("tools/list", Origin="https://evil.example")[0], 403)
+        self.assertEqual(mcp("tools/list", Origin="null")[0], 403)
+        self.assertIn("error", mcp("nothing/here")[1])
+
+    def test_nothing_private(self):
+        new_link("PRIVATEWORD")
+        text = json.dumps([mcp(m)[1] for m in ("server/discover", "initialize", "tools/list", "resources/list", "prompts/list")]) + "".join(self.tool(n)[1] for n in ("list_hooks", "get_top3"))
+        for word in ("PRIVATEWORD", "SECRETWORD", "/c/", "known", "facts_of", "projects/", "Be10x", "Outskill"):
+            self.assertNotIn(word, text)
+
+
 class Api(unittest.TestCase):
     def test_hooks(self):
         ads = [a for a in agent.read_json(build_site.SITE_DATA)["written"] if a["body"]]

@@ -2,9 +2,9 @@
 
 This is an example. The course is invented, so please do not run these ads.
 
-## Your first 3 ads, and why
+## Your top 3, and why
 
-These are our best guesses, not results.
+A person picked these. They have not run yet, so they are not results.
 
 1. **Gachibowli traffic takes an hour. Your weekly report shouldn't.**
 

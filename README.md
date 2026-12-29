@@ -4,14 +4,33 @@ You give an offer. Hook Agent finds the competitors, learns from their ads and w
 
 It works for any field, like AI courses or skincare. The first example is AI coaching in Hyderabad.
 
+## Where to find each part
+
+| Part | Where |
+|---|---|
+| Competitor hooks | [`data/competitor_ads.json`](data/competitor_ads.json) (AI brands) and [`data/hooks.json`](data/hooks.json) (coaches) |
+| Hooks, body and CTA | [`example/approved_ads.csv`](example/approved_ads.csv) and [`example/report.md`](example/report.md) |
+| API | [`worker.js`](worker.js). See [The API](#the-api) |
+| Design | [`site/index.html`](site/index.html) |
+| Prompts | [`PROMPTS.md`](PROMPTS.md): my prompts, and the prompts inside the app |
+| Output | [`output/`](output/) (older app) and [`example/`](example/) (new app) |
+| hook.md, ad.md, profit.md | [`skills/hook.md`](skills/hook.md), [`skills/ad.md`](skills/ad.md), [`skills/profit.md`](skills/profit.md) |
+| Cloudflare link | `python3 links.py live` prints it. See [Put it online](#put-it-online) |
+| Command line | [`commands.py`](commands.py). See [Command line](#command-line) |
+| MCP | [`mcp.js`](mcp.js). See [MCP](#mcp) |
+
 ## The 4 steps
 
 1. **Research.** Fill in a short form, or paste an offer sheet and check what Claude filled in. If something is missing, the page asks. It never guesses. Then a panel opens under the form with up to 8 real brands in your field. Claude finds them with web search, and each one has a source link. You can add or remove brands. Get their live ads with Apify, or paste ads yourself. Press **See their ads** to open the ads. Each studied ad shows their idea, what to learn and what to avoid.
 2. **Strategy.** The page shows 3 to 5 patterns that work in your field, each with one real ad. Then it shows our plan: 3 to 5 different ideas, who each idea speaks to, and why it fits your offer.
 3. **Create.** 15 ads that cover all the ideas. Each has a hook, a body and a CTA. The hook is the first line. The CTA tells people what to do next. Press Yes, Edit or No. You can undo. Each ad shows its idea, how long the hook takes to say, and a fact check.
-4. **Launch.** It opens when every ad has a Yes or a No. Claude suggests your first 3 ads, with one reason for each. They come from 3 different ideas where possible. You can swap an ad or change a reason. These are best guesses, not results. You can copy the ads, download them or print the page. Hook Agent does not publish or run ads.
+4. **Launch.** It opens when every ad has a Yes or a No. It starts empty: you pick your top 3 and write why you picked each one. You can change the order, swap or remove. When 3 ads have a reason, you see the finished report. You can copy the ads, download them or print the page. Claude does not pick for you. Hook Agent does not publish or run ads.
 
 Everything saves by itself.
+
+**If your field or product changes,** the old brands, ads and ideas do not fit any more. The page hides them and asks: "Your field changed. Find new competitors?" Ads you approved are not deleted. The page asks if you want to keep them.
+
+**AI at Work is a saved example.** Its offer and field are locked. Press **Start with your own product** to make your own.
 
 ### The timing and the fact check
 
@@ -40,8 +59,8 @@ If a step fails, press **Try again**. Your work is kept.
 
 Each client has a folder, `projects/<client-name>/`. The app keeps two files there up to date:
 
-- `approved_ads.csv`: all approved ads, with your first 3 first. It opens in Excel or Google Sheets.
-- `report.md`: your first 3 ads and why, in plain words.
+- `approved_ads.csv`: all approved ads, with your top 3 first. It opens in Excel or Google Sheets.
+- `report.md`: your top 3 ads and why, in plain words.
 
 The `projects/` folder stays out of Git. Only the AI at Work example is also copied to [`example/`](example/), so you can see both files on GitHub.
 
@@ -60,7 +79,7 @@ python3 agent.py
 - It uses the Actor `curious_coder/facebook-ads-library-scraper`.
 - No token or no credit? Open **Paste ads yourself**, press **Open Meta Ad Library**, copy the ads you like and paste them into the box.
 
-**Not tested yet:** the Apify part was tested with made-up replies only. Check the first real pull against Meta Ad Library.
+The tests use made-up Apify replies, so they never spend money. Check your first pull against Meta Ad Library.
 
 ### What we never do
 
@@ -70,7 +89,7 @@ python3 agent.py
 
 ## The public example
 
-The website is the same page with the finished AI coaching example. It has no keys, no Claude calls and no live ads. It does not save what visitors do.
+The website is the same page with the finished AI coaching example. It has no keys, no Claude calls and no live ads. Visitors pick their own top 3 from an empty page. Nothing they do is saved.
 
 - We saved 53 hooks from 31 brands from Meta Ad Library on 29 December 2026. They are in `data/competitor_ads.json`, with a link to each real ad. The example uses 24 of them, from 8 brands.
 - Each saved hook is the first line of the ad text. Some are shortened. The saved bodies are short summaries, not the full ad text.
@@ -81,22 +100,22 @@ The website is the same page with the finished AI coaching example. It has no ke
 Only what a person approved goes public. All 15 ads are approved now. If you change one, do this again.
 
 1. Run `python3 agent.py` and open the client **AI at Work (example)**.
-2. In **Create**, press Yes, Edit or No for each ad. In **Launch**, check your first 3 ads.
-3. Run `python3 build_site.py`. It copies the approved ads and the first 3 to the website folder.
+2. In **Create**, press Yes, Edit or No for each ad. In **Launch**, check your top 3 and your reasons.
+3. Run `python3 build_site.py`. It copies the approved ads and your top 3 to the website folder.
 
 ## Private client links
 
 Your client needs no app, no Terminal and no login. They open a private link on any phone or laptop and choose their ads.
 
 1. In **Create**, press **Share with client**. The page shows every word that will go online. Nothing is shared until you press **Put these ads online**.
-2. Send the link to your client. They choose Yes, Edit or No. Then they see Launch on the same page and pick their first 3 ads. Every change saves by itself.
-3. Press **See their choices** to bring them back into the app. This also updates your two files. If you both changed an ad, or you each chose a first 3, you see both and pick one.
+2. Send the link to your client. They choose Yes, Edit or No. Then they see Launch on the same page and pick their top 3 and say why. Every change saves by itself.
+3. Press **See their choices** to bring them back into the app. This also updates your two files. If you both changed an ad, or you each chose a top 3, you see both and pick one.
 4. You can turn the link off or delete it at any time. It stops by itself after 30 days.
 
 **Good to know**
 
 - Anyone who has the link can open it and change those ads. Send it only to your client.
-- The link shows only Create and Launch, with hook, body and CTA. Not the offer sheet, competitors, strategy, costs, notes, or your own choices and first 3.
+- The link shows only Create and Launch, with hook, body and CTA. Not the offer sheet, competitors, strategy, costs, notes, or your own choices and top 3.
 - For the fact check, the numbers, days, names and promises from your offer are also kept in the database. The page never sends that list to your client.
 - An ad with a wrong fact cannot be shared. Fix it first.
 - Links made before the fact check still work, but without the check.
@@ -113,14 +132,46 @@ It uses Cloudflare Workers with a D1 database, on the free plan. You need [Node.
 ```bash
 npx wrangler@4.177.0 login    # once, if you are not logged in
 python3 links.py setup        # makes the database, once
-python3 links.py live         # puts the page, the links and the API online
+python3 links.py live         # puts the page, the links, the API and MCP online
 ```
 
 Run the last command again each time you change the page or the public example. It also adds new tables to the database, and does not change saved links. Use it in place of `wrangler deploy`, because it also remembers your web address for client links.
 
 `setup` writes the database id in `wrangler.jsonc`. The id is not a secret. It works only with your Cloudflare login.
 
-Only the files in `site/` can be opened by visitors. `worker.js` runs the links and the API.
+Only the files in `site/` can be opened by visitors. `worker.js` runs the links and the API. `mcp.js` runs MCP.
+
+## Command line
+
+These commands only read files.
+
+| Command | What it does |
+|---|---|
+| `python3 agent.py ads` | Shows the approved example ads, top 3 first |
+| `python3 agent.py top3` | Shows the saved top 3 and why |
+| `python3 agent.py search "email"` | Finds a word in the saved competitor hooks. Shows brand, hook and source link |
+| `python3 agent.py help` | Shows every command |
+
+Add `--json` to `ads`, `top3` or `search`. If no hook has the word, it says so.
+
+## MCP
+
+MCP lets Claude read the example by itself. It needs no key. Use your own web address:
+
+```bash
+claude mcp add --transport http hook-agent <my web address>/mcp
+```
+
+`python3 links.py live` prints your web address. The `/api` page shows this line with the address filled in.
+
+| Tool | What it gives |
+|---|---|
+| `list_hooks` | The approved example ads. You can filter by `word` or `move` |
+| `get_hook` | One ad, by `id` |
+| `get_top3` | The saved example top 3 and why |
+| `get_skill` | A writing guide: `hook`, `ad` or `profit` |
+
+The tools can only read. They never show client links, client ads, offer sheets, the facts table, `projects/` or raw competitor ads. It follows MCP version 2026-07-28 and also answers older clients.
 
 ## The API
 
@@ -290,14 +341,16 @@ hook-agent/
 ├── facts.py          # The fact check and the timing. site/facts.js does the same on the website
 ├── apify.py          # Gets live ads, with cost limits
 ├── links.py          # Client links: makes them and brings choices back
+├── commands.py       # The commands ads, top3, search and help
 ├── worker.js         # Runs on Cloudflare: client links and the API
+├── mcp.js            # MCP: 4 tools that only read
 ├── schema.sql        # The database for client links
 ├── build_site.py     # Makes the data file for the public website
 ├── pick_ads.py       # Scores the competitor ads and picks the top 3
 ├── profit.py         # Works out if an ad made money
 ├── skills/           # Short guides: write a hook, write an ad, work out profit
 ├── tests.py          # Tests
-├── tests_links.py    # Tests for client links and the API
+├── tests_links.py    # Tests for client links, the API and MCP
 ├── requirements.txt  # Only needed with an API key
 ├── data/             # Real ads, labels, lessons, offer sheets and the AI hooks. Competitor ads are in their own file
 ├── projects/         # One folder for each client. Made by the app, never in Git

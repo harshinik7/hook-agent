@@ -1,7 +1,8 @@
-// Runs on Cloudflare. It serves private client links (/c/<code>) and a small read-only API of the public example (/api).
+// Runs on Cloudflare. It serves private client links (/c/<code>), a small read-only API of the public example (/api) and MCP (/mcp).
 // All other pages are plain files from site/.
 import example from "./site/data.json";
 import { checkFacts } from "./site/facts.js";
+import { mcp } from "./mcp.js";
 
 const LIMITS = { hook: 300, body: 1200, cta: 200 };
 const WHY = 200, BIGGEST = 40_000, PER_MINUTE = 120;
@@ -23,6 +24,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url), parts = url.pathname.split("/").slice(1);
     if (parts[0] === "c") return client(request, env, url, parts);
+    if (url.pathname === "/mcp") return mcp(request, url);
     if (parts[0] === "api") return api(request, url, parts);
     return html(plainPage("There is no page here.", '<a href="/">Go to Hook Agent</a>'), 404, SAFE);
   },
@@ -161,15 +163,17 @@ function api(request, url, parts) {
 
 /* ---------- two small pages ---------- */
 const LOOK = `@font-face{font-family:Newsreader;src:url(/fonts/newsreader-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}@font-face{font-family:Inter;src:url(/fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:"Plex Mono";src:url(/fonts/plex-mono-latin.woff2) format("woff2");font-display:swap}
-*{box-sizing:border-box}body{margin:0;background:#0B0D12;color:#F5F7FC;font:400 16px/1.6 Inter,system-ui,sans-serif;padding:clamp(12px,1.6vw,24px)}h1,h2{font-family:Newsreader,Georgia,serif;font-weight:300;letter-spacing:-.025em;line-height:1.04;margin:0 0 16px;text-wrap:balance}h1{font-size:clamp(42px,6vw,84px)}h2{font-size:clamp(28px,3.4vw,42px);margin-top:44px;padding-top:44px;border-top:1px solid #262C3B}
-.top{background:radial-gradient(90% 70% at 85% 105%,#A9C4FF 0,transparent 70%),linear-gradient(#fff 12%,#E4EDFF 62%,#C3D6FF);color:#0B0D12;border-radius:clamp(26px,3vw,44px);padding:clamp(48px,9vw,120px) clamp(22px,4.5vw,68px)}.top p{color:#333B4D;font-size:18px;margin:0;max-width:34em}.top a{color:#2348D8}.rest{max-width:900px;margin:auto;padding:0 clamp(4px,2vw,24px) 72px}.rest h2:first-child{border:0}
-p{margin:0 0 14px;color:#AAB3C5}a{color:#A3B9FF;font-weight:550;text-underline-offset:4px;overflow-wrap:anywhere}a:focus-visible{outline:2px solid currentColor;outline-offset:3px}pre{background:#12151E;border:1px solid #262C3B;border-radius:20px;padding:22px;margin:0;font:400 14px/1.6 "Plex Mono",ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}ul{margin:0;padding-left:20px}li{margin:8px 0}`;
+*{box-sizing:border-box}body{margin:0;background:#171614;color:#FFFCEE;font:400 18px/1.6 Inter,system-ui,sans-serif;padding:clamp(10px,1.6vw,24px)}h1,h2{font-family:Newsreader,Georgia,serif;font-weight:300;letter-spacing:-.022em;line-height:1.1;margin:0 0 16px;text-wrap:balance}h1{font-size:clamp(42px,5.6vw,76px)}h2{font-size:clamp(30px,3.2vw,42px)}main>:first-child:last-child{min-height:60vh;display:grid;align-content:center}
+.top{background:linear-gradient(#FFFCEE 8%,#EDEAF6 52%,#CFCFFB);color:#171614;border-radius:clamp(24px,2.6vw,36px);padding:clamp(52px,8vw,110px) clamp(20px,4.5vw,68px);text-align:center}.top p{font-size:20px;margin:0 auto;max-width:32em}.top a{color:#403C9C}.label{font:400 14px/1.5 "Plex Mono",ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.02em}.top .label{font-size:14px;margin-bottom:14px}
+.rest{margin-top:clamp(12px,1.6vw,20px);display:grid;gap:clamp(12px,1.6vw,20px)}.rest section{background:#FFFCEE;color:#171614;border-radius:clamp(18px,1.8vw,24px);padding:clamp(24px,4vw,56px)}.rest section>*{max-width:900px;margin-inline:auto}p{margin:0 0 14px}a{color:#403C9C;font-weight:500;text-underline-offset:4px;overflow-wrap:anywhere}a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+pre{background:#F4EEDB;border:1px solid #E6DFC8;border-radius:12px;padding:20px;margin:0 auto 18px;font:400 16px/1.6 "Plex Mono",ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}ul{margin:0 auto 14px;padding-left:22px}li{margin:8px 0}`;
 const frame = (title, inside) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>${title}</title><style>${LOOK}</style></head><body><main>${inside}</main></body></html>`;
 const plainPage = (say, more = "") => frame("Hook Agent", `<div class="top"><h1>${escape(say)}</h1><p>${more}</p></div>`);
 function apiPage(origin) {
   const first = HOOKS[0], moves = [...new Set(HOOKS.map(h => h.move))], at = escape(origin);
-  return frame("Hook Agent API", `<div class="top"><h1>Hook Agent API</h1><p>Read our example ads with your own code. A person approved each one. It is free and needs no key.</p></div><div class="rest">
-<h2>Example</h2><p>Open <a href="/api/hooks/${first?.id ?? 1}">${at}/api/hooks/${first?.id ?? 1}</a> and you get:</p><pre>${escape(JSON.stringify(first ?? {}, null, 2))}</pre>
-<h2>Addresses</h2><ul><li><a href="/api/hooks">/api/hooks</a> gives all ${HOOKS.length} ads.</li><li><a href="/api/hooks?word=email">/api/hooks?word=email</a> gives the ads with that word.</li>${moves[0] ? `<li><a href="/api/hooks?move=${encodeURIComponent(moves[0])}">/api/hooks?move=${escape(moves[0])}</a> gives the ads that use that move.</li>` : ""}</ul>
-<h2>Moves</h2><p>A move is the way a hook starts.</p><ul>${moves.map(m => `<li>${escape(m)}</li>`).join("")}</ul><p>The course in these ads is invented. Please do not run them.</p></div>`);
+  return frame("Hook Agent API", `<div class="top"><p class="label">Hook Agent</p><h1>API and MCP</h1><p>Read our example ads with your own code or with Claude. A person approved each one. It is free and needs no key.</p></div><div class="rest">
+<section><h2>Connect with MCP</h2><p>MCP lets Claude read the example ads and the 3 writing guides by itself. Type this line in Terminal:</p><pre>claude mcp add --transport http hook-agent ${at}/mcp</pre><p>It has 4 tools, and they can only read: list_hooks, get_hook, get_top3 and get_skill.</p></section>
+<section><h2>API example</h2><p>Open <a href="/api/hooks/${first?.id ?? 1}">${at}/api/hooks/${first?.id ?? 1}</a> and you get:</p><pre>${escape(JSON.stringify(first ?? {}, null, 2))}</pre></section>
+<section><h2>Addresses</h2><ul><li><a href="/api/hooks">/api/hooks</a> gives all ${HOOKS.length} ads.</li><li><a href="/api/hooks?word=email">/api/hooks?word=email</a> gives the ads with that word.</li>${moves[0] ? `<li><a href="/api/hooks?move=${encodeURIComponent(moves[0])}">/api/hooks?move=${escape(moves[0])}</a> gives the ads that use that move.</li>` : ""}</ul></section>
+<section><h2>Moves</h2><p>A move is the way a hook starts.</p><ul>${moves.map(m => `<li>${escape(m)}</li>`).join("")}</ul><p>The course in these ads is invented. Please do not run them.</p></section></div>`);
 }
