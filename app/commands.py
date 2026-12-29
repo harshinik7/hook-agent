@@ -8,19 +8,17 @@ import agent
 HELP = """python3 agent.py                 Open the app: from your offer to 15 ads.
 python3 agent.py ads             Show the approved example ads, top 3 first.
 python3 agent.py top3            Show the saved top 3 and why.
-python3 agent.py search "email"  Find a word in the competitor hooks.
+python3 agent.py search "AI"     Find a word in the competitor hooks.
 python3 agent.py help            Show every command.
 python3 agent.py old             Open the older app for the coach hooks.
 python3 agent.py demo            Try the older app with a made-up coach.
 python3 agent.py check           Check the older app's data and the Claude connection.
 python3 agent.py label           Label the 73 coach hooks again with Claude. This replaces the saved labels.
-python3 build_site.py            Update the public example.
-python3 links.py setup           Make the online database, once.
-python3 links.py live            Put the page, the links, the API and MCP online.
-python3 pick_ads.py              Show the 3 highest-scored competitor hooks.
-python3 profit.py 10000 100 30 10 12999   Work out profit from ad spend, cost per lead, % who come, % who buy and price.
-python3 tests.py                 Run the tests.
-python3 tests_links.py           Test client links, the API and MCP on this Mac.
+python3 agent.py profit 10000 100 30 10 12999   Work out profit from ad spend, cost per lead, % who come, % who buy and price.
+python3 agent.py build           Update the public example.
+python3 agent.py setup           Make the online database, once.
+python3 agent.py live            Put the page, the links, the API and MCP online.
+python3 agent.py test            Run all tests.
 
 Add --json to ads, top3 or search to get JSON."""
 
@@ -44,7 +42,7 @@ def example():
 def search(word):
     word = " ".join(str(word or "").split())
     if not word:
-        raise agent.AgentError('Type a word to look for, like this: python3 agent.py search "email"')
+        raise agent.AgentError('Type a word to look for, like this: python3 agent.py search "AI"')
     if len(word) > 100:
         raise agent.AgentError("Please use 100 letters or fewer.")
     find = re.compile(r"(?<!\w)" + re.escape(word), re.I)   # the start of a word, so "ai" does not find "said"
@@ -73,10 +71,10 @@ def run(step, word="", as_json=False):
 
 # ---------- the prompts inside the app, for PROMPTS.md ----------
 
-WHERE = [("studio.py", "read_sheet", "Read a pasted offer sheet"), ("studio.py", "work_out_field", "Name the field"), ("studio.py", "find_brands", "Find competitors"),
-         ("studio.py", "paste_ads", "Split pasted ads"), ("studio.py", "break_down", "Study each competitor ad"), ("studio.py", "study", "Find what works in the field"),
-         ("studio.py", "make_plan", "Plan the ideas, and match ads to them"), ("studio.py", "write", "Write 15 ads, and fix problems"),
-         ("studio.py", "ask_list", "Ask again when an answer cannot be used"),
+WHERE = [("app/studio.py", "read_sheet", "Read a pasted offer sheet"), ("app/studio.py", "work_out_field", "Name the field"), ("app/studio.py", "find_brands", "Find competitors"),
+         ("app/studio.py", "paste_ads", "Split pasted ads"), ("app/studio.py", "break_down", "Study each competitor ad"), ("app/studio.py", "study", "Find what works in the field"),
+         ("app/studio.py", "make_plan", "Plan the ideas, and match ads to them"), ("app/studio.py", "write", "Write 15 ads, and fix problems"),
+         ("app/studio.py", "ask_list", "Ask again when an answer cannot be used"),
          ("agent.py", "label", "Older app: label the hooks and find patterns"), ("agent.py", "ask_for_hooks", "Older app: write, pick and fix hooks"), ("agent.py", "ask_for_list", "Older app: ask again when an answer cannot be used"),
          ("agent.py", "check", "Older app: test question")]
 

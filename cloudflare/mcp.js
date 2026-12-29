@@ -1,9 +1,9 @@
 // The MCP server at /mcp. It follows the official rules for Streamable HTTP, version 2026-07-28, and also answers older clients.
 // Every request stands alone: no session, no key, no database. The 4 tools only read the approved example ads and the skills.
-import example from "./site/data.json";
-import hookSkill from "./skills/hook.md";
-import adSkill from "./skills/ad.md";
-import profitSkill from "./skills/profit.md";
+import example from "../site/data.json";
+import hookSkill from "../skills/hook.md";
+import adSkill from "../skills/ad.md";
+import profitSkill from "../skills/profit.md";
 
 const MODERN = "2026-07-28", OLDER = ["2025-11-25", "2025-06-18", "2025-03-26"], VERSIONS = [MODERN, ...OLDER];
 const BIGGEST = 16_000;   // bytes in one request

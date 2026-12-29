@@ -17,7 +17,7 @@ Shows if an ad made money. It works out leads, buyers, sales, profit after ad sp
 1. Ask for all 5 numbers. If one is missing, ask again. Stop until you have it.
 2. Run this from the project folder, with the numbers in the same order and no commas inside them:
 
-   `python3 profit.py SPEND COST_PER_LEAD ATTEND BUY PRICE`
+   `python3 agent.py profit SPEND COST_PER_LEAD ATTEND BUY PRICE`
 
 3. Show every line of the maths, not only the answer:
    - Leads = ad spend ÷ cost per lead
@@ -40,7 +40,7 @@ Shows if an ad made money. It works out leads, buyers, sales, profit after ad sp
 
 These numbers are made up.
 
-`python3 profit.py 10000 100 30 10 12999`
+`python3 agent.py profit 10000 100 30 10 12999`
 
 - Leads: 10,000 ÷ 100 = 100
 - People who attend: 100 × 30% = 30

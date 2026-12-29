@@ -1,4 +1,4 @@
-"""Run: python tests.py    (no Claude needed; replies are faked)"""
+"""Run: python3 agent.py test    (no Claude needed; replies are faked)"""
 import http.client
 import csv
 import io
@@ -18,6 +18,7 @@ from pathlib import Path
 from threading import Thread
 from unittest import mock
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # agent.py is one folder up
 import agent
 import apify
 import build_site
@@ -387,7 +388,7 @@ class PublicSite(unittest.TestCase):
     def test_cloudflare_uploads_only_the_site_folder(self):
         text = (agent.ROOT / "wrangler.jsonc").read_text(encoding="utf-8")
         settings = json.loads("\n".join(line for line in text.splitlines() if not line.strip().startswith("//")))
-        self.assertEqual((settings["name"], settings["main"], settings["assets"]), ("hook-agent", "worker.js", {"directory": "./site", "binding": "ASSETS"}))
+        self.assertEqual((settings["name"], settings["main"], settings["assets"]), ("hook-agent", "cloudflare/worker.js", {"directory": "./site", "binding": "ASSETS"}))
         self.assertEqual(settings["observability"], {"enabled": False})  # no visitor logs
         self.assertRegex(settings["d1_databases"][0]["database_id"], r"^(not-made-yet|[0-9a-f-]{36})$")
         self.assertLessEqual(set(settings), {"name", "main", "compatibility_date", "workers_dev", "preview_urls", "send_metrics", "observability", "assets", "d1_databases", "rules"})
@@ -412,7 +413,7 @@ class Commands(unittest.TestCase):
         self.assertIn("https://", out)
 
     def test_wrong_words_get_a_clear_answer(self):
-        for words in (("search",), ("ads", "extra"), ("help", "--json"), ("nothing",)):
+        for words in (("search",), ("search", "two", "words"), ("ads", "extra"), ("build", "extra"), ("profit",), ("profit", "1", "0", "1", "1", "1"), ("profit", "1", "2", "3", "4", "5", "6"), ("help", "--json"), ("nothing",)):
             code, out, err = self.run_it(*words)
             self.assertNotEqual(code, 0, words)
             self.assertNotIn("Traceback", err)
@@ -421,14 +422,20 @@ class Commands(unittest.TestCase):
 
     def test_help_names_every_command(self):
         out = self.run_it("help")[1]
-        for word in ("ads", "top3", "search", "help", "old"):
+        for word in ("ads", "top3", "search", "help", "profit", "build", "setup", "live", "test", "old", "demo", "check", "label"):
             self.assertIn(f"agent.py {word}", out)
+
+    def test_profit(self):
+        code, out, _ = self.run_it("profit", "10000", "100", "30", "10", "12999")
+        self.assertEqual(code, 0)
+        self.assertIn("38,997 - 10000 = 28,997", out)
 
     def test_every_app_prompt_is_in_the_prompts_file(self):
         saved = (agent.ROOT / "PROMPTS.md").read_text(encoding="utf-8")
         for name, texts in commands.prompts():
             for text in texts:
                 self.assertIn(text.strip(), saved, name)
+            self.assertIn(f"### {name}\n", saved)
 
 
 class Profit(unittest.TestCase):
@@ -494,7 +501,7 @@ class Competitors(unittest.TestCase):
 
     def test_the_saved_ads(self):
         self.assertEqual((len(self.saved), len({a["brand"] for a in self.saved}), len({a["id"] for a in self.saved})), (53, 31, 53))
-        self.assertEqual({a["seen_on"] for a in self.saved}, {"2026-12-29"})  # the README says these three facts
+        self.assertEqual({a["seen_on"] for a in self.saved}, {"2026-12-29"})  # docs/guide.md says these three facts
         for ad in self.saved:
             for a in ad["ads"]:
                 self.assertTrue(a["link"].startswith("https://www.facebook.com/ads/library/?id="))
@@ -1370,7 +1377,7 @@ class Links(ClientBase):
 
 
 class Cloudflare(unittest.TestCase):
-    """links.py setup and live, with a made-up Wrangler. Nothing goes online."""
+    """The setup and live commands, with a made-up Wrangler. Nothing goes online."""
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
@@ -1409,7 +1416,7 @@ class Cloudflare(unittest.TestCase):
         self.assertEqual(links.site(), "https://hook-agent.me.workers.dev")
 
     def test_errors_are_simple_and_keys_stay_here(self):
-        for said, want in (("You are not logged in", "wrangler@4.177.0 login"), ("no such table: links", "links.py setup"), ("boom", "did not answer")):
+        for said, want in (("You are not logged in", "wrangler@4.177.0 login"), ("no such table: links", "agent.py setup"), ("boom", "did not answer")):
             with mock.patch.object(links.subprocess, "run", return_value=mock.Mock(returncode=1, stdout="", stderr=said)) as run, mock.patch.dict("os.environ", {"APIFY_TOKEN": TOKEN}), \
                     self.assertRaisesRegex(agent.AgentError, want):
                 REAL_WRANGLER("d1", "list")

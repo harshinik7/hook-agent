@@ -1,6 +1,6 @@
 """Tests for client links and the API, with Cloudflare's own tools and a database on this Mac only. Nothing goes online.
 
-  python3 tests_links.py
+  python3 agent.py test
 """
 import http.client
 import json
@@ -9,12 +9,14 @@ import shutil
 import signal
 import socket
 import subprocess
+import sys
 import tempfile
 import time
 import unittest
 from pathlib import Path
 from unittest import mock
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # agent.py is one folder up
 import agent
 import build_site
 import facts
@@ -229,7 +231,7 @@ class ThePublicSite(unittest.TestCase):
             self.assertEqual(call("GET", path)[:2], (200, json.loads((studio.SITE / name).read_text()) if name.endswith("json") else (studio.SITE / name).read_text()))
 
     def test_private_files_are_not_served(self):
-        for path in ("/worker.js", "/schema.sql", "/links.py", "/wrangler.jsonc", "/projects/site.json", "/projects/ai-at-work-example/project.json", "/.git/config", "/../studio.py", "/nothing"):
+        for path in ("/worker.js", "/cloudflare/worker.js", "/cloudflare/schema.sql", "/app/links.py", "/agent.py", "/wrangler.jsonc", "/projects/site.json", "/projects/ai-at-work-example/project.json", "/.git/config", "/../studio.py", "/nothing"):
             self.assertEqual(call("GET", path)[0], 404, path)
 
 

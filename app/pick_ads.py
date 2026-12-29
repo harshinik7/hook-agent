@@ -7,14 +7,14 @@ Score out of 100. It is a clue, not proof: Meta does not show sales.
                                               1 = another career course, 0 = far)
 Then it takes the best hook from each brand, so one brand cannot fill the list.
 
-Run:  python3 pick_ads.py          top 3
-      python3 pick_ads.py 5        top 5
+Run:  python3 app/pick_ads.py      top 3
+      python3 app/pick_ads.py 5    top 5
 """
 import json, sys
 from datetime import date
 from pathlib import Path
 
-DATA = Path(__file__).parent / "data" / "competitor_ads.json"
+DATA = Path(__file__).resolve().parent.parent / "data" / "competitor_ads.json"
 WEIGHTS = {"time": 40, "copies": 40, "fit": 20}
 
 

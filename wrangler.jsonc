@@ -1,8 +1,8 @@
 {
-  // Cloudflare Workers settings, on the free plan. The files in site/ are public. worker.js runs client links and the API.
+  // Cloudflare Workers settings, on the free plan. The files in site/ are public. cloudflare/worker.js runs client links and the API.
   // There are no keys here. The database id is not a secret: it only works with your own Cloudflare login.
   "name": "hook-agent",
-  "main": "worker.js",
+  "main": "cloudflare/worker.js",
   "compatibility_date": "2026-12-17",
   "workers_dev": true,
   "preview_urls": false,
@@ -12,6 +12,6 @@
   "assets": { "directory": "./site", "binding": "ASSETS" },
   // The MCP server reads the skills as plain text.
   "rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": true }],
-  // "python3 links.py setup" fills in the id.
+  // "python3 agent.py setup" fills in the id.
   "d1_databases": [{ "binding": "DB", "database_name": "hook-agent-links", "database_id": "4f3b705b-47b2-4f5b-b2dc-b3caa7f240fa" }]
 }

@@ -1,6 +1,6 @@
 """Build the public example from the AI coaching client. Only what a person said Yes to goes in.
 
-  python build_site.py
+  python3 agent.py build
 """
 import json
 
@@ -39,10 +39,3 @@ def main():
     print(f"Saved site/data.json: {len(data['written'])} ads ({full} with a body and CTA)")
     if full < studio.HOW_MANY:
         print("Ads without your Yes stay on this Mac. Say Yes to them in the app, then run this again.")
-
-
-if __name__ == "__main__":
-    try:
-        main()
-    except agent.AgentError as e:
-        raise SystemExit(f"Stopped: {e}")

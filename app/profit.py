@@ -1,9 +1,8 @@
 """Work out if an ad made money. It never guesses a number.
 
-  python3 profit.py SPEND COST_PER_LEAD ATTEND% BUY% PRICE
-  python3 profit.py 10000 100 30 10 12999
+  python3 agent.py profit SPEND COST_PER_LEAD ATTEND% BUY% PRICE
+  python3 agent.py profit 10000 100 30 10 12999
 """
-import sys
 from decimal import Decimal, InvalidOperation
 
 NAMES = ("ad spend", "cost per lead", "% who attend", "% of those who buy", "price")
@@ -53,10 +52,3 @@ def main(args):
     print(f"Profit          {show(r['sales'])} - {spend} = {show(r['profit'])}")
     print(f"Cost per buyer  {show(r['cost_per_buyer'])}")
     print("This is profit after ad spend only. Other costs are not included.")
-
-
-if __name__ == "__main__":
-    try:
-        main(sys.argv[1:])
-    except ValueError as e:
-        sys.exit(str(e))

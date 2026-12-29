@@ -1,7 +1,7 @@
 """Private client links. The app talks to the Cloudflare database through Wrangler, with your own Cloudflare login.
 
-  python3 links.py setup   makes the database (once)
-  python3 links.py live    puts the page and the links online
+  python3 agent.py setup   makes the database (once)
+  python3 agent.py live    puts the page and the links online
 """
 import copy
 import hashlib
@@ -11,7 +11,6 @@ import re
 import secrets
 import shutil
 import subprocess
-import sys
 import tempfile
 import time
 from pathlib import Path
@@ -22,12 +21,12 @@ from agent import AgentError
 WRANGLER = "wrangler@4.177.0"
 DATABASE = "hook-agent-links"
 CONFIG = agent.ROOT / "wrangler.jsonc"
-SCHEMA = agent.ROOT / "schema.sql"
+SCHEMA = agent.ROOT / "cloudflare" / "schema.sql"
 DAYS = 30
 WORDS = ("hook", "body", "cta")
 SETUP_STEPS = [["Stop the app. In its Terminal window, press Control and C.", ""],
-               ["Make the database. You do this once.", "python3 links.py setup"],
-               ["Put the page online.", "python3 links.py live"],
+               ["Make the database. You do this once.", "python3 agent.py setup"],
+               ["Put the page online.", "python3 agent.py live"],
                ["Start the app again.", "python3 agent.py"]]
 
 
@@ -53,7 +52,7 @@ def wrangler(*args, show=False, more_env=None):
         if re.search(r"not (logged in|authenticated)|wrangler login|CLOUDFLARE_API_TOKEN|Authentication error", said, re.I):
             raise AgentError(f"Log in to Cloudflare first. In Terminal, run: npx {WRANGLER} login")
         if "no such table" in said:
-            raise AgentError("The database is not ready. In Terminal, run: python3 links.py setup")
+            raise AgentError("The database is not ready. In Terminal, run: python3 agent.py setup")
         raise AgentError("Cloudflare did not answer. Check your internet, then try again.")
     return "" if show else r.stdout
 
@@ -106,7 +105,7 @@ def setup():
     if after != before:
         agent.write_text(CONFIG, after)
     tables()
-    print("The database is ready. Next: python3 links.py live")
+    print("The database is ready. Next: python3 agent.py live")
 
 
 def tables():
@@ -116,7 +115,7 @@ def tables():
 
 def live():
     if '"database_id": "not-made-yet"' in CONFIG.read_text(encoding="utf-8"):
-        raise AgentError("Make the database first: python3 links.py setup")
+        raise AgentError("Make the database first: python3 agent.py setup")
     tables()  # adds what is new. It never removes or changes a saved link
     with tempfile.TemporaryDirectory() as folder:
         report = Path(folder) / "report"
@@ -265,12 +264,3 @@ def view(state):
                 "both": [{"id": i, "mine": mine_now(next(a for a in state["written"] if a["id"] == i)), "theirs": theirs["ads"][str(i)]} for i in link["both"]],
                 "top_both": {"mine": state["top"], "theirs": theirs["top"]} if link.get("top_both") else None}
     return out
-
-
-if __name__ == "__main__":
-    try:
-        {"setup": setup, "live": live}[sys.argv[1] if len(sys.argv) == 2 else ""]()
-    except KeyError:
-        raise SystemExit(__doc__.strip())
-    except AgentError as e:
-        raise SystemExit(f"Stopped: {e}")

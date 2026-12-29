@@ -1,7 +1,12 @@
 """The Hook Agent: learn from real ads, write new hooks, let a person approve each one.
 
-  python agent.py          open the client app: an offer becomes 15 ads, for any field (see studio.py)
-  python agent.py ads      show the approved example ads. Also: top3, search "word" and help (see commands.py)
+  python agent.py          open the client app: an offer becomes 15 ads, for any field (see app/studio.py)
+  python agent.py ads      show the approved example ads. Also: top3, search "word" and help (see app/commands.py)
+  python agent.py profit   work out if an ad made money, from 5 numbers
+  python agent.py build    update the public example
+  python agent.py setup    make the online database, once
+  python agent.py live     put it online
+  python agent.py test     run all tests
   python agent.py old      open the older app for the coach hooks in the output folder
   python agent.py demo     try the older app with a made-up coach; no Claude needed
   python agent.py check    check the data and the Claude connection
@@ -25,6 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
+sys.path.insert(1, str(ROOT / "app"))  # the other Python files are in app/
 MODEL = os.environ.get("HOOK_MODEL", "claude-opus-5-6")
 HOW_MANY = 15
 MAX_WORDS = 25
@@ -709,6 +715,11 @@ def check():
     print("OK  Claude answers. You are ready.")
 
 
+def test():
+    """Run both test files. The answer is 0 only when both pass."""
+    return max([subprocess.run([sys.executable, str(ROOT / "tests" / name)], cwd=ROOT).returncode for name in ("tests.py", "tests_links.py")], key=abs)
+
+
 def main():
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
@@ -716,21 +727,37 @@ def main():
     if sys.version_info < (3, 9):
         sys.exit("Stopped: this needs Python 3.9 or newer.")
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("step", nargs="?", default="app", choices=["app", "ads", "top3", "search", "help", "old", "demo", "check", "label"])
-    p.add_argument("word", nargs="?", default="", help="the word to look for, with search")
+    p.add_argument("step", nargs="?", default="app", choices=["app", "ads", "top3", "search", "help", "profit", "build", "setup", "live", "test", "old", "demo", "check", "label"])
+    p.add_argument("words", nargs="*", help="the word to look for, with search, or the 5 numbers, with profit")
     p.add_argument("--json", action="store_true", help="for ads, top3 and search")
     p.add_argument("--port", type=int, default=8000)
     p.add_argument("--no-browser", action="store_true")
     a = p.parse_args()
-    if a.word and a.step != "search":
-        p.error(f'"{a.word}" is only for search')
+    if a.words and a.step not in ("search", "profit"):
+        p.error(f'"{a.words[0]}" is only for search or profit')
+    if a.step == "search" and len(a.words) > 1:
+        p.error('put quotes around the words, like this: search "free class"')
     if a.json and a.step not in ("ads", "top3", "search"):
         p.error("--json is only for ads, top3 and search")
     try:
         if a.step in ("ads", "top3", "search", "help"):
             import commands
-            return print(commands.run(a.step, a.word, a.json))
-        if a.step == "check":
+            return print(commands.run(a.step, *a.words, as_json=a.json))
+        if a.step == "test":
+            sys.exit(test())
+        if a.step == "profit":
+            import profit
+            try:
+                profit.main(a.words)
+            except ValueError as e:
+                raise AgentError(e)
+        elif a.step == "build":
+            import build_site
+            build_site.main()
+        elif a.step in ("setup", "live"):
+            import links
+            {"setup": links.setup, "live": links.live}[a.step]()
+        elif a.step == "check":
             check()
         elif a.step == "label":
             label()

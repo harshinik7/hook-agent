@@ -1,7 +1,7 @@
 // Runs on Cloudflare. It serves private client links (/c/<code>), a small read-only API of the public example (/api) and MCP (/mcp).
 // All other pages are plain files from site/.
-import example from "./site/data.json";
-import { checkFacts } from "./site/facts.js";
+import example from "../site/data.json";
+import { checkFacts } from "../site/facts.js";
 import { mcp } from "./mcp.js";
 
 const LIMITS = { hook: 300, body: 1200, cta: 200 };
