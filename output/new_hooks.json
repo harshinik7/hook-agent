@@ -16,6 +16,20 @@
    "warnings": []
   },
   {
+   "id": 2,
+   "status": "approved",
+   "text": "4 interviews. 4 rejections. Phir Priya ne jawab dene ka tareeka badla. Week 6 mein job.",
+   "original": "4 interviews. 4 rejections. Phir Priya ne 3-part answer seekha. Week 6 mein job.",
+   "opener": "number_statement",
+   "strength": 9,
+   "why": "Every number is in the offer sheet, and the unexplained 3-part answer earns the click.",
+   "based_on": [
+    "h34",
+    "h46"
+   ],
+   "warnings": []
+  },
+  {
    "id": 3,
    "status": "approved",
    "text": "You made the whole deck. Someone else presented it to the client.",
@@ -184,30 +198,16 @@
    "warnings": []
   },
   {
-   "id": 20,
+   "id": 19,
    "status": "approved",
-   "text": "Manager ne achanak pucha, \"What do you think?\" Poora answer pata tha. Bola bas, \"I agree.\"",
-   "original": "Manager ne achanak pucha, \"What do you think?\" Poora answer pata tha. Bola bas, \"I agree.\"",
-   "opener": "story",
-   "strength": 8,
-   "why": "It replays the manager's sudden question from the offer sheet and ends on a small, familiar line without shaming anyone's English.",
+   "text": "What if \"Tell me about yourself\" pe ratta hua answer nahi, apni asli baat nikle?",
+   "original": "What if \"Tell me about yourself\" sunke ratta hua answer nahi, seedha apni baat nikle?",
+   "opener": "what_if",
+   "strength": 6,
+   "why": "It adds an interview moment and a result they can picture, but it is the least distinctive of the four.",
    "based_on": [
-    "h73",
-    "h17"
-   ],
-   "warnings": []
-  },
-  {
-   "id": 21,
-   "status": "approved",
-   "text": "Manager asks, \"Why is this delayed?\" Pehle kya bologe: reason, ya apna point?",
-   "original": "Manager asks, \"Why is this delayed?\" Pehle kya bologe: reason, ya apna point?",
-   "opener": "curiosity_question",
-   "strength": 8,
-   "why": "It puts the reader in a tense work moment and leaves open a question that the Point, Reason, Example lesson answers.",
-   "based_on": [
-    "h53",
-    "h44"
+    "h38",
+    "h46"
    ],
    "warnings": []
   }
@@ -268,44 +268,16 @@
     "h32"
    ],
    "warnings": []
-  },
-  {
-   "id": 2,
-   "status": "rejected",
-   "text": "4 interviews. 4 rejections. Phir Priya ne jawab dene ka tareeka badla. Week 6 mein job.",
-   "original": "4 interviews. 4 rejections. Phir Priya ne 3-part answer seekha. Week 6 mein job.",
-   "opener": "number_statement",
-   "strength": 9,
-   "why": "Every number is in the offer sheet, and the unexplained 3-part answer earns the click.",
-   "based_on": [
-    "h34",
-    "h46"
-   ],
-   "warnings": []
-  },
-  {
-   "id": 19,
-   "status": "rejected",
-   "text": "What if \"Tell me about yourself\" pe ratta hua answer nahi, apni asli baat nikle?",
-   "original": "What if \"Tell me about yourself\" sunke ratta hua answer nahi, seedha apni baat nikle?",
-   "opener": "what_if",
-   "strength": 6,
-   "why": "It adds an interview moment and a result they can picture, but it is the least distinctive of the four.",
-   "based_on": [
-    "h38",
-    "h46"
-   ],
-   "warnings": []
   }
  ],
  "top": [
   {
-   "id": 1,
-   "why": "It shows a big change with a clear time, from silent for 2 years to leading the call. It doesn't say how, so people will want to know."
-  },
-  {
    "id": 18,
    "why": "It shows the same person explaining the same thing, easily at chai and badly in the meeting. So the reader sees the problem is speaking English, not knowledge."
+  },
+  {
+   "id": 1,
+   "why": "It shows a big change with a clear time, from silent for 2 years to leading the call. It doesn't say how, so people will want to know."
   },
   {
    "id": 17,
