@@ -10,7 +10,7 @@ It works for any field, like AI courses or skincare. The first example is AI coa
 2. **Your competitors.** Claude looks for up to 8 real brands with web search, and each one it finds has a source link. You can add or remove brands. Then get their live ads with Apify, or paste ads yourself.
 3. **What works.** The 3 to 5 clearest patterns in those ads, each with a real example.
 4. **Your 15 ads.** Each has a hook, a body and a CTA. The hook is the first line. The CTA tells people what to do next.
-5. **You choose.** Yes, Edit or No, with Undo. Then pick your top 3 and download the approved ads as a CSV file.
+5. **You choose.** Yes, Edit or No, with Undo. Then pick the first 3 to run and copy your ads. Everything saves by itself.
 
 ## Run it on your Mac
 
@@ -59,20 +59,58 @@ The website is the same page with the finished AI coaching example. It has no ke
 
 ### Approve, then update the example
 
-Only what a person approved goes public. The first 10 hooks are approved. The 5 new hooks and all 15 bodies and CTAs wait for you.
+Only what a person approved goes public. All 15 ads are approved now. If you change one, do this again.
 
 1. Run `python3 agent.py` and open the client **AI at Work (example)**.
 2. In step 5, press Yes, Edit or No for each ad.
 3. Run `python3 build_site.py`. It copies the approved ads to the website folder.
 
-### Put it online
+## Private client links
 
-It uses Cloudflare Workers, on the free plan. Only the `site/` folder is uploaded. The settings are in `wrangler.jsonc`. There are no keys in it. You need [Node.js](https://nodejs.org).
+Your client needs no app, no Terminal and no login. They open a private link on any phone or laptop and choose their ads.
+
+1. In step 5, press **Make client link**. The page shows every word that will go online. Nothing is shared until you say yes.
+2. Send the link to your client. They choose Yes, Edit or No and pick their first 3. Every change saves by itself.
+3. Press **See their choices** to bring them back into the app. If you both changed an ad, you see both versions and pick one.
+4. You can turn the link off or delete it at any time. It stops by itself after 30 days.
+
+**Good to know**
+
+- Anyone who has the link can open it and change those ads. Send it only to your client.
+- The link shows only the ads: hook, text, button and drawing. Not the offer, competitors, costs, notes or your own choices.
+- If the internet drops, the change stays on their device and is sent later. If two devices changed the same ad, the page asks which one to keep.
+- We store no names, emails, phone numbers or visitor addresses. The database holds only a one-way fingerprint of the link.
+- The link itself is saved on your Mac in `projects/`, so you can copy it again. That folder stays out of Git.
+- A link that is off or past 30 days stays in the database until you press **Delete**.
+- To write new ads for a client, delete their link first.
+
+## Put it online
+
+It uses Cloudflare Workers with a D1 database, on the free plan. You need [Node.js](https://nodejs.org) and a free Cloudflare account. Wrangler is Cloudflare's own tool. It uses your login, so there are no keys here.
 
 ```bash
-npx wrangler@4.177.0 dev      # test it on your computer first
-npx wrangler@4.177.0 deploy   # put it online
+npx wrangler@4.177.0 login    # once, if you are not logged in
+python3 links.py setup        # makes the database, once
+python3 links.py live         # puts the page, the links and the API online
 ```
+
+Run the last command again each time you change the public example. Use it in place of `wrangler deploy`, because it also remembers your web address for client links.
+
+`setup` writes the database id in `wrangler.jsonc`. The id is not a secret. It works only with your Cloudflare login.
+
+Only the files in `site/` can be opened by visitors. `worker.js` runs the links and the API.
+
+## The API
+
+Anyone can read the approved example ads. No key is needed, and nothing can be changed. Client ads are never in it.
+
+| Address | What you get |
+|---|---|
+| `/api` | A short page that explains it |
+| `/api/hooks` | All approved example ads |
+| `/api/hooks/3` | One ad |
+| `/api/hooks?word=email` | Ads with that word |
+| `/api/hooks?move=fear` | Ads that use that move |
 
 ## Other commands
 
@@ -83,6 +121,7 @@ npx wrangler@4.177.0 deploy   # put it online
 | `python3 agent.py check` | Checks the older app's data and asks Claude one test question. |
 | `python3 agent.py label` | Asks Claude to label the 73 ads and find the lessons again. This replaces the saved ones. |
 | `python3 tests.py` | Runs the tests. They never call Claude and never spend money. |
+| `python3 tests_links.py` | Tests client links and the API with a database on your Mac only. Needs Node.js. |
 | `python3 build_site.py` | Updates the public example. |
 | `python3 pick_ads.py` | Shows the top 3 competitor hooks. |
 | `python3 profit.py 10000 100 30 10 12999` | Works out profit from ad spend, cost per lead, % who attend, % of those who buy, and price. |
@@ -204,7 +243,7 @@ For this analysis, a hook was classified as strong when the associated ad had be
 | Claude Code | Development assistance |
 | Meta Ad Library | Real advertisement research |
 | Apify | Gets live ads, if you add a token |
-| Cloudflare Workers | Hosts the public example |
+| Cloudflare Workers and D1 | Hosts the public example, the client links and the API |
 | JSON | Stores the ads, labels, lessons and new hooks |
 | CSV | Stores the approved hooks |
 
@@ -227,11 +266,15 @@ hook-agent/
 ├── agent.py          # Starts the app. Also holds the older app
 ├── studio.py         # The 5 steps for each client
 ├── apify.py          # Gets live ads, with cost limits
+├── links.py          # Client links: makes them and brings choices back
+├── worker.js         # Runs on Cloudflare: client links and the API
+├── schema.sql        # The database for client links
 ├── build_site.py     # Makes the data file for the public website
 ├── pick_ads.py       # Scores the competitor ads and picks the top 3
 ├── profit.py         # Works out if an ad made money
 ├── skills/           # Short guides: write a hook, write an ad, work out profit
 ├── tests.py          # Tests
+├── tests_links.py    # Tests for client links and the API
 ├── requirements.txt  # Only needed with an API key
 ├── data/             # Real ads, labels, lessons, offer sheets and the AI hooks. Competitor ads are in their own file
 ├── projects/         # One folder for each client. Made by the app, never in Git

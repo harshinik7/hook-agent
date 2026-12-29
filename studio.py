@@ -18,6 +18,7 @@ from urllib.parse import parse_qs, urlsplit
 
 import agent
 import apify
+import links
 from agent import AgentError
 
 PROJECTS = agent.ROOT / "projects"
@@ -224,7 +225,7 @@ def saved_ads(names):
 def new_state(name):
     return {"name": name, "offer": {k: "" for k in OFFER_KEYS} | {"name": name}, "sheet": "", "field": "", "brands": [], "removed": [],
             "ads": [], "unsure": [], "pulls": {}, "run": None, "pasted": "", "labels": {}, "patterns": [], "studied": [],
-            "written": [], "old": [], "undo": [], "top": []}
+            "written": [], "old": [], "undo": [], "top": [], "link": None}
 
 
 def example_state():
@@ -686,6 +687,8 @@ Return only a JSON list of objects:
         lacking = missing(state["offer"])
         if lacking:
             raise ValueError("Finish your offer first. " + ASK[lacking[0]])
+        if state["link"]:
+            raise ValueError("Your client has a link to these ads. Delete the link in step 5 first.")
         if sum(a["status"] == "yes" or a["hook_ok"] for a in state["written"]) >= HOW_MANY:
             raise ValueError("You said Yes to all 15. There is nothing to replace.")
 
@@ -799,8 +802,25 @@ Return only a JSON list of {len(bad)} objects with hook, body, cta, move and art
             if body["status"] == "yes" and copies_an_ad(ad, state["ads"]):
                 raise ValueError("This is too close to a real ad. Edit it first.")
             ad["status"] = body["status"]
+            for a in (ad, before):
+                a.pop("draft", None)
             state["undo"] = (state["undo"] + [before])[-100:]
             state["top"] = [t for t in state["top"] if t["id"] != ad["id"] or ad["status"] == "yes"]
+        self.change(edit)
+
+    def draft(self, body):
+        """Keep half-written words, so closing the page loses nothing. The ad itself does not change yet."""
+        def edit(state):
+            ad = next((a for a in state["written"] if a["id"] == body.get("id")), None)
+            if ad is None:
+                raise ValueError("That ad is not here any more. Refresh the page.")
+            words = body.get("draft")
+            if words is None:
+                ad.pop("draft", None)
+            elif isinstance(words, dict):
+                ad["draft"] = {k: line(words.get(k, ""), limit) for k, limit in (("hook", 300), ("body", 1200), ("cta", 200))}
+            else:
+                raise ValueError("Unknown choice")
         self.change(edit)
 
     def undo(self, which=None):
@@ -820,15 +840,98 @@ Return only a JSON list of {len(bad)} objects with hook, body, cta, move and art
     def save_top(self, top):
         def edit(state):
             yes = {a["id"] for a in state["written"] if a["status"] == "yes"}
-            if not isinstance(top, list) or len(top) != 3 or not all(isinstance(t, dict) for t in top):
-                raise ValueError("Pick 3 ads.")
-            if len({t.get("id") for t in top}) != 3 or not all(t.get("id") in yes for t in top):
+            if not isinstance(top, list) or len(top) > 3 or not all(isinstance(t, dict) for t in top):
+                raise ValueError("Pick up to 3 ads.")
+            if len({t.get("id") for t in top}) != len(top) or not all(t.get("id") in yes for t in top):
                 raise ValueError("Pick 3 different ads you said Yes to.")
-            rows = [{"id": t["id"], "why": line(str(t.get("why") or ""), 200)} for t in top]
-            if not all(r["why"] for r in rows):
-                raise ValueError("Add a few words on why you picked each one.")
+            rows = [{"id": t["id"], "why": line(str(t.get("why") or ""), 200)} for t in top]  # saved while you pick, so a reason can still be empty
             state["top"] = rows
         self.change(edit)
+
+    # ---------- the private client link ----------
+
+    @staticmethod
+    def copied(state):
+        return lambda ad: copies_an_ad(ad, state["ads"])
+
+    def make_link(self, agreed):
+        """agreed: exactly what the page showed before you said yes."""
+        state = self.state()
+        if not links.site():
+            raise ValueError("Put the page online first.")
+        if state["link"] and state["link"]["ready"]:
+            raise ValueError("This client already has a link.")
+        ads = links.share(state)
+        if not ads:
+            raise ValueError("There are no ads to share yet.")
+        if agreed != ads:
+            raise ValueError("The ads changed. Please look at them again.")
+        close = next((a for a in ads if copies_an_ad(a, state["ads"])), None)
+        if close:
+            raise ValueError(f"This ad is too close to a real ad. Edit it first: {close['hook']}")
+
+        def job():
+            self.say("Making the link")
+            now = int(time.time() * 1000)
+
+            def begin(s):  # remember the code first, so trying again never leaves a second link behind
+                if links.share(s) != ads:
+                    raise AgentError("The ads changed. Please look at them again.")
+                code = s["link"]["code"] if s["link"] else links.new_code()
+                s["link"] = {**links.start_link(s, code, ads, now, now + links.DAYS * 86_400_000), "site": links.site()}
+                return code, s["link"]["expires"]
+            code, expires = self.change(begin)
+            links.make(code, ads, expires)
+            self.change(lambda s: s["link"].update(ready=True))
+        self.start("link", job)
+
+    def has_link(self):
+        link = self.state()["link"]
+        if not link or not link["ready"]:
+            raise ValueError("There is no client link yet.")
+        return link
+
+    def see_choices(self):
+        code = self.has_link()["code"]
+
+        def job():
+            self.say("Getting their choices")
+            theirs = links.look(code)
+
+            def edit(s):
+                s["link"].update(theirs=theirs, looked=int(time.time() * 1000))
+                links.settle(s, self.copied(s))
+                self.recheck(s)
+            self.change(edit)
+        self.start("link", job)
+
+    def keep(self, which, whose):
+        self.has_link()
+
+        def edit(s):
+            links.keep(s, which, whose, self.copied(s))
+            self.recheck(s)
+        self.change(edit)
+
+    def turn_link(self, off):
+        code = self.has_link()["code"]
+        if not isinstance(off, bool):
+            raise ValueError("Unknown choice")
+
+        def job():
+            self.say("Turning the link off" if off else "Turning the link on")
+            links.turn(code, off)
+            self.change(lambda s: s["link"].update(off=off))
+        self.start("link", job)
+
+    def delete_link(self):
+        code = self.has_link()["code"]
+
+        def job():
+            self.say("Deleting the link")
+            links.delete(code)
+            self.change(lambda s: s.update(link=None))
+        self.start("link", job)
 
     # ---------- running a step ----------
 
@@ -867,7 +970,7 @@ Return only a JSON list of {len(bad)} objects with hook, body, cta, move and art
                     "token_steps": [] if apify.token() else TOKEN_STEPS,
                     "busy": busy, "error": self.error, "missing": missing(s["offer"]), "waiting_run": bool(s["run"]),
                     **public_view(s), "sheet": s["sheet"], "pasted": s["pasted"], "undo": len(s["undo"]), "phone": phone_hooks(s),
-                    "unsure": pages(s["unsure"]), "got_today": bool(s["brands"]) and not self.not_today(s),
+                    "link": links.view(s), "unsure": pages(s["unsure"]), "got_today": bool(s["brands"]) and not self.not_today(s),
                     "stale": bool(s["patterns"]) and {a["key"] for a in s["ads"] if a["hook"]} != set(s["studied"])}
 
 
@@ -897,7 +1000,7 @@ def public_view(s):
                  "copies": a["copies"], "link": a["link"]} for a in apify.order(s["ads"])],
         "patterns": [{**p, "ids": [i for i in p["ids"] if any(a["key"] == i for a in s["ads"])]} for p in s["patterns"]
                      if any(a["key"] == p["example"] for a in s["ads"])],
-        "written": [{k: a[k] for k in ("id", "hook", "body", "cta", "move", "art", "status", "hook_ok", "warnings")} for a in s["written"]],
+        "written": [{k: a[k] for k in ("id", "hook", "body", "cta", "move", "art", "status", "hook_ok", "warnings")} | {"draft": a.get("draft")} for a in s["written"]],
         "top": s["top"],
     }
 
@@ -954,7 +1057,9 @@ def act(studio, action, body):
         "add-brand": lambda: c.add_brand(body.get("name", ""), body.get("page", "")), "drop-brand": lambda: c.drop_brand(body.get("name", "")),
         "ads": lambda: c.get_ads(body.get("agreed")), "page": lambda: c.settle_page(body.get("brand"), body.get("page"), body.get("ours")),
         "paste": lambda: c.paste_ads(body.get("brand", ""), body.get("text", "")), "study": c.study, "write": c.write,
-        "choose": lambda: c.choose(body), "undo": lambda: c.undo(body.get("id")), "top": lambda: c.save_top(body.get("top")), "retry": c.retry,
+        "choose": lambda: c.choose(body), "undo": lambda: c.undo(body.get("id")), "top": lambda: c.save_top(body.get("top")), "draft": lambda: c.draft(body),
+        "link": lambda: c.make_link(body.get("agreed")), "look": c.see_choices, "keep": lambda: c.keep(body.get("which"), body.get("whose")),
+        "turn-link": lambda: c.turn_link(body.get("off")), "delete-link": c.delete_link, "retry": c.retry,
     }
     if action not in jobs:
         raise KeyError(action)

@@ -17,6 +17,7 @@ import agent
 import apify
 import build_site
 import pick_ads
+import links
 import profit
 import studio
 
@@ -354,8 +355,16 @@ class PublicSite(unittest.TestCase):
         self.assertIn('<html lang="en" data-mode="example">', self.page)
 
     def test_the_public_page_saves_nothing(self):
-        for words in ("localStorage", "sessionStorage", "document.cookie", "indexedDB", "sendBeacon"):
+        for words in ("sessionStorage", "document.cookie", "indexedDB", "sendBeacon"):
             self.assertNotIn(words, self.page)
+        # only a private client link keeps changes on the device, until they are saved
+        self.assertIn('if (CLIENT) action === "top" ? keepTop() : keepAd(body.id);', self.page)
+        self.assertEqual(len(re.findall(r"\blocalStorage\b", self.page)), 3)
+
+    def test_step_5_uses_the_agreed_words(self):
+        for words in ("Your ads are ready.", "Which 3 will you run first?", "Start small. Tap the star on 3 ads and say why.", "All done. We have your choices.", "Make client link", "See their choices", "Copy ad"):
+            self.assertIn(words, self.page)
+        self.assertNotIn("Save my top 3", self.page)
 
     def test_every_drawing_has_a_name_claude_may_use(self):
         for name in studio.ART:
@@ -364,8 +373,10 @@ class PublicSite(unittest.TestCase):
     def test_cloudflare_uploads_only_the_site_folder(self):
         text = (agent.ROOT / "wrangler.jsonc").read_text(encoding="utf-8")
         settings = json.loads("\n".join(line for line in text.splitlines() if not line.strip().startswith("//")))
-        self.assertEqual((settings["name"], settings["assets"]), ("hook-agent", {"directory": "./site"}))
-        self.assertLessEqual(set(settings), {"name", "compatibility_date", "workers_dev", "preview_urls", "send_metrics", "assets"})
+        self.assertEqual((settings["name"], settings["main"], settings["assets"]), ("hook-agent", "worker.js", {"directory": "./site", "binding": "ASSETS"}))
+        self.assertEqual(settings["observability"], {"enabled": False})  # no visitor logs
+        self.assertRegex(settings["d1_databases"][0]["database_id"], r"^(not-made-yet|[0-9a-f-]{36})$")
+        self.assertLessEqual(set(settings), {"name", "main", "compatibility_date", "workers_dev", "preview_urls", "send_metrics", "observability", "assets", "d1_databases"})
 
 
 class Profit(unittest.TestCase):
@@ -928,7 +939,9 @@ class Fifteen(ClientBase):
         for i in ids[:4]:
             self.c.choose({"id": i, "status": "yes"})
         top = [{"id": i, "why": "Feels true"} for i in ids[:3]]
-        for bad in (top[:2], top[:2] + [{"id": ids[9], "why": "x"}], top[:2] + [top[0]], top[:2] + [{"id": ids[3], "why": " "}], "x"):
+        self.c.save_top([{"id": ids[0], "why": ""}])  # saved while you are still picking
+        self.assertEqual(self.c.view()["top"], [{"id": ids[0], "why": ""}])
+        for bad in (top[:2] + [{"id": ids[9], "why": "x"}], top[:2] + [top[0]], top + [{"id": ids[3], "why": "x"}], "x", [1]):
             with self.assertRaises(ValueError):
                 self.c.save_top(bad)
         self.c.save_top(top)
@@ -946,6 +959,174 @@ class Fifteen(ClientBase):
             self.assertLessEqual(len(a["hook"].split()), 15)
             self.assertLessEqual(agent.numbers_in(a["body"] + a["cta"]), offer)
             self.assertTrue(2 <= len(re.findall(r"[.!?](?:\s|$)", a["body"])) <= 5, a["body"])
+
+
+class Links(ClientBase):
+    """The client link, with a made-up Cloudflare. tests_links.py uses a real local database."""
+    def setUp(self):
+        super().setUp()
+        self.c = self.studio.client(studio.EXAMPLE)
+        self.saved = {}
+        for name, work in (("site", lambda: "https://x.workers.dev"), ("make", lambda code, ads, expires: self.saved.update({code: ads})),
+                           ("turn", lambda code, off: None), ("delete", lambda code: self.saved.pop(code)), ("look", lambda code: json.loads(json.dumps(self.theirs)))):
+            patch = mock.patch.object(links, name, work)
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def link(self):
+        self.c.make_link(self.c.view()["link"]["share"])
+        self.assertIsNone(self.done())
+        self.theirs = {"ads": {str(a["id"]): {**{k: a[k] for k in links.WORDS}, "status": "waiting"} for a in self.c.state()["written"]}, "top": []}
+
+    def look(self):
+        self.c.see_choices()
+        self.assertIsNone(self.done())
+        return {a["id"]: a for a in self.c.state()["written"]}
+
+    def test_only_the_ads_are_shared(self):
+        self.c.choose({"id": 2, "status": "no"})
+        share = self.c.view()["link"]["share"]
+        self.assertEqual(([a["id"] for a in share], set(share[0])), ([1] + list(range(3, 16)), {"id", "hook", "body", "cta", "art"}))
+        self.link()
+        self.assertEqual(next(iter(self.saved.values())), share)
+        self.assertRegex(self.c.view()["link"]["url"], r"^https://x\.workers\.dev/c/[A-Za-z0-9_-]{32}$")
+
+    def test_nothing_goes_online_without_your_yes(self):
+        share = self.c.view()["link"]["share"]
+        self.c.choose({"id": 1, "status": "yes", "hook": "A new line"})
+        for agreed in (None, [], share):
+            with self.assertRaises(ValueError):
+                self.c.make_link(agreed)
+        self.assertEqual(self.saved, {})
+
+    def test_a_copied_ad_cannot_be_shared(self):
+        real = next(a["hook"] for a in self.c.state()["ads"] if len(a["hook"].split()) > 5)
+        self.c.change(lambda s: s["written"][0].update(hook=real))
+        with self.assertRaisesRegex(ValueError, "too close"):
+            self.c.make_link(self.c.view()["link"]["share"])
+
+    def test_trying_again_uses_the_same_code(self):
+        codes = []
+        def fail(code, *_):
+            codes.append(code)
+            if len(codes) == 1:
+                raise agent.AgentError("Cloudflare did not answer.")
+        with mock.patch.object(links, "make", fail):
+            self.c.make_link(self.c.view()["link"]["share"])
+            self.assertIn("did not answer", self.done())
+            self.assertNotIn("url", self.c.view()["link"])
+            self.c.retry()
+            self.assertIsNone(self.done())
+        self.assertEqual((len(codes), len(set(codes))), (2, 1))
+
+    def test_who_changed_what(self):
+        for n in (1, 2, 3, 4, 5):
+            self.c.choose({"id": n, "status": "yes"})
+        self.c.save_top([{"id": 1, "why": "a"}, {"id": 2, "why": "b"}, {"id": 3, "why": "c"}])
+        self.link()
+        self.theirs["ads"]["1"].update(status="no")                          # only they changed it
+        self.theirs["ads"]["2"].update(status="yes", hook="Their line")      # both changed it
+        self.c.choose({"id": 2, "status": "yes", "hook": "My line"})
+        self.c.choose({"id": 3, "status": "no"})                             # only I changed it
+        self.theirs["ads"]["4"].update(status="yes")                         # we agree
+        self.theirs["ads"]["6"].update(status="yes")
+        self.theirs["top"] = [{"id": 4, "why": "x"}, {"id": 5, "why": "y"}, {"id": 6, "why": "z"}]
+        ads = self.look()
+        self.assertEqual([ads[n]["status"] for n in range(1, 8)], ["no", "yes", "no", "yes", "yes", "yes", "waiting"])
+        self.assertEqual((ads[2]["hook"], [b["id"] for b in self.c.view()["link"]["both"]]), ("My line", [2]))
+        self.assertEqual(self.look()[2]["hook"], "My line")                  # looking again does not decide for me
+        self.c.keep(2, "mine")
+        self.assertEqual(self.look()[2]["hook"], "My line")
+        self.assertEqual(self.c.view()["link"]["both"], [])
+        self.assertEqual([t["id"] for t in self.c.state()["top"]], [4, 5, 6])  # their 3 come in, I did not touch mine
+        self.c.save_top([{"id": 4, "why": "mine"}])
+        self.theirs["top"][0]["why"] = "new"
+        self.look()
+        self.assertTrue(self.c.view()["link"]["top_both"])
+        self.c.keep("top", "theirs")
+        self.assertEqual((self.c.state()["top"][0]["why"], self.c.view()["link"]["top_both"]), ("new", None))
+        for which, whose in ((2, "mine"), ("top", "mine"), (2, "x")):
+            with self.assertRaises(ValueError):
+                self.c.keep(which, whose)
+
+    def test_my_words_can_come_back(self):
+        self.link()
+        before = self.c.state()["written"][0]["hook"]
+        self.theirs["ads"]["1"].update(status="yes", hook="Their line")
+        self.assertEqual(self.look()[1]["hook"], "Their line")
+        self.c.undo(1)
+        self.assertEqual(self.c.state()["written"][0]["hook"], before)
+
+    def test_a_link_keeps_its_ads(self):
+        self.link()
+        with self.assertRaisesRegex(ValueError, "Delete the link"):
+            self.c.write()
+        with self.assertRaisesRegex(ValueError, "already has a link"):
+            self.c.make_link(self.c.view()["link"]["share"])
+        self.c.delete_link()
+        self.assertIsNone(self.done())
+        self.assertEqual((self.saved, self.c.state()["link"]), ({}, None))
+
+    def test_half_written_words_are_kept(self):
+        self.c.draft({"id": 1, "draft": {"hook": "Half a", "body": "", "cta": "x"}})
+        ad = self.c.view()["written"][0]
+        self.assertEqual((ad["draft"]["hook"], ad["status"]), ("Half a", "waiting"))
+        self.assertNotIn("Half a", json.dumps(self.c.view()["link"]))
+        self.c.choose({"id": 1, "status": "yes"})
+        self.assertIsNone(self.c.view()["written"][0]["draft"])
+
+
+class Cloudflare(unittest.TestCase):
+    """links.py setup and live, with a made-up Wrangler. Nothing goes online."""
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.config = Path(folder.name) / "wrangler.jsonc"
+        text = re.sub(r'"database_id": "[^"]*"', '"database_id": "not-made-yet"', links.CONFIG.read_text(encoding="utf-8"))
+        self.config.write_text(text, encoding="utf-8")
+        self.made, self.calls = [], []
+        for patch in (mock.patch.object(links, "CONFIG", self.config), mock.patch.object(studio, "PROJECTS", Path(folder.name) / "projects"),
+                      mock.patch.object(links, "wrangler", self.fake), mock.patch.object(links, "local", lambda: ""), mock.patch("builtins.print")):
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def fake(self, *args, show=False, more_env=None):
+        self.calls.append(args)
+        if args[:2] == ("d1", "list"):
+            return "a note\n" + json.dumps(self.made)
+        if args[:2] == ("d1", "create"):
+            self.made = [{"name": links.DATABASE, "uuid": "12345678-1234-1234-1234-123456789abc"}]
+        if args[:2] == ("d1", "execute"):
+            self.assertIn("--remote", args)
+            return '[{"results": [], "success": true}]'
+        if args[0] == "deploy":
+            Path(more_env["WRANGLER_OUTPUT_FILE_PATH"]).write_text('{"type":"wrangler-session"}\n{"type":"deploy","targets":["https://hook-agent.me.workers.dev"]}\n')
+        return ""
+
+    def test_set_up_then_go_live(self):
+        with self.assertRaisesRegex(agent.AgentError, "database first"):
+            links.live()
+        self.assertEqual(links.site(), "")
+        links.setup()
+        links.setup()  # a second time makes no second database
+        self.assertEqual(sum(c[:2] == ("d1", "create") for c in self.calls), 1)
+        self.assertIn('"database_id": "12345678-1234-1234-1234-123456789abc"', self.config.read_text(encoding="utf-8"))
+        self.assertEqual(links.site(), "")
+        links.live()
+        self.assertEqual(links.site(), "https://hook-agent.me.workers.dev")
+
+    def test_errors_are_simple_and_keys_stay_here(self):
+        for said, want in (("You are not logged in", "wrangler@4.177.0 login"), ("no such table: links", "links.py setup"), ("boom", "did not answer")):
+            with mock.patch.object(links.subprocess, "run", return_value=mock.Mock(returncode=1, stdout="", stderr=said)) as run, mock.patch.dict("os.environ", {"APIFY_TOKEN": TOKEN}), \
+                    self.assertRaisesRegex(agent.AgentError, want):
+                REAL_WRANGLER("d1", "list")
+            self.assertNotIn("APIFY_TOKEN", run.call_args[1]["env"])
+
+    def test_text_cannot_become_a_command(self):
+        self.assertEqual(links.text("x'); DROP TABLE ads; --"), "CAST(X'78" + "x'); DROP TABLE ads; --"[1:].encode().hex() + "' AS TEXT)")
+
+
+REAL_WRANGLER = links.wrangler
 
 
 class AppServer(ClientBase):

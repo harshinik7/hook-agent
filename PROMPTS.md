@@ -291,3 +291,40 @@ Also:
 - When there is no Apify token, show these simple steps in the app: stop the app, run "read -s APIFY_TOKEN && export APIFY_TOKEN", then start it again in the same window. Never show this on the public site.
 Run all tests. Add this prompt to PROMPTS.md. Do not commit and do not put anything online. Show me when done.
 ````
+
+## 2026-12-29, prompt 11
+
+````text
+Clients should never use a Terminal or have to download anything. Add a private client link that saves by itself.
+
+CLIENT LINK
+- In my app, step 5 gets a button: "Make client link". Before it goes online, show me exactly what will be shared and ask me to confirm.
+- The link looks like /c/<long random code>, too long to guess. It shows only that client's 15 ads: hook, body, CTA. No offer sheet, competitors, costs or notes.
+- The client can choose Yes, Edit or No, undo, pick the first 3 and say why. Every choice saves by itself. Show "Saved" each time. If the internet drops, keep the change and try again. Never lose an edit.
+- They can close it and come back on any device with the same link.
+- Each ad has "Copy ad". The file download stays as a small extra link, not the main thing.
+- When they finish: "All done. We have your choices."
+- In my app, "See their choices" brings them back in. If the client and I both changed an ad, show me both and let me choose.
+- I can turn a link off or delete it. Links stop working after 30 days.
+
+WORDS IN STEP 5 (app, client link and public example)
+- Heading when finished: "Your ads are ready."
+- Top 3: "Which 3 will you run first?" Under it: "Start small. Tap the star on 3 ads and say why."
+- Save by itself here too. No save button.
+
+HOW TO BUILD IT
+- Cloudflare Worker with a D1 database, free plan only. Keep the public example working as it does now.
+- My app talks to the database through Wrangler, with my own Cloudflare login. No new passwords or keys, and nothing secret in files.
+- Check every input on the server: length, type and allowed values. Show all text safely, so nobody can put code in an ad. A link can only read and change its own ads. Limit how fast it can be used. Tell search engines not to list client links.
+- Do not store names, emails, phone numbers or visitor addresses.
+
+API (same Worker, read only, public example only)
+- /api/hooks and /api/hooks/<id>: my approved example ads. Filter by word and by move.
+- /api: a short, friendly page that explains it with one example.
+- Client links and client ads must never appear in the API.
+
+TESTS
+Test everything on my Mac with a local database: two clients who cannot see each other's ads, a wrong code, an expired link, a link I turned off, lost internet, very long text, and code typed into an ad. Check phone and laptop.
+Update the README in simple words. Add this prompt to PROMPTS.md. Do not commit and do not put anything online.
+At the end, show me: what works, what does not, and the exact commands to make the database and go live.
+````

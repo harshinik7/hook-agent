@@ -9,9 +9,9 @@
 <meta name="theme-color" content="#14120F" media="(prefers-color-scheme:dark)">
 <title>Hook Agent</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23FFC21A'/%3E%3Cg fill='none' stroke='%2314120F' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M11 11v2M21 11v2M9 19c3 5 11 5 14 0'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face { font-family:"Anek Latin"; src:url(fonts/anek-latin.woff2) format("woff2"); font-weight:100 800; font-stretch:75% 125%; font-display:swap }
+@font-face { font-family:"Anek Latin"; src:url(/fonts/anek-latin.woff2) format("woff2"); font-weight:100 800; font-stretch:75% 125%; font-display:swap }
 :root {
   --mango:#FFC21A; --black:#14120F; --blue:#1F35C7;
   --ground:var(--mango); --title:var(--black); --on-ground:#3d3109;      /* the big yellow areas */
@@ -168,6 +168,10 @@ summary { cursor:pointer; font-weight:700; text-decoration:underline; text-decor
 .rise > * { animation:rise .6s var(--ease) both; animation-delay:calc(min(var(--n,0),8) * 70ms) }
 .tapbtn { display:block; margin-top:16px; padding:12px 18px 9px; border-radius:14px; background:var(--card-ink); color:var(--card); font-weight:700; line-height:1.25; text-align:center; font-size:18px }
 
+/* Saved, in the floating bar */
+.saved { display:flex; align-items:center; min-height:44px; padding:3px 18px 0; font-size:17px; font-weight:700 } .saved:empty { display:none } .saved.bad { margin:0 } .saved.bad::before { content:none }
+.client .bar .home { display:flex; padding:3px 6px 0 14px } .client .bar .home span { display:inline } .client .bar a:hover { background:none }
+
 /* You choose */
 .review { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,460px) minmax(0,1fr); gap:0 clamp(24px,4vw,72px); align-items:start; max-width:1400px !important }
 .review h2 { font-size:clamp(2.8rem,5vw,5.2rem) } .review .side { padding-top:8px }
@@ -191,6 +195,14 @@ kbd { font:inherit; font-weight:800 } .keys { font-size:17px; line-height:1.45; 
 .kept li { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:4px 18px; align-items:center; padding:16px 0 } .kept li + li { border-top:1px solid var(--line) }
 .kept .said { font-weight:650; line-height:1.25; overflow-wrap:break-word } .kept .no .said { font-weight:450; color:var(--soft) }
 .star { width:48px; height:48px; border-radius:50%; border:2px solid var(--ink); background:none; display:grid; place-items:center; cursor:pointer; padding:0; transition:transform .35s cubic-bezier(.3,1.6,.5,1) } .star svg { width:24px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linejoin:round } .star[aria-pressed=true] { background:var(--mango); color:var(--black); transform:scale(1.08) rotate(-8deg) } .star[aria-pressed=true] svg { fill:currentColor }
+.kept details { min-width:0 } .kept summary { font-weight:650; line-height:1.25; padding:6px 0; overflow-wrap:break-word; text-decoration-thickness:1.5px } .kept details p { font-size:18px; line-height:1.4; max-width:34em; margin:4px 0 8px; overflow-wrap:break-word } .kept details p + p { font-weight:700 }
+.kept .acts { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:0 18px }
+.who .plain { margin-left:auto; font-size:17px; white-space:nowrap }
+.step .done { margin-top:24px } #linkbox { scroll-margin-top:110px } .kept li > .small:first-child { min-width:48px }
+.done { font-weight:800; font-size:clamp(1.7rem,3vw,2.5rem); line-height:1.05; letter-spacing:-.02em; color:var(--title) }
+.two { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:22px; margin-top:clamp(28px,5vh,48px); align-items:start } .two h3 { margin:0 0 12px } .two .ad .hook { font-size:26px } .two .ad p { overflow-wrap:break-word } .two .row { margin-top:16px }
+.url { font-weight:700; overflow-wrap:anywhere; user-select:all; margin:8px 0 18px } .linkbox h3 { margin:0 0 10px } .linkbox p { max-width:36em } .linkbox .row { margin-top:18px } .linkbox .kept { margin-top:12px }
+.howto li b { font-weight:600 }
 .kept .reason { grid-column:2/-1; margin-top:8px }
 .ask { background:var(--mango); color:var(--black); text-align:center; padding:clamp(48px,9vh,88px) 24px } .ask p { font-weight:800; font-size:clamp(1.7rem,3.8vw,3.2rem); line-height:1.05; letter-spacing:-.02em; max-width:22em; margin:0 auto; text-wrap:balance } .ask p + p { margin-top:.35em }
 @media (prefers-color-scheme:light) { .ask.flip { background:var(--black); color:var(--mango) } }
@@ -206,7 +218,9 @@ kbd { font:inherit; font-weight:800 } .keys { font-size:17px; line-height:1.45; 
   .review { grid-template-columns:minmax(0,460px); justify-content:center } .review h2 { font-size:clamp(1.9rem,8.6vw,2.6rem); text-align:center }
   .review .side { display:grid; grid-template-columns:1fr auto; align-items:center; padding:6px 0 14px } .count { font-size:22px } .side .plain { justify-self:end } .pile { grid-column:1/-1; grid-row:2; grid-template-columns:repeat(15,minmax(0,1fr)); gap:5px; margin:4px 0 } .pile i { border-width:2px; border-radius:5px }
   .middle { order:3 } .stage .photo { height:96px } .stamp { right:2px; top:-44px; width:98px; height:98px } .dock button { min-width:88px }
-  .clients { grid-template-columns:1fr }
+  .clients { grid-template-columns:1fr } .kept li { grid-template-columns:auto minmax(0,1fr) } .kept .acts { grid-column:2; justify-content:flex-start }
+  .client .bar:has(.saved.bad) .home span { display:none }
+  .app .saved { position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%); background:var(--page); border:1px solid var(--rim); border-radius:999px; min-height:36px }
 }
 @media (max-width:400px) { .bar .home { display:none } .bar button { min-width:42px } .dock button { padding:4px 18px 0 } }
 @media (prefers-reduced-motion:reduce) { .pause { display:none } *, *::before, *::after { transition:none !important; animation:none !important } }
@@ -216,6 +230,7 @@ kbd { font:inherit; font-weight:800 } .keys { font-size:17px; line-height:1.45; 
 <nav class="bar glass" aria-label="Steps">
   <a class="home" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FFC21A"/><g fill="none" stroke="#14120F" stroke-width="3.4" stroke-linecap="round"><path d="M11 11v2M21 11v2M9 19c3 5 11 5 14 0"/></g></svg><span>Hook Agent</span></a>
   <ol id="dots"></ol>
+  <span class="saved" id="saved"></span>
 </nav>
 <div id="live" class="sr" aria-live="polite"></div>
 
@@ -237,7 +252,8 @@ kbd { font:inherit; font-weight:800 } .keys { font-size:17px; line-height:1.45; 
 <main id="failed" class="step ground" hidden><h2 class="big">Could not open the page.</h2><p class="lead" id="failedwhy">Check your internet, then refresh this page.</p></main>
 
 <script>
-const APP = document.documentElement.dataset.mode === "app";   // "app" on the Mac, "example" on the public website
+const MODE = document.documentElement.dataset.mode;   // "app" on the Mac, "client" on a private client link, "example" on the public website
+const APP = MODE === "app", CLIENT = MODE === "client";
 const $ = id => document.getElementById(id);
 const el = (tag, props, ...kids) => {
   const n = document.createElement(tag);
@@ -355,7 +371,7 @@ function watch() {   // ask how it is going while Claude or Apify works
     try {
       const got = await ask(), was = S.busy; S = got;
       if (S.busy) { const b = $("busysay"); if (b) { b.textContent = S.busy.say; $("busytime").textContent = howLong(S.busy.seconds); } if (was.say !== S.busy.say) say(S.busy.say); }
-      else { formEdited = false; drawStep(true); say(S.error ? S.error.say : "Done."); }
+      else { formEdited = false; picks = null; reasons = {}; drawStep(true); say(S.error ? S.error.say : "Done."); }
     } catch (e) { alertBox(e.message); return; }
     watch();
   }, 1000);
@@ -373,7 +389,7 @@ const many = (n, one, more = one + "s") => `${n} ${n === 1 ? one : more}`;
 const rise = (tag, props, kids) => { kids.forEach((k, i) => k.style.setProperty("--n", i)); return el(tag, { ...props, className: (props.className || "") + " rise" }, ...kids); };
 const grow = box => { const fit = () => { box.style.height = "0"; box.style.height = box.scrollHeight + 4 + "px"; }; box.addEventListener("input", fit); box.fit = fit; return box; };
 const fitAll = () => document.querySelectorAll("textarea").forEach(b => b.fit?.());
-const stepOf = { sheet: 1, field: 2, brands: 2, ads: 2, paste: 2, study: 3, write: 4 };
+const stepOf = { link: 5, sheet: 1, field: 2, brands: 2, ads: 2, paste: 2, study: 3, write: 4 };
 function statusPanel() {
   if (S.busy) return el("div", { className: "panel busy" }, svg('<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="face" x="6" y="6" width="52" height="52" rx="16"/><g><path d="M24 25v5M40 25v5M21 38c5 8 17 8 22 0"/></g></svg>'),
     el("b", { id: "busysay", textContent: S.busy.say }), el("span", { className: "small", id: "busytime", textContent: howLong(S.busy.seconds) }), el("div", { className: "track" }, el("i", {})));
@@ -526,22 +542,26 @@ let editing = false, reasons = {}, picks = null;
 const current = () => S.written.find(a => a.status === "waiting");
 const liveCard = () => $("stage")?.querySelector(".card:not(.ghost)");   // not one that is sliding away
 function step5() {
+  const two = bothChanged(); if (two) return two;
   if (!S.written.length) return page("ground", "You choose", "Your ads will be here once they are written.", el("div", { className: "row next" }, button("Go to my ads", () => go(4), "go")));
   if (!current()) return finished();
+  editing = editing || !!current().draft;   // half-written words are still here
   const review = el("div", { className: "review" }, el("h2", { className: "big", tabIndex: -1, textContent: "Would you stop for this?" }),
     el("div", { className: "middle" }, el("div", { className: "stage", id: "stage" }, el("div", { className: "under", id: "under" })), el("div", { className: "dock glass", id: "choose", role: "group", ariaLabel: "Your choice" }, el("button", { id: "no", textContent: "No", onclick: () => decide("no") }), el("button", { id: "edit", textContent: "Edit", onclick: startEdit }), el("button", { id: "yes", className: "yes", textContent: "Yes", onclick: () => decide("yes") })),
-      el("div", { className: "dock glass", id: "change", role: "group", ariaLabel: "Edit" }, el("button", { id: "cancel", textContent: "Cancel", onclick: stopEdit }), el("button", { id: "save", className: "yes", textContent: "Save as Yes", onclick: saveEdit }))),
+      el("div", { className: "dock glass", id: "change", role: "group", ariaLabel: "Edit" }, el("button", { id: "cancel", textContent: "Cancel", onclick: stopEdit }), el("button", { id: "save", className: "yes", textContent: "Yes", onclick: saveEdit }))),
     el("div", { className: "side" }, el("p", { className: "count", id: "count", tabIndex: -1 }), el("div", { className: "pile", id: "pile", ariaHidden: "true" }, ...S.written.map(() => el("i", {}, svg(SMILE)))), button("Undo", () => back(), "plain"), el("p", { className: "keys" }, el("kbd", { textContent: "Y" }), " yes, ", el("kbd", { textContent: "E" }), " edit, ", el("kbd", { textContent: "N" }), " no, ", el("kbd", { textContent: "U" }), " undo")));
   review.querySelector(".plain").id = "undo";
-  return el("section", { className: "step ground" }, statusPanel(), review);
+  return el("section", { className: "step ground" }, statusPanel(), review, linkPanel());
 }
 function makeCard(ad) {
   const card = makeAd(ad, "card"), art = card.querySelector(".photo");
+  if (!editing && ad.body) card.querySelector(".who").append(copyButton(ad));
   if (editing) {
     card.classList.add("writing"); art.remove(); card.querySelector(".hook").remove();
     for (const [k, label, max] of [["hook", "First line", 300], ["body", "Text", 1200], ["cta", "Button", 200]]) if (k === "hook" || ad[k]) {
-      const box = grow(el("textarea", { className: "in " + (k === "hook" ? "hook" : ""), id: "e-" + k, rows: 1, value: ad[k], maxLength: max }));
+      const box = grow(el("textarea", { className: "in " + (k === "hook" ? "hook" : ""), id: "e-" + k, rows: 1, value: ad.draft ? ad.draft[k] : ad[k], maxLength: max }));
       box.onkeydown = e => { if (e.key === "Escape") { e.preventDefault(); stopEdit(); } if (e.key === "Enter" && !e.isComposing && !e.shiftKey) { e.preventDefault(); saveEdit(); } };
+      box.addEventListener("input", () => { const draft = editWords(); later("draft", () => change("draft", { id: ad.id, draft })); });
       card.append(el("div", {}, el("label", { htmlFor: box.id, textContent: label }), box));
     }
     card.append(el("p", { className: "bad", id: "editbad", role: "alert" }));
@@ -554,6 +574,7 @@ function makeCard(ad) {
 }
 function drawDeck() {
   const ad = current(); if (!ad || !$("stage")) return;
+  editing = editing || !!ad.draft;
   const done = S.written.filter(a => a.status !== "waiting").length;
   $("count").textContent = `${done + 1} of ${S.written.length}`;
   S.written.forEach((x, i) => { $("pile").children[i].className = x.status !== "waiting" ? x.status : x === ad ? "now" : ""; });
@@ -561,24 +582,158 @@ function drawDeck() {
   $("choose").hidden = editing; $("change").hidden = !editing;
   liveCard()?.remove(); $("stage").append(makeCard(ad)); fitAll();
 }
-const past = [];   // only for the public example: nothing leaves this page
+let past = [];   // what to go back to. On the Mac the app keeps this itself
 async function change(action, body) {
-  if (APP) { S = await ask(action, body); return; }
-  if (action === "choose") { const ad = S.written.find(a => a.id === body.id); past.push({ ...ad }); Object.assign(ad, body); }
-  if (action === "undo") { const n = body?.id ? past.findLastIndex(h => h.id === body.id) : past.length - 1, before = past.splice(n, 1)[0]; Object.assign(S.written.find(a => a.id === before.id), before, { status: "waiting" }); S.top = S.top.filter(t => t.id !== before.id); }
+  if (APP) {
+    saved("Saving\u2026");
+    try { S = await ask(action, body); saved("Saved"); } catch (e) { saved("Not saved", true); throw e; }
+    return;
+  }
+  const ad = body?.id && S.written.find(a => a.id === body.id);
+  if (action === "choose") { const { draft, ...before } = ad; past.push(before); Object.assign(ad, body, { draft: null }); }
+  if (action === "draft") ad.draft = body.draft;
+  if (action === "undo") {
+    const n = body?.id ? past.findLastIndex(h => h.id === body.id) : past.length - 1, before = n < 0 ? ad : past.splice(n, 1)[0], now = S.written.find(a => a.id === before.id);
+    Object.assign(now, { hook: before.hook, body: before.body, cta: before.cta, status: "waiting", draft: null }); body = { id: now.id };
+    if (S.top.some(t => t.id === now.id)) { S.top = S.top.filter(t => t.id !== now.id); if (CLIENT) keepTop(); }
+  }
   if (action === "top") S.top = body.top;
   S.undo = past.length;
+  if (CLIENT) action === "top" ? keepTop() : keepAd(body.id);
 }
+const timers = {};
+function later(name, work) {   // saves a moment after the last letter. saveNow() does not wait
+  if (timers[name]) clearTimeout(timers[name].t);
+  timers[name] = { work, t: setTimeout(() => saveNow(name), 600) };
+}
+function saveNow(name) { const x = timers[name]; if (!x) return; clearTimeout(x.t); delete timers[name]; inTurn(x.work); }
+function forget(name) { if (timers[name]) clearTimeout(timers[name].t); delete timers[name]; }
+addEventListener("pagehide", () => Object.keys(timers).forEach(saveNow));
+document.addEventListener("visibilitychange", () => { if (document.hidden) Object.keys(timers).forEach(saveNow); });
+function saved(text, bad) { const n = $("saved"); n.textContent = text; n.classList.toggle("bad", !!bad); }
+
+/* ---------- the private client link: every change is kept on this device until the database has it ---------- */
+const HOME = CLIENT ? location.pathname.replace(/\/+$/, "") : "", BOX = "hook-agent:" + HOME;
+let memory = null, posting = false, tries = 0, again = 0, closed = false;
+function box() { let b = memory; try { b = JSON.parse(localStorage.getItem(BOX)) || b; } catch { /* no storage: this page still remembers */ } return b || { todo: {}, past: [] }; }
+function putBox(edit) { const b = box(); edit(b); b.past = past.slice(-60); memory = b; try { if (Object.keys(b.todo).length || b.past.length) localStorage.setItem(BOX, JSON.stringify(b)); else localStorage.removeItem(BOX); } catch { /* full or blocked */ } }
+const newRev = () => [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(36).padStart(2, "0")).join("");
+function keepItem(key, data, known) {   // "sent" are the versions of ours that may already be in the database
+  putBox(b => { const was = b.todo[key]; b.todo[key] = { data, rev: newRev(), base: was ? was.base : known, sent: was ? was.sent : [], other: was?.other || null }; });
+  saved("Saving\u2026"); post();
+}
+function keepAd(id) { const a = S.written.find(x => x.id === id); keepItem("ad" + id, { id, status: a.status, hook: a.hook, body: a.body, cta: a.cta, draft: a.draft }, a.rev); }
+function keepTop() { keepItem("top", { top: S.top }, S.topRev); }
+const dropItem = key => putBox(b => { delete b.todo[key]; });
+async function post() {
+  if (posting || closed) return;
+  posting = true; clearTimeout(again); let stuck = 0;
+  try {
+    for (;;) {
+      const next = Object.entries(box().todo).find(([, t]) => !t.other); if (!next) break;
+      const [key, item] = next;
+      putBox(b => { const t = b.todo[key]; if (t?.rev === item.rev && !t.sent.includes(item.rev)) t.sent = [...t.sent, item.rev].slice(-50); });
+      let r, got;
+      try {
+        r = await fetch(HOME + (key === "top" ? "/top" : "/ad"), { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(15000), body: JSON.stringify({ ...item.data, rev: item.rev, bases: [item.base, ...item.sent.filter(x => x !== item.rev)] }) });
+        got = await r.json();
+      } catch { stuck = 1; break; }
+      if (r.status === 404 || r.status === 410) { closed = true; drawStep(); return; }
+      if (r.status === 429 || r.status >= 500) { stuck = r.status; break; }
+      if (!r.ok) { stuck = r.status; break; }
+      if (got.other) { putBox(b => { if (b.todo[key]) b.todo[key].other = got.other; }); drawStep(); say("You changed this on another device too."); continue; }
+      if (key === "top") S.topRev = got.saved; else { const ad = S.written.find(a => a.id === item.data.id); if (ad) ad.rev = got.saved; }
+      putBox(b => { const t = b.todo[key]; if (!t) return; if (t.rev === item.rev) delete b.todo[key]; else { t.base = got.saved; t.sent = []; } });
+      tries = 0;
+    }
+  } finally { posting = false; }
+  const left = Object.keys(box().todo).length;
+  if (stuck) { saved(stuck === 1 ? "No internet. We'll keep trying." : "Not saved yet. We'll keep trying.", true); again = setTimeout(post, Math.min(30000, 2000 * 2 ** tries++)); }
+  else if (!left) saved("Saved"); else saved("Not saved yet", true);
+  showDone();
+}
+addEventListener("online", () => { tries = 0; post(); });
+async function loadClient() {
+  const r = await fetch(HOME + "/data", { cache: "no-store" }).catch(() => null), got = r && await r.json().catch(() => null);
+  if (!r || !got) throw new Error("Check your internet, then refresh this page.");
+  if (!r.ok) throw new Error(got.error);
+  const b = box(); past = b.past.filter(h => got.written.some(a => a.id === h.id));
+  for (const { data } of Object.values(b.todo)) { if (data.top) got.top = data.top; else Object.assign(got.written.find(a => a.id === data.id) || {}, data); }   // what this device still has to send
+  return { ...got, undo: past.length, busy: null, error: null };
+}
+document.addEventListener("visibilitychange", async () => {   // coming back: first send, then see what another device changed
+  if (!CLIENT || document.hidden || closed || !S) return;
+  await post(); if (Object.keys(box().todo).length || editing || Object.keys(timers).length) return;
+  try { const got = await loadClient(), key = s => JSON.stringify([s.written, s.top]); if (key(got) !== key(S) && !Object.keys(box().todo).length && !editing) { S = got; picks = null; reasons = {}; drawStep(); } } catch { /* the next save will tell */ }
+});
+
+/* ---------- two versions of the same ad: you pick ---------- */
+function bothChanged() {
+  const side = (title, version, act) => {
+    const card = version.top ? el("div", { className: "panel", style: "margin-top:0" }, version.top.length ? el("ul", { className: "kept" }, ...version.top.map(t => el("li", { style: "display:block" }, el("p", { className: "said", textContent: S.written.find(a => a.id === t.id)?.hook || "" }), el("p", { className: "small", textContent: t.why })))) : el("p", { textContent: "Nothing picked." }))
+      : el("article", { className: "ad" }, el("p", { className: "hook", textContent: version.hook }), el("p", { textContent: version.body }), el("p", { className: "tapbtn", style: "margin:0", textContent: version.cta }), el("p", { className: "small", style: "font-weight:700", textContent: { yes: "Choice: Yes", no: "Choice: No", waiting: "No choice yet" }[version.status] }));
+    return el("div", {}, el("h3", { textContent: title }), card, el("div", { className: "row" }, button("Keep this one", act, "btn")));
+  };
+  const draw = (lead, isTop, a, b) => page("ground", isTop ? "Two top 3 lists" : "Two versions", lead, el("div", { className: "two" }, a, b));
+  if (closed) return page("ground", "This link has stopped working.", "Please ask for a new one." + (Object.keys(box().todo).length ? " Your last changes were not saved online. They are still on this device." : ""));
+  if (CLIENT) {
+    const found = Object.entries(box().todo).find(([, t]) => t.other); if (!found) return null;
+    const [key, t] = found, ad = S.written.find(a => a.id === t.data.id);
+    const mine = () => { putBox(b => { Object.assign(b.todo[key], { base: t.other.rev, sent: [], other: null, rev: newRev() }); }); drawStep(); post(); };
+    const other = () => { if (key === "top") { S.top = t.other.top; S.topRev = t.other.rev; } else Object.assign(ad, t.other); picks = null; reasons = {}; editing = false; dropItem(key); drawStep(); post(); };
+    const shown = v => v.top ? v : { ...v, ...(v.draft || {}) };
+    return draw("You changed this on two devices. Which one do you want to keep?", key === "top", side("On this device", shown(t.data), mine), side("On your other device", shown(t.other), other));
+  }
+  const link = APP && !S.busy && S.link; if (!link?.url) return null;
+  const pick = (which, whose) => () => run("keep", { which, whose }).then(() => { picks = null; reasons = {}; });
+  if (link.both.length) { const x = link.both[0]; return draw("You and your client both changed this ad. Which one do you want to keep?", false, side("Yours", x.mine, pick(x.id, "mine")), side("Your client's", x.theirs, pick(x.id, "theirs"))); }
+  if (link.top_both) return draw("You and your client both picked a top 3. Which one do you want to keep?", true, side("Yours", { top: link.top_both.mine }, pick("top", "mine")), side("Your client's", { top: link.top_both.theirs }, pick("top", "theirs")));
+  return null;
+}
+
+/* ---------- the client link, in the app ---------- */
+let sharing = false, deleting = false;
+const again5 = () => { const y = scrollY; drawStep(); scrollTo(0, y); };
+const day = ms => new Date(ms).toLocaleDateString("en-IN", { day: "numeric", month: "long" });
+function linkPanel() {
+  if (!APP || !S.link || !S.written.length) return null;
+  const L = S.link, wrong = problem(), panel = (...kids) => el("div", { className: "panel linkbox", id: "linkbox" }, ...kids);
+  if (L.url) {
+    const works = !L.off && !L.expired;
+    return panel(el("h3", { textContent: "Client link" }), el("p", { textContent: L.off ? "The link is off. Your client cannot open it." : L.expired ? "The link has stopped working. It was open for 30 days." : `It works until ${day(L.expires)}. Anyone who has it can open it.` }),
+      works && el("p", { className: "url", textContent: L.url }), L.looked > 0 && el("p", { className: "small", textContent: `Last look: ${L.chosen} of ${L.of} ads chosen.` }), wrong,
+      el("div", { className: "row" }, works && copier("Copy link", () => L.url, "go"), button("See their choices", () => { picks = null; reasons = {}; run("look", {}, wrong); }), !L.expired && button(L.off ? "Turn on" : "Turn off", () => run("turn-link", { off: !L.off }, wrong)), !deleting && button("Delete", () => { deleting = true; again5(); })),
+      deleting && el("div", {}, el("p", { style: "margin-top:20px;font-weight:700", textContent: "Delete the link and everything your client chose on it? Look at their choices first." }), el("div", { className: "row" }, button("Yes, delete it", () => { deleting = false; run("delete-link", {}, wrong); }), button("Cancel", () => { deleting = false; again5(); }))));
+  }
+  if (!sharing) return panel(el("h3", { textContent: "Let your client choose" }), el("p", { textContent: "Send them a private link. They need no app and no login." }), el("div", { className: "row" }, button("Make client link", () => { sharing = true; again5(); $("linkbox").scrollIntoView({ block: "start", behavior: calm.matches ? "auto" : "smooth" }); })));
+  const cancel = button("Cancel", () => { sharing = false; again5(); });
+  if (!L.online) return panel(el("h3", { textContent: "First, put the page online" }), steps(L.steps), el("div", { className: "row" }, cancel));
+  return panel(el("h3", { textContent: "This is what your client will see" }), el("p", { textContent: `${many(L.share.length, "ad")}: hook, text, button and drawing. Nothing else. Not your offer, competitors, costs, notes or your own choices.` }),
+    el("ul", { className: "kept" }, ...L.share.map(a => el("li", { style: "display:block" }, fullAd(a, "", true)))), el("p", { style: "margin-top:16px", textContent: `The link works for ${L.days} days. Anyone who has it can open it and change these ads.` }), wrong,
+    el("div", { className: "row" }, button("Yes, put these ads online", () => run("link", { agreed: L.share }, wrong).then(ok => { if (ok) { sharing = false; drawStep(); scrollTo(0, 0); } }), "go"), cancel));
+}
+const steps = list => el("div", { className: "howto" }, el("ol", {}, ...list.map(([words, type]) => el("li", {}, words, type && el("code", { textContent: type })))));
+const fullAd = (ad, cls = "", open = false) => ad.body ? el("details", { className: cls, open }, el("summary", { textContent: ad.hook }), el("p", { textContent: ad.body }), el("p", { textContent: ad.cta })) : el("p", { className: "said", textContent: ad.hook });
+function copier(text, what, className) {
+  const b = button(text, async () => {
+    let ok = true;
+    try { await navigator.clipboard.writeText(what()); } catch { const t = el("textarea", { value: what(), style: "position:fixed;opacity:0" }); document.body.append(t); t.select(); ok = document.execCommand("copy"); t.remove(); b.focus(); }
+    b.textContent = ok ? "Copied" : "Could not copy"; say(b.textContent); setTimeout(() => { b.textContent = text; }, 1800);
+  }, className); return b;
+}
+function copyButton(ad) { const b = copier("Copy ad", () => [ad.hook, ad.body, ad.cta].filter(Boolean).join("\n\n"), "plain"); b.setAttribute("aria-label", "Copy ad: " + ad.hook); return b; }
+
 const slide = (node, frames, options) => calm.matches || !node ? null : node.animate(frames, { duration: 420, easing: "cubic-bezier(.2,.8,.2,1)", ...options });
 let queue = Promise.resolve();   // fast keys wait their turn
 const inTurn = work => (queue = queue.then(work).catch(e => { alertDeck(e.message); }));
 function alertDeck(text) { say(text); const spot = $("editbad"); if (spot) { spot.textContent = text; return; } const card = liveCard(); if (card) { card.querySelector(".bad")?.remove(); card.append(el("p", { className: "bad", role: "alert", textContent: text })); } else alertBox(text); }
 const decide = (status, words) => inTurn(async () => {
-  const ad = current(), old = liveCard(); if (!ad || !old || (editing && !words)) return;
+  const ad = current(), old = liveCard(); if (!ad || !old || (editing && !words)) return; forget("draft");
   const ghost = old.cloneNode(true), focus = document.activeElement?.id;
   await change("choose", { id: ad.id, status, ...words });
   editing = false;
   const next = current();
+  if (!$("stage")) return;   // two versions are on the screen now
   if (!next) { picks = null; drawStep(); $("work").querySelector("h2").focus({ preventScroll: true }); scrollTo(0, 0); return; }
   drawDeck(); say(`${status === "yes" ? "Yes" : "No"}. Next: ${next.hook}`);
   if (words || !focus) $("yes").focus({ preventScroll: true });
@@ -606,10 +761,12 @@ const back = id => inTurn(async () => {
   $("count").focus({ preventScroll: true });
 });
 function startEdit() { if (!current() || editing) return; editing = true; drawDeck(); const b = $("e-hook"); b.focus(); b.setSelectionRange(b.value.length, b.value.length); }
-function stopEdit() { editing = false; drawDeck(); $("edit").focus(); }
+const stopEdit = () => { forget("draft"); return inTurn(async () => { const ad = current(); if (ad?.draft) await change("draft", { id: ad.id, draft: null }); editing = false; drawDeck(); $("edit")?.focus(); }); };
+const editWords = () => { const ad = current(); return Object.fromEntries(["hook", "body", "cta"].map(k => [k, $("e-" + k) ? $("e-" + k).value : ad[k]])); };
 function saveEdit() {
-  const words = {}; for (const k of ["hook", "body", "cta"]) if ($("e-" + k)) words[k] = $("e-" + k).value.trim().replace(/\s+/g, " ");
-  if (Object.values(words).some(w => !w)) return alertDeck("Write something first, or cancel.");
+  const words = editWords(); for (const k in words) words[k] = words[k].trim().replace(/\s+/g, " ");
+  if (["hook", "body", "cta"].some(k => $("e-" + k) && !words[k])) return alertDeck("Write something first, or cancel.");
+  if (!words.body) { delete words.body; delete words.cta; }
   decide("yes", words);
 }
 document.addEventListener("keydown", e => {
@@ -618,31 +775,35 @@ document.addEventListener("keydown", e => {
   if (act) { e.preventDefault(); act(); }
 });
 
-/* ---------- after the last choice: top 3 and the download ---------- */
+/* ---------- after the last choice: the top 3, copying and the download ---------- */
+const topDone = () => S.top.length === 3 && S.top.every(t => t.why.trim());
+function showDone() {   // the client sees this only when the database has everything
+  const n = $("alldone"); if (!n) return;
+  const was = n.hidden, yes = S.written.filter(a => a.status === "yes").length;
+  n.hidden = !(CLIENT && !current() && (yes < 3 || topDone()) && !Object.keys(box().todo).length && !Object.keys(timers).length);
+  if (was && !n.hidden) say(n.textContent);
+}
 function finished() {
   const yes = S.written.filter(a => a.status === "yes"), wrong = problem();
   if (!picks) { picks = S.top.map(t => t.id); S.top.forEach(t => { reasons[t.id] = t.why; }); }
-  const done = S.top.length === 3 && picks.length === 3 && S.top.every(t => picks.includes(t.id) && reasons[t.id] === t.why);
-  const rows = S.written.map(ad => {
-    const on = picks.includes(ad.id), kept = ad.status === "yes", n = S.written.indexOf(ad);
-    const star = kept && el("button", { type: "button", className: "star", ariaPressed: String(on), ariaLabel: (on ? "Take out of top 3: " : "Add to top 3: ") + ad.hook, onclick: () => {
-      if (on) picks = picks.filter(i => i !== ad.id); else if (picks.length < 3) picks.push(ad.id); else { wrong.textContent = "You already have 3. Take one out first."; return; }
-      const y = scrollY; drawStep(); scrollTo(0, y); if (!on) $("why-" + ad.id)?.focus({ preventScroll: true }); else document.querySelectorAll(".kept li")[n].querySelector(".star").focus({ preventScroll: true }); } }, svg(STAR));
-    const why = on && el("input", { className: "in reason", id: "why-" + ad.id, value: reasons[ad.id] || "", placeholder: "Why this one? A few words", maxLength: 200, oninput: e => { reasons[ad.id] = e.target.value; } });
+  const keepPicks = () => change("top", { top: picks.map(id => ({ id, why: (reasons[id] || "").trim().replace(/\s+/g, " ") })) }).then(showDone, e => { wrong.textContent = e.message; });
+  const rows = S.written.map((ad, n) => {
+    const on = picks.includes(ad.id), kept = ad.status === "yes";
+    const star = kept && yes.length >= 3 && el("button", { type: "button", className: "star", ariaPressed: String(on), ariaLabel: (on ? "Take out of your 3: " : "Add to your 3: ") + ad.hook, onclick: () => {
+      if (on) picks = picks.filter(i => i !== ad.id); else if (picks.length < 3) picks.push(ad.id); else { wrong.textContent = "You already have 3. Take one out first."; say(wrong.textContent); return; }
+      forget("top"); inTurn(keepPicks);
+      const y = scrollY; drawStep(); scrollTo(0, y); if (!on) $("why-" + ad.id)?.focus({ preventScroll: true }); else document.querySelectorAll("#list > li")[n].querySelector(".star").focus({ preventScroll: true }); } }, svg(STAR));
+    const why = on && el("input", { className: "in reason", id: "why-" + ad.id, value: reasons[ad.id] || "", placeholder: "Why this one? A few words", maxLength: 200, oninput: e => { reasons[ad.id] = e.target.value; later("top", keepPicks); showDone(); }, onblur: () => saveNow("top") });
     if (why) why.setAttribute("aria-label", "Why did you pick: " + ad.hook);
     const undo = button("Undo", () => back(ad.id), "plain"); undo.setAttribute("aria-label", "Undo: " + ad.hook);
-    return el("li", { className: ad.status }, star || el("span", { className: "small", textContent: "No" }), el("span", { className: "said", textContent: ad.hook }), undo, why);
+    return el("li", { className: ad.status }, star || el("span", { className: "small", textContent: kept ? "Yes" : "No" }), fullAd(ad, "said"), el("div", { className: "acts" }, copyButton(ad), undo), why);
   });
-  const save = () => inTurn(async () => {
-    wrong.textContent = "";
-    if (picks.length !== 3) { wrong.textContent = "Pick 3 ads first."; return; }
-    const lacks = picks.find(i => !(reasons[i] || "").trim()); if (lacks) { wrong.textContent = "Add a few words on why you picked each one."; $("why-" + lacks).focus(); return; }
-    picks.forEach(i => { reasons[i] = reasons[i].trim().replace(/\s+/g, " "); });
-    try { await change("top", { top: picks.map(id => ({ id, why: reasons[id] })) }); const y = scrollY; drawStep(); scrollTo(0, y); say("Your top 3 is saved."); } catch (e) { wrong.textContent = e.message; }
-  });
-  return page("ground", `You love ${yes.length} of ${S.written.length}.`, yes.length >= 3 ? "Now tap the star on your top 3, and say why." : yes.length ? "Here they are." : "Nothing felt right? Undo one, or write new ones.", el("div", { className: "panel" }, el("ul", { className: "kept" }, ...rows)), wrong,
-    done && el("p", { className: "lead", style: "font-weight:700", textContent: "Your top 3 is ready." }),
-    el("div", { className: "row next" }, yes.length >= 3 && !done && button("Save my top 3", save, "go"), yes.length > 0 && button(`Download my ${many(yes.length, "ad")}`, download, done || yes.length < 3 ? "go" : "btn"), APP && yes.length < S.written.length && button("Write new ones for the rest", () => { go(4); run("write"); })));
+  const all = el("p", { className: "done", id: "alldone", hidden: true, textContent: "All done. We have your choices." }), file = yes.length > 0 && button("Download as a file", download, "plain small");
+  setTimeout(showDone);
+  return page("ground", yes.length ? "Your ads are ready." : "Nothing felt right?", yes.length ? `You said Yes to ${yes.length} of ${S.written.length}.` : CLIENT ? "Undo one, or tell us and we will write new ones." : "Undo one, or write new ones.", all,
+    yes.length >= 3 && el("h3", { textContent: "Which 3 will you run first?" }), yes.length >= 3 && el("p", { className: "small", textContent: "Start small. Tap the star on 3 ads and say why." }),
+    el("div", { className: "panel" }, el("ul", { className: "kept", id: "list" }, ...rows)), wrong,
+    el("div", { className: "row next" }, APP && !S.link?.url && yes.length < S.written.length && button("Write new ones for the rest", () => { go(4); run("write"); }), file), linkPanel());
 }
 function download() {
   const safe = t => /^\s*([=@]|[+-](?![\d\s]))/.test(t) ? "'" + t : t;   // a spreadsheet must never run ad text as a formula
@@ -653,15 +814,16 @@ function download() {
 }
 
 /* ---------- moving between steps ---------- */
-$("dots").append(...[1, 2, 3, 4, 5].map(n => el("li", {}, el("button", { type: "button", onclick: () => go(n) }, String(n), el("b", { textContent: NAMES[n] })))));
+if (!CLIENT) $("dots").append(...[1, 2, 3, 4, 5].map(n => el("li", {}, el("button", { type: "button", onclick: () => go(n) }, String(n), el("b", { textContent: NAMES[n] })))));
 const go = n => { if (location.hash === "#" + n) show(true); else location.hash = n || "home"; };
 async function show(move) {
-  const to = /^#[1-5]$/.test(location.hash) ? +location.hash[1] : 0;
+  Object.keys(timers).forEach(saveNow);
+  const to = CLIENT ? 5 : /^#[1-5]$/.test(location.hash) ? +location.hash[1] : 0;
   if (APP && step === 1 && to !== 1 && formEdited && $("form") && !S.busy) { try { S = await ask("offer", { offer: readForm() }); formEdited = false; } catch (e) { say(e.message); } }
   step = to; editing = false; picks = null;
-  $("home").hidden = !!step; $("work").hidden = !step; $("ask").hidden = APP; $("ask").classList.toggle("flip", step % 2 === 1 || !step);
-  document.title = step ? `${NAMES[step]} · Hook Agent` : "Hook Agent";
-  [...$("dots").children].forEach((li, i) => { const b = li.firstChild; b.className = i + 1 < step ? "past" : ""; b.ariaLabel = `Step ${i + 1}: ${NAMES[i + 1]}`; if (i + 1 === step) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+  $("home").hidden = !!step; $("work").hidden = !step; $("ask").hidden = MODE !== "example"; $("ask").classList.toggle("flip", step % 2 === 1 || !step);
+  document.title = CLIENT ? "Your ads" : step ? `${NAMES[step]} · Hook Agent` : "Hook Agent";
+  if (!CLIENT) [...$("dots").children].forEach((li, i) => { const b = li.firstChild; b.className = i + 1 < step ? "past" : ""; b.ariaLabel = `Step ${i + 1}: ${NAMES[i + 1]}`; if (i + 1 === step) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
   scrollTo(0, 0);
   if (step) drawStep(); else runPhone();
   if (move) (step ? $("work") : $("home")).querySelector("h1, h2")?.focus({ preventScroll: true });
@@ -670,20 +832,24 @@ function drawStep(settled) {
   if (!step) return;
   const kept = step === 1 && formEdited && !settled && $("form") ? readForm() : null;
   if (kept) S.offer = { ...S.offer, ...kept };
+  if (step === 5 && S.written.length && !editing) editing = !!current()?.draft;
   $("work").replaceChildren([step1, step2, step3, step4, step5][step - 1]());
   if (S.busy) [...$("work").querySelectorAll(".step > *:not(h2):not(.lead):not(.busy)")].forEach(n => { n.classList.add("wait"); n.inert = true; });
   if (step === 5) drawDeck();
   fitAll();
 }
+document.body.className = MODE;
+if (CLIENT) { $("dots").remove(); const home = document.querySelector(".bar .home"); home.removeAttribute("href"); home.querySelector("span").textContent = "Your ads"; document.querySelector(".bar").setAttribute("aria-label", "Your ads"); }
 $("begin").textContent = APP ? "Start with your offer" : "See how it works"; $("begin").onclick = () => go(1);
 addEventListener("resize", () => { fitAll(); if (!step && phone.at >= 0 && !phone.move) put(stopAt(phone.at)); });
 calm.addEventListener("change", runPhone);
-(APP ? ask() : fetch("data.json").then(r => { if (!r.ok) throw new Error("Check your internet, then refresh this page."); return r.json(); })).then(d => {
-  S = d; if (!APP) { S.busy = S.error = null; S.undo = 0; S.unsure = []; }
-  fillPhone(S.phone); show(false); watch();
+(APP ? ask() : CLIENT ? loadClient() : fetch("/data.json").then(r => { if (!r.ok) throw new Error("Check your internet, then refresh this page."); return r.json(); })).then(d => {
+  S = d; if (MODE === "example") { S.busy = S.error = null; S.undo = 0; S.unsure = []; }
+  if (!CLIENT) fillPhone(S.phone);
+  show(false); watch(); if (CLIENT) { saved(""); post(); }
   addEventListener("hashchange", () => show(true));
   document.fonts?.ready.then(() => { fitAll(); if (!step) runPhone(); });
-}).catch(e => { console.error(e); $("failed").hidden = false; if (APP) $("failedwhy").textContent = e.message; });
+}).catch(e => { console.error(e); $("failed").hidden = false; if (MODE !== "example") $("failedwhy").textContent = e.message; });
 </script>
 </body>
 </html>

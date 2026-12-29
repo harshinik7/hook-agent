@@ -1,9 +1,15 @@
 {
-  // Cloudflare Workers settings. Only the files in site/ go online. No code runs, so there are no keys and no paid features.
+  // Cloudflare Workers settings, on the free plan. The files in site/ are public. worker.js runs client links and the API.
+  // There are no keys here. The database id is not a secret: it only works with your own Cloudflare login.
   "name": "hook-agent",
+  "main": "worker.js",
   "compatibility_date": "2026-12-17",
   "workers_dev": true,
   "preview_urls": false,
   "send_metrics": false,
-  "assets": { "directory": "./site" }
+  // No visitor logs are kept.
+  "observability": { "enabled": false },
+  "assets": { "directory": "./site", "binding": "ASSETS" },
+  // "python3 links.py setup" fills in the id.
+  "d1_databases": [{ "binding": "DB", "database_name": "hook-agent-links", "database_id": "4f3b705b-47b2-4f5b-b2dc-b3caa7f240fa" }]
 }

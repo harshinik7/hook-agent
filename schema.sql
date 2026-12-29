@@ -1,0 +1,23 @@
+-- The database for client links. No names, emails, phone numbers or visitor addresses.
+-- "link" is a one-way fingerprint of the code in the web address, so the database never holds a link that works.
+CREATE TABLE IF NOT EXISTS links (
+  link TEXT PRIMARY KEY,
+  expires INTEGER NOT NULL,
+  off INTEGER NOT NULL DEFAULT 0,
+  top TEXT NOT NULL DEFAULT '[]',
+  top_rev TEXT NOT NULL DEFAULT 'start',
+  minute INTEGER NOT NULL DEFAULT 0,
+  hits INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS ads (
+  link TEXT NOT NULL,
+  id INTEGER NOT NULL,
+  hook TEXT NOT NULL,
+  body TEXT NOT NULL,
+  cta TEXT NOT NULL,
+  art TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'waiting',
+  draft TEXT,
+  rev TEXT NOT NULL DEFAULT 'start',
+  PRIMARY KEY (link, id)
+);
