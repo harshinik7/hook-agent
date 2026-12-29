@@ -5,6 +5,7 @@ import io
 import json
 import subprocess
 import shutil
+import socket
 import sys
 import re
 import tempfile
@@ -394,6 +395,87 @@ class PublicSite(unittest.TestCase):
         self.assertLessEqual(set(settings), {"name", "main", "compatibility_date", "workers_dev", "preview_urls", "send_metrics", "observability", "assets", "d1_databases", "rules"})
 
 
+class FreshCopy(unittest.TestCase):
+    """A stranger gets the project from GitHub: there is no projects/ folder."""
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name) / "hook-agent"
+        shutil.copytree(agent.ROOT, self.root, ignore=shutil.ignore_patterns("projects", "output-demo", ".git", ".wrangler", ".venv", "node_modules", "__pycache__"))
+        self.before = self.files()
+
+    def files(self):
+        return {str(p.relative_to(self.root)): p.read_bytes() for p in self.root.rglob("*") if p.is_file() and not {"projects", "__pycache__"} & set(p.relative_to(self.root).parts)}
+
+    def build(self):
+        return subprocess.run([sys.executable, "agent.py", "build"], cwd=self.root, capture_output=True, text=True, timeout=60)
+
+    def open_the_app(self):
+        """Opens the page, changes one ad and stops the app."""
+        with socket.socket() as s:
+            s.bind(("127.0.0.1", 0))
+            port = s.getsockname()[1]
+        app = subprocess.Popen([sys.executable, "agent.py", "--port", str(port), "--no-browser"], cwd=self.root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            for _ in range(100):
+                try:
+                    link = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+                    link.request("GET", "/")
+                    self.assertEqual(link.getresponse().status, 200)
+                    break
+                except OSError:
+                    time.sleep(0.1)
+            else:
+                self.fail("the app did not start")
+            link = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+            link.request("POST", "/api/choose", json.dumps({"client": "ai-at-work-example", "id": 2, "status": "no"}), {"Content-Type": "application/json"})
+            self.assertEqual(link.getresponse().status, 200)
+        finally:
+            app.terminate()
+            app.wait(10)
+
+    def test_opening_the_app_and_building_keeps_every_ad(self):
+        started = subprocess.run([sys.executable, "-c", "import agent, studio; studio.Studio()"], cwd=self.root, capture_output=True, text=True, timeout=60)
+        self.assertEqual(started.returncode, 0, started.stderr)
+        self.assertEqual(self.files(), self.before)
+        done = self.build()
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(self.files(), self.before)   # nothing was new, so nothing changed
+        data = json.loads(self.before["site/data.json"])
+        self.assertEqual((sum(bool(a["hook"] and a["body"] and a["cta"]) for a in data["written"]), len(data["top"])), (15, 3))
+        self.assertTrue(all(t["why"] for t in data["top"]))
+        report = self.before["example/report.md"].decode()
+        self.assertTrue(all(t["why"] in report for t in data["top"]))
+        self.assertEqual(len(list(csv.DictReader(io.StringIO(self.before["example/approved_ads.csv"].decode("utf-8-sig"))))), 15)
+
+    def test_build_stops_when_ads_would_be_lost(self):
+        self.open_the_app()                           # this says No to one ad
+        self.assertEqual(self.files(), self.before)
+        done = self.build()
+        self.assertNotEqual(done.returncode, 0)
+        self.assertIn("The website has 15 finished ads, but this would leave only 14. Nothing was changed.", done.stderr)
+        self.assertNotIn("Traceback", done.stderr)
+        self.assertEqual(self.files(), self.before)
+
+    def test_build_stops_when_the_top_3_would_be_lost(self):
+        saved = self.root / "data" / "example_ads.json"
+        saved.write_text(json.dumps({**json.loads(saved.read_text(encoding="utf-8")), "top": []}), encoding="utf-8")
+        before = self.files()
+        done = self.build()
+        self.assertNotEqual(done.returncode, 0)
+        self.assertIn("would remove it", done.stderr)
+        self.assertEqual(self.files(), before)
+
+    def test_a_new_choice_reaches_every_file(self):
+        code = "import agent, studio; studio.Studio().client(studio.EXAMPLE).choose({'id': 2, 'status': 'yes', 'hook': 'Never used AI? Good. Start here.'})"
+        done = subprocess.run([sys.executable, "-c", code], cwd=self.root, capture_output=True, text=True, timeout=60)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(self.build().returncode, 0)
+        now = self.files()
+        self.assertEqual({k for k in now if now[k] != self.before.get(k)}, {"site/data.json", "data/example_ads.json", "example/approved_ads.csv"})
+        self.assertTrue(all("Good. Start here." in now[k].decode() for k in ("site/data.json", "data/example_ads.json", "example/approved_ads.csv")))
+
+
 class Commands(unittest.TestCase):
     def run_it(self, *words):
         r = subprocess.run([sys.executable, "agent.py", *words], cwd=agent.ROOT, capture_output=True, text=True, timeout=60)
@@ -578,6 +660,7 @@ class ClientBase(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         for patch in (mock.patch.object(studio, "PROJECTS", Path(folder.name) / "projects"),
+                      mock.patch.object(studio, "saved_example", studio.example_state),  # these tests make the choices themselves
                       mock.patch.dict("os.environ", {"APIFY_TOKEN": TOKEN}),
                       mock.patch.object(studio, "ask_claude", side_effect=AssertionError("a test tried to call Claude")),
                       mock.patch("urllib.request.OpenerDirector.open", side_effect=AssertionError("a test tried to use the internet"))):
@@ -1221,15 +1304,9 @@ class Report(ClientBase):
         self.c.undo()
         self.assertEqual(len(self.csv()), 4)
 
-    def test_only_the_example_goes_to_the_example_folder(self):
+    def test_the_app_never_writes_outside_projects(self):
         self.yes(1)
-        for name in ("approved_ads.csv", "report.md"):
-            self.assertEqual((self.example / name).read_bytes(), (self.folder / name).read_bytes())
-        before = {p.name: p.read_bytes() for p in self.example.iterdir()}
-        other = self.studio.client(self.studio.add("Private Brand"))
-        other.save_offer({**GOOD, "name": "Private Brand"})
-        self.assertTrue((studio.PROJECTS / other.slug / "report.md").exists())
-        self.assertEqual({p.name: p.read_bytes() for p in self.example.iterdir()}, before)
+        self.assertFalse(self.example.exists())
 
     def test_a_locked_file_does_not_lose_the_choice(self):
         with mock.patch.object(Path, "write_bytes", side_effect=PermissionError):

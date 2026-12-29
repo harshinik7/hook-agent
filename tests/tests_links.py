@@ -316,7 +316,8 @@ class FromTheApp(unittest.TestCase):
         patch = mock.patch.object(studio, "PROJECTS", Path(folder.name) / "projects")
         patch.start()
         self.addCleanup(patch.stop)
-        self.c = studio.Studio().client(studio.EXAMPLE)
+        with mock.patch.object(studio, "saved_example", studio.example_state):  # this test makes the choices itself
+            self.c = studio.Studio().client(studio.EXAMPLE)
         self.c.change(lambda s: s.update(allowed=["10 years", "6 PM", "Monday"]))
 
     def done(self):

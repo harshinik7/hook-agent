@@ -597,6 +597,103 @@ CHECK
 Show me the finished README and the exact commands to save it.
 `````
 
+## 2026-12-30, prompt 17
+
+`````text
+You are improving my project, Hook Agent. It is my entry for an internship challenge. The reviewer (Jay) scores: hooks good enough to run (30), breakdown of what makes hooks win (20), works end to end with no crash (20), simple and fast approval page (15), clear README and video (15). He also asked for a big inventory of competitor hooks, bodies and CTAs for coaches/education and D2C brands, an API, skills, my full prompts, a public Cloudflare link, a command line and MCP.
+
+A review found the gaps below. Fix all of them.
+
+RULES
+- First read README.md, docs/guide.md, agent.py, app/, cloudflare/, site/, skills/, data/ and tests/. Check that each problem is real. Then show me a short plan in simple words and wait for my OK.
+- Do one step at a time, in order. After each step run `python3 agent.py test`, tell me what changed in simple words, and wait for my OK.
+- Never delete or change my saved choices in projects/ or my approved hooks in output/. Back up projects/ outside the repo before you start.
+- Never invent an ad, a brand, a customer result or a number. If data is missing, leave it empty and tell me.
+- Never put a key or password in a file, a log, the page or Git. I will type secrets myself. Do not ask me to paste them in this chat.
+- Do not commit, push, deploy or spend money (Apify or Claude API) until I say yes. Tell me the expected cost first.
+- Do not add Claude as author or co-author in any commit, file or README.
+- Keep the current design. Use very simple words in the page and README.
+- Save this prompt word for word in PROMPTS.md.
+
+STEP 0. KEEP THE SUBMITTED VERSION
+Commit 9e517f1 is what I sent to Jay. Give me the command to tag it as "submitted", so he can always see it.
+
+STEP 1. FIX THE BUG THAT WIPES MY EXAMPLE (most important)
+On a fresh clone, `python3 agent.py` creates the example client from example_state() in app/studio.py. The ads in data/ai_hooks.json have ad_status "waiting", so write_files() overwrites example/approved_ads.csv with 0 ads and removes the top 3 from example/report.md. Running `python3 agent.py build` after that cuts site/data.json to 10 ads with no body or CTA.
+- Keep my final 15 approved ads, my top 3 and my reasons in a tracked data file, and start the example from it. Take them from the files in Git, do not rewrite them.
+- Just opening the app must never change a tracked file. Update example/ only when I run `build`.
+- `build` must stop with a clear message if the new data has fewer finished ads than the current site.
+- Add tests that use a fresh copy with no projects/ folder: open the app, then check that no tracked file changed. Then run build and check that there are still 15 full ads and a top 3.
+
+STEP 2. LET JAY USE THE REAL TOOL ON THE PUBLIC WEBSITE
+Today the website is only a locked example. Add "Try it with your offer":
+- He enters an access code, then fills in the short offer form or pastes an offer sheet. Also add a button that fills in a sample offer.
+- The Cloudflare Worker calls the Claude API and returns 3 to 5 ideas and 15 ads, each with hook, body and CTA. Then he uses the same Create and Launch pages, and can copy or download the approved ads.
+- Use the same rules as the Mac app: the offer is data and not instructions, use only facts from the offer, hooks of 12 words or fewer, no copying of competitor lines, and check the shape of Claude's answer.
+- Use the saved competitor ads and patterns when the field matches. If no saved ads match, say so clearly. Do not pretend that research was done, and do not mix in ads from another field.
+- Live brand search and Apify stay in the Mac app. Say this in one short line on the page.
+- Safety: the API key and access code are Cloudflare secrets. The Worker checks the code on every request, limits wrong tries, limits text length, and has a daily limit on runs, kept in D1 and safe when two people press at once. Start with 10 runs a day. Set a maximum answer length for each Claude call. The key never reaches the browser.
+- Do not save the offer text on the server or in logs. Say on the page that it is sent to Claude.
+- Show progress while it writes. On an error, a timeout or the daily limit, show a clear message, keep what he typed, and offer Try again. One press must never start two runs.
+- The public example must still work without a code.
+- Check the current official Anthropic and Cloudflare docs for the API, model names, prices and free plan limits. Tell me the cost for one run and the most it can cost in a day. Then choose a model with me.
+- Tests must use made-up Claude replies, so they cost nothing.
+
+STEP 3. SHOW MY BEST HOOKS
+My strongest hooks are the 15 approved Hinglish hooks for the speaking coach in output/, but they are hidden in the older app.
+- Show them on the main website as a second finished example, "Speak Up at Work", with their real top 3 and reasons. Let the visitor switch between the two examples.
+- Say clearly that the coach and student results are invented and must not be run as real ads.
+- Those ads have only a hook. Write a body and CTA for each one using data/offer.md and skills/ad.md, then let me say Yes, Edit or No. Do not change the approved hooks, and do not publish a body I have not approved.
+- Add both examples to the API and MCP. Keep the old addresses working.
+
+STEP 4. MAKE THE HOOKS STRONGER
+- Three AI at Work hooks break my own limit of 12 words: "Busy all day. So why does your real work start at 6 PM?", "What if you were the first in your team to finish by 6?" and "HITEC City has the tech jobs. AI is for the rest of us too." Suggest 2 shorter versions of each. I will choose.
+- My top 3 has two hooks about the same weekly report. Suggest a more varied top 3 with a reason for each. I decide.
+- Many CTAs say almost the same thing. Suggest better ones that still ask for one action and use only true facts.
+- Then review all 30 hooks like a strict ad buyer: is there a real moment, is it clear in 5 seconds, would the right person stop, could any other brand say it? List the 5 weakest and suggest a better version of each. Change nothing until I approve it.
+
+STEP 5. MAKE THE BREAKDOWN HONEST AND USEFUL
+- "What works in your field" is not proven, because it only counts how often a style appears. Rename it "What we see often in your field" everywhere.
+- For the 73 coach ads, the biggest gap is promises: 12 of 24 strong ads against 15 of 49 others. This could be luck. Say so in the page, the guide and skills/hook.md. Also say that "strong" only means 180+ days running or 4+ live copies, and that the ads come from many different fields.
+- For each pattern show: how many ads use it, 2 real examples with links, why it may work, when not to use it, and which of my hooks use it.
+- For each new ad show "Learned from": the pattern and the real ad that inspired it. Only show links we can support. For old ads with no saved source, show the pattern only.
+- Show the pain, promise, number, curiosity and target labels for each competitor ad in a simple way.
+
+STEP 6. FIX THE FACT CHECK AND SPEED UP APPROVAL
+It blocks Yes on 4 of 15 ads for everyday words like "Monday", "6 PM" and "10 years". Two of them are in my top 3.
+- Red, blocks Yes: a price, discount, class day or time, course length, customer result, guarantee, certificate, job promise or limited seats that does not match the offer.
+- Yellow, only a warning: a day, time or number that describes the reader's life, and names we are not sure about. Yes must still work.
+- If it is not clear whether a number is about the offer or the reader, use yellow. Prices and promises are always red.
+- Keep app/facts.py, site/facts.js and the Worker the same, with tests for both colours. Test that "Every Monday" is yellow and that a wrong class day in a CTA is red.
+- Add a one-ad-at-a-time view as the default, with big Yes, Edit and No buttons, the Y, E, N and U keys, and automatic move to the next ad. Keep the full list as a second view. Test it on a phone size.
+- Let people open Launch once 3 ads have a Yes. They should not have to finish all 15.
+
+STEP 7. BUILD THE COMPETITOR INVENTORY
+- We have 53 saved hooks, but the bodies are only short summaries. Put a simple searchable ad list inside the Research step, not in a new tab. Filter by brand, field and language. Show hook, body, CTA, days running, live copies and the link to Meta Ad Library.
+- Bring in the 73 coach ads too. Where the body or CTA was not saved, show "Not saved". Never make it up.
+- In the Mac app, save the full body and CTA for new ads from Apify or paste. On the public site and API, show the hook, a short body summary, the CTA and the source link, not the full copied ad.
+- Add D2C as its own field, such as skincare or food. Plan one small Apify pull of real, running India ads: show me the brands and the cost, then wait for my yes. If I say no, add the filter and tell me D2C is empty. Never use D2C ads as lessons for a coach.
+- Add read-only /api/competitors with brand, field, language and word filters and pages of results. Add an MCP tool search_competitors that uses the same data.
+
+STEP 8. PUT PROFIT IN THE FLOW
+Add a small optional profit calculator in Launch, using the maths from app/profit.py: ad spend, cost per lead, % who attend, % who buy, and price. Show the steps of the maths. Say that it is a plan, not a result, and that other costs are not included. Test that the page and the command give the same answer.
+
+STEP 9. PROMPTS AND README
+- PROMPTS.md starts on 29 December, but the first version was built on 28 December. Look for my earlier prompts in this project's Claude Code history on my Mac. Show me what you find before adding it, and remove anything private. If you cannot find them, say so in PROMPTS.md. Never rewrite them from memory.
+- Update README.md, at most 100 lines: what it does, the website, how to try it with your own offer, how to run it, the top 3 hooks from both examples, what we learned, limits, and what I would build next. Do not put the access code in it.
+- Leave a clear place for my video link. I will give it to you.
+- Move long details to docs/guide.md. Check every command and link.
+
+STEP 10. FINAL CHECK
+- Copy the project to a new folder with no projects/ folder and follow the README exactly, as a stranger would.
+- Test the full flow on a computer and phone size: offer, 15 ads, Yes/Edit/No, top 3, download. Test a wrong code, the daily limit, a Claude error and a double press.
+- Check that no secret is in the files, the Git history or the page.
+- After I say yes, guide me through setting the secrets, the database and going live, one command at a time. Then do one real run on the live site, and test the API and MCP there.
+- At the end, give me a table: each gap, what you changed, how you tested it, and pass or fail. Be honest about anything not finished. Also give me the exact commit commands.
+
+Start now by reading the files and showing me the plan.
+`````
+
 # Prompts inside the app
 
 These are the prompts that the app sends to Claude, copied from the code. The parts in { } are filled in when the app runs, for example with the offer. No client data is shown here. The writing rules come from `skills/hook.md` and `skills/ad.md`.

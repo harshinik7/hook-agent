@@ -45,7 +45,7 @@ Each client has a folder, `projects/<client-name>/`. The app keeps two files the
 - `approved_ads.csv`: all approved ads, with your top 3 first. It opens in Excel or Google Sheets.
 - `report.md`: your top 3 ads and why, in plain words.
 
-The `projects/` folder stays out of Git. Only the AI at Work example is also copied to [`example/`](../example/), so you can see both files on GitHub.
+The `projects/` folder stays out of Git. Using the app never changes a file that is in Git. Only `python3 agent.py build` copies the AI at Work example to [`example/`](../example/), so you can see both files on GitHub.
 
 ## Get live ads with Apify (optional)
 
@@ -86,7 +86,7 @@ Only what a person approved goes public. All 15 ads are approved now. If you cha
 
 1. Run `python3 agent.py` and open the client **AI at Work (example)**.
 2. In **Create**, press Yes, Edit or No for each ad. In **Launch**, check your top 3 and your reasons.
-3. Run `python3 agent.py build`. It copies the approved ads and your top 3 to the website folder.
+3. Run `python3 agent.py build`. It copies the approved ads and your top 3 to the website, to `example/` and to `data/example_ads.json`. A fresh copy of the project starts from that last file. If ads or the top 3 would be lost, it stops and changes nothing.
 
 ## Private client links
 

@@ -28,6 +28,7 @@ PROJECTS = agent.ROOT / "projects"
 SITE = agent.ROOT / "site"
 SEED = agent.DATA / "example.json"
 AI_HOOKS = agent.DATA / "ai_hooks.json"
+EXAMPLE_ADS = agent.DATA / "example_ads.json"  # the approved ads and the top 3 of the example. Only "build" changes it
 RIVAL_ADS = agent.DATA / "competitor_ads.json"
 EXAMPLE = "ai-at-work-example"
 HOW_MANY, HOOK_WORDS, MAX_BRANDS, FIND_BRANDS = 15, 12, 12, 8  # 12 words take about 5 seconds
@@ -178,6 +179,14 @@ def report_file(state, example=False):
     return "\n".join(out) + "\n"
 
 
+def write_file(path, text):
+    if (path.read_bytes() if path.exists() else None) != text.encode("utf-8"):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_name(path.name + ".tmp")
+        tmp.write_bytes(text.encode("utf-8"))
+        tmp.replace(path)
+
+
 # ---------- checks on our ads ----------
 
 def fact_check(state, ad):
@@ -269,6 +278,7 @@ def new_state(name):
 
 
 def example_state():
+    """The example before anybody has made a choice."""
     seed = agent.read_json(SEED)
     state = new_state(seed["offer"]["name"])
     state.update({k: seed[k] for k in ("offer", "field", "brands", "labels", "breakdowns", "patterns", "ideas")})
@@ -280,6 +290,18 @@ def example_state():
               "hook_ok": h["status"] == "approved", "status": "yes" if h["ad_status"] == "approved" else "waiting"}
         state["written"].append(ad)
     check_all(state["written"], rivals)
+    return state
+
+
+def saved_example():
+    """The example with the ads, the top 3 and the reasons that a person approved. A fresh copy starts with this."""
+    state, saved = example_state(), agent.read_json(EXAMPLE_ADS)
+    mine = {a["id"]: a for a in saved["written"]}
+    for ad in state["written"]:
+        if ad["id"] in mine:
+            ad.update({k: mine[ad["id"]][k] for k in ("hook", "body", "cta")}, status="yes", hook_ok=True)
+    state["top"] = saved["top"]
+    check_all(state["written"], state["ads"])
     return state
 
 
@@ -359,19 +381,13 @@ class Client:
         self.write_files(state)
 
     def write_files(self, state):
-        """Two files for people: the approved ads and the report. The AI at Work example also goes to example/, for GitHub."""
+        """Two files for people: the approved ads and the report. They stay in projects/. Only "build" changes the files that are in Git."""
         self.files_problem = ""
         for name, text in (("approved_ads.csv", ads_file(state)), ("report.md", report_file(state, self.slug == EXAMPLE))):
-            for folder in (self.path.parent, *([PROJECTS.parent / "example"] if self.slug == EXAMPLE else [])):
-                path = folder / name
-                try:
-                    if (path.read_bytes() if path.exists() else None) != text.encode("utf-8"):
-                        path.parent.mkdir(parents=True, exist_ok=True)
-                        tmp = path.with_name(name + ".tmp")
-                        tmp.write_bytes(text.encode("utf-8"))
-                        tmp.replace(path)
-                except OSError:  # the choice itself is already saved
-                    self.files_problem = f"Your choices are saved, but we could not update {name}."
+            try:
+                write_file(self.path.parent / name, text)
+            except OSError:  # the choice itself is already saved
+                self.files_problem = f"Your choices are saved, but we could not update {name}."
 
     def change(self, edit):
         """Read, change and save in one go."""
@@ -1296,7 +1312,7 @@ class Studio:
     def __init__(self):
         self.open, self.lock = {}, threading.RLock()
         if not (PROJECTS / EXAMPLE / "project.json").exists():
-            Client(EXAMPLE).save(example_state())
+            Client(EXAMPLE).save(saved_example())
         for row in self.names():  # make the two files for clients saved before the files existed
             c = self.client(row["slug"])
             c.write_files(c.state())
