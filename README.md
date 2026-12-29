@@ -3,7 +3,7 @@
 
 Turn real advertising research into better hooks, with AI and human approval.
 
-Hook Agent studies real coach advertisements, identifies the patterns behind effective hooks, and generates new hooks for a sample coaching offer.
+Hook Agent studies real coach advertisements, finds what long-running or widely used ads have in common, and generates new hooks for a sample coaching offer.
 
 Instead of accepting AI-generated copy blindly, every hook goes through a human review process: **Yes, Edit, or No.**
 
@@ -14,7 +14,7 @@ Instead of accepting AI-generated copy blindly, every hook goes through a human 
 - **Generate:** Creates 15 new hooks based on the research and a sample coach offer.
 - **Review:** Lets a human approve, edit, or reject every generated hook.
 - **Save:** Stores approved hooks for future use.
-- **Rank:** Highlights the top 3 hooks and explains why they stand out.
+- **Top 3:** The app suggests three hooks. You pick your own three and say why.
 
 ## Getting Started
 
@@ -25,61 +25,40 @@ git clone https://github.com/harshinik7/hook-agent
 cd hook-agent
 ```
 
-### 2. Create a virtual environment
+You need Python 3.9 or newer. On Windows, type `python` instead of `python3`.
 
-**macOS / Linux**
-
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
-**Windows**
-
-```bash
-python -m venv venv
-venv\Scripts\activate
-```
-
-### 3. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Configure Claude
-
-This project uses Claude for hook analysis and generation.
-
-Install Claude Code:
-
-https://code.claude.com/docs/en/overview
-
-Open the project directory and start Claude Code:
-
-```bash
-claude
-```
-
-Log in with your Claude account and follow the prompts.
-
-**If the application uses the Anthropic API directly:** You will also need an API key from https://console.anthropic.com/. Add it to your environment configuration as `ANTHROPIC_API_KEY`. Claude Code login alone does not provide API access.
-
-### 5. Run the application
+### 2. Open the app
 
 ```bash
 python3 agent.py
 ```
 
-This opens the finished hooks without a Claude login. You only need Claude to write new hooks or label the ads again.
+The page opens by itself. This shows the finished hooks without a Claude login. There is nothing to install.
 
-Follow the URL printed in your terminal to open the application in your browser.
+### 3. Connect Claude (only to write new hooks or label the ads again)
 
-On Windows, use:
+Pick one:
+
+- **Claude Code:** [install it](https://code.claude.com/docs/en/overview), run `claude` and log in.
+- **API key:** set `ANTHROPIC_API_KEY` on your computer, then install the Claude library:
 
 ```bash
-python agent.py
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
+
+On Windows, the second line is `.venv\Scripts\activate`. Never save your key in a project file. If a key is set, the app uses it instead of Claude Code.
+
+### Other commands
+
+| Command | What it does |
+|---|---|
+| `python3 agent.py demo` | Tries the app with a made-up coach. No Claude needed. |
+| `python3 agent.py check` | Checks the data and asks Claude one test question. |
+| `python3 agent.py label` | Asks Claude to label the ads and find the lessons again. This replaces the saved ones. |
+| `python3 tests.py` | Runs the tests. No Claude needed. |
+| `python3 build_site.py` | Updates the data for the new public website. |
 
 ## How to Use Hook Agent
 
@@ -127,7 +106,9 @@ Claude uses:
 - The target audience and problems
 - The promise and supporting details
 
-The goal is to create hooks that are inspired by proven advertising patterns without simply copying existing ads.
+The goal is to learn from real ads without copying them. The patterns are clues, not proof.
+
+Writing a new set replaces the hooks on the page. The old set is kept in `output/history/`.
 
 ### 4. Review and approve
 
@@ -143,13 +124,13 @@ Approved hooks are saved so they can be accessed later.
 
 ### 5. See the top 3 hooks
 
-Open the **Top 3** section to see the strongest selected hooks and why they stand out.
+Open the **Top 3** section. Pick three hooks, write why you chose each one, and press Save.
 
-The report highlights elements such as:
-- Clear audience targeting
-- Strong problem identification
-- Specific and compelling promises
-- Curiosity and attention-grabbing language
+`output/report.md` then shows:
+- Your top 3 and your reasons
+- The real ads each one learned from
+- The lessons from the ads
+- How many hooks were approved, edited and rejected
 
 ## Research & Findings
 
@@ -165,11 +146,16 @@ The research explored the relationship between hook characteristics and observab
 
 ### Patterns observed
 
-| Hook characteristic | Strong hooks | Other hooks |
+These counts cover all 73 ads.
+
+| The hook | Strong hooks | Other hooks |
 |---|---:|---:|
-| Identifies a specific audience (newer ads) | 6 of 7 | 12 of 42 |
-| Names a specific problem (newer ads) | 6 of 7 | 20 of 42 |
-| Makes a clear promise (all reviewed ads) | 12 of 24 | 15 of 49 |
+| Makes a promise | 12 of 24 | 15 of 49 |
+| Leaves a question open | 13 of 24 | 20 of 49 |
+| Names the audience | 9 of 24 | 15 of 49 |
+| Names a problem | 12 of 24 | 25 of 49 |
+
+Promises show the widest gap. Naming a problem is about even, so a problem alone is not enough.
 
 For this analysis, a hook was classified as strong when the associated ad had been running for 180+ days or the hook appeared in 4+ live advertisements.
 
@@ -184,7 +170,8 @@ For this analysis, a hook was classified as strong when the associated ad had be
 | Claude | Hook analysis and generation |
 | Claude Code | Development assistance |
 | Meta Ad Library | Real advertisement research |
-| CSV | Storing research and approved hooks |
+| JSON | Stores the ads, labels, lessons and new hooks |
+| CSV | Stores the approved hooks |
 
 ## Data & Research Integrity
 
@@ -202,14 +189,17 @@ No advertisements were published or run as part of this project. Synthetic stude
 ```text
 hook-agent/
 │
-├── agent.py              # Application entry point
-├── requirements.txt      # Python dependencies
-├── data/                 # Research and sample data
-├── output/               # Generated and approved hooks
-└── README.md             # Project documentation
+├── agent.py          # The app
+├── build_site.py     # Makes the data file for the public website
+├── tests.py          # Tests
+├── requirements.txt  # Only needed with an API key
+├── data/             # Real ads, labels, lessons and the offer sheet
+├── output/           # Your hooks, approved list and report
+├── web/              # The app's page
+├── site/             # The new public website (not finished, not online yet)
+├── PROMPTS.md        # The prompts used to grow this project
+└── README.md
 ```
-
-The exact files and folders may vary with the implementation.
 
 ## What's Next?
 

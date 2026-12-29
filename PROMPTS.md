@@ -78,3 +78,15 @@ I restored my hooks. Do these in order:
 
 3. If the numbers in 1 are right, the plan is OK. Start step 1 of the plan: the home and approve screens only. Show me both before you do anything else.
 ````
+
+## 2026-12-29, prompt 4
+
+````text
+cd ~/Downloads/hook-agent && git add -A && git commit -m "Add first version of home and approve screens"
+````
+
+## 2026-12-29, prompt 5
+
+````text
+Not step 2 yet. First fix the README problems from your table in very simple words, then do the redesign below.
+````
