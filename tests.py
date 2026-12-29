@@ -11,6 +11,7 @@ from threading import Thread
 from unittest import mock
 
 import agent
+import build_site
 
 OFFER = (agent.DATA / "offer.sample.md").read_text(encoding="utf-8").replace("MADE UP, for testing only", "real")
 IDEAS = ["Boss calls. You freeze", "Emails perfect, calls scary", "Nobody hears your best idea", "Mute button is your friend",
@@ -286,6 +287,26 @@ class Server(Base):
         code, body = self.call("/state")
         self.assertEqual(code, 500)
         self.assertIn("damaged", body["error"])
+
+
+class PublicSite(Base):
+    def test_only_approved_hooks_are_public_and_nothing_is_changed(self):
+        self.p.save_offer(OFFER)
+        self.write(fake(22), fake(15))
+        ids = [r["id"] for r in self.p.saved()["hooks"]]
+        for n, i in enumerate(ids):
+            self.p.decide({"id": i, "status": "rejected" if n == 0 else "waiting" if n == 1 else "approved"})
+        before = {f.name: f.read_bytes() for f in self.p.out.iterdir() if f.is_file()}
+        with mock.patch.object(agent, "Project", return_value=self.p) as project:
+            project.top3 = self.p.top3
+            data = build_site.public_data()
+        self.assertEqual([h["id"] for h in data["approved"]], ids[2:])
+        self.assertFalse(data["top_picked_by_person"])
+        self.assertNotIn("offer", data)
+        self.assertEqual(before, {f.name: f.read_bytes() for f in self.p.out.iterdir() if f.is_file()})
+
+    def test_site_file_matches_the_saved_hooks(self):
+        self.assertEqual(agent.read_json(build_site.SITE_DATA), build_site.public_data())
 
 
 if __name__ == "__main__":

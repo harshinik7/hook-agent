@@ -60,3 +60,21 @@ New design. Make it feel premium, calm and refined, inspired by the style of App
 
 First build only the home screen and approve screen. Open them in the browser, check them at phone and laptop size, fix what looks wrong, then show me before you build the rest.
 ````
+
+## 2026-12-29, prompt 3
+
+````text
+I restored my hooks. Do these in order:
+
+1. Read the output folder again. It should show 15 approved hooks and my own saved top 3 with my reasons. Tell me the numbers you see. Never change anything in the output folder.
+
+2. Fix README.md:
+- Remove Streamlit. The page is plain HTML served by Python.
+- Change outputs/ to output/.
+- Replace <your-repository-url> with https://github.com/harshinik7/hook-agent.
+- Remove the stray ** near the top.
+- Say that python3 agent.py opens my finished hooks without a Claude login.
+- Check every other line against the real code and tell me what else is wrong.
+
+3. If the numbers in 1 are right, the plan is OK. Start step 1 of the plan: the home and approve screens only. Show me both before you do anything else.
+````

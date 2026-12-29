@@ -1,7 +1,7 @@
 
 # Hook Agent
 
-Turn real advertising research into better hooks , with AI and human approval.**
+Turn real advertising research into better hooks, with AI and human approval.
 
 Hook Agent studies real coach advertisements, identifies the patterns behind effective hooks, and generates new hooks for a sample coaching offer.
 
@@ -21,7 +21,7 @@ Instead of accepting AI-generated copy blindly, every hook goes through a human 
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/harshinik7/hook-agent
 cd hook-agent
 ```
 
@@ -70,6 +70,8 @@ Log in with your Claude account and follow the prompts.
 ```bash
 python3 agent.py
 ```
+
+This opens the finished hooks without a Claude login. You only need Claude to write new hooks or label the ads again.
 
 Follow the URL printed in your terminal to open the application in your browser.
 
@@ -178,7 +180,7 @@ For this analysis, a hook was classified as strong when the associated ad had be
 | Tool | Purpose |
 |---|---|
 | Python | Core application logic |
-| Streamlit | Interactive review interface |
+| HTML, CSS and JavaScript | Plain review page, served by Python |
 | Claude | Hook analysis and generation |
 | Claude Code | Development assistance |
 | Meta Ad Library | Real advertisement research |
@@ -203,7 +205,7 @@ hook-agent/
 ├── agent.py              # Application entry point
 ├── requirements.txt      # Python dependencies
 ├── data/                 # Research and sample data
-├── outputs/              # Generated and approved hooks
+├── output/               # Generated and approved hooks
 └── README.md             # Project documentation
 ```
 
