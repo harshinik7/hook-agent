@@ -1189,27 +1189,49 @@ class Facts(ClientBase):
     OFFER = {"name": "AI at Work", "sell": "An AI course", "who": "Working people", "problem": "Reports take 3 hours", "get": "4 weeks, live online", "price": "4,999", "first_step": "class",
              "first_step_more": "Free 2-hour class, Sunday 11 AM, 5 March", "city": "Hyderabad", "language": "English", "results": "", "rivals": "Be10x"}
     RIGHT = ("Rs 4,999", "\u20b94999/-", "4 weeks", "four weeks", "2 hours", "a two-hour class", "Sunday, 11 AM", "11:00 a.m.", "March 5", "It is free", "Feel free to ask", "sugar-free", "from Hyderabad", "in may", "an hour")
-    WRONG = {"Rs 999": "Rs 999", "Rs 4": "Rs 4", "4 months": "4 months", "in 9 days": "9 days", "11 PM": "11 PM", "10 AM": "10 AM", "Monday": "Monday", "6th March": "6th March", "50% off": "50%", "1,200 students": "1,200 students",
-             "Guaranteed": "Guaranteed", "Get a certificate": "certificate", "money-back": "money-back", "only a few seats": "few seats", "with Ananya Rao": "Ananya Rao", "Dr. Mehta says": "Mehta", "Not like Be10x": "Be10x", "Loved by many": "Loved by", "\u0967\u0966 weeks": "10 weeks"}
+    RED = {  # about the offer: blocks a Yes
+        "Only Rs 999.": "Rs 999", "Only Rs 4.": "Rs 4", "Only Rs 4,999 on Monday.": "Monday", "Now 50% off.": "50%", "1,200 students.": "1,200 students", "Guaranteed.": "Guaranteed", "Get a certificate.": "certificate", "It is money-back.": "money-back",
+        "Only a few seats.": "few seats", "Only 7 seats.": "7 seats", "Not like Be10x.": "Be10x", "Loved by many.": "Loved by", "We help with job placement.": "placement", "The course is 6 weeks.": "6 weeks", "An 8-week course.": "8-week",
+        "\u0967\u0966 weeks of live online classes.": "10 weeks", "Learn AI in 9 days.": "9 days", "She got a job in 6 weeks.": "6 weeks", "Our 300 clients use it.": "300 clients", "You will lose 7 kg.": "7",
+        "Free live class. Monday, 4 PM.": "Monday", "Monday, 4 PM. Free live class.": "4 PM", "Every Monday, join our free class.": "Monday", "The class is on 6th March.": "6th March"}
+    YELLOW = {  # about the reader's life, or not clear: only a warning
+        "Same report. Every Monday. By hand.": "Monday", "Your real work starts at 6 PM.": "6 PM", "10 years of experience. Zero with AI?": "10 years", "Be the first to finish by 6.": "6", "Every Monday you copy the same table, then join the call.": "Monday",
+        "Your 6 PM report. Join the free class.": "6 PM", "The 9 AM meeting again.": "9 AM", "3 clients called before lunch.": "3 clients", "90% of your day goes to email.": "90%", "Of course it is 9 PM again.": "9 PM", "Now in 9 days.": "9 days", "Now 4 months.": "4 months"}
+
+    def look(self, **ad):
+        found = facts.check_facts({"hook": "Look.", "body": "Fine.", "cta": "Go.", **ad}, facts.facts_of(self.OFFER), ["Be10x"])
+        return [w["say"] for w in found["wrong"]], [w["say"] for w in found["maybe"]], found["names"]
 
     def test_what_matches_and_what_does_not(self):
-        known = facts.facts_of(self.OFFER)
-        def look(text):
-            return [w["say"] for w in facts.check_facts({"hook": "Look.", "body": f"Now {text}.", "cta": "Go."}, known, ["Be10x"])["wrong"]]
         for text in self.RIGHT:
-            self.assertEqual(look(text), [], text)
-        for text, part in self.WRONG.items():
-            self.assertIn(f"\u201c{part}\u201d is not in your offer.", look(text), text)
+            for part in ("body", "cta"):
+                self.assertEqual(self.look(**{part: f"Now {text}."})[:2], ([], []), text)
+        for part in ("hook", "body"):
+            for text, words in self.RED.items():
+                self.assertIn(f"\u201c{words}\u201d is not in your offer.", self.look(**{part: text})[0], text)
+            for text, words in self.YELLOW.items():
+                self.assertEqual(self.look(**{part: text}), ([], [f"\u201c{words}\u201d is not in your offer."], []), text)
 
-    def test_other_names_are_shown_but_do_not_stop_a_yes(self):
-        got = facts.check_facts({"hook": "Then go get Irani chai.", "body": "Ask in Hyderabad.", "cta": "Go."}, facts.facts_of(self.OFFER))
-        self.assertEqual(got, {"wrong": [], "names": ["Irani"]})
+    def test_a_call_to_action_is_always_about_the_offer(self):
+        for text, words in {"Join us Monday, 11 AM.": "Monday", "Monday, 11 AM.": "Monday", "Sunday, 4 PM.": "4 PM", "See you at 6 PM.": "6 PM"}.items():
+            self.assertEqual(self.look(cta=text), ([f"\u201c{words}\u201d is not in your offer."], [], []), text)
+        self.assertEqual(self.look(hook="Every Monday. Same report.", cta="Join on Monday.")[:2], (["\u201cMonday\u201d is not in your offer."], []))   # red wins
+
+    def test_names_are_shown_but_do_not_stop_a_yes(self):
+        self.assertEqual(self.look(hook="Then go get Irani chai.", body="Ask in Hyderabad."), ([], [], ["Irani"]))
+        self.assertEqual(self.look(body="Learn with Ananya Rao."), ([], [], ["Ananya Rao"]))
+
+    def test_none_of_our_finished_ads_is_blocked(self):
+        state = studio.saved_example() if len(studio.saved_example()["top"]) else {**studio.example_state(), **agent.read_json(studio.EXAMPLE_ADS)}
+        found = {a["id"]: studio.fact_check(state, a) for a in state["written"]}
+        self.assertEqual([n for n, f in found.items() if f["wrong"]], [])
+        self.assertEqual({n: f["maybe"][0]["say"] for n, f in found.items() if f["maybe"]}, {n: f"\u201c{w}\u201d is not in your offer." for n, w in {1: "10 years", 7: "6 PM", 8: "6", 9: "Monday"}.items()})
 
     def test_the_website_checks_the_same_way(self):
         node = shutil.which("node")
         if not node:
             self.skipTest("Node.js is missing")
-        ads = [{"hook": t, "body": f"Now {t}.", "cta": "Go."} for t in (*self.RIGHT, *self.WRONG)] + [{k: h[f] for k, f in (("hook", "text"), ("body", "body"), ("cta", "cta"))} for h in agent.read_json(studio.AI_HOOKS)]
+        ads = [{"hook": t, "body": f"Now {t}.", "cta": c} for t in (*self.RIGHT, *self.RED, *self.YELLOW) for c in ("Go.", t)] + [{k: h[f] for k, f in (("hook", "text"), ("body", "body"), ("cta", "cta"))} for h in agent.read_json(studio.AI_HOOKS)]
         cases = [[offer, allowed] for offer in (self.OFFER, GOOD, studio.example_state()["offer"]) for allowed in ([], ["10 years", "6 PM"])]
         code = """import {factsOf,checkFacts,wordCount} from %s;let t="";for await(const c of process.stdin)t+=c;const [cases,ads]=JSON.parse(t);
             console.log(JSON.stringify(cases.map(([o,a])=>{const f=factsOf(o,a);return[f,ads.map(d=>[checkFacts(d,f,["Be10x"]),wordCount(d.hook)])]})))""" % json.dumps((studio.SITE / "facts.js").as_uri())
@@ -1219,21 +1241,24 @@ class Facts(ClientBase):
 
     def test_a_wrong_fact_cannot_get_a_yes(self):
         c = self.studio.client(studio.EXAMPLE)
-        with self.assertRaisesRegex(ValueError, "10 years"):
-            c.choose({"id": 1, "status": "yes"})
-        c.choose({"id": 1, "status": "no"})
+        c.choose({"id": 1, "status": "yes"})         # "10 years" is about the reader, so it is only yellow
+        self.assertTrue(c.view()["written"][0]["check"]["maybe"])
+        with self.assertRaises(ValueError):
+            c.allow("10 years")                      # a warning needs no "This is right"
         with self.assertRaisesRegex(ValueError, "Rs 99"):
             c.choose({"id": 2, "status": "yes", "body": "It costs Rs 99."})
+        monday = {"id": 2, "status": "yes", "cta": "Join the free class on Monday."}
+        with self.assertRaisesRegex(ValueError, "Monday"):
+            c.choose(monday)
         self.assertEqual(c.view()["written"][1]["status"], "waiting")
-        c.choose({"id": 1, "status": "yes", "hook": "Good at your job. New to AI? This is for you."})
-        c.undo()
+        c.draft({"id": 2, "draft": {k: v for k, v in {**c.state()["written"][1], **monday}.items() if k in ("hook", "body", "cta")}})
         with self.assertRaises(ValueError):
-            c.allow("5 years")                       # only something the check has found
-        c.allow("10 years")
-        c.choose({"id": 1, "status": "yes"})
-        c.allow("10 years", remove=True)
-        self.assertEqual(c.state()["written"][0]["status"], "yes")            # a saved Yes is never taken away
-        self.assertTrue(c.view()["written"][0]["check"]["wrong"])             # but the page shows it
+            c.allow("Tuesday")                       # only something the check has found
+        c.allow("Monday")
+        c.choose(monday)
+        c.allow("Monday", remove=True)
+        self.assertEqual(c.state()["written"][1]["status"], "yes")            # a saved Yes is never taken away
+        self.assertTrue(c.view()["written"][1]["check"]["wrong"])             # but the page shows it
 
     def test_the_offer_can_change_later(self):
         c = self.studio.client(studio.EXAMPLE)

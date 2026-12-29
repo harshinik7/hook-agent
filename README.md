@@ -11,7 +11,7 @@ It shows one finished example that you can click through. Nothing you do there i
 
 [![The Create step, where you say Yes, Edit or No to each ad](site/app.webp)](https://hook-agent.pt-adhooks.workers.dev)
 
-This is the Create step. The red line is the fact check. It warns you when an ad says something that is not in your offer.
+This is the Create step. The yellow note is the fact check. It asks you to look at anything that is not in your offer.
 
 ## How it works
 

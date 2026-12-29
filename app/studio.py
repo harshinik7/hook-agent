@@ -973,7 +973,7 @@ Return only a JSON list with one object per ad: id, idea (the id of the idea).
 - Every body must have its own idea and its own first words. Do not repeat the same sentence or list across the ads, or from used_bodies. Not every body needs every fact.
 - cta: one action only, using the first step from the offer and its day, time or place if given. Do not invent one.
 - move: the move you used, in 2 to 6 plain words
-Use only facts, prices, days, times, numbers, names and promises from the offer. A number that is not in the offer is wrong, even in a story about the reader. If results is empty, there are no customer results, so do not hint at any. No guarantees. Do not shame anyone. Do not point at a person's health or money.
+Use only facts, prices, days, times, numbers, names and promises from the offer. A number about the offer that is not in the offer is wrong. In a story about the reader, a plain day or time such as "Monday" or "6 PM" is fine. If results is empty, there are no customer results, so do not hint at any. No guarantees. Do not shame anyone. Do not point at a person's health or money.
 Do not say anything about the city or its places that the offer does not support, except everyday things everyone there knows.
 Never copy or lightly change a competitor's words. Write in this language: {data(offer["language"])}."""
 

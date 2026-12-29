@@ -1,5 +1,6 @@
 // The fact check for the website. app/facts.py is the same check for the Mac app. A test compares the two.
 // It looks for prices, dates, numbers, names and promises that the offer does not have. It never calls Claude.
+// Red ("wrong") blocks a Yes: something about the offer does not match. Yellow ("maybe" and "names") is only a warning: it may be about the reader's life.
 
 const WORDS = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, ninety: 90 };
 const NUM = "\\d[\\d,]*(?:\\.\\d+)?", BIG = "(?:\\s*(k|lakhs?|crores?)\\b)?", WORD = Object.keys(WORDS).join("|");
@@ -34,6 +35,13 @@ const PROMISES = [
   ["first", /\b(?:no\. ?1|number one|award[- ]winning)\b|#1\b/gi],
   ["tested", /\b(?:clinically|dermatologist|doctor|lab)[- ](?:tested|proven|approved|recommended)\b/gi],
 ];
+// Is a number about the offer or about the reader? We look at the words next to it. When it is not clear, it is yellow.
+const OFFER = /\b(?:(?<!of )courses?|(?<!\dth )class(?:es)?(?! \d)|webinars?|workshops?|masterclass(?:es)?|programs?|programmes?|batch(?:es)?|sessions?|lessons?|training|cohort|trial|live online|live on (?:zoom|google|youtube|instagram|facebook)|join (?:us|our|free|now|live|today|this)|join the (?:free|live|next)|register|enrol\w*|sign up|book (?:a|your|now)|reserve|seats?|spots|offer|sale|delivery|we (?:teach|start|meet|open|begin|deliver|cover))\b|₹|\brs\b/i;
+const CLAIM = /\b(?:joined|trust\w*|helped|trained|served|taught|enrolled|hired|placed|passed|success\w*|doubled|tripled|our)\b/i;
+const LEARN = /\b(?:learn|master|fluent\w*|speak (?:up|well|confident\w*|english)|become|hired|(?:got|get|land|landed) (?:a|an|the|her|his|their|your) (?:new |dream |first )?(?:job|raise|promotion)|results?|clear skin|glow\w*)\b/i;
+const SAVE = /\b(?:off|save|cheaper|results?)\b/i, GAIN = /\b(?:lose|lost|gain|gained|score|scored|earn|earned)\b/i;
+const SMALL = /\b(?:every|each|on|at|by|from|this|next|only|just|in|the|and|to|till|until|for|a|an|or)\b/gi, CUT = /[.!?;:,]+["')\]]*\s+|\s[-–—|]\s/g;
+const ALWAYS = ["seat", "review", "star", "learner", "student", "member"], SOME = ["customer", "client", "people", "family"];   // units of people
 const KNOWN = new Set("i ok ai am pm rs inr cta emi faq whatsapp facebook instagram google youtube zoom monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december".split(" "));
 const FULL = ["name", "city", "language", "first_step_more", "results"];   // every word here may be a name
 
@@ -46,8 +54,8 @@ const show = text => text.trim().replace(/[\s,.-]+$/, "");
 
 function read(text) {   // every number and date in a text, with its kind
   const found = [];
-  for (const [kind, pattern] of FIND) text = text.replace(pattern, (all, a, b, c) => {
-    const add = (key, ...plain) => found.push({ key, plain, show: show(all) });
+  for (const [kind, pattern] of FIND) text = text.replace(pattern, (all, ...more) => {
+    const [a, b, c] = more.slice(0, -2), at = more.at(-2), add = (key, ...plain) => found.push({ key, plain, show: show(all), at, end: at + all.length });
     if (kind === "time") add(`time ${+a}:${b || "00"}${c.toLowerCase()}`, String(+a));
     if (kind === "clock") add(+a >= 13 ? `time ${+a - 12}:${b}p` : `clock ${+a}:${b}`, String(+a));
     if (kind === "price") add("price " + amount(a, b), amount(a, b));
@@ -71,6 +79,34 @@ function promises(text) {
     found.push({ key, show: m[0].trim() });
   }
   return found;
+}
+
+function aboutOffer(text, found) {   // for each number in a hook or body: is it clearly about the offer?
+  const parts = []; let at = 0;
+  for (const m of [...text.matchAll(CUT), null]) {
+    const end = m ? m.index : text.length, inside = [...text.slice(at, end).split("")].map((c, i) => found.some(f => f.at <= at + i && at + i < f.end) ? " " : c).join("");
+    parts.push({ end, text: text.slice(at, end), ends: !!m && /[.!?]/.test(m[0]), bare: !/[a-z0-9]/i.test(inside.replace(SMALL, " ")) });
+    at = m ? m.index + m[0].length : end;
+  }
+  const near = n => {   // "Sunday, 4 PM" has no words of its own, so it belongs to the words next to it
+    if (!parts[n].bare) return parts[n].text;
+    let back = n - 1, on = -1, i = n;
+    while (back >= 0 && parts[back].bare) back--;
+    while (i + 1 < parts.length && (back < 0 || !parts[i].ends)) if (!parts[++i].bare) { on = i; break; }
+    return [back, n, on].filter(x => x >= 0).map(x => parts[x].text).join(" ");
+  };
+  return found.map(({ key, at: start, end }) => {
+    const n = parts.findIndex(p => start < p.end), words = near(n < 0 ? parts.length - 1 : n), claim = CLAIM.test(words) && !/\byou\b/i.test(words);
+    if (key.startsWith("price ") || OFFER.test(words)) return true;
+    if (key.startsWith("percent ")) return claim || SAVE.test(words);
+    if (key.startsWith("unit ")) {
+      const unit = key.split(" ")[2];
+      if (ALWAYS.includes(unit)) return true;
+      if (SOME.includes(unit)) return claim || /^\S*\+/.test(text.slice(start, end));
+      return LEARN.test(words) && /\b(?:in|within|just|only|under) $/i.test(text.slice(0, start));
+    }
+    return /^\d/.test(key) && GAIN.test(words);
+  });
 }
 
 export function factsOf(offer, allowed = []) {
@@ -105,23 +141,25 @@ function names(text, words) {   // other names, such as places. They are only sh
   return found;
 }
 
-// wrong: what does not match, so the ad cannot get a Yes. "fact" is there when a person may add it to the offer.
-// names: other names the offer does not have. A person should look at them.
+// wrong (red): something about the offer does not match, so the ad cannot get a Yes. "fact" is there when a person may add it to the offer.
+// maybe (yellow): a day, time or number that may be about the reader's life. names (yellow): names the offer does not have. A Yes still works.
 export function checkFacts(ad, facts, rivals = []) {
-  const keys = new Set(facts.keys), says = new Set(facts.says), words = new Set(facts.words), wrong = new Map(), other = new Set();
+  const keys = new Set(facts.keys), says = new Set(facts.says), words = new Set(facts.words), wrong = new Map(), maybe = new Map(), other = new Set();
   const add = (text, fact) => { if (!wrong.has(text.toLowerCase())) wrong.set(text.toLowerCase(), { say: `“${text}” is not in your offer.`, fact }); };
   for (const part of ["hook", "body", "cta"]) {
-    const text = tidy(ad[part]);
-    for (const x of read(text)) {
+    const text = tidy(ad[part]), found = read(text), about = aboutOffer(text, found);
+    for (const [i, x] of found.entries()) {
       const clock = x.key.startsWith("clock ") && x.key.slice(6), fits = clock ? keys.has(x.key) || keys.has(`time ${clock}a`) || keys.has(`time ${clock}p`) : keys.has(x.key);
-      if (!fits) add(x.show, x.key.startsWith("price ") || x.key.startsWith("percent ") ? "" : x.show);
+      if (fits) continue;
+      if (about[i] || part === "cta") add(x.show, x.key.startsWith("price ") || x.key.startsWith("percent ") ? "" : x.show);   // a CTA is always about the offer
+      else if (!maybe.has(x.show.toLowerCase())) maybe.set(x.show.toLowerCase(), { say: `“${x.show}” is not in your offer.` });
     }
     for (const p of promises(text)) if (!says.has(p.key)) add(p.show, "");
     const who = people(text, words), theirs = rivals.filter(r => r && !r.toLowerCase().split(" ").every(w => words.has(w)) && ` ${text.replace(/[^A-Za-z0-9 ]/g, " ")} `.includes(` ${r} `));
-    who.forEach(n => add(n, n)); theirs.forEach(n => add(n, ""));
+    who.forEach(n => other.add(n)); theirs.forEach(n => add(n, ""));
     for (const n of names(text, words)) if (![...who, ...theirs].some(w => w.includes(n) || n.includes(w))) other.add(n);
   }
-  return { wrong: [...wrong.values()], names: [...other] };
+  return { wrong: [...wrong.values()], maybe: [...maybe].filter(([k]) => !wrong.has(k)).map(([, v]) => v), names: [...other] };
 }
 
 // 2.5 words a second. This is an estimate

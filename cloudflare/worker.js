@@ -75,7 +75,7 @@ async function clientPage(request, env, url) {
 const parsed = (text, other) => { try { return JSON.parse(text) ?? other; } catch { return other; } };
 // The facts of the offer stay here. The page gets only the answer for its own words. Links made before the fact check have none
 const knownFacts = async (db, link) => parsed((await db.prepare("SELECT facts FROM facts WHERE link = ?1").bind(link.link).first().catch(() => null))?.facts, null);
-const check = (ad, known) => { const found = known && checkFacts(ad, known); return found && { wrong: found.wrong.map(w => ({ say: w.say, fact: "" })), names: found.names }; };
+const check = (ad, known) => { const found = known && checkFacts(ad, known); return found && { wrong: found.wrong.map(w => ({ say: w.say, fact: "" })), maybe: found.maybe, names: found.names }; };
 const adOut = (a, known) => ({ id: a.id, hook: a.hook, body: a.body, cta: a.cta, status: a.status, draft: parsed(a.draft, null), rev: a.rev, check: check(a, known) });
 async function allAds(db, link) {
   const { results } = await db.prepare("SELECT * FROM ads WHERE link = ?1 ORDER BY id").bind(link.link).all();

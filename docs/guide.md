@@ -20,8 +20,8 @@ The [README](../README.md) is the short version. This page has the details.
 
 1. **Research.** Fill in a short form, or paste an offer sheet and check what Claude filled in. If something is missing, the page asks. It never guesses. Then a panel opens under the form with up to 8 real brands in your field. Claude finds them with web search, and each one has a source link. You can add or remove brands. Get their live ads with Apify, or paste ads yourself. Press **See their ads** to open the ads. Each studied ad shows their idea, what to learn and what to avoid.
 2. **Strategy.** The page shows 3 to 5 patterns that work in your field, each with one real ad. Then it shows our plan: 3 to 5 different ideas, who each idea speaks to, and why it fits your offer.
-3. **Create.** 15 ads that cover all the ideas. Each has a hook, a body and a CTA. The hook is the first line. The CTA tells people what to do next. Press Yes, Edit or No. You can undo. Each ad shows its idea, how long the hook takes to say, and a fact check.
-4. **Launch.** It opens when every ad has a Yes or a No. It starts empty: you pick your top 3 and write why you picked each one. You can change the order, swap or remove. When 3 ads have a reason, you see the finished report. You can copy the ads, download them or print the page. Claude does not pick for you. Hook Agent does not publish or run ads.
+3. **Create.** 15 ads that cover all the ideas. Each has a hook, a body and a CTA. The hook is the first line. The CTA tells people what to do next. You see one ad at a time, and the next one comes by itself. Press Yes, Edit or No, or use the keys Y, E and N. U is undo. Press **List** to see all the ads together. Each ad shows its idea, how long the hook takes to say, and a fact check.
+4. **Launch.** It opens when 3 ads have a Yes. You can do the other ads later. It starts empty: you pick your top 3 and write why you picked each one. You can change the order, swap or remove. When 3 ads have a reason, you see the finished report. You can copy the ads, download them or print the page. Claude does not pick for you. Hook Agent does not publish or run ads.
 
 Everything saves by itself.
 
@@ -33,10 +33,12 @@ Everything saves by itself.
 
 - **Timing.** We count 2.5 words a second. This is an estimate. Over 5 seconds means more than 12 words, and the page suggests how many words to cut.
 - **Fact check.** Every price, date, time, number, name and promise in an ad is compared with your offer sheet. The page says "Facts match your offer", or says exactly what does not match.
-- An ad with a wrong fact cannot get a Yes until you fix it. We check again after every edit, also on the client link.
-- If the fact is right but not in your offer, add it to your offer, or press **This is right**.
+- **Red blocks a Yes.** Something about the offer does not match: a price, a discount, a class day or time, the course length, a customer result, a guarantee, a certificate, a job promise, limited seats or a competitor's name. Fix it first. We check again after every edit, also on the client link.
+- **Yellow is only a warning.** A day, time or number that may be about the reader's life, such as "Every Monday", or a name we do not know. You can still say Yes.
+- **How it decides.** It looks at the words next to the number, such as "class", "course" or "join". Everything in the CTA is about the offer. If it is not clear, it is yellow. A price or a promise is always red.
+- If a red fact is right but not in your offer, add it to your offer, or press **This is right**.
 - If you change your offer later, a saved Yes is never taken away. The page shows a warning.
-- **It has limits.** It is a simple word check, not Claude. It cannot tell if a sentence is true. It also misses some names, such as a place name at the start of a sentence. Names it is not sure about are only shown, so please read them.
+- **It has limits.** It is a simple word check, not Claude. It cannot tell if a sentence is true. It also misses some names, such as a place name at the start of a sentence. A wrong course length can be yellow if no word near it says "course" or "class". So please read the yellow notes too.
 
 ## Your files
 
@@ -102,7 +104,7 @@ Your client needs no app, no Terminal and no login. They open a private link on 
 - Anyone who has the link can open it and change those ads. Send it only to your client.
 - The link shows only Create and Launch, with hook, body and CTA. Not the offer sheet, competitors, strategy, costs, notes, or your own choices and top 3.
 - For the fact check, the numbers, days, names and promises from your offer are also kept in the database. The page never sends that list to your client.
-- An ad with a wrong fact cannot be shared. Fix it first.
+- An ad with a red fact cannot be shared. Fix it first.
 - Links made before the fact check still work, but without the check.
 - If the internet drops, the change stays on their device and is sent later. If two devices changed the same ad, the page asks which one to keep.
 - We store no names, emails, phone numbers or visitor addresses. The database holds only a one-way fingerprint of the link.

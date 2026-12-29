@@ -117,6 +117,11 @@ main { padding:0 var(--gap) 56px } .home { display:grid; grid-template-columns:m
 .acts { display:grid; gap:8px; align-content:start } .acts .btn { width:100% } .acts [aria-pressed=true].y { background:var(--peri); border-color:#171614; color:#171614 } .acts [aria-pressed=true].n { background:#FFFCEE; border-color:#FFFCEE; color:#171614 } .ad .acts .y[aria-disabled=true] { opacity:.55 }
 .checks { grid-column:2/-1; display:flex; flex-wrap:wrap; gap:8px 32px; padding-top:16px; margin-top:8px; border-top:1px solid var(--line); line-height:1.5 } .checks > div { display:flex; gap:10px; align-items:flex-start } .checks svg { flex:none; width:19px; height:19px; margin-top:4px } .fit { color:var(--link) } .fit span { color:var(--grey) } .off { color:var(--bad) } .off b { font-weight:500 } .off .plain { min-height:34px; padding:0 0 0 8px } .checks .full { width:100% }
 .edit { display:grid; gap:18px } .edit .in { font-size:18px } .edit .hookbox { font:300 clamp(25px,2.7vw,36px)/1.2 var(--serif); letter-spacing:-.015em; padding:14px 18px }
+.care { display:flex; gap:10px; padding:10px 14px; border-radius:10px; background:var(--butter); color:#171614 } .care b { font-weight:500 } .checks .care { padding:8px 14px }
+.views { display:flex; border:1px solid #8F8878; border-radius:8px } .views button { min-height:42px; padding:0 16px; border:0; border-radius:7px; background:none; color:#FFFCEE; cursor:pointer } .views button:hover { background:#3B3833 } .views [aria-pressed=true] { background:var(--cream) !important; color:#171614 }
+.one .ad { grid-template-columns:40px minmax(0,1fr) } .one .acts { grid-column:2; grid-row:3; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:10px } .one .acts .btn { min-height:64px; font-size:18px; background-color:var(--card) } .one .acts .go { background:var(--go) } .one .acts .y[aria-pressed=true] { background:var(--peri) } .one .acts .n[aria-pressed=true] { background:#FFFCEE } .one .ad { padding-block:clamp(20px,2.2vw,30px) 0 } .one .acts { position:sticky; bottom:0; padding:12px 0 22px; background:inherit; border-radius:0 0 18px 18px }
+.wrap:has(#list) > .head { padding-block:clamp(18px,1.8vw,26px) } .wrap:has(#list) > .head h1 { font-size:clamp(34px,3.2vw,46px); margin:0 } .wrap:has(#list) > .head .lead { margin-top:4px } .wrap:has(#list) > .head .mono { display:none } .one .edit ~ .acts { grid-template-columns:2fr 1fr }
+.turn { justify-self:center; display:flex; align-items:center; gap:18px } .turn span { min-width:92px; text-align:center; font-variant-numeric:tabular-nums }
 .keys { text-align:center } @media (hover:none) { .keys { display:none } }
 
 /* 4 Launch: three places, then the finished report */
@@ -148,6 +153,7 @@ footer { padding:0 var(--gap) 40px; text-align:center }
   .group, .fields, .three { grid-template-columns:1fr } .patterns li { grid-template-columns:1fr } .patterns .mono:first-child { padding:0 } .patterns blockquote { padding-left:18px } .three { gap:16px }
   .bar { padding:6px 10px 6px 16px; top:calc(var(--head,66px) + 6px) } .filters { order:3; width:100%; justify-content:space-between } .filters button { padding:0 11px } .bar .plain { min-height:40px }
   .ad { grid-template-columns:minmax(0,1fr) } .num { display:none } .acts { grid-template-columns:repeat(3,1fr); grid-row:3 } .acts .btn { min-height:52px; padding:0 8px } .checks { grid-column:1; grid-row:2; margin:6px 0 4px } .edit ~ .acts { grid-template-columns:1.6fr 1fr }
+  .one .ad { grid-template-columns:minmax(0,1fr); padding-bottom:0 } .one .acts { grid-column:1; gap:8px; bottom:calc(62px + env(safe-area-inset-bottom)); margin:6px -8px 0; padding:12px 8px 20px } .one .acts .btn { min-height:60px; font-size:17px; padding:0 6px }
   .list li { grid-template-columns:minmax(0,1fr) } .list .num { display:none } .list .btn { width:fit-content }
 }
 @media (max-width:460px) { .logo span { font-size:21px } .top { padding:0 12px !important; font-size:14px } .client .row { flex-wrap:wrap } .go.big { width:100%; padding:0 14px } }
@@ -259,7 +265,7 @@ function home() {
     el("section", { className: "light hero" }, mono("Hook Agent"), el("h1", { tabIndex: -1 }, ...words), el("p", { className: "lead", textContent: "Tell us what you sell.\nGet 15 ads made for your customers." }), start()),
     el("section", { className: "dark" }, el("div", { className: "side2" }, rise(el("div", {}, tag("What you get"), el("h2", { textContent: "Hooks for different people, not one line for everyone" }), el("p", { className: "text", textContent: "A hook is the first line of an ad. Each of yours starts from one clear idea and speaks to one kind of person. These 3 are from our example." }))), el("ul", { className: "pile" }, ...three.map((a, i) => rise(card(a), i + 1))))),
     el("section", { className: "dark" }, rise(el("div", { className: "mid" }, tag("How it works"), el("h2", { textContent: "From your offer to your top 3 ads" }), el("p", { className: "text", textContent: "Four steps. You make every choice." }))), el("ol", { className: "story" }, ...steps.map(([pic, name, say], i) => rise(el("li", {}, el("div", { className: "tile" }, el("span", {}, icon(ICONS[pic]))), el("h3", { textContent: name }), el("p", { textContent: say })), i)))),
-    el("section", { className: "dark" }, el("div", { className: "side2" }, rise(el("div", {}, tag("Fact check"), el("h2", { textContent: "A wrong fact cannot get a Yes" }), el("p", { className: "text", textContent: "Hook Agent compares each ad with your offer and says exactly what does not match. Then you fix it, or confirm that it is right." }))), rise(el("div", { className: "paper proof" }, mono("From our example"), el("p", { className: "serif", textContent: "10 years of experience. Zero with AI? This is for you." }), el("p", { className: "off" }, icon(STOP), el("span", { textContent: "\u201c10 years\u201d is not in your offer." }))), 1))),
+    el("section", { className: "dark" }, el("div", { className: "side2" }, rise(el("div", {}, tag("Fact check"), el("h2", { textContent: "A wrong price cannot get a Yes" }), el("p", { className: "text", textContent: "Red means something about your offer is wrong, like a price, a class day or a promise. Fix it first. Yellow means please look. It may be about your reader\u2019s life, so you can still say Yes." }))), rise(el("div", { className: "paper proof" }, mono("From our example"), el("p", { className: "serif", textContent: "10 years of experience. Zero with AI? This is for you." }), el("p", { className: "care" }, icon(STOP), el("span", { textContent: "\u201c10 years\u201d is not in your offer. You can still say Yes." }))), 1))),
     el("section", { className: "cream" }, rise(el("div", { className: "mid" }, tag("What is inside"), el("h2", { textContent: "Simple tools that help you choose" }))), el("ul", { className: "features" }, ...features.map(([pic, name, say], i) => rise(el("li", {}, el("div", { className: "icon" }, icon({ tick: TICK, clock: CLOCK }[pic] || ICONS[pic])), el("h3", { textContent: name }), el("p", { textContent: say })), i % 3))),
       rise(el("div", { className: "butter" }, el("h2", { textContent: "Look at a finished example" }), el("p", { textContent: "See the research, the plan and all the ads." }), start("btn")))),
     el("section", { className: "cream" }, el("div", { className: "faq" }, rise(el("div", {}, tag("Questions"), el("h2", { textContent: "Good to know" }), el("p", { textContent: "Short, honest answers." }))), rise(el("div", {}, ...asks.map(([q, a]) => el("details", {}, el("summary", { textContent: q }), el("p", { textContent: a })))), 1))),
@@ -403,19 +409,21 @@ function step2() {
 }
 
 /* ---------- 3. create ---------- */
+let view = "one", now = null;   // one ad at a time, or the full list
 let filter = "all", sharing = false, deleting = false;
 const open = new Set(), typed = {};   // ads being edited, and words not saved yet
 const KEYS = ["hook", "body", "cta"], FIELD = { hook: ["Hook", 300], body: ["Body", 1200], cta: ["CTA", 200] };
 const FILTERS = [["all", "All", () => true], ["waiting", "To do", a => a.status === "waiting"], ["yes", "Yes", a => a.status === "yes"], ["no", "No", a => a.status === "no"]];
 const waiting = () => S.written.filter(a => a.status === "waiting").length;
+const yeses = () => S.written.filter(a => a.status === "yes").length, canLaunch = () => S.written.length > 0 && (yeses() >= 3 || !waiting());   // 3 ads are enough for a top 3
 const isOpen = ad => open.has(ad.id) || !!ad.draft;
 const wrongFacts = ad => ad.check?.wrong || [];
 function step3() {
   const both = bothChanged(); if (both) return both;
   if (!S.written.length) return page("Create", APP ? "We write 15 ads from your plan. Then you choose." : "Your ads will be here once they are written.", null, APP && S.moved && movedNote(), APP && !S.moved && el("div", { className: "row next" }, S.ideas.length ? button("Write 15 ads", () => run("write"), "go big") : button("Make your plan first", () => go(2), "go big")));
   return page(CLIENT ? "Your ads" : "Create", "Choose Yes, Edit or No for each ad.", APP && S.link && !S.link.url && !sharing && button("Share with client", () => { sharing = true; drawStep(); $("linkbox").querySelector("h2").focus(); }), linkPanel(), APP && S.moved && movedNote(), APP && S.last_ads > 0 && lastAds(),
-    el("div", { className: "bar" }, el("b", { id: "count" }), el("div", { className: "filters", id: "filters", role: "group", ariaLabel: "Show" }), button("Undo", undo, "plain")), el("ol", { className: "ads", id: "list" }),
-    el("p", { className: "small grey keys", textContent: "Keyboard: Y yes, E edit, N no, U undo, up and down arrows to move." }),
+    el("div", { className: "bar" }, el("b", { id: "count" }), el("div", { className: "views", id: "views", role: "group", ariaLabel: "How to show the ads" }), el("div", { className: "filters", id: "filters", role: "group", ariaLabel: "Show" }), button("Undo", undo, "plain")), el("ol", { className: "ads", id: "list" }), el("div", { className: "turn", id: "turn" }),
+    el("p", { className: "small grey keys", textContent: "Keyboard: Y yes, E edit, N no, U undo, arrows to move." }),
     el("div", { className: "row next" }, el("span", { id: "ready" }, button("Continue to launch", () => go(4), "go big")), mine() && !S.moved && !S.last_ads && !S.link?.url && S.written.some(a => a.status === "no" || a.status === "yes" && S.written.length < 15) && button(S.written.length < 15 ? "Write the rest" : "Replace the rest with new ads", () => run("write"))));
 }
 function lastAds() {   // ads with a Yes from before the product changed. A person decides
@@ -425,10 +433,13 @@ function lastAds() {   // ads with a Yes from before the product changed. A pers
 function drawList() {   // the ads that fit the filter. The place of the cursor stays
   const list = $("list"); if (!list) return;
   const at = document.activeElement?.closest?.("#list > li"), id = at?.dataset.id, act = document.activeElement?.dataset.act, from = document.activeElement?.selectionStart, n = S.written.length;
-  $("count").textContent = `${n - waiting()} of ${n} done`; $("ready").hidden = waiting() > 0;
+  $("count").textContent = `${n - waiting()} of ${n} done`; $("ready").hidden = !canLaunch();
   $("work").querySelector(".bar .plain").disabled = !S.undo;
   $("filters").replaceChildren(...FILTERS.map(([key, name, fits]) => { const b = button(`${name} ${S.written.filter(fits).length}`, () => { filter = key; drawList(); $("filters").querySelector("[aria-pressed=true]").focus(); }, ""); b.setAttribute("aria-pressed", String(filter === key)); return b; }));
-  const fits = FILTERS.find(f => f[0] === filter)[2], rows = S.written.filter(a => fits(a) || isOpen(a) && filter !== "all" && open.has(a.id));
+  $("views").replaceChildren(...[["one", "One"], ["all", "List"]].map(([key, name]) => { const b = button(name, () => { view = key; drawList(); $("views").querySelector("[aria-pressed=true]").focus(); }, ""); b.setAttribute("aria-pressed", String(view === key)); return b; }));
+  const one = view === "one", fits = FILTERS.find(f => f[0] === filter)[2], ad = one && (adNow(now) || S.written.find(a => a.status === "waiting") || S.written[0]), rows = one ? [ad] : S.written.filter(a => fits(a) || isOpen(a) && filter !== "all" && open.has(a.id));
+  $("filters").hidden = one; $("turn").hidden = !one; list.classList.toggle("one", one);
+  if (one) { now = ad.id; const i = S.written.indexOf(ad), turn = (text, to) => { const b = button(text, () => { focusRow(S.written[to].id); }, "btn slim"); b.disabled = !S.written[to]; return b; }; $("turn").replaceChildren(turn("Back", i - 1), el("span", { textContent: `Ad ${i + 1} of ${n}` }), turn("Next", i + 1)); }
   list.replaceChildren(...(rows.length ? rows.map(a => adCard(a, S.written.indexOf(a))) : [el("li", { className: "box" }, el("p", { className: "grey", textContent: filter === "waiting" ? "Nothing left to do." : "No ads here." }))]));
   marks(); fitAll();
   const back = id && $("ad-" + id); if (!back) return;
@@ -466,9 +477,11 @@ function checksLine(ad, words, check) {
   const t = timing(words.hook), line = el("div", { className: "checks" }, el("div", { className: t.long ? "off" : "fit" }, icon(CLOCK), el("span", { textContent: t.text })));
   if (check) {
     const bad = check.wrong;
-    if (!bad.length) line.append(el("div", { className: "fit" }, icon(TICK), el("span", { textContent: "Facts match your offer" })));
-    else line.append(el("div", { className: "off full" }, icon(STOP), el("div", {}, el("b", { textContent: CLIENT ? "Please change this before you say Yes." : "This does not match your offer." }), ...bad.map(w => el("p", {}, w.say, w.fact && !CLIENT && (() => { const b = button("This is right", () => allow(w.fact), "plain"); b.setAttribute("aria-label", `${w.fact} is right`); return b; })())))));
-    if (check.names.length) line.append(el("div", { className: "full grey" }, `Not in your offer: ${check.names.join(", ")}. Make sure ${check.names.length === 1 ? "this name is" : "these names are"} right.`));
+    const maybe = check.maybe || [];
+    if (!bad.length && !maybe.length) line.append(el("div", { className: "fit" }, icon(TICK), el("span", { textContent: "Facts match your offer" })));
+    if (bad.length) line.append(el("div", { className: "off full" }, icon(STOP), el("div", {}, el("b", { textContent: CLIENT ? "Please change this before you say Yes." : "This does not match your offer." }), ...bad.map(w => el("p", {}, w.say, w.fact && !CLIENT && (() => { const b = button("This is right", () => allow(w.fact), "plain"); b.setAttribute("aria-label", `${w.fact} is right`); return b; })())))));
+    const look = [...maybe.map(w => w.say), check.names.length && `Not in your offer: ${check.names.join(", ")}. Make sure ${check.names.length === 1 ? "this name is" : "these names are"} right.`].filter(Boolean);
+    if (look.length) line.append(el("div", { className: "care" }, icon(STOP), el("div", {}, el("b", { textContent: bad.length ? "Please also look at this." : "Please look. You can still say Yes." }), ...look.map(t => el("p", { textContent: t })))));
   }
   if (ad.warnings?.length) line.append(...ad.warnings.map(w => el("div", { className: "full grey" }, w)));
   return line;
@@ -499,7 +512,7 @@ let queue = Promise.resolve();   // fast keys wait their turn
 const inTurn = (work, id) => (queue = queue.then(work).catch(e => { wrongIn(id, e.message); }));
 const decide = (id, status, words, move) => inTurn(() => decideNow(id, status, words, move), id);
 async function decideNow(id, status, words, move) {
-  const ad = adNow(id), left = waiting(); if (!ad) return; if (ad.status === status && !words) { if (move) nextTo(id); return; }
+  const ad = adNow(id), left = waiting(); if (!ad) return; if (ad.status === status && !words) { if (move || view === "one") nextTo(id); return; }
   if (status === "yes") {
     let check = ad.check;
     if (words) { try { check = draftChecks[id] = await factCheck({ hook: ad.hook, body: ad.body, cta: ad.cta, ...words }); } catch (e) { return wrongIn(id, e.message); } $("ad-" + id)?.querySelector(".checks")?.replaceWith(checksLine(ad, { ...ad, ...words }, check)); }
@@ -510,13 +523,13 @@ async function decideNow(id, status, words, move) {
   open.delete(id); delete typed[id]; delete draftChecks[id]; say(`Ad ${S.written.indexOf(adNow(id)) + 1}: ${status === "yes" ? "Yes" : "No"}. ${S.written.length - waiting()} of ${S.written.length} done.`);
   if (step !== 3) return;
   if (left && !waiting()) { filter = "all"; return go(4); }
-  const gone = !$("list") || (filter !== "all" && filter !== status);
+  const gone = view === "one" || !$("list") || (filter !== "all" && filter !== status);
   drawList(); if (move || gone) nextTo(id);
 }
 function nextTo(id) {   // the next ad without a choice, after this one
   const from = S.written.findIndex(a => a.id === id), order = [...S.written.slice(from + 1), ...S.written.slice(0, from)], next = order.find(a => a.status === "waiting") || order[0]; focusRow(next?.id);
 }
-function focusRow(id) { const row = id && $("ad-" + id); if (row) { row.focus({ preventScroll: true }); const r = row.getBoundingClientRect(), top = parseFloat(getComputedStyle(row).scrollMarginTop); if (r.top < top || r.bottom > innerHeight - 90) row.scrollIntoView({ block: "start", behavior: CALM.matches ? "instant" : "smooth" }); } }
+function focusRow(id) { if (view === "one" && id && id !== now && $("list")) { now = id; drawList(); } const row = id && $("ad-" + id); if (row) { row.focus({ preventScroll: true }); const r = row.getBoundingClientRect(), top = parseFloat(getComputedStyle(row).scrollMarginTop); if (r.top < top || r.bottom > innerHeight - 90) row.scrollIntoView({ block: "start", behavior: CALM.matches ? "instant" : "smooth" }); } }
 const undo = () => inTurn(async () => {
   if (!S.undo) return;
   const was = JSON.stringify(S.written), before = new Map(S.written.map(a => [a.id, JSON.stringify([a.hook, a.body, a.cta, a.status])]));
@@ -536,11 +549,12 @@ function saveEdit(id) {
 document.addEventListener("keydown", e => {
   if (step !== 3 || !$("list") || e.repeat || e.ctrlKey || e.metaKey || e.altKey || /TEXTAREA|INPUT|SELECT/.test(e.target.tagName)) return;
   const key = e.key.toLowerCase(), rows = [...document.querySelectorAll("#list > li[data-id]")], at = rows.indexOf(document.activeElement?.closest?.("li[data-id]"));
+  if (view === "one" && /^arrow/.test(key)) { e.preventDefault(); const i = S.written.findIndex(a => a.id === now), to = S.written[i + (/down|right/.test(key) ? 1 : -1)]; return to && focusRow(to.id); }
   if (key === "arrowdown" || key === "arrowup") { if (!rows.length) return; e.preventDefault(); const to = rows[at < 0 ? 0 : Math.max(0, Math.min(rows.length - 1, at + (key === "arrowdown" ? 1 : -1)))]; return focusRow(+to.dataset.id); }
   if (!["y", "n", "e", "u"].includes(key)) return;
   e.preventDefault(); if (key === "u") return undo();
   inTurn(() => {   // after the last key is finished, so fast typing never hits the same ad twice
-    const row = document.activeElement?.closest?.("li[data-id]"), id = row ? +row.dataset.id : S.written.find(a => a.status === "waiting")?.id; if (!id || step !== 3) return;
+    const row = document.activeElement?.closest?.("li[data-id]"), id = view === "one" ? now : row ? +row.dataset.id : S.written.find(a => a.status === "waiting")?.id; if (!id || step !== 3) return;
     if (key === "e") startEdit(id); else return decideNow(id, key === "y" ? "yes" : "no", null, true).catch(x => wrongIn(id, x.message));
   });
 });
@@ -689,24 +703,25 @@ const approved = () => { const yes = S.written.filter(a => a.status === "yes"), 
 function showDone() {   // the client sees this only when the database has everything
   const n = $("alldone"); if (!n) return;
   const was = n.hidden, yes = S.written.filter(a => a.status === "yes").length;
-  n.hidden = !(CLIENT && !waiting() && (yes < 3 || topDone()) && !Object.keys(box().todo).length && !Object.keys(timers).length);
+  n.hidden = !(CLIENT && (topDone() || !waiting() && yes < 3) && !Object.keys(box().todo).length && !Object.keys(timers).length);
   if (was && !n.hidden) say(n.textContent);
 }
 function step4() {
   const both = bothChanged(); if (both) return both;
   const n = S.written.length, left = waiting(), yes = approved();
-  if (!n || left) return page("Launch", n ? `${n - left} of ${n} ads done. This page opens when every ad has a Yes or a No.` : "This page opens when your ads are written and approved.", null, el("div", { className: "row next" }, button("Go to create", () => go(3), "go big")));
+  if (!canLaunch()) return page("Launch", n ? `This page opens when 3 ads have a Yes. You have ${yes.length}.` : "This page opens when your ads are written and approved.", null, el("div", { className: "row next" }, button("Go to create", () => go(3), "go big")));
   if (!picks) { picks = S.top.map(t => t.id); S.top.forEach(t => { reasons[t.id] = t.why; }); }
   setTimeout(showDone);
   if (!yes.length) return page("Launch", "No ads are approved. Go back to Create and change a No to Yes.", null, el("div", { className: "row next" }, button("Go to create", () => go(3), "go big")));
   const ready = topDone() && !changing, unsure = APP ? yes.filter(a => wrongFacts(a).length).length : 0;
   const tools = el("div", { className: "row screen" }, button("Download file", download, "btn slim"), ready && button("Print or save as PDF", () => print(), "btn slim"));
+  const rest = left > 0 && el("div", { className: "box screen note" }, el("p", { textContent: `${many(left, "ad still needs", "ads still need")} a Yes or a No. You can do that later.` }), el("div", { className: "row" }, button("Back to create", () => go(3))));
   const warn = unsure > 0 && el("div", { className: "box screen note" }, el("p", { textContent: `${many(unsure, "approved ad has", "approved ads have")} something that is not in your offer. Your Yes is kept. Please check before you use ${unsure === 1 ? "it" : "them"}.` }), el("div", { className: "row" }, button("Check in Create", () => { filter = "all"; go(3); setTimeout(() => focusRow(yes.map(a => a.id).sort((a, b) => a - b).find(id => wrongFacts(adNow(id)).length)), 400); })));
   const all = el("p", { className: "done", id: "alldone", hidden: true, textContent: "All done. We have your choices." });
   if (yes.length < 3) return page("Launch", `Ready to copy into your ads. ${yes.length} of ${n} approved.`, tools, all, warn, el("div", { className: "box" }, el("p", { textContent: `You approved ${many(yes.length, "ad")}. A top 3 needs at least 3.` })), everyAd(yes));
-  if (ready) return page("Your top 3", "Ready to copy into your ads. They have not run yet, so these are your picks, not results.", tools, all, warn,
+  if (ready) return page("Your top 3", "Ready to copy into your ads. They have not run yet, so these are your picks, not results.", tools, all, rest, warn,
     el("section", { className: "launch" }, el("ol", { className: "first", id: "top3" }, ...picks.map(finished4)), el("div", { className: "row next screen" }, button("Change my top 3", () => { changing = true; drawStep(); scrollTo(0, 0); }))), everyAd(yes));
-  return page("Launch", "Pick the 3 ads you want to use first. Then say why.", tools, warn, picker(), options(yes));
+  return page("Launch", "Pick the 3 ads you want to use first. Then say why.", tools, all, rest, warn, picker(), options(yes));
 }
 const ideaOf = ad => S.ideas?.find(x => x.id === ad?.idea);
 const everyAd = yes => sheet("All approved ads", "", "paper", el("ol", { className: "list" }, ...yes.map((a, i) => el("li", {}, el("span", { className: "mono num", textContent: two(i + 1) }), el("div", {}, ...sayAd(a)), copyButton(a, "btn slim")))));
@@ -760,7 +775,7 @@ function download() {
 /* ---------- moving between steps ---------- */
 const SHOWN = CLIENT ? [3, 4] : [1, 2, 3, 4], slide = el("span", { className: "glide", ariaHidden: "true" });
 $("steps").append(...SHOWN.map((n, i) => { const b = button("", () => go(n), ""); b.append(el("i", { textContent: i + 1 }), NAMES[n]); return el("li", {}, b); })); $("nav").prepend(slide);
-const finished = n => n === 1 ? (APP ? complete() && S.brands.length > 0 : true) : n === 2 ? S.ideas?.length > 0 : n === 3 ? S.written.length > 0 && !waiting() : !waiting() && S.top.length === 3;
+const finished = n => n === 1 ? (APP ? complete() && S.brands.length > 0 : true) : n === 2 ? S.ideas?.length > 0 : n === 3 ? S.written.length > 0 && !waiting() : topDone();
 function marks() {   // a tick on every finished step
   [...$("steps").children].forEach((li, i) => { const n = SHOWN[i], b = li.firstChild, done = finished(n) && n !== step && (n < step || APP || CLIENT); if (n === step) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); b.firstChild.replaceWith(done ? icon(TICK) : el("i", { textContent: i + 1 })); b.setAttribute("aria-label", NAMES[n] + (done ? ", finished" : "")); });
 }

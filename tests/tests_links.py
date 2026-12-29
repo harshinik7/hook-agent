@@ -109,8 +109,8 @@ class ClientLinks(unittest.TestCase):
 
     def test_the_check_shows_only_your_own_words(self):
         code = new_link("Dev")
-        status, got, _ = call("POST", f"/c/{code}/check", {"hook": "In 9 days", "body": "", "cta": ""})
-        self.assertEqual((status, got), (200, {"check": {"wrong": [{"say": "“9 days” is not in your offer.", "fact": ""}], "names": []}}))
+        status, got, _ = call("POST", f"/c/{code}/check", {"hook": "Every Tuesday, again", "body": "", "cta": "Join in 9 days"})
+        self.assertEqual((status, got), (200, {"check": {"wrong": [{"say": "“9 days” is not in your offer.", "fact": ""}], "maybe": [{"say": "“Tuesday” is not in your offer."}], "names": []}}))
         self.assertNotRegex(json.dumps(call("GET", f"/c/{code}/data")[1]).lower(), "4,?999|secretword|sunday")
         for body in ({"hook": "x"}, {"hook": 1, "body": "", "cta": ""}, {"hook": "x", "body": "", "cta": "", "more": 1}):
             self.assertEqual(call("POST", f"/c/{code}/check", body)[0], 400)

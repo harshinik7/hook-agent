@@ -18,7 +18,7 @@ If something is missing, ask for it.
 1. Copy the approved hook. Do not change a word.
 2. Write the Body in 2 to 5 short sentences. Show you understand the problem. Then say what they will learn.
 3. Write the CTA. Ask for one action only. Say when and where.
-4. Check every price, date, number, name and promise against the offer sheet. If one does not match, fix it. An ad with a wrong fact cannot get a Yes. Check again after every edit.
+4. Check every price, date, number, name and promise against the offer sheet. If one does not match, fix it. An ad with a wrong fact about the offer cannot get a Yes. A plain day or time from the reader's own life is fine. Check again after every edit.
 5. Show the ad. A person says Yes, Edit or No.
 
 ## Rules

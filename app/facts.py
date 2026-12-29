@@ -1,6 +1,7 @@
 """The fact check for the Mac app. site/facts.js is the same check for the website. A test compares the two.
 
 It looks for prices, dates, numbers, names and promises that the offer does not have. It never calls Claude.
+Red ("wrong") blocks a Yes: something about the offer does not match. Yellow ("maybe" and "names") is only a warning: it may be about the reader's life.
 """
 import re
 
@@ -39,6 +40,16 @@ PROMISES = [(key, re.compile(pattern, FLAGS)) for key, pattern in (
     ("first", r"\b(?:no\. ?1|number one|award[- ]winning)\b|#1\b"),
     ("tested", r"\b(?:clinically|dermatologist|doctor|lab)[- ](?:tested|proven|approved|recommended)\b"),
 )]
+# Is a number about the offer or about the reader? We look at the words next to it. When it is not clear, it is yellow.
+OFFER, CLAIM, LEARN, SAVE, GAIN, SMALL, CUT = (re.compile(p, FLAGS) for p in (
+    r"\b(?:(?<!of )courses?|(?<!\dth )class(?:es)?(?! \d)|webinars?|workshops?|masterclass(?:es)?|programs?|programmes?|batch(?:es)?|sessions?|lessons?|training|cohort|trial|live online|live on (?:zoom|google|youtube|instagram|facebook)|join (?:us|our|free|now|live|today|this)|join the (?:free|live|next)|register|enrol\w*|sign up|book (?:a|your|now)|reserve|seats?|spots|offer|sale|delivery|we (?:teach|start|meet|open|begin|deliver|cover))\b|₹|\brs\b",
+    r"\b(?:joined|trust\w*|helped|trained|served|taught|enrolled|hired|placed|passed|success\w*|doubled|tripled|our)\b",
+    r"\b(?:learn|master|fluent\w*|speak (?:up|well|confident\w*|english)|become|hired|(?:got|get|land|landed) (?:a|an|the|her|his|their|your) (?:new |dream |first )?(?:job|raise|promotion)|results?|clear skin|glow\w*)\b",
+    r"\b(?:off|save|cheaper|results?)\b",
+    r"\b(?:lose|lost|gain|gained|score|scored|earn|earned)\b",
+    r"\b(?:every|each|on|at|by|from|this|next|only|just|in|the|and|to|till|until|for|a|an|or)\b",
+    r"""[.!?;:,]+["')\]]*\s+|\s[-–—|]\s"""))
+ALWAYS, SOME = ("seat", "review", "star", "learner", "student", "member"), ("customer", "client", "people", "family")  # units of people
 KNOWN = set("i ok ai am pm rs inr cta emi faq whatsapp facebook instagram google youtube zoom monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december".split())
 FULL = ("name", "city", "language", "first_step_more", "results")  # every word here may be a name
 DIGITS = {0x966 + n: str(n) for n in range(10)} | {ord("‘"): "'", ord("’"): "'", ord("“"): '"', ord("”"): '"'}
@@ -64,7 +75,7 @@ def read(text):
             shown = re.sub(r"[\s,.-]+$", "", m[0].strip())
 
             def add(key, *plain):
-                found.append((key, plain, shown))
+                found.append((key, plain, shown, m.start(), m.end()))
             if kind == "time":
                 add(f"time {int(a)}:{b or '00'}{c.lower()}", str(int(a)))
             elif kind == "clock":
@@ -101,11 +112,52 @@ def promises(text):
     return found
 
 
+def about_offer(text, found):
+    """For each number in a hook or body: is it clearly about the offer?"""
+    parts, at = [], 0
+    for m in [*CUT.finditer(text), None]:
+        end = m.start() if m else len(text)
+        inside = "".join(" " if any(f[3] <= i < f[4] for f in found) else c for i, c in enumerate(text[at:end], at))
+        parts.append({"at": at, "end": end, "text": text[at:end], "ends": bool(m and re.search(r"[.!?]", m[0])), "bare": not re.search(r"[a-z0-9]", SMALL.sub(" ", inside), FLAGS)})
+        at = m.end() if m else end
+
+    def near(n):
+        """The words that belong to this part. "Sunday, 4 PM" has none of its own, so it belongs to the words next to it."""
+        if not parts[n]["bare"]:
+            return parts[n]["text"]
+        back = next((i for i in range(n - 1, -1, -1) if not parts[i]["bare"]), None)
+        on, i = None, n
+        while i + 1 < len(parts) and (back is None or not parts[i]["ends"]):
+            i += 1
+            if not parts[i]["bare"]:
+                on = i
+                break
+        return " ".join(parts[i]["text"] for i in (back, n, on) if i is not None)
+
+    def is_about(f):
+        key, _, shown, start, end = f
+        words = near(next(n for n, p in enumerate(parts) if start < p["end"] or n == len(parts) - 1))
+        offer, claim = OFFER.search(words), CLAIM.search(words) and not re.search(r"\byou\b", words, FLAGS)
+        if key.startswith("price ") or offer:
+            return True
+        if key.startswith("percent "):
+            return bool(claim or SAVE.search(words))
+        if key.startswith("unit "):
+            unit = key.split(" ")[2]
+            if unit in ALWAYS:
+                return True
+            if unit in SOME:
+                return bool(claim or re.match(r"\S*\+", text[start:end]))
+            return bool(LEARN.search(words) and re.search(r"\b(?:in|within|just|only|under) $", text[:start], FLAGS))
+        return key[0].isdigit() and bool(GAIN.search(words))
+    return [is_about(f) for f in found]
+
+
 def facts_of(offer, allowed=()):
     parts = [(k, tidy(v)) for k, v in offer.items() if k not in ("rivals", "first_step")] + [("allowed", tidy(a)) for a in allowed]
     keys, says, words = set(), {"free"} if offer.get("first_step") == "class" else set(), set()
     for k, text in parts:
-        for key, plain, _ in read(text):
+        for key, plain, *_ in read(text):
             for x in (key, *plain):
                 keys.add(x)
                 if k == "price" and re.fullmatch(r"[\d.]+", x, re.A):
@@ -146,31 +198,35 @@ def names(text, words):
 
 
 def check_facts(ad, facts, rivals=()):
-    """wrong: what does not match, so the ad cannot get a Yes. "fact" is there when a person may add it to the offer.
-    names: other names the offer does not have. A person should look at them."""
-    keys, says, words, wrong, other = set(facts["keys"]), set(facts["says"]), set(facts["words"]), {}, {}
+    """wrong (red): something about the offer does not match, so the ad cannot get a Yes. "fact" is there when a person may add it to the offer.
+    maybe (yellow): a day, time or number that may be about the reader's life. names (yellow): names the offer does not have. A Yes still works."""
+    keys, says, words, wrong, maybe, other = set(facts["keys"]), set(facts["says"]), set(facts["words"]), {}, {}, {}
 
     def add(text, fact):
         wrong.setdefault(text.lower(), {"say": f"“{text}” is not in your offer.", "fact": fact})
     for part in ("hook", "body", "cta"):
         text = tidy(ad[part])
-        for key, _, shown in read(text):
+        found = read(text)
+        for (key, _, shown, *_), about in zip(found, about_offer(text, found)):
             clock = key[6:] if key.startswith("clock ") else ""
             if not (key in keys or clock and (f"time {clock}a" in keys or f"time {clock}p" in keys)):
-                add(shown, "" if key.startswith(("price ", "percent ")) else shown)
+                if about or part == "cta":  # a CTA is always about the offer
+                    add(shown, "" if key.startswith(("price ", "percent ")) else shown)
+                else:
+                    maybe.setdefault(shown.lower(), {"say": f"“{shown}” is not in your offer."})
         for key, shown in promises(text):
             if key not in says:
                 add(shown, "")
         who, plain = people(text, words), f" {re.sub(r'[^A-Za-z0-9 ]', ' ', text)} "
         theirs = [r for r in rivals if r and not all(w in words for w in r.lower().split(" ")) and f" {r} " in plain]
         for n in who:
-            add(n, n)
+            other[n] = True
         for n in theirs:
             add(n, "")
         for n in names(text, words):
             if not any(w in n or n in w for w in who + theirs):
                 other[n] = True
-    return {"wrong": list(wrong.values()), "names": list(other)}
+    return {"wrong": list(wrong.values()), "maybe": [v for k, v in maybe.items() if k not in wrong], "names": list(other)}
 
 
 def word_count(hook):

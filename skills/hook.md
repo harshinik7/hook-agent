@@ -31,7 +31,7 @@ Never say an ad is winning. Nobody outside the brand knows what it sells.
 
 **Use different ideas.** Plan 3 to 5 clearly different ideas before you write. For each one, say who it speaks to and why it fits the offer. Different means a different reason to care or a different person, not the same idea in new words. The 15 hooks must cover all the ideas.
 
-**Check the facts.** Compare every price, date, number, name and promise with the offer sheet. If it is not there, change the hook or ask. This also counts for small details in a story, such as "10 years" or "6 PM".
+**Check the facts.** Compare every price, date, number, name and promise with the offer sheet. A wrong fact about the offer must be fixed. A plain day, time or number from the reader's own life, such as "Monday" or "6 PM", is fine. Look at it once more before you say Yes.
 
 **10 moves we learned from competitor ads.** Each example is our own hook, for an invented coach:
 
