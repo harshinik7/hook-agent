@@ -15,7 +15,7 @@ python3 agent.py demo            Try the older app with a made-up coach.
 python3 agent.py check           Check the older app's data and the Claude connection.
 python3 agent.py label           Label the 73 coach hooks again with Claude. This replaces the saved labels.
 python3 agent.py profit 10000 100 30 10 12999   Work out profit from ad spend, cost per lead, % who come, % who buy and price.
-python3 agent.py build           Update the public example.
+python3 agent.py build           Update the public example. It stops and shows you when words would change. Add --yes to change them.
 python3 agent.py setup           Make the online database, once.
 python3 agent.py live            Put the page, the links, the API and MCP online.
 python3 agent.py test            Run all tests.
@@ -46,8 +46,10 @@ def search(word):
     if len(word) > 100:
         raise agent.AgentError("Please use 100 letters or fewer.")
     find = re.compile(r"(?<!\w)" + re.escape(word), re.I)   # the start of a word, so "ai" does not find "said"
-    rows = [{"brand": a["brand"], "hook": a["hook"], "source": a["ads"][0]["link"]} for a in agent.read_json(agent.DATA / "competitor_ads.json")]
-    rows += [{"brand": h["advertiser"], "hook": h["hook"], "source": h["ad_url"]} for h in agent.read_json(agent.DATA / "hooks.json")["hooks"]]
+    import studio
+    known, coach = studio.education_labels(), agent.load_labels(agent.load_hooks())
+    rows = [{"brand": a["brand"], "hook": a["hook"], "source": a["ads"][0]["link"], "labels": known[a["id"]]} for a in agent.read_json(agent.DATA / "competitor_ads.json")]
+    rows += [{"brand": h["advertiser"], "hook": h["hook"], "source": h["ad_url"], "labels": studio.filled({**coach[h["id"]], "who": coach[h["id"]]["target"]})} for h in agent.read_json(agent.DATA / "hooks.json")["hooks"]]
     return [r for r in rows if find.search(r["hook"])]
 
 
@@ -60,7 +62,8 @@ def run(step, word="", as_json=False):
         return HELP
     if step == "search":
         rows = search(word)
-        lines = [f"{r['brand']}\n   {r['hook']}\n   {r['source']}\n" for r in rows]
+        names = {"pain": "Pain", "promise": "Promise", "number": "Number", "curiosity": "Curiosity", "who": "Target"}
+        lines = ["\n".join([r["brand"], f"   {r['hook']}", *(f"   {names[k]}: {v}" for k, v in r["labels"].items()), f"   {r['source']}", ""]) for r in rows]
         none = "No competitor hook has that word."
     else:
         ads, top = example()

@@ -105,7 +105,9 @@ main { padding:0 var(--gap) 56px } .home { display:grid; grid-template-columns:m
 .chips { display:flex; flex-wrap:wrap; gap:8px } .chips .btn { text-transform:none }
 
 /* 2 Strategy */
-.patterns li { display:grid; grid-template-columns:44px minmax(0,1fr) minmax(0,1.1fr); gap:10px 28px; padding:30px 0; border-top:1px solid var(--line) } .patterns li:last-child { padding-bottom:0 } .patterns .mono:first-child { padding-top:6px } .patterns h3 + p { margin:8px 0 } .patterns blockquote { padding:4px 0 4px 26px; border-left:3px solid var(--peri); align-self:start } .patterns .quote { font-size:clamp(21px,1.7vw,24px); margin-bottom:8px }
+.patterns li { display:grid; grid-template-columns:44px minmax(0,1fr) minmax(0,1.1fr); gap:10px 28px; padding:30px 0; border-top:1px solid var(--line) } .patterns li:last-child { padding-bottom:0 } .patterns .mono:first-child { padding-top:6px } .patterns h3 + p { margin:8px 0 } .patterns blockquote { padding:4px 0 4px 26px; border-left:3px solid var(--peri); align-self:start } .patterns .quote { font-size:clamp(21px,1.7vw,24px); margin-bottom:8px } .patterns blockquote .meta { margin:0 }
+.more .open, .more[open] .shut { display:none } .more[open] .open { display:inline } .patterns .more { grid-column:2 / -1 } .patterns .more .three { margin:8px 0 26px } .both { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 36px } .both .mono:first-child { padding:0 0 8px } .uses ul { display:grid; gap:8px } .patterns .uses li { display:block; padding:0; border:0 }
+.learnt ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px 36px } .learnt li { display:grid; gap:6px; align-content:start } .labels { display:grid; gap:6px; margin-top:16px } .labels > div { display:grid; grid-template-columns:110px minmax(0,1fr); gap:12px; align-items:baseline }
 .ideas li { padding:34px 0; border-top:1px solid var(--line) } .ideas li:first-child { border:0; padding-top:0 } .ideas li:last-child { padding-bottom:0 } .ideas .name { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 20px } .ideas h3 { font-size:clamp(28px,2.9vw,38px); font-weight:300; line-height:1.15 } .ideas .name .mono:last-child { margin-left:auto }
 
 /* 3 Create */
@@ -155,7 +157,7 @@ footer { padding:0 var(--gap) 40px; text-align:center }
   header.glass:has(nav:not([hidden])) { -webkit-backdrop-filter:none; backdrop-filter:none; background:#201E1B }
   .story { grid-template-columns:1fr; gap:0 } .story li { position:relative; display:grid; grid-template-columns:56px 1fr; gap:0 22px; padding-bottom:38px } .story li:last-child { padding-bottom:0 } .story .tile { position:static; grid-row:1/3 } .story li:not(:last-child) .tile::after { top:64px; bottom:8px; left:28px; right:auto; width:1px; height:auto; background:var(--edge) } .story h3 { margin:2px 0 6px } .story p { max-width:none }
   .features { grid-template-columns:1fr; gap:44px } .hookcard { width:94% } .hookcard .idea { right:16px } .faq summary { padding:18px } .faq details p { padding:0 18px 20px }
-  .group, .fields, .three { grid-template-columns:1fr } .patterns li { grid-template-columns:1fr } .patterns .mono:first-child { padding:0 } .patterns blockquote { padding-left:18px } .three { gap:16px }
+  .group, .fields, .three { grid-template-columns:1fr } .patterns li, .both, .learnt ol { grid-template-columns:minmax(0,1fr) } .patterns .more { grid-column:auto } .patterns .mono:first-child { padding:0 } .patterns blockquote { padding-left:18px } .three { gap:16px }
   .bar { padding:6px 10px 6px 16px; top:calc(var(--head,66px) + 6px) } .filters { order:3; width:100%; justify-content:space-between } .filters button { padding:0 11px } .bar .plain { min-height:40px }
   .ad { grid-template-columns:minmax(0,1fr) } .num { display:none } .acts { grid-template-columns:repeat(3,1fr); grid-row:3 } .acts .btn { min-height:52px; padding:0 8px } .checks { grid-column:1; grid-row:2; margin:6px 0 4px } .edit ~ .acts { grid-template-columns:1.6fr 1fr }
   .one .ad { grid-template-columns:minmax(0,1fr); padding-bottom:0 } .one .acts { grid-column:1; gap:8px; bottom:calc(62px + env(safe-area-inset-bottom)); margin:6px -8px 0; padding:12px 8px 20px } .one .acts .btn { min-height:60px; font-size:17px; padding:0 6px }
@@ -393,8 +395,10 @@ function brandCard(b) {
     el("div", { className: "links" }, see, b.link && outside(b.link, "Source", "Source for " + b.name), b.page && outside(b.page, "Facebook", "Facebook page of " + b.name), mine() && el("button", { type: "button", className: "plain", textContent: "Remove", ariaLabel: "Remove " + b.name, onclick: () => run("drop-brand", { name: b.name }) })));
   return on ? [card, el("li", { className: "paper seen" }, el("ul", {}, ...ads.map(theirAd)))] : [card];
 }
+const theirLabels = a => Object.keys(a.labels || {}).length > 0 && el("dl", { className: "labels" }, ...[["Pain", "pain"], ["Promise", "promise"], ["Number", "number"], ["Curiosity", "curiosity"], ["Target", "who"]].filter(([, v]) => a.labels[v]).map(([k, v]) => el("div", {}, mono(k, "dt"), el("dd", { textContent: a.labels[v][0].toUpperCase() + a.labels[v].slice(1) }))));
 const theirAd = a => el("li", {}, el("p", { className: "quote", textContent: a.hook || "No text in this ad" }), el("div", { className: "meta" }, mono(a.days === null ? "Start date not known" : `Running for ${many(a.days, "day")}`), a.copies > 1 && mono(many(a.copies, "copy", "copies")), a.link && outside(a.link, "View ad", "View ad by " + a.brand)),
-  a.breakdown ? el("dl", { className: "three" }, ...[["Their idea", "idea"], ["What to learn", "learn"], ["What to avoid", "avoid"]].map(([k, v]) => el("div", {}, mono(k, "dt"), el("dd", { textContent: a.breakdown[v] })))) : !S.compared && el("p", { className: "small grey", style: "margin-top:12px", textContent: "We study this ad when you continue to Strategy." }));
+  theirLabels(a),
+  a.breakdown ? el("details", { className: "more" }, showMore(), el("dl", { className: "three" }, ...[["Their idea", "idea"], ["What to learn", "learn"], ["What to avoid", "avoid"]].map(([k, v]) => el("div", {}, mono(k, "dt"), el("dd", { textContent: a.breakdown[v] }))))) : !S.compared && el("p", { className: "small grey", style: "margin-top:12px", textContent: "We study this ad when you continue to Strategy." }));
 function addBrand() {
   const name = el("input", { className: "in", id: "addname", maxLength: 80 }), link = el("input", { className: "in", id: "addpage", inputMode: "url", maxLength: 300 }), wrong = problem(), add = () => run("add-brand", { name: name.value, page: link.value.trim() }, wrong);
   return el("details", { style: "margin-top:18px" }, el("summary", { textContent: "Add a brand" }), el("form", { className: "fields", style: "margin-top:10px", onsubmit: e => { e.preventDefault(); add(); } }, el("div", {}, el("label", { htmlFor: "addname", textContent: "Brand name" }), name), el("div", {}, el("label", { htmlFor: "addpage" }, "Facebook page link", el("small", { textContent: " (optional)" })), link), el("div", { className: "wide" }, el("button", { className: "btn", textContent: "Add brand" }), wrong)));
@@ -427,21 +431,33 @@ function pasteBox(open) {
 /* ---------- 2. strategy ---------- */
 function step2() {
   const count = S.ads.filter(a => a.hook).length, few = mine() && count > 0 && count < 10, kids = S.moved ? [movedNote()] : [];
-  if (S.patterns.length || (mine() && count)) kids.push(sheet(S.compared ? "What works in coach ads" : "What works in your field", S.compared || "Clues from their ads, not proof. Only the brand knows what an ad sells.", "paper",
+  const learned = S.learned || [...S.patterns].sort((a, b) => b.ids.length - a.ids.length).slice(0, 3).map(p => `${p.ids.length} of ${many(count, "ad")}: ${p.title}. ${p.text}`);
+  if (learned.length) kids.push(sheet(learned.length === 3 ? "The 3 things we learned" : "What we learned", "", "paper learnt", el("ol", {}, ...learned.map((t, i) => el("li", {}, mono(two(i + 1), "span"), el("p", { textContent: t }))))));
+  if (S.patterns.length || (mine() && count)) kids.push(sheet(S.compared ? "What we see often in coach ads" : "What we see often in your field", S.compared || "This only counts how often a style appears. It does not show what sells.", "paper",
     few && el("p", { style: "margin-bottom:20px" }, `Only ${many(count, "ad")} so far, so these clues are weak. Add more ads in Research. 10 or more is better.`),
-    S.patterns.length > 0 && el("ol", { className: "patterns" }, ...S.patterns.map((p, i) => { const ad = S.ads.find(a => a.key === p.example);
-      return el("li", {}, mono(two(i + 1)), el("div", {}, el("h3", { textContent: p.title }), el("p", { className: "grey", textContent: p.text }), p.tip ? el("p", { textContent: "What to do: " + p.tip }) : mono(`Seen in ${p.ids.length} of ${many(count, "ad")}`)), el("blockquote", {}, el("p", { className: "quote", textContent: ad.hook }), mono(ad.brand + (ad.days === null ? "" : `, running for ${many(ad.days, "day")}`)))); })),
+    S.patterns.length > 0 && el("ol", { className: "patterns" }, ...S.patterns.map(pattern)),
     mine() && (!S.patterns.length || S.stale) && el("div", { className: "row", style: "margin-top:28px" }, button(S.patterns.length ? "Study the new ads" : "Study their ads", () => run("study"), S.patterns.length ? "btn" : "go"))));
   if (S.ideas.length) kids.push(sheet("Our plan for your ads", `${S.ideas.length} different ideas. Your 15 ads cover all of them.`, "paper", el("ol", { className: "ideas" }, ...S.ideas.map((idea, i) => { const n = S.written.filter(a => a.idea === idea.id).length;
     return el("li", {}, el("div", { className: "name" }, mono(two(i + 1), "span"), el("h3", { textContent: idea.title }), n > 0 && mono(many(n, "ad"), "span")), el("dl", { className: "three" }, ...[["The idea", "idea"], ["Who it speaks to", "who"], ["Why it fits", "why"]].map(([k, v]) => el("div", {}, mono(k, "dt"), el("dd", { textContent: idea[v] }))))); })),
     mine() && el("div", { className: "row", style: "margin-top:28px" }, button("Make a new plan", () => run("plan"), "btn slim"))));
   else if (mine() && !S.moved) kids.push(sheet("Our plan for your ads", "3 to 5 different ideas, made for your offer.", "paper", el("div", { className: "row" }, button("Make the plan", () => run("plan"), S.patterns.length || !count ? "go" : "btn"))));
-  if (S.compared) kids.push(sheet("What each hook learned from", "Before each new hook was written, we looked at how these real ads start.", "paper", el("ol", { className: "made" }, ...S.written.map(a => el("li", {}, el("div", {}, mono(a.move), el("p", { className: "quote", textContent: a.hook })), learnedList(a))))));
+  if (S.written.some(a => a.from)) kids.push(sheet("What each hook learned from", "Real ads that use a similar idea. No words were copied. If no real ad fits, you see only the pattern.", "paper", el("details", { className: "more" }, showMore(many(S.written.length, "hook")), el("ol", { className: "made" }, ...S.written.map(a => el("li", {}, el("div", {}, mono(a.move), el("p", { className: "quote", textContent: a.hook })), learnedList(a) || el("p", { className: "small grey", textContent: "Pattern only" })))))));
   if (S.ideas.length || S.compared) kids.push(el("div", { className: "row next" }, button(S.written.length ? "Continue to create" : "Write 15 ads", () => { go(3); if (mine() && !S.busy && !S.written.length) run("write"); }, "go big")));
   return page("Strategy", "What we learned, and the ideas we will use.", null, ...kids);
 }
 
-const learnedList = a => a.from.length > 0 && el("ul", {}, ...a.from.map(k => S.ads.find(x => x.key === k)).map(x => el("li", {}, el("p", { textContent: x.hook }), el("div", { className: "meta" }, mono(x.brand), outside(x.link, "View ad", "View ad by " + x.brand)))));
+const showMore = (what = "") => el("summary", { className: "again" }, el("span", { className: "shut", textContent: "Show more" }), el("span", { className: "open", textContent: "Show less" }), what && el("span", { className: "grey small", textContent: ` (${what})` }));
+const theirLine = ad => el("blockquote", {}, el("p", { className: "quote", textContent: ad.hook }), el("div", { className: "meta" }, mono(ad.brand + (ad.days === null ? "" : `, running for ${many(ad.days, "day")}`)), ad.link && outside(ad.link, "View ad", "View ad by " + ad.brand)));
+function pattern(p, i) {
+  const seen = k => S.ads.find(a => a.key === k), first = seen(p.example), all = S.total || S.ads.filter(a => a.hook).length;
+  const second = p.second ? seen(p.second) : p.ids.map(seen).filter(a => a && a.key !== p.example).sort((a, b) => (a.brand === first.brand) - (b.brand === first.brand))[0];
+  const ours = S.written.filter(a => p.ours ? p.ours.includes(a.id) : a.move?.toLowerCase() === p.title.toLowerCase()), part = (name, text) => text && el("div", {}, mono(name, "dt"), el("dd", { textContent: text }));
+  const uses = ours.length === S.written.length && ours.length > 3 ? el("p", { textContent: `All ${ours.length} of our hooks` }) : ours.length ? el("ul", {}, ...ours.map(a => el("li", { textContent: a.hook }))) : p.ours && el("p", { textContent: "None of our hooks" });
+  return el("li", {}, mono(two(i + 1)), el("div", {}, el("h3", { textContent: p.title }), el("p", { className: "grey", textContent: p.text }), mono(`Seen in ${p.count ?? p.ids.length} of ${many(all, "ad")}`)), theirLine(first),
+    (p.why || second || uses) && el("details", { className: "more" }, showMore(), el("dl", { className: "three" }, part("Why it may work", p.why), part("When not to use it", p.skip), part("What to do", p.tip)),
+      el("div", { className: "both" }, second && el("div", {}, mono(p.shown || "Another real ad"), p.shown && el("p", { className: "small grey", textContent: "One is above. This is the other." }), theirLine(second)), uses && el("div", { className: "uses" }, mono(p.used || "Our hooks that use it"), uses))));
+}
+const learnedList = a => a.from.length > 0 && el("ul", {}, ...a.from.map(k => (S.sources || S.ads).find(x => x.key === k)).map(x => el("li", {}, el("p", { textContent: x.hook }), el("div", { className: "meta" }, mono(x.brand), outside(x.link, "View ad", "View ad by " + x.brand)), theirLabels(x))));
 
 /* ---------- 3. create ---------- */
 let view = "one", now = null;   // one ad at a time, or the full list
@@ -518,7 +534,8 @@ function checksLine(ad, words, check) {
     const look = [...maybe.map(w => w.say), check.names.length && `Not in your offer: ${check.names.join(", ")}. Make sure ${check.names.length === 1 ? "this name is" : "these names are"} right.`].filter(Boolean);
     if (look.length) line.append(el("div", { className: "care" }, icon(STOP), el("div", {}, el("b", { textContent: bad.length ? "Please also look at this." : "Please look. You can still say Yes." }), ...look.map(t => el("p", { textContent: t })))));
   }
-  if (ad.from?.length) line.append(el("details", { className: "full learned" }, el("summary", { textContent: `Learned from ${many(ad.from.length, "real ad")}` }), learnedList(ad)));
+  if (ad.from?.length) line.append(el("details", { className: "full learned" }, el("summary", { textContent: `Learned from ${many(ad.from.length, "real ad")}` }), el("p", { className: "small grey", textContent: "Real ads that use a similar idea. No words were copied." }), learnedList(ad)));
+  else if (ad.from) line.append(el("p", { className: "small grey full", textContent: "Pattern: " + ad.move }));
   if (ad.warnings?.length) line.append(...ad.warnings.map(w => el("div", { className: "full grey" }, w)));
   return line;
 }

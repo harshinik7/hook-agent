@@ -94,6 +94,12 @@
     "idea": "Name one exact person: in their 30s, working, still doing tasks by hand.",
     "learn": "Add real details, so the right person knows it is for them.",
     "avoid": "It is a long line. Most of it comes before the point."
+   },
+   "labels": {
+    "pain": "still doing repetitive tasks by hand while working full-time",
+    "number": "30s",
+    "curiosity": "what \"this\" is",
+    "who": "people in their 30s who work full-time and do repetitive tasks manually"
    }
   },
   {
@@ -109,6 +115,10 @@
     "idea": "Take away the fear of being new to Claude.",
     "learn": "Say the worry first, then say it is fine.",
     "avoid": "It needs people to know the tool's name already."
+   },
+   "labels": {
+    "pain": "never having opened Claude",
+    "who": "people who have never opened Claude"
    }
   },
   {
@@ -124,6 +134,9 @@
     "idea": "Offer a skill that top companies look for.",
     "learn": "It links the skill to what an employer wants.",
     "avoid": "Long and formal. It is hard to say in one breath."
+   },
+   "labels": {
+    "promise": "master the AI-powered business analysis that top companies want"
    }
   },
   {
@@ -139,6 +152,11 @@
     "idea": "Tell the story of a student who got a job.",
     "learn": "Real people make a course easier to trust.",
     "avoid": "Use a story only if it is true and you may share it."
+   },
+   "labels": {
+    "promise": "a Power BI job",
+    "curiosity": "how the student got the job",
+    "who": "a student"
    }
   },
   {
@@ -154,6 +172,9 @@
     "idea": "Invite people to a live demo that helps with an IT job.",
     "learn": "A free demo is a small first step.",
     "avoid": "It starts with the class, not with the person."
+   },
+   "labels": {
+    "promise": "get guidance to land an IT job"
    }
   },
   {
@@ -169,6 +190,11 @@
     "idea": "Promise a place in the top 1% of marketers.",
     "learn": "It names the job, so marketers look up.",
     "avoid": "A big claim with no reason to believe it."
+   },
+   "labels": {
+    "promise": "become a top 1% marketer in an AI-first world",
+    "number": "1%",
+    "who": "marketers"
    }
   },
   {
@@ -184,6 +210,10 @@
     "idea": "Promise better product management skills.",
     "learn": "It names one job, so the right people notice.",
     "avoid": "Supercharge is a worn word. Say what gets better."
+   },
+   "labels": {
+    "promise": "supercharge your product management skills in an AI-first world",
+    "who": "product managers"
    }
   },
   {
@@ -199,6 +229,11 @@
     "idea": "Promise a place in the top 1% of professionals.",
     "learn": "It speaks to people who want to do well at work.",
     "avoid": "Professional could be anyone. The line has no real moment."
+   },
+   "labels": {
+    "promise": "become a top 1% professional in an AI-first world",
+    "number": "1%",
+    "who": "professionals"
    }
   },
   {
@@ -214,6 +249,11 @@
     "idea": "Show how fast the normal level has moved.",
     "learn": "Then and now, side by side, makes people check where they stand.",
     "avoid": "It can make people feel late. Give them an easy first step."
+   },
+   "labels": {
+    "pain": "saying \"I use AI\" is no longer impressive, just the baseline",
+    "number": "six months",
+    "curiosity": "what is impressive now"
    }
   },
   {
@@ -229,6 +269,10 @@
     "idea": "Ask people to join a 7-day challenge.",
     "learn": "The second line has the real idea: the hype is tiring, the skill is not.",
     "avoid": "The best idea is hidden. Put it first."
+   },
+   "labels": {
+    "number": "7 days",
+    "curiosity": "what the challenge involves"
    }
   },
   {
@@ -244,6 +288,10 @@
     "idea": "Ask people to book a free demo. The video does the rest.",
     "learn": "One action, and it is clear.",
     "avoid": "It gives no reason to stop."
+   },
+   "labels": {
+    "promise": "a free live demo",
+    "curiosity": "what the demo is about"
    }
   },
   {
@@ -259,6 +307,11 @@
     "idea": "Warn that people who use AI will replace people who don't.",
     "learn": "Two short sentences are easy to read and hard to miss.",
     "avoid": "Fear with no way out can push people away. Say what helps."
+   },
+   "labels": {
+    "pain": "AI is replacing people who don't use it",
+    "curiosity": "how to avoid being next",
+    "who": "people who don't use AI"
    }
   },
   {
@@ -274,6 +327,10 @@
     "idea": "Tell people to stop doing tasks by hand.",
     "learn": "A short order is quick to read.",
     "avoid": "It fits everyone, so nobody feels it is for them. Name the task."
+   },
+   "labels": {
+    "pain": "doing tasks manually",
+    "curiosity": "what to do instead"
    }
   },
   {
@@ -289,6 +346,10 @@
     "idea": "Promise a short time: build with AI in 7 days.",
     "learn": "A clear end makes it easy to start.",
     "avoid": "It does not say what they will build."
+   },
+   "labels": {
+    "promise": "build with AI in 7 days",
+    "number": "7 days"
    }
   },
   {
@@ -304,6 +365,10 @@
     "idea": "List every topic, then promise a job placement.",
     "learn": "It says exactly what is taught.",
     "avoid": "A long list and a 100% promise are hard to believe."
+   },
+   "labels": {
+    "promise": "learn data science with generative AI, ML, RAG and agentic AI, with an internship and 100% job placement",
+    "number": "100%"
    }
   },
   {
@@ -319,6 +384,9 @@
     "idea": "Promise a better career, then ask people to join at once.",
     "learn": "The offer is easy to see: it is an AI tools workshop.",
     "avoid": "Big words, no real moment. It asks before it helps."
+   },
+   "labels": {
+    "promise": "supercharge your career with AI tools"
    }
   },
   {
@@ -334,6 +402,10 @@
     "idea": "Announce a 7-day challenge.",
     "learn": "A challenge gives people a start and an end.",
     "avoid": "It is news about the brand. It is not about the reader."
+   },
+   "labels": {
+    "number": "7 days",
+    "curiosity": "what the challenge involves"
    }
   },
   {
@@ -349,6 +421,9 @@
     "idea": "Praise the tools with big words.",
     "learn": "The body names a real wish: automate the tasks you hate.",
     "avoid": "Words like transformative say nothing. Show one task."
+   },
+   "labels": {
+    "promise": "unlock the power of AI tools in a fast, practical way"
    }
   },
   {
@@ -364,6 +439,12 @@
     "idea": "Let students picture being first in their family to get an early internship.",
     "learn": "A proud family moment is easy to picture.",
     "avoid": "The line is long, and it hints at a result."
+   },
+   "labels": {
+    "promise": "be the first in your family to land an internship in your 1st year",
+    "number": "first; 1st year",
+    "curiosity": "what if you became the first in your family to do this",
+    "who": "1st-year students"
    }
   },
   {
@@ -379,6 +460,10 @@
     "idea": "Offer one thing to build: a first AI workflow.",
     "learn": "One clear thing to finish feels possible.",
     "avoid": "Workflow is a tech word. Say the job in plain words."
+   },
+   "labels": {
+    "promise": "build your first AI workflow with Claude",
+    "number": "first"
    }
   },
   {
@@ -394,6 +479,11 @@
     "idea": "Start with a real moment: tomorrow's meeting.",
     "learn": "Tie the first try to something already in their calendar.",
     "avoid": "It names a tool before it names the problem."
+   },
+   "labels": {
+    "pain": "never having used Claude",
+    "curiosity": "how to use Claude for tomorrow's meeting",
+    "who": "people who have never used Claude"
    }
   },
   {
@@ -409,6 +499,10 @@
     "idea": "Show a path from electronics to data science.",
     "learn": "From here to there helps people see themselves.",
     "avoid": "Too many big words for one line."
+   },
+   "labels": {
+    "promise": "turn your engineering knowledge into a tech career in data science",
+    "who": "people with an ECE background"
    }
   },
   {
@@ -424,6 +518,11 @@
     "idea": "Compare two skills: one gets the interview, one gets the job.",
     "learn": "Two matching sentences are easy to remember.",
     "avoid": "It speaks about jobs. Do not promise a job you cannot give."
+   },
+   "labels": {
+    "pain": "technical skills alone only get you the interview",
+    "promise": "soft skills get you the job",
+    "curiosity": "which soft skills get you the job"
    }
   },
   {
@@ -439,8 +538,18 @@
     "idea": "Ask if your career in cybersecurity is safe for the future.",
     "learn": "A question they already ask themselves is a good start.",
     "avoid": "Future-proof is vague. Say what may change."
+   },
+   "labels": {
+    "pain": "worry about whether your cybersecurity career will last",
+    "curiosity": "how to future-proof your cybersecurity career",
+    "who": "people with a cybersecurity career"
    }
   }
+ ],
+ "learned": [
+  "8 of 24 ads speak to one kind of person. We do this too.",
+  "Only 5 of 24 make starting feel easy. Our course is for beginners, so we do this.",
+  "6 of 24 point to a job. Our course does not promise a job, so we do not use this."
  ],
  "patterns": [
   {
@@ -456,7 +565,13 @@
     "L1180387721044130",
     "L1198823739246059"
    ],
-   "example": "L1687226445708974"
+   "example": "L1687226445708974",
+   "second": "L1565895485467630",
+   "why": "The right reader feels the ad is for them.",
+   "skip": "Your buyers are many different kinds of people.",
+   "ours": [
+    15
+   ]
   },
   {
    "title": "Promise a new skill",
@@ -471,7 +586,13 @@
     "L998304359504528",
     "L999377786117602"
    ],
-   "example": "L1689732419524382"
+   "example": "L1689732419524382",
+   "second": "L2098075420893972",
+   "why": "The reader sees what they will get.",
+   "skip": "Your offer does not say what people will learn.",
+   "ours": [
+    6
+   ]
   },
   {
    "title": "Point to a job",
@@ -484,7 +605,11 @@
     "L1342113251332893",
     "L1198823739246059"
    ],
-   "example": "L1319297410248736"
+   "example": "L1319297410248736",
+   "second": "L2020006605595943",
+   "why": "A job is a big reason to join a class.",
+   "skip": "You cannot promise a job. We cannot, so we do not use it.",
+   "ours": []
   },
   {
    "title": "Warn about falling behind",
@@ -497,7 +622,15 @@
     "L1565895485467630",
     "L946000785174880"
    ],
-   "example": "L1520808323246300"
+   "example": "L1520808323246300",
+   "second": "L2244490796331489",
+   "why": "People do not want to be left behind.",
+   "skip": "It may scare or shame the reader.",
+   "ours": [
+    1,
+    9,
+    12
+   ]
   },
   {
    "title": "Make starting feel easy",
@@ -509,7 +642,15 @@
     "L1539865097982092",
     "L4310705169074475"
    ],
-   "example": "L1792888555050266"
+   "example": "L1792888555050266",
+   "second": "L1539865097982092",
+   "why": "A small first step feels safe.",
+   "skip": "Your offer needs skills or experience.",
+   "ours": [
+    2,
+    10,
+    14
+   ]
   }
  ],
  "ideas": [
@@ -557,7 +698,8 @@
    "cta": "Bring your experience. We'll bring the AI. Free class, Sunday, 11 AM.",
    "move": "Show a moment they know",
    "idea": 5,
-   "status": "waiting"
+   "status": "waiting",
+   "from": []
   },
   {
    "id": 2,
@@ -566,7 +708,10 @@
    "cta": "Start from zero this Sunday. Free class, 11 AM.",
    "move": "Remove the fear first",
    "idea": 1,
-   "status": "waiting"
+   "status": "waiting",
+   "from": [
+    "C06"
+   ]
   },
   {
    "id": 3,
@@ -575,7 +720,10 @@
    "cta": "Join before the next report is due. Free live class, Sunday, 11 AM.",
    "move": "Not this, but that",
    "idea": 2,
-   "status": "waiting"
+   "status": "waiting",
+   "from": [
+    "C25"
+   ]
   },
   {
    "id": 4,
@@ -584,7 +732,10 @@
    "cta": "Don't type the third one. Join the free class on Sunday, 11 AM.",
    "move": "Ask a quick yes-or-no question",
    "idea": 2,
-   "status": "waiting"
+   "status": "waiting",
+   "from": [
+    "C40"
+   ]
   },
   {
    "id": 5,
@@ -593,7 +744,10 @@
    "cta": "Skip the tool list. Join the free live class on Sunday, 11 AM.",
    "move": "Name the confusion",
    "idea": 4,
-   "status": "waiting"
+   "status": "waiting",
+   "from": [
+    "C42"
+   ]
   },
   {
    "id": 6,
@@ -602,7 +756,10 @@
    "cta": "Bring your chai to the free live class. Sunday, 11 AM.",
    "move": "Something to do tomorrow",
    "idea": 4,
-   "status": "waiting"
+   "status": "waiting",
+   "from": [
+    "C09"
+   ]
   },
   {
    "id": 7,
@@ -611,7 +768,10 @@
    "cta": "Give us 2 hours. Free class, Sunday, 11 AM.",
    "move": "Ask the painful why",
    "idea": 3,
-   "status": "waiting"
+   "status": "waiting",
+   "from": [
+    "C26"
+   ]
   },
   {
    "id": 8,
@@ -620,7 +780,10 @@
    "cta": "Want to leave on time? Start with the free class, Sunday, 11 AM.",
    "move": "Be the first",
    "idea": 3,
-   "status": "waiting"
+   "status": "waiting",
+   "from": [
+    "C47"
+   ]
   },
   {
    "id": 9,
@@ -629,7 +792,10 @@
    "cta": "See the other way. Free class, Sunday, 11 AM.",
    "move": "Tired of this?",
    "idea": 2,
-   "status": "waiting"
+   "status": "waiting",
+   "from": [
+    "C23"
+   ]
   },
   {
    "id": 10,
@@ -638,7 +804,10 @@
    "cta": "Take the first step free. Sunday, 11 AM.",
    "move": "Show the journey",
    "idea": 5,
-   "status": "waiting"
+   "status": "waiting",
+   "from": [
+    "C50"
+   ]
   },
   {
    "id": 11,
@@ -647,7 +816,8 @@
    "cta": "One meeting worth your time: our free class. Join on Sunday, 11 AM.",
    "move": "Ask the painful why",
    "idea": 3,
-   "status": "waiting"
+   "status": "waiting",
+   "from": []
   },
   {
    "id": 12,
@@ -656,7 +826,8 @@
    "cta": "Beginners, take a seat. Free class, Sunday, 11 AM.",
    "move": "Show a moment they know",
    "idea": 1,
-   "status": "waiting"
+   "status": "waiting",
+   "from": []
   },
   {
    "id": 13,
@@ -665,7 +836,8 @@
    "cta": "Try a free class before you pay. Sunday, 11 AM.",
    "move": "Show a moment they know",
    "idea": 4,
-   "status": "waiting"
+   "status": "waiting",
+   "from": []
   },
   {
    "id": 14,
@@ -674,7 +846,8 @@
    "cta": "If you can type, you can join. Free live class, Sunday, 11 AM.",
    "move": "Ask a quick yes-or-no question",
    "idea": 1,
-   "status": "waiting"
+   "status": "waiting",
+   "from": []
   },
   {
    "id": 15,
@@ -683,7 +856,105 @@
    "cta": "Come and see. Free live class, Sunday, 11 AM.",
    "move": "Call out one exact person",
    "idea": 5,
-   "status": "waiting"
+   "status": "waiting",
+   "from": []
+  }
+ ],
+ "sources": [
+  {
+   "key": "C06",
+   "brand": "Outskill",
+   "hook": "Never opened Claude before? No problem!",
+   "link": "https://www.facebook.com/ads/library/?id=1792888555050266",
+   "labels": {
+    "pain": "never having opened Claude",
+    "who": "people who have never opened Claude"
+   }
+  },
+  {
+   "key": "C25",
+   "brand": "Sanghamitra Sabat",
+   "hook": "Your expertise isn’t the problem. Your visibility is.",
+   "link": "https://www.facebook.com/ads/library/?id=1108218655483074",
+   "labels": {
+    "pain": "Not being visible",
+    "who": "People with expertise"
+   }
+  },
+  {
+   "key": "C40",
+   "brand": "upGrad",
+   "hook": "Scored 70% or above?",
+   "link": "https://www.facebook.com/ads/library/?id=988262390796695",
+   "labels": {
+    "number": "70%",
+    "curiosity": "What a 70% score can get you",
+    "who": "People who scored 70% or above"
+   }
+  },
+  {
+   "key": "C42",
+   "brand": "Scaler",
+   "hook": "Confused between DevOps, Full-Stack or Back-End?",
+   "link": "https://www.facebook.com/ads/library/?id=4252540371633527",
+   "labels": {
+    "pain": "Confused between three career paths",
+    "who": "People choosing between DevOps, full-stack and back-end"
+   }
+  },
+  {
+   "key": "C09",
+   "brand": "Outskill",
+   "hook": "Never used Claude? Start with tomorrow's meeting.",
+   "link": "https://www.facebook.com/ads/library/?id=2356749258494750",
+   "labels": {
+    "pain": "never having used Claude",
+    "curiosity": "how to use Claude for tomorrow's meeting",
+    "who": "people who have never used Claude"
+   }
+  },
+  {
+   "key": "C26",
+   "brand": "Sandeep Das",
+   "hook": "👩‍💼 You solve tough problems—but don’t get paid like a consultant. Why?",
+   "link": "https://www.facebook.com/ads/library/?id=1196535093259855",
+   "labels": {
+    "pain": "Solving tough problems but not being paid like a consultant",
+    "curiosity": "Why the pay does not match",
+    "who": "People who solve tough problems"
+   }
+  },
+  {
+   "key": "C47",
+   "brand": "NxtWave",
+   "hook": "What if you became the first in your family to crack an internship in your 1st year? 🔥",
+   "link": "https://www.facebook.com/ads/library/?id=1180387721044130",
+   "labels": {
+    "promise": "be the first in your family to land an internship in your 1st year",
+    "number": "first; 1st year",
+    "curiosity": "what if you became the first in your family to do this",
+    "who": "1st-year students"
+   }
+  },
+  {
+   "key": "C23",
+   "brand": "Siddharth Rajsekar",
+   "hook": "🚀 Tired of trading time for money in your coaching business?",
+   "link": "https://www.facebook.com/ads/library/?id=1583603505966997",
+   "labels": {
+    "pain": "Trading time for money",
+    "who": "People with a coaching business"
+   }
+  },
+  {
+   "key": "C50",
+   "brand": "Innomatics",
+   "hook": "From ECE to Data Science – Transform Your Engineering Knowledge into Tomorrow’s Tech Career!",
+   "link": "https://www.facebook.com/ads/library/?id=1198823739246059",
+   "labels": {
+    "promise": "turn your engineering knowledge into a tech career in data science",
+    "who": "people with an ECE background"
+   }
   }
  ],
  "top": [

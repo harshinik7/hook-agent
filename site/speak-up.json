@@ -1,6 +1,12 @@
 {
  "note": "The coach and the students are invented. Please do not run these ads.",
- "compared": "We compared 24 strong hooks with 49 others. Strong means the ad ran for 180 days or more, or had 4 or more live ads. It is a clue, not proof.",
+ "compared": "We compared 24 strong ads with 49 others. \"Strong\" only means 180 or more days running, or 4 or more live copies. The ads are from many different fields. This is a clue, not proof.",
+ "total": 73,
+ "learned": [
+  "Promises were in 12 of 24 strong ads and 15 of 49 others. This is the biggest gap, but it could be luck.",
+  "Naming a problem was in 12 of 24 strong ads and 25 of 49 others. That is about the same, so a problem alone is not enough.",
+  "Only a few ads name the class in their first line: 1 of 24 strong ads and 4 of 49 others. We start with the reader too."
+ ],
  "offer": {
   "name": "Speak Up at Work",
   "sell": "Spoken English coaching for work. Coach: Ananya Rao, 9 years as a corporate trainer",
@@ -17,10 +23,6 @@
  },
  "field": "Spoken English coaching for work",
  "brands": [
-  {
-   "name": "World Champion - Speed Reading Intelligence",
-   "about": "skill"
-  },
   {
    "name": "Seven Angels Academy",
    "about": "english speaking"
@@ -108,20 +110,15 @@
  ],
  "ads": [
   {
-   "key": "h49",
-   "brand": "World Champion - Speed Reading Intelligence",
-   "hook": "Your brain is capable of 100x more.",
-   "days": 155,
-   "copies": 8,
-   "link": "https://www.facebook.com/ads/library/?id=1037903125276138"
-  },
-  {
    "key": "h15",
    "brand": "Seven Angels Academy",
    "hook": "Are you a Working Professional / Jobseeker / Business Owner❓",
    "days": 89,
    "copies": 8,
-   "link": "https://www.facebook.com/ads/library/?id=2179793469267875"
+   "link": "https://www.facebook.com/ads/library/?id=2179793469267875",
+   "labels": {
+    "who": "Working professionals, jobseekers, business owners"
+   }
   },
   {
    "key": "h34",
@@ -129,7 +126,13 @@
    "hook": "90 din mein digital business launch karna hai?",
    "days": 200,
    "copies": 5,
-   "link": "https://www.facebook.com/ads/library/?id=1252648833434850"
+   "link": "https://www.facebook.com/ads/library/?id=1252648833434850",
+   "labels": {
+    "promise": "Launch a digital business",
+    "number": "90 days",
+    "curiosity": "Next line says only 3 things are needed",
+    "who": "People who want to start a digital business"
+   }
   },
   {
    "key": "h43",
@@ -137,7 +140,12 @@
    "hook": "😱 Health, Career, Relationships किंवा Money मध्ये वारंवार अडकताय का?",
    "days": 356,
    "copies": 5,
-   "link": "https://www.facebook.com/ads/library/?id=2137286110425282"
+   "link": "https://www.facebook.com/ads/library/?id=2137286110425282",
+   "labels": {
+    "pain": "Getting stuck again and again in health, career, relationships or money",
+    "curiosity": "Next line says it is not your fault",
+    "who": "Marathi speakers who feel stuck"
+   }
   },
   {
    "key": "h38",
@@ -145,15 +153,13 @@
    "hook": "Imagine confidently singing your favorite songs, hitting every note with ease, and feeling completely in sync with the music. It’s not a distant dream – you can achieve this in just 90 days with simple, daily practice.",
    "days": 214,
    "copies": 4,
-   "link": "https://www.facebook.com/ads/library/?id=2133585567184538"
-  },
-  {
-   "key": "h47",
-   "brand": "Billionaire Aniket - BA",
-   "hook": "आपण सगळ्यांच्या expectations पूर्ण करतो…",
-   "days": 268,
-   "copies": 4,
-   "link": "https://www.facebook.com/ads/library/?id=1488931039265747"
+   "link": "https://www.facebook.com/ads/library/?id=2133585567184538",
+   "labels": {
+    "pain": "Singing feels like a distant dream",
+    "promise": "Sing confidently with simple daily practice",
+    "number": "90 days",
+    "who": "Aspiring singers"
+   }
   },
   {
    "key": "h56",
@@ -161,7 +167,11 @@
    "hook": "📚💼 Tired of endless studying for PMP? 💤",
    "days": 64,
    "copies": 6,
-   "link": "https://www.facebook.com/ads/library/?id=4530314237231730"
+   "link": "https://www.facebook.com/ads/library/?id=4530314237231730",
+   "labels": {
+    "pain": "Endless exam study",
+    "who": "People preparing for PMP"
+   }
   },
   {
    "key": "h53",
@@ -169,7 +179,12 @@
    "hook": "You may be right, but is the way you are reacting making him stop listening?",
    "days": 36,
    "copies": 9,
-   "link": "https://www.facebook.com/ads/library/?id=1145894307936867"
+   "link": "https://www.facebook.com/ads/library/?id=1145894307936867",
+   "labels": {
+    "pain": "He stops listening when she reacts",
+    "curiosity": "Is my reaction the real problem?",
+    "who": "Women in relationships"
+   }
   },
   {
    "key": "h22",
@@ -177,7 +192,13 @@
    "hook": "Most business owners are stuck on Level 1 of Claude 🤖 — asking it questions and copy-pasting the answers.",
    "days": 26,
    "copies": 17,
-   "link": "https://www.facebook.com/ads/library/?id=1411125224181893"
+   "link": "https://www.facebook.com/ads/library/?id=1411125224181893",
+   "labels": {
+    "pain": "Stuck at the basic level",
+    "number": "Level 1",
+    "curiosity": "What are the higher levels?",
+    "who": "Business owners"
+   }
   },
   {
    "key": "h39",
@@ -185,7 +206,11 @@
    "hook": "⚠️Attention 11th & 12th Standard Students.",
    "days": 1172,
    "copies": 2,
-   "link": "https://www.facebook.com/ads/library/?id=335110112422331"
+   "link": "https://www.facebook.com/ads/library/?id=335110112422331",
+   "labels": {
+    "curiosity": "Next lines tease a hack",
+    "who": "Class 11 and 12 students"
+   }
   },
   {
    "key": "h46",
@@ -193,7 +218,13 @@
    "hook": "What if just changing your food for 6 days could create a magical transformation? ✨",
    "days": 189,
    "copies": 2,
-   "link": "https://www.facebook.com/ads/library/?id=3178697978980192"
+   "link": "https://www.facebook.com/ads/library/?id=3178697978980192",
+   "labels": {
+    "promise": "A transformation from changing food",
+    "number": "6 days",
+    "curiosity": "So little change for a big result",
+    "who": "People who want better health"
+   }
   },
   {
    "key": "h60",
@@ -201,7 +232,12 @@
    "hook": "If you are relying on one income source, join the FREE VYAPARPRARAMBH Webinar and learn how to build an online side hustle and sustainable business model.",
    "days": 62,
    "copies": 5,
-   "link": "https://www.facebook.com/ads/library/?id=1412878680553505"
+   "link": "https://www.facebook.com/ads/library/?id=1412878680553505",
+   "labels": {
+    "pain": "Relying on one income",
+    "promise": "Build an online side hustle",
+    "who": "People with one income"
+   }
   },
   {
    "key": "h10",
@@ -209,7 +245,11 @@
    "hook": "Struggling With Weight Gain, Stubborn Belly Fat & Low Energy After Menopause?",
    "days": 12,
    "copies": 14,
-   "link": "https://www.facebook.com/ads/library/?id=29339012252386251"
+   "link": "https://www.facebook.com/ads/library/?id=29339012252386251",
+   "labels": {
+    "pain": "Weight gain, belly fat and low energy",
+    "who": "Women after menopause"
+   }
   },
   {
    "key": "h36",
@@ -217,7 +257,11 @@
    "hook": "Are you a Career Gap Female & Struggling with Creating Your Own Identity?",
    "days": 207,
    "copies": 1,
-   "link": "https://www.facebook.com/ads/library/?id=986990547421372"
+   "link": "https://www.facebook.com/ads/library/?id=986990547421372",
+   "labels": {
+    "pain": "Career gap, lost identity",
+    "who": "Women with a career gap"
+   }
   },
   {
    "key": "h44",
@@ -225,7 +269,13 @@
    "hook": "Ever wonder how some people achieve everything they set their minds to while you struggle with self-doubt? 🤔",
    "days": 283,
    "copies": 1,
-   "link": "https://www.facebook.com/ads/library/?id=2247035789038516"
+   "link": "https://www.facebook.com/ads/library/?id=2247035789038516",
+   "labels": {
+    "pain": "Self-doubt while others succeed",
+    "promise": "Achieve what you set your mind to",
+    "curiosity": "What do those people do differently?",
+    "who": "People with self-doubt"
+   }
   },
   {
    "key": "h45",
@@ -233,7 +283,12 @@
    "hook": "Diet try કર્યો, Exercise પણ કર્યું, YouTube પર ઘણી બધી advice પણ જોઈ — છતાં પેટની ચરબી ઓછી નથી થતી?",
    "days": 110,
    "copies": 1,
-   "link": "https://www.facebook.com/ads/library/?id=1085214057814911"
+   "link": "https://www.facebook.com/ads/library/?id=1085214057814911",
+   "labels": {
+    "pain": "Tried diet, exercise and YouTube advice, belly fat stays",
+    "curiosity": "Why has nothing worked?",
+    "who": "Gujarati speakers trying to lose fat"
+   }
   },
   {
    "key": "h72",
@@ -241,7 +296,11 @@
    "hook": "👨‍🏫 क्या आप Certified Parenting Coach या Life Coach बनना चाहते है?",
    "days": 614,
    "copies": 1,
-   "link": "https://www.facebook.com/ads/library/?id=1155883172887701"
+   "link": "https://www.facebook.com/ads/library/?id=1155883172887701",
+   "labels": {
+    "promise": "Become a certified coach",
+    "who": "People who want to become coaches"
+   }
   },
   {
    "key": "h73",
@@ -249,7 +308,11 @@
    "hook": "OPD me ek patient aaya. Aapne routine medicine likh di aur rest karne ko bol diya.",
    "days": 156,
    "copies": 1,
-   "link": "https://www.facebook.com/ads/library/?id=1346675841008412"
+   "link": "https://www.facebook.com/ads/library/?id=1346675841008412",
+   "labels": {
+    "curiosity": "What happened to the patient?",
+    "who": "Doctors"
+   }
   },
   {
    "key": "h06",
@@ -257,7 +320,10 @@
    "hook": "Thyroid Wellness Masterclass — For Indian Women",
    "days": 78,
    "copies": 1,
-   "link": "https://www.facebook.com/ads/library/?id=2031631364207863"
+   "link": "https://www.facebook.com/ads/library/?id=2031631364207863",
+   "labels": {
+    "who": "Indian women with thyroid concerns"
+   }
   },
   {
    "key": "h30",
@@ -265,7 +331,10 @@
    "hook": "Free 90-minute live masterclass.",
    "days": 66,
    "copies": 1,
-   "link": "https://www.facebook.com/ads/library/?id=3191587601031662"
+   "link": "https://www.facebook.com/ads/library/?id=3191587601031662",
+   "labels": {
+    "number": "90 minutes"
+   }
   },
   {
    "key": "h16",
@@ -273,7 +342,11 @@
    "hook": "Do you first think in your mother tongue, translate everything into English in your head, and THEN try to speak?",
    "days": 51,
    "copies": 1,
-   "link": "https://www.facebook.com/ads/library/?id=2554518728394632"
+   "link": "https://www.facebook.com/ads/library/?id=2554518728394632",
+   "labels": {
+    "pain": "Translating in the head before speaking",
+    "who": "People who translate before speaking"
+   }
   },
   {
    "key": "h17",
@@ -281,7 +354,11 @@
    "hook": "You know your work. You understand the subject. You have the knowledge.",
    "days": 51,
    "copies": 1,
-   "link": "https://www.facebook.com/ads/library/?id=1142416274941820"
+   "link": "https://www.facebook.com/ads/library/?id=1142416274941820",
+   "labels": {
+    "curiosity": "Sets up a 'but' that comes next",
+    "who": "Capable professionals"
+   }
   },
   {
    "key": "h09",
@@ -289,7 +366,12 @@
    "hook": "2027 lo mee New Year Resolution enti?",
    "days": 16,
    "copies": 2,
-   "link": "https://www.facebook.com/ads/library/?id=1851177629543138"
+   "link": "https://www.facebook.com/ads/library/?id=1851177629543138",
+   "labels": {
+    "number": "2027",
+    "curiosity": "Next lines turn a resolution into a diabetes question",
+    "who": "Telugu speakers with diabetes"
+   }
   },
   {
    "key": "h19",
@@ -297,13 +379,17 @@
    "hook": "Having knowledge is one thing. Being able to express it is another.",
    "days": 9,
    "copies": 2,
-   "link": "https://www.facebook.com/ads/library/?id=3992859274204898"
+   "link": "https://www.facebook.com/ads/library/?id=3992859274204898",
+   "labels": {
+    "pain": "Knowing but not being able to express it",
+    "who": "Professionals who stay quiet"
+   }
   }
  ],
  "patterns": [
   {
    "title": "Point to a clear result",
-   "text": "12 of 24 strong hooks make a promise, against 15 of the other 49. This is the widest gap we found.",
+   "text": "Promises were in 12 of 24 strong ads and 15 of 49 others. This is the biggest gap, but it could be luck.",
    "tip": "Name one result the reader can picture.",
    "ids": [
     "h34",
@@ -311,7 +397,16 @@
     "h46",
     "h72"
    ],
-   "example": "h34"
+   "count": 27,
+   "example": "h34",
+   "second": "h38",
+   "why": "The reader can picture what may change.",
+   "skip": "You have no real result to show. Never promise one.",
+   "ours": [
+    1,
+    2,
+    6
+   ]
   },
   {
    "title": "Leave one question open",
@@ -319,10 +414,20 @@
    "tip": "Say what is happening, and hold back why or how.",
    "ids": [
     "h22",
-    "h53",
-    "h44"
+    "h44",
+    "h53"
    ],
-   "example": "h22"
+   "count": 33,
+   "example": "h22",
+   "second": "h44",
+   "why": "People want to know the missing part.",
+   "skip": "The line becomes hard to understand.",
+   "ours": [
+    1,
+    2,
+    7,
+    19
+   ]
   },
   {
    "title": "Ask a question they already ask themselves",
@@ -333,29 +438,72 @@
     "h36",
     "h43"
    ],
-   "example": "h53"
+   "count": 37,
+   "example": "h53",
+   "second": "h36",
+   "why": "The reader answers it in their head.",
+   "skip": "Most people would just say no.",
+   "ours": [
+    5,
+    13,
+    14
+   ]
   },
   {
    "title": "Pain alone is not enough",
    "text": "Naming a pain is just as common in both groups: 12 of 24 strong hooks and 25 of the other 49. Numbers are also about even: 5 of 24 and 9 of 49.",
    "tip": "Pair the pain with a result or an open question. Use a number only when it is real and helps.",
    "ids": [
-    "h53",
     "h10",
-    "h56"
+    "h56",
+    "h53"
    ],
-   "example": "h10"
+   "count": 37,
+   "example": "h10",
+   "second": "h56",
+   "why": "A problem gets attention. A result or an open question gives a reason to read on.",
+   "skip": "It may shame the reader, or point at their health or money.",
+   "ours": [
+    1,
+    2,
+    6,
+    7
+   ],
+   "shown": "2 real ads that name a problem",
+   "used": "Our hooks that add a result or an open question"
   },
   {
    "title": "Rarely open with the class",
    "text": "Only 1 of 24 strong hooks says free, webinar or masterclass in the first line. It is rare in the rest too: 4 of 49.",
    "tip": "Start with the reader. Mention the free webinar later in the ad.",
    "ids": [
-    "h60",
     "h30",
-    "h06"
+    "h06",
+    "h60"
    ],
-   "example": "h60"
+   "count": 5,
+   "example": "h30",
+   "second": "h06",
+   "why": "Starting with the reader feels more personal.",
+   "skip": "People already know you and only need the date.",
+   "ours": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    13,
+    14,
+    16,
+    17,
+    18,
+    19
+   ],
+   "shown": "2 real ads that do name the class first"
   }
  ],
  "ideas": [],
@@ -367,7 +515,6 @@
    "cta": "Free webinar join karein. Live on Zoom, Sunday, 11 AM.",
    "move": "Tell a short story",
    "from": [
-    "h38",
     "h34"
    ],
    "status": "waiting"
@@ -379,8 +526,7 @@
    "cta": "Agle interview se pehle yeh webinar join karein. Free, live on Zoom, Sunday, 11 AM.",
    "move": "Start with a number",
    "from": [
-    "h34",
-    "h46"
+    "h34"
    ],
    "status": "waiting"
   },
@@ -391,8 +537,7 @@
    "cta": "Join the free webinar, live on Zoom. Sunday, 11 AM.",
    "move": "Show that you understand",
    "from": [
-    "h17",
-    "h47"
+    "h17"
    ],
    "status": "waiting"
   },
@@ -403,8 +548,7 @@
    "cta": "Naye saal mein pehle yeh join karo: free webinar, live on Zoom, Sunday, 11 AM.",
    "move": "Ask about this time of year",
    "from": [
-    "h09",
-    "h53"
+    "h09"
    ],
    "status": "waiting"
   },
@@ -414,10 +558,7 @@
    "body": "Avoiding it feels safe, until the next one comes. Sneha is a bank officer, and it took her weeks, not one day. Results depend on practice. The free webinar shows you a short daily practice you can do alone.",
    "cta": "This Sunday at 11 AM, join us live on Zoom. The webinar is free.",
    "move": "Tell a short story",
-   "from": [
-    "h38",
-    "h73"
-   ],
+   "from": [],
    "status": "waiting"
   },
   {
@@ -427,8 +568,7 @@
    "cta": "Sunday, 11 AM ko Zoom pe live join karein. Webinar free hai.",
    "move": "Leave one thing open",
    "from": [
-    "h22",
-    "h49"
+    "h22"
    ],
    "status": "waiting"
   },
@@ -439,8 +579,7 @@
    "cta": "Is Sunday, 11 AM, free webinar join karein. Yeh Zoom pe live hai.",
    "move": "Tell a short story",
    "from": [
-    "h73",
-    "h47"
+    "h73"
    ],
    "status": "waiting"
   },
@@ -463,8 +602,7 @@
    "cta": "Sunday, 11 AM, Zoom pe free webinar live join kar lijiye.",
    "move": "Ask about the problem",
    "from": [
-    "h16",
-    "h53"
+    "h16"
    ],
    "status": "waiting"
   },
@@ -487,8 +625,7 @@
    "cta": "Be there on Sunday, 11 AM. The webinar is free and live on Zoom.",
    "move": "Ask \"what if\"",
    "from": [
-    "h46",
-    "h38"
+    "h46"
    ],
    "status": "waiting"
   },

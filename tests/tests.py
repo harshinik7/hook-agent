@@ -322,9 +322,9 @@ class PublicSite(unittest.TestCase):
 
     def test_the_public_file_has_only_the_agreed_parts(self):
         data = agent.read_json(build_site.SITE_DATA)
-        self.assertEqual(set(data), {"offer", "field", "brands", "ads", "patterns", "ideas", "written", "top"})
+        self.assertEqual(set(data), {"offer", "field", "brands", "ads", "learned", "patterns", "ideas", "written", "sources", "top"})
         for ad in data["written"]:
-            self.assertEqual(set(ad), {"id", "hook", "body", "cta", "move", "idea", "status"})
+            self.assertEqual(set(ad), {"id", "hook", "body", "cta", "move", "idea", "status", "from"})
         fresh = build_site.public_data(studio.example_state())
         self.assertEqual({k: data[k] for k in ("offer", "field", "brands", "ads", "patterns")}, {k: fresh[k] for k in ("offer", "field", "brands", "ads", "patterns")})
 
@@ -338,7 +338,7 @@ class PublicSite(unittest.TestCase):
     def test_the_second_example(self):
         data, saved, chosen = agent.read_json(build_site.COACH_SITE), agent.read_json(build_site.COACH_ADS), agent.read_json(build_site.COACH_HOOKS)
         self.assertEqual(data, build_site.coach_data())
-        self.assertEqual(set(data), {"note", "compared", "offer", "field", "brands", "ads", "patterns", "ideas", "written", "top"})
+        self.assertEqual(set(data), {"note", "compared", "total", "learned", "offer", "field", "brands", "ads", "patterns", "ideas", "written", "top"})
         self.assertEqual([[a[k] for k in ("id", "hook", "body", "cta")] for a in data["written"]], [[a[k] for k in ("id", "hook", "body", "cta")] for a in saved["written"]])
         self.assertEqual((len(data["written"]), data["top"]), (15, chosen["top"]))     # the reasons are word for word
         for word in ("coach", "students", "invented", "do not run"):
@@ -348,9 +348,49 @@ class PublicSite(unittest.TestCase):
             self.assertEqual((ad["hook"], ad["link"], ad["brand"]), (real[ad["key"]]["hook"], real[ad["key"]]["ad_url"], real[ad["key"]]["advertiser"]))
         shown = {ad["key"] for ad in data["ads"]}
         self.assertTrue(all(set(a["from"]) <= shown for a in data["written"]))
-        self.assertEqual([a["id"] for a in data["written"] if not a["from"]], [19])      # no real ad truly fits it, so the page shows only the pattern
+        self.assertEqual([a["id"] for a in data["written"] if not a["from"]], [6, 19])      # no real ad truly fits it, so the page shows only the pattern
         self.assertTrue(all(a["move"] for a in data["written"]))
         self.assertTrue(all({p["example"], *p["ids"]} <= shown for p in data["patterns"]))
+
+    def test_the_breakdown_is_honest(self):
+        work, coach = agent.read_json(studio.SITE / "data.json"), agent.read_json(studio.SITE / "speak-up.json")
+        for data in (work, coach):
+            keys, hooks = {a["key"] for a in data["ads"]}, {a["id"] for a in data["written"]}
+            self.assertEqual(len(data["learned"]), 3)
+            self.assertFalse(re.search(r"[{}]", " ".join(data["learned"])))
+            for p in data["patterns"]:
+                self.assertTrue(p["why"] and p["skip"] and p["example"] != p["second"], p["title"])
+                self.assertTrue({p["example"], p["second"]} <= keys and set(p["ours"]) <= hooks, p["title"])
+            for a in data["ads"]:
+                self.assertTrue(a["link"].startswith("https://www.facebook.com/ads/library/?id="))
+                self.assertTrue(set(a["labels"]) <= {"pain", "promise", "number", "curiosity", "who"} and all(a["labels"].values()))   # an empty label is not shown
+        self.assertEqual(coach["learned"][0], "Promises were in 12 of 24 strong ads and 15 of 49 others. This is the biggest gap, but it could be luck.")
+        self.assertEqual([(p["count"], coach["total"]) for p in coach["patterns"]], [(27, 73), (33, 73), (37, 73), (37, 73), (5, 73)])
+        for text in (coach["compared"], self.read_guide(), (agent.ROOT / "skills" / "hook.md").read_text(encoding="utf-8")):
+            self.assertIn("180 or more days running, or 4 or more live copies. The ads are from many different fields.", text)
+        real = {a["id"]: a for a in agent.read_json(studio.RIVAL_ADS)}
+        saved = {h["id"]: h["learned_from"] for h in agent.read_json(studio.AI_HOOKS)}
+        self.assertEqual({a["id"]: a["from"] for a in work["written"]}, {i: [s] if s else [] for i, s in saved.items()})
+        for s in work["sources"]:
+            self.assertEqual((s["hook"], s["brand"], s["link"]), (real[s["key"]]["hook"], real[s["key"]]["brand"], real[s["key"]]["ads"][0]["link"]))
+        self.assertNotIn("What works in", self.page)
+        self.assertIn("Real ads that use a similar idea. No words were copied.", self.page)
+        notes = agent.read_json(studio.NOTES)["speak-up"]["sources"]
+        self.assertEqual({str(a["id"]): a["from"] for a in coach["written"]}, notes)
+        labels, more = studio.education_labels(), agent.read_json(studio.LABELS)
+        self.assertEqual((len(labels), len(more)), (53, 29))
+        self.assertEqual((labels["C37"]["pain"], labels["C52"], labels["C43"]), ("Still thinking about GATE preparation", {"number": "February 2027 batch"}, {}))
+        self.assertEqual({s["key"]: s["labels"] for s in work["sources"]}, {s["key"]: labels[s["key"]] for s in work["sources"]})
+
+    @staticmethod
+    def read_guide():
+        return (agent.ROOT / "docs" / "guide.md").read_text(encoding="utf-8")
+
+    def test_an_edited_hook_has_no_source(self):
+        state = studio.example_state()
+        state["written"][1]["hook"] = "My own new words."
+        seen = {a["id"]: a["from"] for a in studio.explain(studio.public_view(state))["written"]}
+        self.assertEqual((seen[2], seen[3]), ([], ["C25"]))
 
     def test_only_what_a_person_approved_goes_public(self):
         state = studio.example_state()
@@ -399,7 +439,7 @@ class PublicSite(unittest.TestCase):
 
     def test_the_4_steps_use_the_agreed_words(self):
         self.assertIn('const NAMES = ["", "Research", "Strategy", "Create", "Launch"];', self.page)
-        for words in ("In your field, we're looking at these", "Their idea", "What to learn", "What to avoid", "What works in your field", "Our plan for your ads", "Facts match your offer", "Your top 3", "Why did you pick this one?", "Ready to copy into your ads", "these are your picks, not results", "This is a saved example.", "Start with your own product", "Your field changed. Find new competitors?", "All approved ads", "Download file", "Print or save as PDF", "Share with client", "See their choices"):
+        for words in ("In your field, we're looking at these", "Their idea", "What to learn", "What to avoid", "What we see often in your field", "The 3 things we learned", "Show more", "When not to use it", "Our plan for your ads", "Facts match your offer", "Your top 3", "Why did you pick this one?", "Ready to copy into your ads", "these are your picks, not results", "This is a saved example.", "Start with your own product", "Your field changed. Find new competitors?", "All approved ads", "Download file", "Print or save as PDF", "Share with client", "See their choices"):
             self.assertIn(words, self.page)
 
     def test_the_look_follows_the_rules(self):
@@ -471,8 +511,8 @@ class FreshCopy(unittest.TestCase):
     def files(self):
         return {str(p.relative_to(self.root)): p.read_bytes() for p in self.root.rglob("*") if p.is_file() and not {"projects", "__pycache__"} & set(p.relative_to(self.root).parts)}
 
-    def build(self):
-        return subprocess.run([sys.executable, "agent.py", "build"], cwd=self.root, capture_output=True, text=True, timeout=60)
+    def build(self, *more):
+        return subprocess.run([sys.executable, "agent.py", "build", *more], cwd=self.root, capture_output=True, text=True, timeout=60)
 
     def open_the_app(self):
         """Opens the page, changes one ad and stops the app."""
@@ -562,11 +602,27 @@ class FreshCopy(unittest.TestCase):
         self.assertIn("or a reason", self.build().stderr)
         self.assertEqual(self.files(), before)
 
+    def test_an_old_projects_folder_never_brings_old_hooks_back(self):
+        code = "import agent, studio; c = studio.Studio().client(studio.EXAMPLE); c.change(lambda s: (s['written'][9].update(hook='An old hook.', move='Old label'), s.update(top=s['top'][::-1])))"
+        self.assertEqual(subprocess.run([sys.executable, "-c", code], cwd=self.root, capture_output=True, timeout=60).returncode, 0)
+        done = self.build()
+        self.assertNotEqual(done.returncode, 0)
+        for words in ("Ad 10, hook", "Ad 10, label", "your saved words: An old hook.", "Top 3", "Nothing was changed"):
+            self.assertIn(words, done.stderr)
+        self.assertEqual(self.files(), self.before)
+
     def test_a_new_choice_reaches_every_file(self):
         code = "import agent, studio; studio.Studio().client(studio.EXAMPLE).choose({'id': 2, 'status': 'yes', 'hook': 'Never used AI? Good. Start here.'})"
         done = subprocess.run([sys.executable, "-c", code], cwd=self.root, capture_output=True, text=True, timeout=60)
         self.assertEqual(done.returncode, 0, done.stderr)
-        self.assertEqual(self.build().returncode, 0)
+        done = self.build()                            # it stops, and shows the ad that would change
+        self.assertNotEqual(done.returncode, 0)
+        self.assertNotIn("Traceback", done.stderr)
+        for words in ("different from the website", "Ad 2, hook", "website now: Never used AI? Good. No bad habits to fix.", "your saved words: Never used AI? Good. Start here.", "build --yes"):
+            self.assertIn(words, done.stderr)
+        self.assertNotIn("Ad 3", done.stderr)
+        self.assertEqual(self.files(), self.before)
+        self.assertEqual(self.build("--yes").returncode, 0)
         now = self.files()
         self.assertEqual({k for k in now if now[k] != self.before.get(k)}, {"site/data.json", "data/example_ads.json", "example/approved_ads.csv", "example/report.md"})   # ad 2 is in the top 3
         self.assertTrue(all("Good. Start here." in now[k].decode() for k in ("site/data.json", "data/example_ads.json", "example/approved_ads.csv", "example/report.md")))
@@ -1111,7 +1167,7 @@ class WhatWorks(ClientBase):
         self.labels = [{"id": k, "pain": "x", "promise": "", "number": "", "curiosity": "", "who": "", "idea": "It names a moment.", "learn": "Be plain.", "avoid": "A slow start."} for k in self.keys]
 
     def patterns(self, **extra):
-        return [{"title": f"Move {n}", "text": "They say it plainly.", "ids": self.keys[:n + 1], "example": self.keys[0], **extra} for n in range(3)]
+        return [{"title": f"Move {n}", "text": "They say it plainly.", "why": "It is clear.", "skip": "You have no proof.", "ids": self.keys[:n + 1], "example": self.keys[0], **extra} for n in range(3)]
 
     def test_patterns_use_real_ads_only(self):
         with self.claude([{**self.labels[0], "learn": "It is a winning ad."}] + self.labels[1:], self.labels, self.patterns(ids=["L999"], example="L999"), self.patterns(text="A winning move."), self.patterns(), IDEAS_FOR_US):

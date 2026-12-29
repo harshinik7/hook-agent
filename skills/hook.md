@@ -60,13 +60,13 @@ Never say an ad is winning. Nobody outside the brand knows what it sells.
 
 **Patterns we found in 73 real coach ads:**
 
-- **Promise a clear result.** 12 of 24 strong ads, 15 of 49 others. This is the widest gap.
+- **Promise a clear result.** 12 of 24 strong ads, 15 of 49 others. This is the biggest gap, but it could be luck.
 - **Leave a question open.** 13 of 24 strong ads, 20 of 49 others. Say what happens, not why.
 - **Ask what they already ask themselves.** 14 of 24 strong ads, 23 of 49 others.
 - **Pain alone is not enough.** 12 of 24 strong ads, 25 of 49 others. Add a result or an open question.
 - **Do not start with the class.** 1 of 24 strong ads, 4 of 49 others said free, webinar or masterclass first.
 
-"Strong" means the ad ran 180+ days or had 4+ live copies. These are clues, not proof. We studied the first line of ad text, not spoken words, so test hooks in real videos.
+"Strong" only means 180 or more days running, or 4 or more live copies. The ads are from many different fields. These are clues, not proof. We studied the first line of ad text, not spoken words, so test hooks in real videos.
 
 ## Rules
 

@@ -3,6 +3,7 @@
   python3 agent.py build
 """
 import json
+import re
 
 import agent
 import apify
@@ -39,7 +40,9 @@ def public_data(state=None):
     if len(ads) < 3:
         raise agent.AgentError("Say Yes to at least 3 ads in the app first.")
     view = studio.public_view(seed)
-    return {**{k: view[k] for k in ("offer", "field", "brands", "ads", "patterns", "ideas")}, "written": ads,
+    view["written"] = ads
+    view = studio.explain(view)
+    return {**{k: view[k] for k in ("offer", "field", "brands", "ads", "learned", "patterns", "ideas", "written", "sources")},
             # the top 3 a person saved, shown when a visitor reaches Launch
             "top": [t for t in state["top"] if any(a["id"] == t["id"] and a["body"] for a in ads)] if len(state["top"]) == 3 else []}
 
@@ -54,18 +57,30 @@ def coach_data():
     if len(chosen["top"]) != 3 or not all(t["id"] in ads and t["why"].strip() for t in chosen["top"]):
         raise agent.AgentError("Speak Up at Work: the top 3 or a reason is missing in output/new_hooks.json. Nothing was changed.")
     real, patterns = {h["id"]: h for h in pulled["hooks"]}, []
+    notes, everyone = agent.read_json(studio.NOTES)["speak-up"], agent.load_hooks()
+    labels = agent.load_labels(everyone)
+    found = agent.find_patterns(everyone, labels)
+    rows, few, rest = {r["name"]: r for r in found["rows"]}, found["strong_total"], found["other_total"]
     for n in agent.read_json(agent.DATA / "insights.json"):
-        shown = next((i for i in n["examples"] if i not in {p["example"] for p in patterns}), n["examples"][0])
-        patterns.append({"title": n["title"], "text": n["finding"], "tip": n["use"], "ids": n["examples"], "example": shown})
-    used = {i for h in hooks.values() for i in h["based_on"]} | {i for p in patterns for i in p["ids"]}
+        more = notes["patterns"].get(n["title"])
+        if not more:
+            raise agent.AgentError(f"Speak Up at Work: data/pattern_notes.json has nothing about \"{n['title']}\". Nothing was changed.")
+        row = rows[more["row"]]
+        patterns.append({"title": n["title"], "text": n["finding"], "tip": n["use"], "ids": list(dict.fromkeys([more["example"], more["second"], *n["examples"]])),
+                         "count": row["strong"] + row["other"], **{k: v for k, v in more.items() if k != "row"}})
+    learned = [re.sub(r"\{(.+?)\}", lambda m: f"{rows[m[1]]['strong']} of {few} strong ads and {rows[m[1]]['other']} of {rest}", t) for t in notes["learned"]]
+    source = {int(i): ids for i, ids in notes["sources"].items()}   # checked by a person. "based_on" in output/ is what Claude noted at the start
+    if set(source) != set(hooks):
+        raise agent.AgentError("Speak Up at Work: every hook needs a line in \"sources\" in data/pattern_notes.json. Nothing was changed.")
+    used = {i for ids in source.values() for i in ids} | {i for p in patterns for i in p["ids"]}
     seen = [{"key": i, "brand": real[i]["advertiser"], "hook": real[i]["hook"], "started": real[i]["start_date"], "seen_on": pulled["collected_on"], "copies": real[i]["live_ads"], "link": real[i]["ad_url"]} for i in sorted(used)]
-    strong = sum(h["strong"] for h in agent.load_hooks())
-    return {"note": INVENTED, "compared": f"We compared {strong} strong hooks with {len(real) - strong} others. Strong means the ad ran for {agent.STRONG_DAYS} days or more, or had {agent.STRONG_LIVE} or more live ads. It is a clue, not proof.",
+    return {"note": INVENTED, "compared": f"We compared {few} strong ads with {rest} others. \"Strong\" only means {agent.STRONG_DAYS} or more days running, or {agent.STRONG_LIVE} or more live copies. The ads are from many different fields. This is a clue, not proof.",
+            "total": few + rest, "learned": learned,
             "offer": {k: saved["offer"].get(k, "") for k in studio.OFFER_KEYS}, "field": "Spoken English coaching for work",
             "brands": [{"name": b, "about": ", ".join(sorted({h["niche"] for i, h in real.items() if i in used and h["advertiser"] == b}))} for b in dict.fromkeys(a["brand"] for a in apify.order(seen))],
-            "ads": [{"key": a["key"], "brand": a["brand"], "hook": a["hook"], "days": apify.days(a), "copies": a["copies"], "link": a["link"]} for a in apify.order(seen)],
+            "ads": [{"key": a["key"], "brand": a["brand"], "hook": a["hook"], "days": apify.days(a), "copies": a["copies"], "link": a["link"], "labels": studio.filled({**labels[a["key"]], "who": labels[a["key"]]["target"]})} for a in apify.order(seen)],
             "patterns": patterns, "ideas": [],
-            "written": [{**{k: ads[i][k] for k in ("id", "hook", "body", "cta")}, "move": STARTS[h["opener"]], "from": h["based_on"], "status": "waiting"} for i, h in hooks.items()],
+            "written": [{**{k: ads[i][k] for k in ("id", "hook", "body", "cta")}, "move": STARTS[h["opener"]], "from": source[i], "status": "waiting"} for i, h in hooks.items()],
             "top": [{"id": t["id"], "why": t["why"]} for t in chosen["top"]]}
 
 
@@ -84,12 +99,31 @@ def protect(path, data, fix):
         raise agent.AgentError("The website has a top 3, but this would remove it or a reason. Nothing was changed. Pick your top 3 and say why, then run this again.")
 
 
-def main():
+def differences(now, data):
+    """Which ads and which top 3 on the website would get other words."""
+    old, new, out = {a["id"]: a for a in now["written"]}, {a["id"]: a for a in data["written"]}, []
+    for i in sorted(old.keys() & new.keys()):
+        for k, name in (("hook", "hook"), ("body", "body"), ("cta", "CTA"), ("move", "label")):
+            if old[i][k] != new[i][k]:
+                out.append(f"Ad {i}, {name}\n   website now: {old[i][k]}\n   your saved words: {new[i][k]}")
+    out += [f"Ad {i} is new: {new[i]['hook']}" for i in sorted(new.keys() - old.keys())]
+    if now["top"] != data["top"]:
+        show = lambda d: "; ".join(f"ad {t['id']} ({t['why']})" for t in d["top"]) or "none"
+        out.append(f"Top 3\n   website now: {show(now)}\n   your saved top 3: {show(data)}")
+    return out
+
+
+def main(yes=False):
     """Updates the website, example/ and the saved example together. It checks both examples before it writes anything."""
     state = current()
     data, coach = public_data(state), coach_data()
     protect(SITE_DATA, data, "Say Yes to the missing ads in the app, then run this again.")
     protect(COACH_SITE, coach, "Check data/speak_up_ads.json.")
+    mine = (studio.PROJECTS / studio.EXAMPLE / "project.json").exists()
+    changes = differences(agent.read_json(SITE_DATA), data) if mine and not yes and SITE_DATA.exists() else []
+    if changes:
+        raise agent.AgentError("Your saved AI at Work example is different from the website. Nothing was changed.\n\n" + "\n".join(changes)
+                               + "\n\nTo put your saved words on the website, run: python3 agent.py build --yes\nIf the website is newer, do not do that.")
     full = finished(data)
     studio.write_file(SITE_DATA, json.dumps(data, ensure_ascii=False, indent=1) + "\n")
     studio.write_file(COACH_SITE, json.dumps(coach, ensure_ascii=False, indent=1) + "\n")

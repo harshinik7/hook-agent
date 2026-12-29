@@ -1,0 +1,31 @@
+{
+ "ai-at-work": {
+  "learned": [
+   "{Call out one person} of {all} ads speak to one kind of person. We do this too.",
+   "Only {Make starting feel easy} of {all} make starting feel easy. Our course is for beginners, so we do this.",
+   "{Point to a job} of {all} point to a job. Our course does not promise a job, so we do not use this."
+  ],
+  "patterns": {
+   "Call out one person": {"second": "L1565895485467630", "why": "The right reader feels the ad is for them.", "skip": "Your buyers are many different kinds of people.", "ours": [15]},
+   "Promise a new skill": {"second": "L2098075420893972", "why": "The reader sees what they will get.", "skip": "Your offer does not say what people will learn.", "ours": [6]},
+   "Point to a job": {"second": "L2020006605595943", "why": "A job is a big reason to join a class.", "skip": "You cannot promise a job. We cannot, so we do not use it.", "ours": []},
+   "Warn about falling behind": {"second": "L2244490796331489", "why": "People do not want to be left behind.", "skip": "It may scare or shame the reader.", "ours": [1, 9, 12]},
+   "Make starting feel easy": {"second": "L1539865097982092", "why": "A small first step feels safe.", "skip": "Your offer needs skills or experience.", "ours": [2, 10, 14]}
+  }
+ },
+ "speak-up": {
+  "sources": {"1": ["h34"], "2": ["h34"], "3": ["h17"], "5": ["h09"], "6": [], "7": ["h22"], "8": ["h73"], "9": ["h15", "h39"], "11": ["h16"], "13": ["h45", "h56"], "14": ["h46"], "16": ["h73", "h16"], "17": ["h15", "h39"], "18": ["h17", "h19"], "19": []},
+  "learned": [
+   "Promises were in {Makes a promise} others. This is the biggest gap, but it could be luck.",
+   "Naming a problem was in {Names a pain} others. That is about the same, so a problem alone is not enough.",
+   "Only a few ads name the class in their first line: {Says free, webinar or masterclass} others. We start with the reader too."
+  ],
+  "patterns": {
+   "Point to a clear result": {"row": "Makes a promise", "example": "h34", "second": "h38", "why": "The reader can picture what may change.", "skip": "You have no real result to show. Never promise one.", "ours": [1, 2, 6]},
+   "Leave one question open": {"row": "Leaves a question open", "example": "h22", "second": "h44", "why": "People want to know the missing part.", "skip": "The line becomes hard to understand.", "ours": [1, 2, 7, 19]},
+   "Ask a question they already ask themselves": {"row": "Is a question", "example": "h53", "second": "h36", "why": "The reader answers it in their head.", "skip": "Most people would just say no.", "ours": [5, 13, 14]},
+   "Pain alone is not enough": {"row": "Names a pain", "example": "h10", "second": "h56", "why": "A problem gets attention. A result or an open question gives a reason to read on.", "skip": "It may shame the reader, or point at their health or money.", "ours": [1, 2, 6, 7], "shown": "2 real ads that name a problem", "used": "Our hooks that add a result or an open question"},
+   "Rarely open with the class": {"row": "Says free, webinar or masterclass", "example": "h30", "second": "h06", "why": "Starting with the reader feels more personal.", "skip": "People already know you and only need the date.", "ours": [1, 2, 3, 5, 6, 7, 8, 9, 11, 13, 14, 16, 17, 18, 19], "shown": "2 real ads that do name the class first"}
+  }
+ }
+}

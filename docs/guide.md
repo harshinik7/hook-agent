@@ -19,7 +19,7 @@ The [README](../README.md) is the short version. This page has the details.
 ## The 4 steps
 
 1. **Research.** Fill in a short form, or paste an offer sheet and check what Claude filled in. If something is missing, the page asks. It never guesses. Then a panel opens under the form with up to 8 real brands in your field. Claude finds them with web search, and each one has a source link. You can add or remove brands. Get their live ads with Apify, or paste ads yourself. Press **See their ads** to open the ads. Each studied ad shows their idea, what to learn and what to avoid.
-2. **Strategy.** The page shows 3 to 5 patterns that work in your field, each with one real ad. Then it shows our plan: 3 to 5 different ideas, who each idea speaks to, and why it fits your offer.
+2. **Strategy.** The page starts with a short box: the 3 things we learned. Next it shows what we see often in your field: 3 to 5 patterns, how many ads use each one, and real ads. Press **Show more** to see why a pattern may work, when not to use it, and which of our hooks use it. A count shows what is common, not what sells. Last, it shows our plan: 3 to 5 different ideas, who each idea speaks to, and why it fits your offer.
 3. **Create.** 15 ads that cover all the ideas. Each has a hook, a body and a CTA. The hook is the first line. The CTA tells people what to do next. You see one ad at a time, and the next one comes by itself. Press Yes, Edit or No, or use the keys Y, E and N. U is undo. Press **List** to see all the ads together. Each ad shows its idea, how long the hook takes to say, and a fact check.
 4. **Launch.** It opens when 3 ads have a Yes. You can do the other ads later. It starts empty: you pick your top 3 and write why you picked each one. You can change the order, swap or remove. When 3 ads have a reason, you see the finished report. You can copy the ads, download them or print the page. Claude does not pick for you. Hook Agent does not publish or run ads.
 
@@ -86,7 +86,9 @@ The website is the same page with two finished examples: **AI at Work** and **Sp
 
 - **The coach, Ananya Rao, and the students Priya, Rahul and Sneha are invented.** Do not run these ads. The page, the API and MCP all say this too.
 - The 15 approved ads are in `data/speak_up_ads.json`. The approved hooks, the top 3 and the reasons are in `output/new_hooks.json`.
-- The page shows which real coach ads each hook learned from, with a link. If no real ad truly fits a hook, it shows only the pattern. These ads are from `data/hooks.json`.
+- The page shows which real coach ads each hook learned from, with a link. They use a similar idea, and no words were copied. If no real ad truly fits a hook, it shows only the pattern. The list is in `data/pattern_notes.json`, and the ads are from `data/hooks.json`.
+- It learned from 73 real coach ads. Promises were in 12 of 24 strong ads and 15 of 49 others. This is the biggest gap, but it could be luck. "Strong" only means 180 or more days running, or 4 or more live copies. The ads are from many different fields.
+- Why each pattern may work, when not to use it and which hooks use it are in `data/pattern_notes.json`. Claude wrote these. They are ideas, not test results.
 - 11 of its hooks take more than 5 seconds to say. The page shows a calm note with the time.
 - This example is only on the website and in the API and MCP. In the app, the home page has a link to it.
 
@@ -96,7 +98,7 @@ Only what a person approved goes public. All 15 ads are approved now. If you cha
 
 1. Run `python3 agent.py` and open the client **AI at Work (example)**.
 2. In **Create**, press Yes, Edit or No for each ad. In **Launch**, check your top 3 and your reasons.
-3. Run `python3 agent.py build`. It copies the approved ads and your top 3 to the website, to `example/` and to `data/example_ads.json`. A fresh copy of the project starts from that last file. It also makes the file for Speak Up at Work. If an ad, a top 3 or a reason would be lost in either example, it stops and changes nothing.
+3. Run `python3 agent.py build`. If the words you saved in the app are different from the website, it stops and shows you which ads would change. To use your saved words, run `python3 agent.py build --yes`. It copies the approved ads and your top 3 to the website, to `example/` and to `data/example_ads.json`. A fresh copy of the project starts from that last file. It also makes the file for Speak Up at Work. If an ad, a top 3 or a reason would be lost in either example, it stops and changes nothing.
 
 ## Private client links
 

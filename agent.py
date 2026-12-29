@@ -730,6 +730,7 @@ def main():
     p.add_argument("step", nargs="?", default="app", choices=["app", "ads", "top3", "search", "help", "profit", "build", "setup", "live", "test", "old", "demo", "check", "label"])
     p.add_argument("words", nargs="*", help="the word to look for, with search, or the 5 numbers, with profit")
     p.add_argument("--json", action="store_true", help="for ads, top3 and search")
+    p.add_argument("--yes", action="store_true", help="for build: use your saved words, even when the website has other words")
     p.add_argument("--port", type=int, default=8000)
     p.add_argument("--no-browser", action="store_true")
     a = p.parse_args()
@@ -737,6 +738,8 @@ def main():
         p.error(f'"{a.words[0]}" is only for search or profit')
     if a.step == "search" and len(a.words) > 1:
         p.error('put quotes around the words, like this: search "free class"')
+    if a.yes and a.step != "build":
+        p.error("--yes works only with build")
     if a.json and a.step not in ("ads", "top3", "search"):
         p.error("--json is only for ads, top3 and search")
     try:
@@ -753,7 +756,7 @@ def main():
                 raise AgentError(e)
         elif a.step == "build":
             import build_site
-            build_site.main()
+            build_site.main(a.yes)
         elif a.step in ("setup", "live"):
             import links
             {"setup": links.setup, "live": links.live}[a.step]()
