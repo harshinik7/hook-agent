@@ -15,7 +15,7 @@ If something is missing, ask for it.
 ## Steps
 
 1. Copy the approved hook. Do not change a word.
-2. Write the Body in 3 to 5 short sentences. Show you understand the problem. Then say what they will learn.
+2. Write the Body in 2 to 5 short sentences. Show you understand the problem. Then say what they will learn.
 3. Write the CTA. Ask for one action only. Say when and where.
 4. Check every fact and number against the offer sheet.
 5. Show the ad. A person says Yes, Edit or No.
@@ -25,6 +25,7 @@ If something is missing, ask for it.
 - Use only facts from the offer sheet. If a fact is not there, leave it out or ask.
 - Never invent reviews, results, discounts or "only a few seats left".
 - No guarantees.
+- Every body must have its own idea and its own first words. Do not repeat the same sentence or list across the 15 ads.
 - Do not shame people.
 - If the coach or students are invented, say so and do not run the ad.
 

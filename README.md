@@ -1,107 +1,99 @@
-
 # Hook Agent
 
-Turn real advertising research into better hooks, with AI and human approval.
+You give an offer. Hook Agent finds the competitors, learns from their ads and writes 15 new ads. A person picks the ones to use.
 
-Hook Agent is for coaches, education brands and AI brands. It studies real ads, finds what they have in common, and writes new hooks. A hook is the first line of an ad.
+It works for any field, like AI courses or skincare. The first example is AI coaching in Hyderabad.
 
-Instead of accepting AI-generated copy blindly, every hook goes through a human review process: **Yes, Edit, or No.**
+## The 5 steps
 
-## What It Does
+1. **Your offer.** Fill in a short form, or paste an offer sheet and check what Claude filled in. If something is missing, the page asks. It never guesses.
+2. **Your competitors.** Claude looks for up to 8 real brands with web search, and each one it finds has a source link. You can add or remove brands. Then get their live ads with Apify, or paste ads yourself.
+3. **What works.** The 3 to 5 clearest patterns in those ads, each with a real example.
+4. **Your 15 ads.** Each has a hook, a body and a CTA. The hook is the first line. The CTA tells people what to do next.
+5. **You choose.** Yes, Edit or No, with Undo. Then pick your top 3 and download the approved ads as a CSV file.
 
-- **Research:** Collected real coach advertising hooks from Meta Ad Library.
-- **Analyze:** Uses Claude to identify the patterns in each hook.
-- **Generate:** Creates 15 new hooks based on the research and a sample coach offer.
-- **Review:** Lets a human approve, edit, or reject every generated hook.
-- **Save:** Stores approved hooks for future use.
-- **Top 3:** The app suggests three hooks. You pick your own three and say why.
+## Run it on your Mac
 
-## The public website
-
-The website shows 10 new hooks for a sample AI course in Hyderabad. A person approved each one.
-
-**Where the ads came from**
-
-- We looked at Meta Ad Library. It is a public website that shows ads running on Facebook and Instagram.
-- We saved 53 hooks from 31 brands on 29 December 2026. They are in `data/competitor_ads.json`, with a link to each real ad.
-- Each saved hook is the first line of the ad text. Some are shortened. They are not the words spoken in a video.
-- We learned 10 simple moves from them, such as "Remove the fear first". Then we wrote our own hooks. We did not copy any ad.
-
-**Kabir Mehta is an invented coach.** His course, AI at Work, is invented too. He has no student results, so we show none. Do not run these hooks as real ads for him.
-
-**A long-running ad is a clue, not proof.** A brand may keep an ad because it works, but we cannot know. Meta does not show sales.
-
-The app on your computer uses a different sample: 73 older coach ads and 15 hooks for a speaking coach. The two sets are never mixed.
-
-### See the website on your computer
-
-```bash
-python3 build_site.py
-python3 -m http.server 8788 --directory site
-```
-
-Then open http://127.0.0.1:8788/ in your browser.
-
-### Put the website online
-
-It uses Cloudflare Workers, on the free plan. Only the `site/` folder is uploaded. The settings are in `wrangler.jsonc`. There are no keys in it.
-
-1. Install [Node.js](https://nodejs.org) once. Choose the LTS version.
-2. In the project folder, run this:
-
-```bash
-npx wrangler@4.177.0 deploy
-```
-
-The first time, your browser opens so you can log in to Cloudflare. To test on your computer first, use `dev` in place of `deploy`.
-
-## Getting Started
-
-### 1. Clone the repository
+You need Python 3.9 or newer, and [Claude Code](https://code.claude.com/docs/en/overview). Run `claude` once and log in.
 
 ```bash
 git clone https://github.com/harshinik7/hook-agent
 cd hook-agent
-```
-
-You need Python 3.9 or newer. On Windows, type `python` instead of `python3`.
-
-### 2. Open the app
-
-```bash
 python3 agent.py
 ```
 
-The page opens by itself. This shows the finished hooks without a Claude login. There is nothing to install.
+The page opens by itself. It opens only on your computer, not on your network. Press Control and C in Terminal to stop it.
 
-### 3. Connect Claude (only to write new hooks or label the ads again)
+Each client is saved in `projects/<client-name>/`. That folder stays out of Git. If a step fails, press **Try again**. Your work is kept.
 
-Pick one:
+### Get live ads with Apify (optional)
 
-- **Claude Code:** [install it](https://code.claude.com/docs/en/overview), run `claude` and log in.
-- **API key:** set `ANTHROPIC_API_KEY` on your computer, then install the Claude library:
+Set your token in Terminal, in the same window, before you start the app. Paste it when it asks. It stays hidden, and it is not saved in any file.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+read -s APIFY_TOKEN && export APIFY_TOKEN
+python3 agent.py
 ```
 
-On Windows, the second line is `.venv\Scripts\activate`. Never save your key in a project file. If a key is set, the app uses it instead of Claude Code.
+- The page shows the expected cost first. Nothing starts until you press **Get ads**.
+- One run can never cost more than $0.25. Apify is told to stop at the cost you saw.
+- At most 15 ads for each brand and 100 for each client. The same brand is not looked up twice in one day.
+- It uses the Actor `curious_coder/facebook-ads-library-scraper`.
+- No token or no credit? Press **See their ads** next to a brand, copy the ads you like and paste them into the box.
 
-### Other commands
+**Not tested yet:** the Apify part was tested with made-up replies only. Check the first real pull against Meta Ad Library.
+
+### What we never do
+
+- We never call an ad "winning". Meta does not show sales. **A long-running ad is a clue, not proof.**
+- We never invent a brand, an ad or a customer result. Missing parts stay empty.
+- An ad that is too close to a real competitor ad cannot get a Yes until you edit it.
+
+## The public example
+
+The website is the same page with the finished AI coaching example. It has no keys, no Claude calls and no live ads. It does not save what visitors do.
+
+- We saved 53 hooks from 31 brands from Meta Ad Library on 29 December 2026. They are in `data/competitor_ads.json`, with a link to each real ad. The example uses 24 of them, from 8 brands.
+- Each saved hook is the first line of the ad text. Some are shortened. The saved bodies are short summaries, not the full ad text.
+- **Kabir Mehta is an invented coach.** His course, AI at Work, is invented too. He has no student results, so we show none. Do not run these ads as real ads for him.
+
+### Approve, then update the example
+
+Only what a person approved goes public. The first 10 hooks are approved. The 5 new hooks and all 15 bodies and CTAs wait for you.
+
+1. Run `python3 agent.py` and open the client **AI at Work (example)**.
+2. In step 5, press Yes, Edit or No for each ad.
+3. Run `python3 build_site.py`. It copies the approved ads to the website folder.
+
+### Put it online
+
+It uses Cloudflare Workers, on the free plan. Only the `site/` folder is uploaded. The settings are in `wrangler.jsonc`. There are no keys in it. You need [Node.js](https://nodejs.org).
+
+```bash
+npx wrangler@4.177.0 dev      # test it on your computer first
+npx wrangler@4.177.0 deploy   # put it online
+```
+
+## Other commands
 
 | Command | What it does |
 |---|---|
-| `python3 agent.py demo` | Tries the app with a made-up coach. No Claude needed. |
-| `python3 agent.py check` | Checks the data and asks Claude one test question. |
-| `python3 agent.py label` | Asks Claude to label the ads and find the lessons again. This replaces the saved ones. |
-| `python3 tests.py` | Runs the tests. No Claude needed. |
-| `python3 build_site.py` | Updates the public website after you change `data/ai_hooks.json`. |
+| `python3 agent.py old` | Opens the older app, with 73 coach ads and 15 hooks for a speaking coach. |
+| `python3 agent.py demo` | Tries the older app with a made-up coach. No Claude needed. |
+| `python3 agent.py check` | Checks the older app's data and asks Claude one test question. |
+| `python3 agent.py label` | Asks Claude to label the 73 ads and find the lessons again. This replaces the saved ones. |
+| `python3 tests.py` | Runs the tests. They never call Claude and never spend money. |
+| `python3 build_site.py` | Updates the public example. |
 | `python3 pick_ads.py` | Shows the top 3 competitor hooks. |
 | `python3 profit.py 10000 100 30 10 12999` | Works out profit from ad spend, cost per lead, % who attend, % of those who buy, and price. |
 
-## How to Use Hook Agent
+On Windows, type `python` instead of `python3`.
+
+The older app can also use an API key in place of Claude Code. Set `ANTHROPIC_API_KEY` on your computer, then run `python3 -m venv .venv`, `source .venv/bin/activate` and `pip install -r requirements.txt`. Never save a key in a project file. The new app needs Claude Code to search the web for brands.
+
+## The older app
+
+Open it with `python3 agent.py old`. It has its own ads, hooks and approvals in `output/`. The two sets are never mixed.
 
 ### 1. Learn from real ads
 
@@ -211,6 +203,8 @@ For this analysis, a hook was classified as strong when the associated ad had be
 | Claude | Hook analysis and generation |
 | Claude Code | Development assistance |
 | Meta Ad Library | Real advertisement research |
+| Apify | Gets live ads, if you add a token |
+| Cloudflare Workers | Hosts the public example |
 | JSON | Stores the ads, labels, lessons and new hooks |
 | CSV | Stores the approved hooks |
 
@@ -230,7 +224,9 @@ No advertisements were published or run as part of this project. Synthetic stude
 ```text
 hook-agent/
 │
-├── agent.py          # The app
+├── agent.py          # Starts the app. Also holds the older app
+├── studio.py         # The 5 steps for each client
+├── apify.py          # Gets live ads, with cost limits
 ├── build_site.py     # Makes the data file for the public website
 ├── pick_ads.py       # Scores the competitor ads and picks the top 3
 ├── profit.py         # Works out if an ad made money
@@ -238,9 +234,10 @@ hook-agent/
 ├── tests.py          # Tests
 ├── requirements.txt  # Only needed with an API key
 ├── data/             # Real ads, labels, lessons, offer sheets and the AI hooks. Competitor ads are in their own file
-├── output/           # Your hooks, approved list and report
-├── web/              # The app's page
-├── site/             # The public website. Only this folder goes online
+├── projects/         # One folder for each client. Made by the app, never in Git
+├── output/           # The older app's hooks, approved list and report
+├── web/              # The older app's page
+├── site/             # The page, for your Mac and for the website. Only this folder goes online
 ├── wrangler.jsonc    # Settings for Cloudflare
 ├── PROMPTS.md        # The prompts used to grow this project
 └── README.md

@@ -6,7 +6,11 @@
     "learned_from": "C01",
     "learned_from_brand": "Be10x",
     "language": "English",
-    "status": "approved"
+    "status": "approved",
+    "body": "You know your job better than any tool does. You just need someone to show you where AI fits in.",
+    "cta": "Come and see. Free live class, Sunday, 11 AM.",
+    "art": "laptop",
+    "ad_status": "waiting"
   },
   {
     "id": 2,
@@ -15,7 +19,11 @@
     "learned_from": "C06",
     "learned_from_brand": "Outskill",
     "language": "English",
-    "status": "approved"
+    "status": "approved",
+    "body": "You don't have to catch up with anyone. We start at the very beginning, in plain words, with no coding.",
+    "cta": "Start from zero this Sunday. Free class, 11 AM.",
+    "art": "friendly laptop",
+    "ad_status": "waiting"
   },
   {
     "id": 3,
@@ -24,7 +32,11 @@
     "learned_from": "C25",
     "learned_from_brand": "Sanghamitra Sabat",
     "language": "English",
-    "status": "approved"
+    "status": "approved",
+    "body": "You can't move the traffic. But you can stop building the same report by hand. Let AI write the first draft, then you check it.",
+    "cta": "Learn how, free. Live online, Sunday, 11 AM.",
+    "art": "traffic",
+    "ad_status": "waiting"
   },
   {
     "id": 4,
@@ -33,7 +45,11 @@
     "learned_from": "C40",
     "learned_from_brand": "upGrad",
     "language": "English",
-    "status": "approved"
+    "status": "approved",
+    "body": "\"Hope you are doing well.\" \"Please find attached.\" You have typed it so many times. Tell AI what you want to say, and let it do the typing.",
+    "cta": "Try it in the free class. Sunday, 11 AM.",
+    "art": "email",
+    "ad_status": "waiting"
   },
   {
     "id": 5,
@@ -42,7 +58,11 @@
     "learned_from": "C42",
     "learned_from_brand": "Scaler",
     "language": "English",
-    "status": "approved"
+    "status": "approved",
+    "body": "New tools come out all the time. You don't need them all. Pick one boring job, like email, and learn to do it with AI.",
+    "cta": "Book your free seat. Sunday, 11 AM.",
+    "art": "chat",
+    "ad_status": "waiting"
   },
   {
     "id": 6,
@@ -51,7 +71,11 @@
     "learned_from": "C09",
     "learned_from_brand": "Outskill",
     "language": "English",
-    "status": "approved"
+    "status": "approved",
+    "body": "Give AI your points. Let it put them in order. Read it, fix it, send it. Then enjoy your chai.",
+    "cta": "Join the free live class. Sunday, 11 AM.",
+    "art": "chai",
+    "ad_status": "waiting"
   },
   {
     "id": 7,
@@ -60,7 +84,11 @@
     "learned_from": "C26",
     "learned_from_brand": "Sandeep Das",
     "language": "English",
-    "status": "approved"
+    "status": "approved",
+    "body": "Emails in the morning. Meetings after lunch. Notes in the evening. Your own work waits till last. Learn to hand the small jobs to AI.",
+    "cta": "Give us 2 hours. Free class, Sunday, 11 AM.",
+    "art": "clock",
+    "ad_status": "waiting"
   },
   {
     "id": 8,
@@ -69,7 +97,11 @@
     "learned_from": "C47",
     "learned_from_brand": "NxtWave",
     "language": "English",
-    "status": "approved"
+    "status": "approved",
+    "body": "Bag packed. Laptop shut. No \"just one last email\". It starts with knowing which jobs AI can take off your desk.",
+    "cta": "Find out in the free class. Sunday, 11 AM.",
+    "art": "clock and bag",
+    "ad_status": "waiting"
   },
   {
     "id": 9,
@@ -78,7 +110,11 @@
     "learned_from": "C23",
     "learned_from_brand": "Siddharth Rajsekar",
     "language": "English",
-    "status": "approved"
+    "status": "approved",
+    "body": "New week, same table, same copy and paste. You do it this way because nobody showed you another way. We will.",
+    "cta": "See the other way. Free class, Sunday, 11 AM.",
+    "art": "report",
+    "ad_status": "waiting"
   },
   {
     "id": 10,
@@ -87,6 +123,75 @@
     "learned_from": "C50",
     "learned_from_brand": "Innomatics",
     "language": "English",
-    "status": "approved"
+    "status": "approved",
+    "body": "You have learned hard things before. This one is 4 weeks, live online, and you don't need to code.",
+    "cta": "Take the first step free. Sunday, 11 AM.",
+    "art": "skyline",
+    "ad_status": "waiting"
+  },
+  {
+    "id": 11,
+    "text": "The meeting took an hour. Why do the notes take two?",
+    "move": "Ask the painful why",
+    "learned_from": "",
+    "learned_from_brand": "",
+    "language": "English",
+    "status": "waiting",
+    "body": "You listened. You wrote things down. Then you typed it all again. Learn to turn rough notes into clean ones with AI.",
+    "cta": "Join us free this Sunday, 11 AM.",
+    "art": "clock",
+    "ad_status": "waiting"
+  },
+  {
+    "id": 12,
+    "text": "No coding. No tech degree. Just your work, done with AI.",
+    "move": "Remove the fear first",
+    "learned_from": "",
+    "learned_from_brand": "",
+    "language": "English",
+    "status": "waiting",
+    "body": "This is for working people in Hyderabad who don't come from tech. If you write emails at work, you already have something to practise on.",
+    "cta": "Try the free class first. Sunday, 11 AM.",
+    "art": "friendly laptop",
+    "ad_status": "waiting"
+  },
+  {
+    "id": 13,
+    "text": "Three jobs to give AI first: emails, reports, meeting notes.",
+    "move": "Say exactly what they get",
+    "learned_from": "",
+    "learned_from_brand": "",
+    "language": "English",
+    "status": "waiting",
+    "body": "These three jobs take up your day, so they are all we teach. 4 weeks, live online, Rs 4,999.",
+    "cta": "Try a free class before you pay. Sunday, 11 AM.",
+    "art": "report",
+    "ad_status": "waiting"
+  },
+  {
+    "id": 14,
+    "text": "Can you send a WhatsApp message? Then you can start with AI.",
+    "move": "Ask a quick yes-or-no question",
+    "learned_from": "",
+    "learned_from_brand": "",
+    "language": "English",
+    "status": "waiting",
+    "body": "You type what you need in normal words, and AI writes back. We will show you how to use that for work.",
+    "cta": "Join the free live class. Sunday, 11 AM.",
+    "art": "chat",
+    "ad_status": "waiting"
+  },
+  {
+    "id": 15,
+    "text": "HITEC City has the tech jobs. AI is for the rest of us too.",
+    "move": "Speak to the person left out",
+    "learned_from": "",
+    "learned_from_brand": "",
+    "language": "English",
+    "status": "waiting",
+    "body": "You don't need to sit in a tech office to use AI. Shops, schools and small offices have emails and reports too.",
+    "cta": "Come and see. Free live class, Sunday, 11 AM.",
+    "art": "skyline",
+    "ad_status": "waiting"
   }
 ]

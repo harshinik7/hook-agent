@@ -1,7 +1,8 @@
 """The Hook Agent: learn from real ads, write new hooks, let a person approve each one.
 
-  python agent.py          open the app (paste the offer sheet, write, approve, pick top 3)
-  python agent.py demo     try it with a made-up coach; no Claude needed
+  python agent.py          open the client app: an offer becomes 15 ads, for any field (see studio.py)
+  python agent.py old      open the older app for the coach hooks in the output folder
+  python agent.py demo     try the older app with a made-up coach; no Claude needed
   python agent.py check    check the data and the Claude connection
   python agent.py label    label the real hooks and find the patterns again
 """
@@ -304,7 +305,7 @@ class Project:
     def save_offer(self, text):
         text = str(text).strip()
         if self.demo:
-            raise ValueError("The demo uses a made-up offer sheet. Run: python agent.py")
+            raise ValueError("The demo uses a made-up offer sheet. Run: python agent.py old")
         if len(text) < 150:
             raise ValueError("That looks too short. Paste the whole offer sheet, including the 3 student results.")
         if text == (DATA / "offer.sample.md").read_text(encoding="utf-8").strip():
@@ -317,7 +318,7 @@ class Project:
         state = self.saved()
         if more:
             if self.demo:
-                raise AgentError("The demo cannot write new hooks. Run: python agent.py")
+                raise AgentError("The demo cannot write new hooks. Run: python agent.py old")
             if not state:
                 raise AgentError("Write the first 15 hooks before asking for more.")
             offer = state["offer"]
@@ -714,7 +715,7 @@ def main():
     if sys.version_info < (3, 9):
         sys.exit("Stopped: this needs Python 3.9 or newer.")
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("step", nargs="?", default="app", choices=["app", "demo", "check", "label"])
+    p.add_argument("step", nargs="?", default="app", choices=["app", "old", "demo", "check", "label"])
     p.add_argument("--port", type=int, default=8000)
     p.add_argument("--no-browser", action="store_true")
     a = p.parse_args()
@@ -723,6 +724,9 @@ def main():
             check()
         elif a.step == "label":
             label()
+        elif a.step == "app":
+            import studio
+            studio.serve(a.port, not a.no_browser)
         else:
             serve(Project(demo=a.step == "demo"), a.port, not a.no_browser)
     except AgentError as e:
@@ -730,4 +734,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import agent  # so this file and studio.py share one copy, with one AgentError
+    agent.main()

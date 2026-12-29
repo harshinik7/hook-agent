@@ -1,66 +1,547 @@
 {
- "moves": [
-  "Call out one exact person",
-  "Remove the fear first",
-  "Not this, but that",
-  "Ask the painful why"
+ "offer": {
+  "name": "AI at Work",
+  "sell": "A course that teaches working people to use AI",
+  "who": "Working people in Hyderabad who are not from a tech background",
+  "problem": "The same emails, reports and meeting notes take up the day",
+  "get": "Three jobs with AI: emails, reports and meeting notes. 4 weeks, live online. No coding and no AI experience needed.",
+  "price": "Rs 4,999",
+  "first_step": "class",
+  "city": "Hyderabad",
+  "language": "English",
+  "first_step_more": "Free 2-hour live class, Sunday 11 AM",
+  "results": "",
+  "rivals": ""
+ },
+ "field": "AI skills for working people",
+ "brands": [
+  {
+   "name": "NxtWave",
+   "local": true,
+   "link": "https://inc42.com/company/nxtwave",
+   "page": "",
+   "from": "saved",
+   "look": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IN&media_type=all&q=%22NxtWave%22&search_type=keyword_exact_phrase"
+  },
+  {
+   "name": "Innomatics",
+   "local": true,
+   "link": "https://www.innomatics.in/?p=9",
+   "page": "",
+   "from": "saved",
+   "look": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IN&media_type=all&q=%22Innomatics%22&search_type=keyword_exact_phrase"
+  },
+  {
+   "name": "VCube",
+   "local": true,
+   "link": "https://collegedunia.com/institute/10228-v-cube-software-solutions",
+   "page": "",
+   "from": "saved",
+   "look": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IN&media_type=all&q=%22VCube%22&search_type=keyword_exact_phrase"
+  },
+  {
+   "name": "Sivasoft",
+   "local": true,
+   "link": "https://coursetakers.com/institute/sivasoft-technologies-private-limited",
+   "page": "",
+   "from": "saved",
+   "look": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IN&media_type=all&q=%22Sivasoft%22&search_type=keyword_exact_phrase"
+  },
+  {
+   "name": "Be10x",
+   "local": false,
+   "link": "https://yourstory.com/2026/08/rs-9-workshops-to-5-million-learners-skilled-6-figure-jobs-inside-be10xs-playbook",
+   "page": "",
+   "from": "saved",
+   "look": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IN&media_type=all&q=%22Be10x%22&search_type=keyword_exact_phrase"
+  },
+  {
+   "name": "Outskill",
+   "local": false,
+   "link": "https://www.indianstartuptimes.com/startup-deep-dive/outskill-deep-dive/",
+   "page": "",
+   "from": "saved",
+   "look": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IN&media_type=all&q=%22Outskill%22&search_type=keyword_exact_phrase"
+  },
+  {
+   "name": "GrowthSchool",
+   "local": false,
+   "link": "https://www.indianstartuptimes.com/startup-deep-dive/outskill-deep-dive/",
+   "page": "",
+   "from": "saved",
+   "look": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IN&media_type=all&q=%22GrowthSchool%22&search_type=keyword_exact_phrase"
+  },
+  {
+   "name": "Simplilearn",
+   "local": false,
+   "link": "https://www.switchup.org/bootcamps/simplilearn?page=39",
+   "page": "",
+   "from": "saved",
+   "look": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IN&media_type=all&q=%22Simplilearn%22&search_type=keyword_exact_phrase"
+  }
  ],
- "approved": [
+ "ads": [
+  {
+   "key": "L1687226445708974",
+   "brand": "Be10x",
+   "hook": "If you’re in your 30s, working full-time, and still doing repetitive tasks manually, this is for you.",
+   "body": "Let AI do the boring work. Cheap entry offer.",
+   "cta": "Join the AI Tools Workshop for just ₹9",
+   "days": 96,
+   "copies": 10,
+   "link": "https://www.facebook.com/ads/library/?id=1687226445708974"
+  },
+  {
+   "key": "L1792888555050266",
+   "brand": "Outskill",
+   "hook": "Never opened Claude before? No problem!",
+   "body": "Starts from zero, saves hours each week, no coding.",
+   "cta": "Free 2-hour workshop",
+   "days": 83,
+   "copies": 15,
+   "link": "https://www.facebook.com/ads/library/?id=1792888555050266"
+  },
+  {
+   "key": "L1689732419524382",
+   "brand": "Simplilearn",
+   "hook": "Master AI-powered business analysis that top companies are looking for.",
+   "body": "Live training, projects and AI tools.",
+   "cta": "Apply now",
+   "days": 33,
+   "copies": 19,
+   "link": "https://www.facebook.com/ads/library/?id=1689732419524382"
+  },
+  {
+   "key": "L2020006605595943",
+   "brand": "Innomatics",
+   "hook": "Celebrating Success: a student's journey to a Power BI job",
+   "body": "A student story. The name is left out here.",
+   "cta": "Start your career today",
+   "days": 275,
+   "copies": 2,
+   "link": "https://www.facebook.com/ads/library/?id=2020006605595943"
+  },
+  {
+   "key": "L1319297410248736",
+   "brand": "NxtWave",
+   "hook": "Join Live Demo and Get Guidance to Crack IT Job",
+   "body": "Short video about tech hiring and AI skills.",
+   "cta": "Book a free live demo",
+   "days": 61,
+   "copies": 5,
+   "link": "https://www.facebook.com/ads/library/?id=1319297410248736"
+  },
+  {
+   "key": "L1124736259103044",
+   "brand": "GrowthSchool",
+   "hook": "Become the Top 1% Marketer in AI first world.",
+   "body": "App with expert sessions.",
+   "cta": "Download the app",
+   "days": 706,
+   "copies": 1,
+   "link": "https://www.facebook.com/ads/library/?id=1124736259103044"
+  },
+  {
+   "key": "L628263286337560",
+   "brand": "GrowthSchool",
+   "hook": "💡 Supercharge your Product Management skills in AI first world.",
+   "body": "App with expert sessions.",
+   "cta": "Download the app",
+   "days": 706,
+   "copies": 1,
+   "link": "https://www.facebook.com/ads/library/?id=628263286337560"
+  },
+  {
+   "key": "L1432489690847350",
+   "brand": "GrowthSchool",
+   "hook": "Become the Top 1% Professional in AI first world.",
+   "body": "Workshops, guides and audiobooks in one app.",
+   "cta": "Download the app",
+   "days": 704,
+   "copies": 1,
+   "link": "https://www.facebook.com/ads/library/?id=1432489690847350"
+  },
+  {
+   "key": "L2244490796331489",
+   "brand": "Outskill",
+   "hook": "⏳ Six months ago, \"I use AI\" was impressive. Today it's the baseline.",
+   "body": "Others at work are pulling ahead. A live class closes the gap.",
+   "cta": "Register free",
+   "days": 69,
+   "copies": 1,
+   "link": "https://www.facebook.com/ads/library/?id=2244490796331489"
+  },
+  {
+   "key": "L4558961427678382",
+   "brand": "GrowthSchool",
+   "hook": "Join 7-Day AI Challenge ✨",
+   "body": "Its second line does the real work: AI hype is tiring, but the skill is not.",
+   "cta": "Join for ₹499",
+   "days": 60,
+   "copies": 2,
+   "link": "https://www.facebook.com/ads/library/?id=4558961427678382"
+  },
+  {
+   "key": "L4310705169074475",
+   "brand": "NxtWave",
+   "hook": "Book a Free Live Demo",
+   "body": "No other text. The video does the work.",
+   "cta": "Book a free live demo",
+   "days": 32,
+   "copies": 4,
+   "link": "https://www.facebook.com/ads/library/?id=4310705169074475"
+  },
+  {
+   "key": "L1520808323246300",
+   "brand": "Be10x",
+   "hook": "AI Is Replacing People Who Don't Use AI. Don't Be Next.",
+   "body": "Proof points: learners trained, trainers, ratings, certificate, bonuses.",
+   "cta": "Grab a seat for ₹9",
+   "days": 28,
+   "copies": 3,
+   "link": "https://www.facebook.com/ads/library/?id=1520808323246300"
+  },
+  {
+   "key": "L1143563208312443",
+   "brand": "Be10x",
+   "hook": "Stop doing tasks manually.",
+   "body": "Let AI do the heavy work.",
+   "cta": "Join the workshop for ₹9",
+   "days": 19,
+   "copies": 4,
+   "link": "https://www.facebook.com/ads/library/?id=1143563208312443"
+  },
+  {
+   "key": "L1539865097982092",
+   "brand": "GrowthSchool",
+   "hook": "Build with AI in 7 days! ✨",
+   "body": "Skills over hype, one topic each day.",
+   "cta": "Join for ₹499",
+   "days": 28,
+   "copies": 2,
+   "link": "https://www.facebook.com/ads/library/?id=1539865097982092"
+  },
+  {
+   "key": "L1342113251332893",
+   "brand": "Sivasoft",
+   "hook": "Data Science with Generative AI, ML, RAG & Agentic AI - with Internship 100% Job Placement",
+   "body": "Institute near Ameerpet. Sells on price and placement.",
+   "cta": "Message on WhatsApp",
+   "days": 28,
+   "copies": 2,
+   "link": "https://www.facebook.com/ads/library/?id=1342113251332893"
+  },
+  {
+   "key": "L998304359504528",
+   "brand": "Be10x",
+   "hook": "🚀 Supercharge Your Career with AI Tools Workshop! Join Now! 🤖",
+   "body": "Save time daily, no experience needed, certificate for your resume.",
+   "cta": "Only ₹9, limited seats",
+   "days": 34,
+   "copies": 1,
+   "link": "https://www.facebook.com/ads/library/?id=998304359504528"
+  },
+  {
+   "key": "L1721285512923235",
+   "brand": "GrowthSchool",
+   "hook": "🚀 7-Day AI Challenge Is Here!",
+   "body": "Go past simple prompts and build with AI.",
+   "cta": "Register now",
+   "days": 12,
+   "copies": 3,
+   "link": "https://www.facebook.com/ads/library/?id=1721285512923235"
+  },
+  {
+   "key": "L999377786117602",
+   "brand": "Be10x",
+   "hook": "Unlock the Power of AI Tools — Fast, Practical, Transformative 🚀",
+   "body": "Hands-on: automate tasks you hate, find new tools.",
+   "cta": "Seats are limited",
+   "days": 26,
+   "copies": 1,
+   "link": "https://www.facebook.com/ads/library/?id=999377786117602"
+  },
+  {
+   "key": "L1180387721044130",
+   "brand": "NxtWave",
+   "hook": "What if you became the first in your family to crack an internship in your 1st year? 🔥",
+   "body": "Most students start late. Start in the first semester.",
+   "cta": "Book now",
+   "days": 7,
+   "copies": 3,
+   "link": "https://www.facebook.com/ads/library/?id=1180387721044130"
+  },
+  {
+   "key": "L2098075420893972",
+   "brand": "Outskill",
+   "hook": "Build your first AI workflow with Claude.",
+   "body": "Set up a workflow for tasks you repeat each week.",
+   "cta": "Register now, free",
+   "days": 20,
+   "copies": 1,
+   "link": "https://www.facebook.com/ads/library/?id=2098075420893972"
+  },
+  {
+   "key": "L2356749258494750",
+   "brand": "Outskill",
+   "hook": "Never used Claude? Start with tomorrow's meeting.",
+   "body": "Learn to sum up a brief and prepare questions fast.",
+   "cta": "Register now, free",
+   "days": 19,
+   "copies": 1,
+   "link": "https://www.facebook.com/ads/library/?id=2356749258494750"
+  },
+  {
+   "key": "L1198823739246059",
+   "brand": "Innomatics",
+   "hook": "From ECE to Data Science – Transform Your Engineering Knowledge into Tomorrow’s Tech Career!",
+   "body": "How an electronics graduate can move into data and AI.",
+   "cta": "Call or visit",
+   "days": 11,
+   "copies": 1,
+   "link": "https://www.facebook.com/ads/library/?id=1198823739246059"
+  },
+  {
+   "key": "L946000785174880",
+   "brand": "VCube",
+   "hook": "Technical skills get you the interview. Soft skills get you the job. 🎯",
+   "body": "IT course plus communication and interview practice.",
+   "cta": "Join the free demo class",
+   "days": 6,
+   "copies": 1,
+   "link": "https://www.facebook.com/ads/library/?id=946000785174880"
+  },
+  {
+   "key": "L1565895485467630",
+   "brand": "Simplilearn",
+   "hook": "Wondering how to future-proof your cybersecurity career?",
+   "body": "Certificate course with AI-powered learning.",
+   "cta": "Learn from faculty",
+   "days": 5,
+   "copies": 1,
+   "link": "https://www.facebook.com/ads/library/?id=1565895485467630"
+  }
+ ],
+ "patterns": [
+  {
+   "title": "Call out one person",
+   "text": "They name the exact kind of person the ad is for, so that reader feels it is meant for them.",
+   "ids": [
+    "L1687226445708974",
+    "L1792888555050266",
+    "L2356749258494750",
+    "L1124736259103044",
+    "L628263286337560",
+    "L1565895485467630",
+    "L1180387721044130",
+    "L1198823739246059"
+   ],
+   "example": "L1687226445708974"
+  },
+  {
+   "title": "Promise a new skill",
+   "text": "They open with what you will be able to do or become, so the reader sees right away what they get.",
+   "ids": [
+    "L1689732419524382",
+    "L1124736259103044",
+    "L628263286337560",
+    "L1432489690847350",
+    "L1539865097982092",
+    "L2098075420893972",
+    "L998304359504528",
+    "L999377786117602"
+   ],
+   "example": "L1689732419524382"
+  },
+  {
+   "title": "Point to a job",
+   "text": "They tie the class to getting a job or internship, which is what many readers want most.",
+   "ids": [
+    "L1319297410248736",
+    "L2020006605595943",
+    "L1180387721044130",
+    "L946000785174880",
+    "L1342113251332893",
+    "L1198823739246059"
+   ],
+   "example": "L1319297410248736"
+  },
+  {
+   "title": "Warn about falling behind",
+   "text": "They say the old way of working is no longer enough, so the reader may stop out of worry.",
+   "ids": [
+    "L1520808323246300",
+    "L2244490796331489",
+    "L1143563208312443",
+    "L1687226445708974",
+    "L1565895485467630",
+    "L946000785174880"
+   ],
+   "example": "L1520808323246300"
+  },
+  {
+   "title": "Make starting feel easy",
+   "text": "They show that new people are welcome or that the first step is small, so the reader feels less scared to try.",
+   "ids": [
+    "L1792888555050266",
+    "L2356749258494750",
+    "L2098075420893972",
+    "L1539865097982092",
+    "L4310705169074475"
+   ],
+   "example": "L1792888555050266"
+  }
+ ],
+ "written": [
   {
    "id": 1,
-   "text": "10 years of experience. Zero with AI? This is for you.",
-   "move": "Call out one exact person"
+   "hook": "10 years of experience. Zero with AI? This is for you.",
+   "body": "You know your job better than any tool does. You just need someone to show you where AI fits in.",
+   "cta": "Come and see. Free live class, Sunday, 11 AM.",
+   "move": "Call out one exact person",
+   "art": "laptop",
+   "status": "waiting"
   },
   {
    "id": 2,
-   "text": "Never used AI? Good. No bad habits to fix.",
-   "move": "Remove the fear first"
+   "hook": "Never used AI? Good. No bad habits to fix.",
+   "body": "You don't have to catch up with anyone. We start at the very beginning, in plain words, with no coding.",
+   "cta": "Start from zero this Sunday. Free class, 11 AM.",
+   "move": "Remove the fear first",
+   "art": "friendly laptop",
+   "status": "waiting"
   },
   {
    "id": 3,
-   "text": "Gachibowli traffic takes an hour. Your weekly report shouldn't.",
-   "move": "Not this, but that"
+   "hook": "Gachibowli traffic takes an hour. Your weekly report shouldn't.",
+   "body": "You can't move the traffic. But you can stop building the same report by hand. Let AI write the first draft, then you check it.",
+   "cta": "Learn how, free. Live online, Sunday, 11 AM.",
+   "move": "Not this, but that",
+   "art": "traffic",
+   "status": "waiting"
   },
   {
    "id": 4,
-   "text": "Typed the same email twice this week? Let AI write the third.",
-   "move": "Ask a quick yes-or-no question"
+   "hook": "Typed the same email twice this week? Let AI write the third.",
+   "body": "\"Hope you are doing well.\" \"Please find attached.\" You have typed it so many times. Tell AI what you want to say, and let it do the typing.",
+   "cta": "Try it in the free class. Sunday, 11 AM.",
+   "move": "Ask a quick yes-or-no question",
+   "art": "email",
+   "status": "waiting"
   },
   {
    "id": 5,
-   "text": "ChatGPT, Gemini or Claude? Start with your work, not the tool.",
-   "move": "Name the confusion"
+   "hook": "ChatGPT, Gemini or Claude? Start with your work, not the tool.",
+   "body": "New tools come out all the time. You don't need them all. Pick one boring job, like email, and learn to do it with AI.",
+   "cta": "Book your free seat. Sunday, 11 AM.",
+   "move": "Name the confusion",
+   "art": "chat",
+   "status": "waiting"
   },
   {
    "id": 6,
-   "text": "Make tomorrow's report with AI today. Then go get Irani chai.",
-   "move": "Something to do tomorrow"
+   "hook": "Make tomorrow's report with AI today. Then go get Irani chai.",
+   "body": "Give AI your points. Let it put them in order. Read it, fix it, send it. Then enjoy your chai.",
+   "cta": "Join the free live class. Sunday, 11 AM.",
+   "move": "Something to do tomorrow",
+   "art": "chai",
+   "status": "waiting"
   },
   {
    "id": 7,
-   "text": "Busy all day. So why does your real work start at 6 PM?",
-   "move": "Ask the painful why"
+   "hook": "Busy all day. So why does your real work start at 6 PM?",
+   "body": "Emails in the morning. Meetings after lunch. Notes in the evening. Your own work waits till last. Learn to hand the small jobs to AI.",
+   "cta": "Give us 2 hours. Free class, Sunday, 11 AM.",
+   "move": "Ask the painful why",
+   "art": "clock",
+   "status": "waiting"
   },
   {
    "id": 8,
-   "text": "What if you were the first in your team to finish by 6?",
-   "move": "Be the first"
+   "hook": "What if you were the first in your team to finish by 6?",
+   "body": "Bag packed. Laptop shut. No \"just one last email\". It starts with knowing which jobs AI can take off your desk.",
+   "cta": "Find out in the free class. Sunday, 11 AM.",
+   "move": "Be the first",
+   "art": "clock and bag",
+   "status": "waiting"
   },
   {
    "id": 9,
-   "text": "Same report. Every Monday. By hand. How much longer?",
-   "move": "Tired of this?"
+   "hook": "Same report. Every Monday. By hand. How much longer?",
+   "body": "New week, same table, same copy and paste. You do it this way because nobody showed you another way. We will.",
+   "cta": "See the other way. Free class, Sunday, 11 AM.",
+   "move": "Tired of this?",
+   "art": "report",
+   "status": "waiting"
   },
   {
    "id": 10,
-   "text": "First, Ameerpet classes. Then, a HITEC City job. Next, AI.",
-   "move": "Show the journey"
+   "hook": "First, Ameerpet classes. Then, a HITEC City job. Next, AI.",
+   "body": "You have learned hard things before. This one is 4 weeks, live online, and you don't need to code.",
+   "cta": "Take the first step free. Sunday, 11 AM.",
+   "move": "Show the journey",
+   "art": "skyline",
+   "status": "waiting"
+  },
+  {
+   "id": 11,
+   "hook": "The meeting took an hour. Why do the notes take two?",
+   "body": "You listened. You wrote things down. Then you typed it all again. Learn to turn rough notes into clean ones with AI.",
+   "cta": "Join us free this Sunday, 11 AM.",
+   "move": "Ask the painful why",
+   "art": "clock",
+   "status": "waiting"
+  },
+  {
+   "id": 12,
+   "hook": "No coding. No tech degree. Just your work, done with AI.",
+   "body": "This is for working people in Hyderabad who don't come from tech. If you write emails at work, you already have something to practise on.",
+   "cta": "Try the free class first. Sunday, 11 AM.",
+   "move": "Remove the fear first",
+   "art": "friendly laptop",
+   "status": "waiting"
+  },
+  {
+   "id": 13,
+   "hook": "Three jobs to give AI first: emails, reports, meeting notes.",
+   "body": "These three jobs take up your day, so they are all we teach. 4 weeks, live online, Rs 4,999.",
+   "cta": "Try a free class before you pay. Sunday, 11 AM.",
+   "move": "Say exactly what they get",
+   "art": "report",
+   "status": "waiting"
+  },
+  {
+   "id": 14,
+   "hook": "Can you send a WhatsApp message? Then you can start with AI.",
+   "body": "You type what you need in normal words, and AI writes back. We will show you how to use that for work.",
+   "cta": "Join the free live class. Sunday, 11 AM.",
+   "move": "Ask a quick yes-or-no question",
+   "art": "chat",
+   "status": "waiting"
+  },
+  {
+   "id": 15,
+   "hook": "HITEC City has the tech jobs. AI is for the rest of us too.",
+   "body": "You don't need to sit in a tech office to use AI. Shops, schools and small offices have emails and reports too.",
+   "cta": "Come and see. Free live class, Sunday, 11 AM.",
+   "move": "Speak to the person left out",
+   "art": "skyline",
+   "status": "waiting"
   }
  ],
- "write": [
-  1,
-  2,
-  3,
-  7
+ "top": [],
+ "phone": [
+  {
+   "hook": "10 years of experience. Zero with AI? This is for you.",
+   "art": "laptop"
+  },
+  {
+   "hook": "Never used AI? Good. No bad habits to fix.",
+   "art": "friendly laptop"
+  },
+  {
+   "hook": "Gachibowli traffic takes an hour. Your weekly report shouldn't.",
+   "art": "traffic"
+  }
  ]
 }

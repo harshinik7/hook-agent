@@ -1,0 +1,344 @@
+{
+ "offer": {
+  "name": "AI at Work",
+  "sell": "A course that teaches working people to use AI",
+  "who": "Working people in Hyderabad who are not from a tech background",
+  "problem": "The same emails, reports and meeting notes take up the day",
+  "get": "Three jobs with AI: emails, reports and meeting notes. 4 weeks, live online. No coding and no AI experience needed.",
+  "price": "Rs 4,999",
+  "first_step": "class",
+  "first_step_more": "Free 2-hour live class, Sunday 11 AM",
+  "city": "Hyderabad",
+  "language": "English",
+  "results": "",
+  "rivals": ""
+ },
+ "field": "AI skills for working people",
+ "brands": [
+  {
+   "name": "NxtWave",
+   "local": true,
+   "link": "https://inc42.com/company/nxtwave",
+   "page": "",
+   "from": "saved",
+   "pages": [
+    "NxtWave Academy Tribe",
+    "NxtWave Intensive Tech"
+   ]
+  },
+  {
+   "name": "Innomatics",
+   "local": true,
+   "link": "https://www.innomatics.in/?p=9",
+   "page": "",
+   "from": "saved",
+   "pages": [
+    "Innomatics Research Labs"
+   ]
+  },
+  {
+   "name": "VCube",
+   "local": true,
+   "link": "https://collegedunia.com/institute/10228-v-cube-software-solutions",
+   "page": "",
+   "from": "saved",
+   "pages": []
+  },
+  {
+   "name": "Sivasoft",
+   "local": true,
+   "link": "https://coursetakers.com/institute/sivasoft-technologies-private-limited",
+   "page": "",
+   "from": "saved",
+   "pages": [
+    "Sivasoft Technologies Pvt Ltd"
+   ]
+  },
+  {
+   "name": "Be10x",
+   "local": false,
+   "link": "https://yourstory.com/2026/08/rs-9-workshops-to-5-million-learners-skilled-6-figure-jobs-inside-be10xs-playbook",
+   "page": "",
+   "from": "saved",
+   "pages": [
+    "Be10x",
+    "Be10x.co",
+    "Be10x.com",
+    "RealBe10x",
+    "RealBe10x.in"
+   ]
+  },
+  {
+   "name": "Outskill",
+   "local": false,
+   "link": "https://www.indianstartuptimes.com/startup-deep-dive/outskill-deep-dive/",
+   "page": "",
+   "from": "saved",
+   "pages": [
+    "Outskill",
+    "Outskill.com"
+   ]
+  },
+  {
+   "name": "GrowthSchool",
+   "local": false,
+   "link": "https://www.indianstartuptimes.com/startup-deep-dive/outskill-deep-dive/",
+   "page": "",
+   "from": "saved",
+   "pages": [
+    "Growth school",
+    "GrowthSchool"
+   ]
+  },
+  {
+   "name": "Simplilearn",
+   "local": false,
+   "link": "https://www.switchup.org/bootcamps/simplilearn?page=39",
+   "page": "",
+   "from": "saved",
+   "pages": [
+    "Simplilearn"
+   ]
+  }
+ ],
+ "labels": {
+  "L1687226445708974": {
+   "pain": "still doing repetitive tasks by hand while working full-time",
+   "promise": "",
+   "number": "30s",
+   "curiosity": "what \"this\" is",
+   "who": "people in their 30s who work full-time and do repetitive tasks manually"
+  },
+  "L1520808323246300": {
+   "pain": "AI is replacing people who don't use it",
+   "promise": "",
+   "number": "",
+   "curiosity": "how to avoid being next",
+   "who": "people who don't use AI"
+  },
+  "L1143563208312443": {
+   "pain": "doing tasks manually",
+   "promise": "",
+   "number": "",
+   "curiosity": "what to do instead",
+   "who": ""
+  },
+  "L998304359504528": {
+   "pain": "",
+   "promise": "supercharge your career with AI tools",
+   "number": "",
+   "curiosity": "",
+   "who": ""
+  },
+  "L999377786117602": {
+   "pain": "",
+   "promise": "unlock the power of AI tools in a fast, practical way",
+   "number": "",
+   "curiosity": "",
+   "who": ""
+  },
+  "L1792888555050266": {
+   "pain": "never having opened Claude",
+   "promise": "",
+   "number": "",
+   "curiosity": "",
+   "who": "people who have never opened Claude"
+  },
+  "L2244490796331489": {
+   "pain": "saying \"I use AI\" is no longer impressive, just the baseline",
+   "promise": "",
+   "number": "six months",
+   "curiosity": "what is impressive now",
+   "who": ""
+  },
+  "L2098075420893972": {
+   "pain": "",
+   "promise": "build your first AI workflow with Claude",
+   "number": "first",
+   "curiosity": "",
+   "who": ""
+  },
+  "L2356749258494750": {
+   "pain": "never having used Claude",
+   "promise": "",
+   "number": "",
+   "curiosity": "how to use Claude for tomorrow's meeting",
+   "who": "people who have never used Claude"
+  },
+  "L946000785174880": {
+   "pain": "technical skills alone only get you the interview",
+   "promise": "soft skills get you the job",
+   "number": "",
+   "curiosity": "which soft skills get you the job",
+   "who": ""
+  },
+  "L1124736259103044": {
+   "pain": "",
+   "promise": "become a top 1% marketer in an AI-first world",
+   "number": "1%",
+   "curiosity": "",
+   "who": "marketers"
+  },
+  "L628263286337560": {
+   "pain": "",
+   "promise": "supercharge your product management skills in an AI-first world",
+   "number": "",
+   "curiosity": "",
+   "who": "product managers"
+  },
+  "L1432489690847350": {
+   "pain": "",
+   "promise": "become a top 1% professional in an AI-first world",
+   "number": "1%",
+   "curiosity": "",
+   "who": "professionals"
+  },
+  "L1539865097982092": {
+   "pain": "",
+   "promise": "build with AI in 7 days",
+   "number": "7 days",
+   "curiosity": "",
+   "who": ""
+  },
+  "L1721285512923235": {
+   "pain": "",
+   "promise": "",
+   "number": "7 days",
+   "curiosity": "what the challenge involves",
+   "who": ""
+  },
+  "L4558961427678382": {
+   "pain": "",
+   "promise": "",
+   "number": "7 days",
+   "curiosity": "what the challenge involves",
+   "who": ""
+  },
+  "L1689732419524382": {
+   "pain": "",
+   "promise": "master the AI-powered business analysis that top companies want",
+   "number": "",
+   "curiosity": "",
+   "who": ""
+  },
+  "L1565895485467630": {
+   "pain": "worry about whether your cybersecurity career will last",
+   "promise": "",
+   "number": "",
+   "curiosity": "how to future-proof your cybersecurity career",
+   "who": "people with a cybersecurity career"
+  },
+  "L1319297410248736": {
+   "pain": "",
+   "promise": "get guidance to land an IT job",
+   "number": "",
+   "curiosity": "",
+   "who": ""
+  },
+  "L1180387721044130": {
+   "pain": "",
+   "promise": "be the first in your family to land an internship in your 1st year",
+   "number": "first; 1st year",
+   "curiosity": "what if you became the first in your family to do this",
+   "who": "1st-year students"
+  },
+  "L4310705169074475": {
+   "pain": "",
+   "promise": "a free live demo",
+   "number": "",
+   "curiosity": "what the demo is about",
+   "who": ""
+  },
+  "L2020006605595943": {
+   "pain": "",
+   "promise": "a Power BI job",
+   "number": "",
+   "curiosity": "how the student got the job",
+   "who": "a student"
+  },
+  "L1198823739246059": {
+   "pain": "",
+   "promise": "turn your engineering knowledge into a tech career in data science",
+   "number": "",
+   "curiosity": "",
+   "who": "people with an ECE background"
+  },
+  "L1342113251332893": {
+   "pain": "",
+   "promise": "learn data science with generative AI, ML, RAG and agentic AI, with an internship and 100% job placement",
+   "number": "100%",
+   "curiosity": "",
+   "who": ""
+  }
+ },
+ "patterns": [
+  {
+   "title": "Call out one person",
+   "text": "They name the exact kind of person the ad is for, so that reader feels it is meant for them.",
+   "ids": [
+    "L1687226445708974",
+    "L1792888555050266",
+    "L2356749258494750",
+    "L1124736259103044",
+    "L628263286337560",
+    "L1565895485467630",
+    "L1180387721044130",
+    "L1198823739246059"
+   ],
+   "example": "L1687226445708974"
+  },
+  {
+   "title": "Promise a new skill",
+   "text": "They open with what you will be able to do or become, so the reader sees right away what they get.",
+   "ids": [
+    "L1689732419524382",
+    "L1124736259103044",
+    "L628263286337560",
+    "L1432489690847350",
+    "L1539865097982092",
+    "L2098075420893972",
+    "L998304359504528",
+    "L999377786117602"
+   ],
+   "example": "L1689732419524382"
+  },
+  {
+   "title": "Point to a job",
+   "text": "They tie the class to getting a job or internship, which is what many readers want most.",
+   "ids": [
+    "L1319297410248736",
+    "L2020006605595943",
+    "L1180387721044130",
+    "L946000785174880",
+    "L1342113251332893",
+    "L1198823739246059"
+   ],
+   "example": "L1319297410248736"
+  },
+  {
+   "title": "Warn about falling behind",
+   "text": "They say the old way of working is no longer enough, so the reader may stop out of worry.",
+   "ids": [
+    "L1520808323246300",
+    "L2244490796331489",
+    "L1143563208312443",
+    "L1687226445708974",
+    "L1565895485467630",
+    "L946000785174880"
+   ],
+   "example": "L1520808323246300"
+  },
+  {
+   "title": "Make starting feel easy",
+   "text": "They show that new people are welcome or that the first step is small, so the reader feels less scared to try.",
+   "ids": [
+    "L1792888555050266",
+    "L2356749258494750",
+    "L2098075420893972",
+    "L1539865097982092",
+    "L4310705169074475"
+   ],
+   "example": "L1792888555050266"
+  }
+ ]
+}

@@ -1,34 +1,42 @@
-"""Build the public website's data file from the AI hooks a person approved. Reads only data/ai_hooks.json.
+"""Build the public example from the AI coaching client. Only what a person said Yes to goes in.
 
   python build_site.py
 """
 import json
 
 import agent
+import studio
 
-AI_HOOKS = agent.DATA / "ai_hooks.json"
-SITE_DATA = agent.ROOT / "site" / "data.json"
-# The four moves in the "Learn" scene, in the order they appear
-SHOWN = ["Call out one exact person", "Remove the fear first", "Not this, but that", "Ask the painful why"]
+SITE_DATA = studio.SITE / "data.json"
 
 
-def public_data(hooks=None):
-    """Only what visitors may see: approved hooks and their moves. No advertiser, no rejected hook, no offer sheet."""
-    hooks = agent.read_json(AI_HOOKS) if hooks is None else hooks
-    approved = [{"id": h["id"], "text": h["text"], "move": h["move"]} for h in hooks if h["status"] == "approved"]
-    if not approved:
-        raise agent.AgentError("No AI hooks are approved yet.")
-    # One hook for each move. If its hook was not approved, another approved hook takes the place, with its own move.
-    by_move = {h["move"]: h["id"] for h in approved}
-    spare = [h["id"] for h in approved if h["move"] not in SHOWN]
-    write = [by_move[m] if m in by_move else spare.pop(0) if spare else None for m in SHOWN]
-    return {"moves": SHOWN, "approved": approved, "write": [i for i in write if i is not None]}
+def public_data(state=None):
+    """Steps 1 to 3 come from our saved files, never from a live pull. Steps 4 and 5 come from the choices made on this Mac."""
+    seed = studio.example_state()
+    if state is None:
+        saved = studio.PROJECTS / studio.EXAMPLE / "project.json"
+        state = agent.read_json(saved) if saved.exists() else seed
+    ads = []
+    for ad in state["written"]:
+        if ad["status"] == "no" or not (ad["status"] == "yes" or ad["hook_ok"]):
+            continue
+        full = ad["status"] == "yes"  # a body and a CTA need their own Yes
+        ads.append({"id": ad["id"], "hook": ad["hook"], "body": ad["body"] if full else "", "cta": ad["cta"] if full else "",
+                    "move": ad["move"], "art": ad["art"], "status": "waiting"})
+    if len(ads) < 3:
+        raise agent.AgentError("Say Yes to at least 3 ads in the app first.")
+    view = studio.public_view(seed)
+    return {**{k: view[k] for k in ("offer", "field", "brands", "ads", "patterns")}, "written": ads, "top": [],
+            "phone": [{"hook": a["hook"], "art": a["art"]} for a in ads[:3]]}
 
 
 def main():
     data = public_data()
     agent.write_text(SITE_DATA, json.dumps(data, ensure_ascii=False, indent=1) + "\n")
-    print(f"Saved site/data.json: {len(data['approved'])} approved AI hooks")
+    full = sum(bool(a["body"]) for a in data["written"])
+    print(f"Saved site/data.json: {len(data['written'])} ads ({full} with a body and CTA)")
+    if full < studio.HOW_MANY:
+        print("Ads without your Yes stay on this Mac. Say Yes to them in the app, then run this again.")
 
 
 if __name__ == "__main__":
