@@ -718,6 +718,76 @@ Step 1 is OK. I am saving and pushing it myself. Do not start Step 2 yet. These 
 Save this message word for word in PROMPTS.md. Start Step 6.
 `````
 
+## 2026-12-30, prompt 19
+
+`````text
+Step 6 is OK. I am saving, pushing and putting it online myself. Start Step 3 now.
+
+For the 15 "Speak Up at Work" bodies and CTAs:
+1. Do not change the approved hooks.
+2. Match the language of each hook. If the hook is Hinglish, write the body in natural Hinglish, the way people talk at work. If the hook is English, write simple English.
+3. Each body must continue the exact moment in its hook. Do not repeat the same sentence, list or opening across the 15 ads.
+4. Use only facts from data/offer.md. Do not add a guarantee or shame anyone about their English.
+5. Each CTA asks for one action: join the free webinar. Vary the words, but keep the day and time right: live on Zoom, Sunday, 11 AM.
+6. The students are invented. Show this clearly on the page, in the API and in MCP, not only in the README.
+7. Run the new fact check on all 15. Hinglish may confuse it, so tell me every wrong or missed warning and add tests for them.
+
+Show me all 15 ads here in the chat first, in a numbered list. I will say Yes, Edit or No to each one. Do not add any to the website until I approve them.
+
+Keep my saved top 3 and reasons for this example. Make "Speak Up at Work" easy to find on the home page, with a simple way to switch between the two examples.
+
+At the end, show me the list of changed files, the exact commit commands, and tell me if the live website needs an update. Save this message word for word in PROMPTS.md.
+`````
+
+## 2026-12-30, prompt 20
+
+`````text
+Stop before you publish or commit. Do these first. If I already said "all Yes", that is on hold until I approve the list again.
+
+1. FIX A CRASH. In app/facts.py, this new line uses the same double quotes inside an f-string:
+("vaar", rf"\b({"|".join(DAYS)})[vw]aa?r\b")
+It is a syntax error on Python 3.11 and older, and README.md says Python 3.9 or newer. The app cannot open there. Make the joined text first, like SAY and WORD do, and use that name in the pattern. Check every Python file for other code that needs a version newer than 3.9. Run the app and the tests on a real Python 3.9. If my Mac does not have it, tell me how to get it before you install anything. Add a test that fails if any file has a quote like this inside an f-string again.
+
+2. EDIT AD 1 (Rahul). Keep the hook and CTA. New body:
+"Do saal ki chuppi ek din mein nahi tooti. 8 weeks lage, aur practice bhi. Aapki speed alag ho sakti hai. Pehla step chhota hai: 90 minutes ka ek free webinar."
+
+3. EDIT AD 2 (Priya). Keep the hook and CTA. New body:
+"Usne har answer ko 3 parts mein bolna seekha: Point, Reason, Example. Yeh job ki guarantee nahi hai. Par yahi tareeka aap free webinar mein seekh sakte hain."
+
+4. CHECK THE OTHER HINGLISH ADS. Fix any body that sounds like a translation or a brochure. Use short sentences, the way people talk at work. Mention "results depend on practice" only in the ads about Rahul, Priya and Sneha.
+
+5. Run the fact check and all tests again. Then show me all 15 ads in full, as plain text in a numbered list: hook, body, CTA. Mark the ones you changed. Wait for my Yes, Edit or No on each one. Do not add any to the website before that.
+
+Save this message word for word in PROMPTS.md.
+`````
+
+## 2026-12-30, prompt 21
+
+`````text
+I read all 15 "Speak Up at Work" ads. I say Yes to all 15, with these 3 new CTAs (the numbers are from your last list):
+
+9 (Client ne English mein pucha): "Sunday, 11 AM, Zoom pe free webinar live join kar lijiye."
+10 (Grammar app, YouTube, English movies): "Is baar ek aur app nahi, free webinar join kijiye. Live on Zoom, Sunday, 11 AM."
+12 (Aap mann mein line banate rahe): "Apna point lekar aaiye: free webinar, Sunday, 11 AM, live on Zoom."
+
+Change nothing else in the ads. Mark all 15 as approved in data/speak_up_ads.json. Then finish Step 3:
+
+1. Add "Speak Up at Work" to the public website as the second finished example, with its 15 ads and my saved top 3 and reasons. Do not rewrite my reasons.
+2. Make it easy to find on the home page, and add a simple switch between the two examples. Changing example must not mix or lose choices.
+3. Show the real coach ads each hook learned from, where the source is saved.
+4. Say clearly on the page, in the API and in MCP that the coach and students are invented and the ads must not be run.
+5. Add both examples to the API and MCP. The old addresses must still give the same AI at Work ads.
+6. Show the real speaking time of each coach hook. For a hook over 5 seconds, show a calm note, not an error. Do not change the hooks.
+7. `build` must protect both examples, so ads or a top 3 can never be lost.
+8. Opening the app in a fresh copy must still change no tracked file.
+
+Test the switch, all 4 steps, the API and MCP on a laptop and phone size. Run all tests on both Python 3.9 (/usr/bin/python3) and my newer Python. Do not commit, push or deploy.
+
+The full plan is in PROMPTS.md. The order is: 6 (done), 3 (now), then 2, 4, 5, 7, 8, 9, 10. Keep all my rules from there. Save this message word for word in PROMPTS.md.
+
+At the end, show me what changed, the list of changed files, the exact commit commands, and tell me if the live website needs an update. Then wait for my OK before Step 2.
+`````
+
 # Prompts inside the app
 
 These are the prompts that the app sends to Claude, copied from the code. The parts in { } are filled in when the app runs, for example with the offer. No client data is shown here. The writing rules come from `skills/hook.md` and `skills/ad.md`.

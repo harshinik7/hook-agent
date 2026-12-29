@@ -1,6 +1,6 @@
-// Runs on Cloudflare. It serves private client links (/c/<code>), a small read-only API of the public example (/api) and MCP (/mcp).
+// Runs on Cloudflare. It serves private client links (/c/<code>), a small read-only API of the two public examples (/api) and MCP (/mcp).
 // All other pages are plain files from site/.
-import example from "../site/data.json";
+import { EXAMPLES, FIRST } from "./examples.js";
 import { checkFacts } from "../site/facts.js";
 import { mcp } from "./mcp.js";
 
@@ -146,19 +146,24 @@ async function saveTop(db, link, body) {
 const conflict = other => ({ other });   // someone changed it on another device. The page shows both
 
 /* ---------- the public API: only the approved example ads ---------- */
-const HOOKS = example.written.filter(a => a.body && a.cta).map(({ id, hook, body, cta, move }) => ({ id, hook, body, cta, move }));
+const HOOKS = EXAMPLES[FIRST].ads;
 const OPEN = { ...SAFE, "Cache-Control": "public, max-age=300", "Access-Control-Allow-Origin": "*" };
 function api(request, url, parts) {
   const no = (code, say) => json({ error: say }, code, { ...OPEN, "Cache-Control": "no-store", ...(code === 405 && { Allow: "GET, HEAD" }) });
   if (!["GET", "HEAD"].includes(request.method)) return no(405, "You can only read here.");
   const [, what, id] = parts;
   if (!what && parts.length <= 2) return html(apiPage(url.origin), 200, { ...SAFE, "Cache-Control": "public, max-age=300", "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" });
-  if (what !== "hooks" || parts.length > 3) return no(404, "There is nothing here. Try /api/hooks");
-  if (id) { const hook = /^\d{1,6}$/.test(id) && HOOKS.find(h => h.id === +id); return hook ? json(hook, 200, OPEN) : no(404, "There is no hook with that number."); }
+  if (what === "examples" && parts.length === 2) return json({ examples: Object.entries(EXAMPLES).map(([example, x]) => ({ example, name: x.name, note: x.note, count: x.ads.length })) }, 200, OPEN);
+  if (what !== "hooks" && what !== "top3" || parts.length > (what === "top3" ? 2 : 3)) return no(404, "There is nothing here. Try /api/hooks");
+  const asked = url.searchParams.get("example") || FIRST;
+  if (!Object.hasOwn(EXAMPLES, asked)) return no(400, "There is no example with that name. Try /api/examples");
+  const { ads, top, label, note } = EXAMPLES[asked];
+  if (what === "top3") return json({ example: asked, note: `${note} They have not run yet, so these are picks, not results.`, top3: top }, 200, OPEN);
+  if (id) { const hook = /^\d{1,6}$/.test(id) && ads.find(h => h.id === +id); return hook ? json({ ...label, ...hook }, 200, OPEN) : no(404, "There is no hook with that number."); }
   const word = (url.searchParams.get("word") || "").trim().toLowerCase(), move = (url.searchParams.get("move") || "").trim().toLowerCase();
   if (word.length > 50 || move.length > 50) return no(400, "Please use 50 letters or fewer.");
-  const found = HOOKS.filter(h => (!word || `${h.hook}\n${h.body}\n${h.cta}`.toLowerCase().includes(word)) && (!move || h.move.toLowerCase().includes(move)));
-  return json({ count: found.length, hooks: found }, 200, OPEN);
+  const found = ads.filter(h => (!word || `${h.hook}\n${h.body}\n${h.cta}`.toLowerCase().includes(word)) && (!move || h.move.toLowerCase().includes(move)));
+  return json({ ...label, count: found.length, hooks: found }, 200, OPEN);
 }
 
 /* ---------- two small pages ---------- */
@@ -172,8 +177,9 @@ const plainPage = (say, more = "") => frame("Hook Agent", `<div class="top"><h1>
 function apiPage(origin) {
   const first = HOOKS[0], moves = [...new Set(HOOKS.map(h => h.move))], at = escape(origin);
   return frame("Hook Agent API", `<div class="top"><p class="label">Hook Agent</p><h1>API and MCP</h1><p>Read our example ads with your own code or with Claude. A person approved each one. It is free and needs no key.</p></div><div class="rest">
-<section><h2>Connect with MCP</h2><p>MCP lets Claude read the example ads and the 3 writing guides by itself. Type this line in Terminal:</p><pre>claude mcp add --transport http hook-agent ${at}/mcp</pre><p>It has 4 tools, and they can only read: list_hooks, get_hook, get_top3 and get_skill.</p></section>
+<section><h2>Connect with MCP</h2><p>MCP lets Claude read the example ads and the 3 writing guides by itself. Type this line in Terminal:</p><pre>claude mcp add --transport http hook-agent ${at}/mcp</pre><p>It has 4 tools, and they can only read: list_hooks, get_hook, get_top3 and get_skill. You get AI at Work unless you ask for the example &quot;speak-up&quot;.</p></section>
 <section><h2>API example</h2><p>Open <a href="/api/hooks/${first?.id ?? 1}">${at}/api/hooks/${first?.id ?? 1}</a> and you get:</p><pre>${escape(JSON.stringify(first ?? {}, null, 2))}</pre></section>
 <section><h2>Addresses</h2><ul><li><a href="/api/hooks">/api/hooks</a> gives all ${HOOKS.length} ads.</li><li><a href="/api/hooks?word=email">/api/hooks?word=email</a> gives the ads with that word.</li>${moves[0] ? `<li><a href="/api/hooks?move=${encodeURIComponent(moves[0])}">/api/hooks?move=${escape(moves[0])}</a> gives the ads that use that move.</li>` : ""}</ul></section>
-<section><h2>Moves</h2><p>A move is the way a hook starts.</p><ul>${moves.map(m => `<li>${escape(m)}</li>`).join("")}</ul><p>The course in these ads is invented. Please do not run them.</p></section></div>`);
+<section><h2>The second example</h2><p>Speak Up at Work is a spoken English coach. <b>${escape(EXAMPLES["speak-up"].note)}</b></p><ul><li><a href="/api/examples">/api/examples</a> lists both examples.</li><li><a href="/api/hooks?example=speak-up">/api/hooks?example=speak-up</a> gives its ${EXAMPLES["speak-up"].ads.length} ads.</li><li><a href="/api/hooks/18?example=speak-up">/api/hooks/18?example=speak-up</a> gives one ad.</li><li><a href="/api/top3?example=speak-up">/api/top3?example=speak-up</a> gives the top 3 and why.</li></ul></section>
+<section><h2>Moves</h2><p>A move is the way a hook starts.</p><ul>${moves.map(m => `<li>${escape(m)}</li>`).join("")}</ul><p>Both examples are invented. Please do not run these ads.</p></section></div>`);
 }

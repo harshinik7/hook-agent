@@ -7,7 +7,7 @@ You say Yes or No to each ad, then pick your best 3.
 
 **[Open the website](https://hook-agent.pt-adhooks.workers.dev)**
 
-It shows one finished example that you can click through. Nothing you do there is saved.
+It shows two finished examples that you can click through: **AI at Work** and **Speak Up at Work** (a spoken English coach). Nothing you do there is saved.
 
 [![The Create step, where you say Yes, Edit or No to each ad](site/app.webp)](https://hook-agent.pt-adhooks.workers.dev)
 
@@ -48,7 +48,7 @@ The app opens in your browser. Only you can see it. To stop it, press Control an
 | [`cloudflare/`](cloudflare) | The code that runs online. Cloudflare is the company that hosts the website |
 | [`data/`](data) | Real competitor ads, and the example offer |
 | [`docs/`](docs) | The full guide |
-| [`example/`](example) | The finished example: 15 approved ads and the top 3 |
+| [`example/`](example) | The AI at Work example: 15 approved ads and the top 3 |
 | [`output/`](output) | Hooks from the older app |
 | [`site/`](site) | The web page |
 | [`skills/`](skills) | 3 short guides, explained below |
@@ -77,14 +77,14 @@ Your own clients are saved in `projects/`. The app makes that folder on your com
 
 ## API and MCP
 
-- **API:** a web link that gives the example ads to other programs. Try [one ad](https://hook-agent.pt-adhooks.workers.dev/api/hooks/3), or read [how it works](https://hook-agent.pt-adhooks.workers.dev/api).
+- **API:** a web link that gives the example ads to other programs. Try [one ad](https://hook-agent.pt-adhooks.workers.dev/api/hooks/3), [both examples](https://hook-agent.pt-adhooks.workers.dev/api/examples), or read [how it works](https://hook-agent.pt-adhooks.workers.dev/api).
 - **MCP:** a way for Claude to read the example ads by itself. Run this once in Terminal, then ask Claude for the top 3:
 
   `claude mcp add --transport http hook-agent https://hook-agent.pt-adhooks.workers.dev/mcp`
 
 ## Good to know
 
-- The course and the coach in the example are invented.
+- The courses, the coach and the students in the examples are invented. Please do not run these ads.
 - An ad that has run for a long time is a clue, not proof. Nobody outside the brand can see its sales.
 - Our ads have not run yet, so we have no results.
 - Live ads come through Apify, an outside service that collects public ads. It is optional and can cost money. One real pull brought 26 ads.

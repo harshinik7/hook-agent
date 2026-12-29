@@ -1,6 +1,6 @@
 // The MCP server at /mcp. It follows the official rules for Streamable HTTP, version 2026-07-28, and also answers older clients.
 // Every request stands alone: no session, no key, no database. The 4 tools only read the approved example ads and the skills.
-import example from "../site/data.json";
+import { EXAMPLES, FIRST } from "./examples.js";
 import hookSkill from "../skills/hook.md";
 import adSkill from "../skills/ad.md";
 import profitSkill from "../skills/profit.md";
@@ -8,19 +8,18 @@ import profitSkill from "../skills/profit.md";
 const MODERN = "2026-07-28", OLDER = ["2025-11-25", "2025-06-18", "2025-03-26"], VERSIONS = [MODERN, ...OLDER];
 const BIGGEST = 16_000;   // bytes in one request
 const KEY = "io.modelcontextprotocol/", SERVER = { name: "hook-agent", title: "Hook Agent", version: "1.0.0" };
-const HELP = "Read-only example ads from Hook Agent. The course in them is invented, so do not run these ads. The ads have not run yet, so there are no results.";
+const HELP = "Read-only example ads from Hook Agent. There are two examples: ai-at-work and speak-up. The courses, the coach and the students in them are invented, so do not run these ads. The ads have not run yet, so there are no results.";
 const HEADERS = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer" };
 
-const ADS = example.written.filter(a => a.body && a.cta).map(({ id, hook, body, cta, move }) => ({ id, hook, body, cta, move }));
-const TOP = example.top.map((t, i) => ({ place: i + 1, ...ADS.find(a => a.id === t.id), why: t.why })).filter(t => t.id);
 const SKILLS = { hook: hookSkill, ad: adSkill, profit: profitSkill };
 
 const text = (description, more) => ({ type: "string", description, ...more });
+const WHICH = { example: text("Which example. ai-at-work is used when you leave this out. In speak-up the coach and the students are invented, so do not run its ads.", { enum: Object.keys(EXAMPLES) }) };
 const TOOLS = [
   ["list_hooks", "List the hooks", "Lists the approved example ads: hook, body, call to action and move. You can filter by a word or by a move.",
-    { word: text("Only ads with this word", { maxLength: 50 }), move: text("Only ads whose move has these words, such as 'fear'", { maxLength: 50 }) }, []],
-  ["get_hook", "Get one hook", "Gets one approved example ad by its number.", { id: { type: "integer", description: "The number of the ad, from list_hooks", minimum: 1, maximum: 999999 } }, ["id"]],
-  ["get_top3", "Get the top 3", "Gets the 3 example ads a person picked, and why. They have not run yet, so these are not results.", {}, []],
+    { word: text("Only ads with this word", { maxLength: 50 }), move: text("Only ads whose move has these words, such as 'fear'", { maxLength: 50 }), ...WHICH }, []],
+  ["get_hook", "Get one hook", "Gets one approved example ad by its number.", { id: { type: "integer", description: "The number of the ad, from list_hooks", minimum: 1, maximum: 999999 }, ...WHICH }, ["id"]],
+  ["get_top3", "Get the top 3", "Gets the 3 example ads a person picked, and why. They have not run yet, so these are not results.", WHICH, []],
   ["get_skill", "Get a skill", "Gets a short guide in plain words: how to write a hook, how to write an ad, or how to work out profit.", { name: text("Which guide", { enum: Object.keys(SKILLS) }) }, ["name"]],
 ].map(([name, title, description, properties, required]) => ({ name, title, description, inputSchema: { type: "object", properties, required, additionalProperties: false },
   annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } }));
@@ -41,10 +40,11 @@ function checked(tool, input) {
   return input;
 }
 const has = (words, part) => words.toLowerCase().includes((part || "").trim().toLowerCase());
+const from = name => EXAMPLES[name ?? FIRST];
 const RUN = {
-  list_hooks: ({ word, move }) => { const hooks = ADS.filter(a => has(`${a.hook}\n${a.body}\n${a.cta}`, word) && has(a.move, move)); return { count: hooks.length, hooks }; },
-  get_hook: ({ id }) => { const ad = ADS.find(a => a.id === id); if (!ad) throw new Wrong("There is no ad with that number. Use list_hooks to see them."); return ad; },
-  get_top3: () => ({ note: "A person picked these. They have not run yet, so they are not results.", top3: TOP }),
+  list_hooks: ({ word, move, example }) => { const { ads, label } = from(example), hooks = ads.filter(a => has(`${a.hook}\n${a.body}\n${a.cta}`, word) && has(a.move, move)); return { ...label, count: hooks.length, hooks }; },
+  get_hook: ({ id, example }) => { const { ads, label } = from(example), ad = ads.find(a => a.id === id); if (!ad) throw new Wrong("There is no ad with that number. Use list_hooks to see them."); return { ...label, ...ad }; },
+  get_top3: ({ example }) => { const { top, label } = from(example); return { ...label, note: `${label.note ? label.note + " " : ""}A person picked these. They have not run yet, so they are not results.`, top3: top }; },
   get_skill: ({ name }) => SKILLS[name],
 };
 function callTool(params) {

@@ -227,7 +227,7 @@ class ClientLinks(unittest.TestCase):
 
 class ThePublicSite(unittest.TestCase):
     def test_the_example_is_the_same_files(self):
-        for path, name in (("/", "index.html"), ("/data.json", "data.json"), ("/fonts/OFL.txt", "fonts/OFL.txt")):
+        for path, name in (("/", "index.html"), ("/data.json", "data.json"), ("/speak-up.json", "speak-up.json"), ("/fonts/OFL.txt", "fonts/OFL.txt")):
             self.assertEqual(call("GET", path)[:2], (200, json.loads((studio.SITE / name).read_text()) if name.endswith("json") else (studio.SITE / name).read_text()))
 
     def test_private_files_are_not_served(self):
@@ -259,6 +259,20 @@ class Mcp(unittest.TestCase):
         for name in ("hook", "ad", "profit"):
             self.assertEqual(self.tool("get_skill", name=name)[1].strip(), (agent.ROOT / "skills" / f"{name}.md").read_text(encoding="utf-8").strip())
 
+    def test_both_examples(self):
+        coach = agent.read_json(build_site.COACH_SITE)
+        for name in ("list_hooks", "get_top3"):
+            self.assertEqual(self.tool(name), self.tool(name, example="ai-at-work"))       # without a name nothing changed
+            self.assertNotIn("Ananya", self.tool(name)[1])
+        self.assertEqual(self.tool("get_hook", id=1), self.tool("get_hook", id=1, example="ai-at-work"))
+        hooks, one, top = (json.loads(self.tool(n, example="speak-up", **more)[1]) for n, more in (("list_hooks", {}), ("get_hook", {"id": 18}), ("get_top3", {})))
+        self.assertEqual([h["hook"] for h in hooks["hooks"]], [a["hook"] for a in coach["written"]])
+        self.assertEqual([[t["id"], t["why"]] for t in top["top3"]], [[t["id"], t["why"]] for t in coach["top"]])
+        for got in (hooks, one, top):
+            self.assertIn(coach["note"], got["note"])
+        self.assertTrue(self.tool("list_hooks", example="nope")[0])
+        self.assertTrue(self.tool("get_hook", id=4, example="speak-up")[0])
+
     def test_wrong_inputs(self):
         for name, given in (("get_hook", {"id": 99}), ("get_hook", {"id": "3"}), ("get_hook", {}), ("get_skill", {"name": "../facts"}), ("list_hooks", {"word": "x" * 200}), ("list_hooks", {"word": 5}), ("list_hooks", {"code": "x"}), ("get_top3", {"client": "x"})):
             self.assertTrue(self.tool(name, **given)[0], (name, given))
@@ -285,6 +299,18 @@ class Api(unittest.TestCase):
         self.assertEqual(reply.getheader("Access-Control-Allow-Origin"), "*")
         self.assertEqual(call("GET", "/api/hooks/1")[1]["hook"], ads[0]["hook"])
         self.assertEqual([call("GET", f"/api/hooks/{x}")[0] for x in ("99", "x", "1/2", "-1", "1e0")], [404] * 5)
+
+    def test_both_examples(self):
+        coach = agent.read_json(build_site.COACH_SITE)
+        self.assertEqual([(x["example"], x["count"]) for x in call("GET", "/api/examples")[1]["examples"]], [("ai-at-work", 15), ("speak-up", 15)])
+        for path in ("/api/hooks", "/api/hooks/1", "/api/top3"):
+            self.assertEqual(call("GET", path)[1], call("GET", path + "?example=ai-at-work")[1])
+            self.assertIn(coach["note"], call("GET", path + "?example=speak-up")[1]["note"])
+        got = call("GET", "/api/hooks?example=speak-up")[1]
+        self.assertEqual([[h[k] for k in ("id", "hook", "body", "cta")] for h in got["hooks"]], [[a[k] for k in ("id", "hook", "body", "cta")] for a in coach["written"]])
+        self.assertEqual({h["id"]: h["seconds"] for h in got["hooks"]}[1], 7.2)
+        self.assertEqual([[t["id"], t["why"]] for t in call("GET", "/api/top3?example=speak-up")[1]["top3"]], [[t["id"], t["why"]] for t in coach["top"]])
+        self.assertEqual([call("GET", p)[0] for p in ("/api/hooks?example=no", "/api/hooks?example=constructor", "/api/top3/1", "/api/examples/x", "/api/hooks/4?example=speak-up")], [400, 400, 404, 404, 404])
 
     def test_filters(self):
         word = call("GET", "/api/hooks?word=CHAI")[1]

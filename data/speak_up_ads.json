@@ -1,0 +1,124 @@
+{
+ "note": "The coach and the students are invented. Do not run these ads. A person approved each hook, body and CTA.",
+ "offer": {
+  "name": "Speak Up at Work",
+  "sell": "Spoken English coaching for work. Coach: Ananya Rao, 9 years as a corporate trainer",
+  "who": "Working professionals in India, 25 to 40, in IT, banking and operations",
+  "problem": "They read, write and understand English well, but go quiet when they have to speak: a manager's sudden question, client calls, interviews, team meetings. They already tried grammar apps, YouTube videos and English movies. \"I know the answer, but the words don't come\"",
+  "get": "Free webinar: Point, Reason, Example (a 3-part way to answer any question at work), how to stop translating from Hindi in your head, and a 15-minute daily speaking practice you can do alone. Paid program \"Speak Up in 8 Weeks\": two live classes a week and a daily practice group. No guarantees. Results depend on practice.",
+  "price": "₹12,999 for the program",
+  "first_step": "class",
+  "first_step_more": "Free webinar, live on Zoom, Sunday 11 AM, 90 minutes, in Hinglish",
+  "city": "India, online",
+  "language": "Hinglish",
+  "results": "Priya, software tester: rejected in 4 interviews. She learned the 3-part answer and got a job in week 6. Rahul, operations executive: stayed silent on client calls for 2 years. After 8 weeks he leads the weekly client call. Sneha, bank officer: avoided every presentation. She gave her first one to 20 people in week 5.",
+  "rivals": ""
+ },
+ "written": [
+  {
+   "id": 1,
+   "hook": "Rahul 2 saal client calls pe chup raha. 8 weeks baad, weekly client call wahi lead karta hai.",
+   "body": "Do saal ki chuppi ek din mein nahi tooti. 8 weeks lage, aur practice bhi. Aapki speed alag ho sakti hai. Pehla step chhota hai: 90 minutes ka ek free webinar.",
+   "cta": "Free webinar join karein. Live on Zoom, Sunday, 11 AM.",
+   "status": "approved"
+  },
+  {
+   "id": 2,
+   "hook": "4 interviews. 4 rejections. Phir Priya ne jawab dene ka tareeka badla. Week 6 mein job.",
+   "body": "Usne har answer ko 3 parts mein bolna seekha: Point, Reason, Example. Yeh job ki guarantee nahi hai. Par yahi tareeka aap free webinar mein seekh sakte hain.",
+   "cta": "Agle interview se pehle yeh webinar join karein. Free, live on Zoom, Sunday, 11 AM.",
+   "status": "approved"
+  },
+  {
+   "id": 3,
+   "hook": "You made the whole deck. Someone else presented it to the client.",
+   "body": "You know every slide, because you wrote them. Presenting them is a different skill, and you can practise it. In this free webinar you learn a simple way to answer any question at work. So when the client asks, you have a place to start.",
+   "cta": "Join the free webinar, live on Zoom. Sunday, 11 AM.",
+   "status": "approved"
+  },
+  {
+   "id": 5,
+   "hook": "Naye saal ki pehli meeting. Apna point bologe, ya phir se \"No updates from my side\"?",
+   "body": "Update toh hai tumhare paas. Par bolne se pehle mann mein das baar check karte ho, aur tab tak meeting khatam. Is saal bas ek cheez try karo: roz 15 minute bolne ki practice, akele. Kaise karni hai, webinar mein batayenge.",
+   "cta": "Naye saal mein pehle yeh join karo: free webinar, live on Zoom, Sunday, 11 AM.",
+   "status": "approved"
+  },
+  {
+   "id": 6,
+   "hook": "Sneha avoided every presentation at the bank. In week 5, she gave her first one, to 20 people.",
+   "body": "Avoiding it feels safe, until the next one comes. Sneha is a bank officer, and it took her weeks, not one day. Results depend on practice. The free webinar shows you a short daily practice you can do alone.",
+   "cta": "This Sunday at 11 AM, join us live on Zoom. The webinar is free.",
+   "status": "approved"
+  },
+  {
+   "id": 7,
+   "hook": "Client call khatam. Laptop band. Aur tabhi perfect answer yaad aata hai. There's a reason.",
+   "body": "Answer toh aapko pata tha. Bas us waqt samajh nahi aaya ki shuru kahan se karein. Call ke baad sab clear lagta hai, call pe nahi. Sawaal aate hi jawab kaise shuru karein, webinar mein yahi sikhate hain.",
+   "cta": "Sunday, 11 AM ko Zoom pe live join karein. Webinar free hai.",
+   "status": "approved"
+  },
+  {
+   "id": 8,
+   "hook": "Client asked, \"Any concerns?\" Aapne unmute kiya, socha, phir mute kar diya.",
+   "body": "Concern toh tha. Par aap sahi words dhoondhte rahe, aur client aage badh gaya. Lamba answer kisi ko nahi chahiye tha. Ek seedhi line kaafi thi. Woh line kaise banti hai, webinar mein dekhiye.",
+   "cta": "Is Sunday, 11 AM, free webinar join karein. Yeh Zoom pe live hai.",
+   "status": "approved"
+  },
+  {
+   "id": 9,
+   "hook": "For everyone who says \"I'll email you\" when the client wants the answer now.",
+   "body": "An email gives you time to find the right words. A live call does not. You already write English well, so this is not about grammar. It is about knowing how to start when someone is waiting.",
+   "cta": "Come to the free webinar on Sunday at 11 AM. It is live on Zoom.",
+   "status": "approved"
+  },
+  {
+   "id": 11,
+   "hook": "Client ne English mein pucha. Aap Hindi se translate karte rahe, aur topic badal gaya.",
+   "body": "Pehle Hindi mein socha. Phir English banayi. Phir grammar check ki. Tab tak sab aage nikal gaye. Mann mein translate karna kaise band karein, webinar mein seekhiye.",
+   "cta": "Sunday, 11 AM, Zoom pe free webinar live join kar lijiye.",
+   "status": "approved"
+  },
+  {
+   "id": 13,
+   "hook": "Grammar app, YouTube, English movies. Sab try kiya. Phir bhi client call pe chup?",
+   "body": "Grammar seekh li. Movies bhi dekh li. Par khud kitna bole? Webinar mein 15 minute ki ek practice sikhayenge. Aap ise roz akele kar sakte hain.",
+   "cta": "Is baar ek aur app nahi, free webinar join kijiye. Live on Zoom, Sunday, 11 AM.",
+   "status": "approved"
+  },
+  {
+   "id": 14,
+   "hook": "What if your manager said, \"Quick update?\" and you already knew your first line?",
+   "body": "The first line is often the hardest one. Say your point first. The reason and the example can follow. You will learn this in 90 minutes, in easy Hinglish.",
+   "cta": "Be there on Sunday, 11 AM. The webinar is free and live on Zoom.",
+   "status": "approved"
+  },
+  {
+   "id": 16,
+   "hook": "Aap mann mein line banate rahe. Meeting mein kisi aur ne wahi point bol diya.",
+   "body": "Point aapka tha. Aap bas perfect line ka wait kar rahe the. Perfect line ki zaroorat hi nahi thi. Pehle point bol dijiye, detail baad mein. Yeh kaise karna hai, free webinar mein dikhayenge.",
+   "cta": "Apna point lekar aaiye: free webinar, Sunday, 11 AM, live on Zoom.",
+   "status": "approved"
+  },
+  {
+   "id": 17,
+   "hook": "For everyone on the team call thinking, \"Please, mera naam mat lena.\"",
+   "body": "Camera off. Mic mute. Aur mann mein bas yahi dua. Par kaam aapne kiya hai, toh update bhi aap hi dijiye. Naam aane pe kya bolna hai, woh webinar mein seekh lijiye.",
+   "cta": "Agli team call se pehle free webinar join karein. Sunday, 11 AM, live on Zoom.",
+   "status": "approved"
+  },
+  {
+   "id": 18,
+   "hook": "Chai break pe poora issue samjha diya. Meeting mein wahi baat English mein atak gayi.",
+   "body": "Baat wahi thi. Samajh bhi poori thi. Bas language badli, aur words gayab. Toh dikkat knowledge ki nahi hai, English mein bolne ki hai. Ananya Rao ke webinar mein isi pe kaam karenge, Hinglish mein.",
+   "cta": "Apni chai leke join karein: free webinar, live on Zoom, Sunday, 11 AM.",
+   "status": "approved"
+  },
+  {
+   "id": 19,
+   "hook": "What if \"Tell me about yourself\" pe ratta hua answer nahi, apni asli baat nikle?",
+   "body": "Ratta tab tak chalta hai, jab tak interviewer doosra sawaal na pooche. Phir sab blank. Script ki jagah ek simple tareeka seekhiye. Phir wahi boliye jo aapne sach mein kiya hai.",
+   "cta": "Script chhodiye, webinar join kijiye. Free, live on Zoom, Sunday, 11 AM.",
+   "status": "approved"
+  }
+ ]
+}

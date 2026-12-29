@@ -38,7 +38,7 @@ Everything saves by itself.
 - **How it decides.** It looks at the words next to the number, such as "class", "course" or "join". Everything in the CTA is about the offer. If it is not clear, it is yellow. A price or a promise is always red.
 - If a red fact is right but not in your offer, add it to your offer, or press **This is right**.
 - If you change your offer later, a saved Yes is never taken away. The page shows a warning.
-- **It has limits.** It is a simple word check, not Claude. It cannot tell if a sentence is true. It also misses some names, such as a place name at the start of a sentence. A wrong course length can be yellow if no word near it says "course" or "class". So please read the yellow notes too.
+- **It has limits.** It is a simple word check, not Claude. It cannot tell if a sentence is true. It also misses some names, such as a place name at the start of a sentence. A wrong course length can be yellow if no word near it says "course" or "class". So please read the yellow notes too. It knows common Hinglish words, such as "Somvaar", "5 baje", "do hafte" and "pakki job", but not every spelling.
 
 ## Your files
 
@@ -47,7 +47,7 @@ Each client has a folder, `projects/<client-name>/`. The app keeps two files the
 - `approved_ads.csv`: all approved ads, with your top 3 first. It opens in Excel or Google Sheets.
 - `report.md`: your top 3 ads and why, in plain words.
 
-The `projects/` folder stays out of Git. Using the app never changes a file that is in Git. Only `python3 agent.py build` copies the AI at Work example to [`example/`](../example/), so you can see both files on GitHub.
+The `projects/` folder stays out of Git. Using the app never changes a file that is in Git. Only `python3 agent.py build` updates the public files. It copies the AI at Work example to [`example/`](../example/), so you can see both files on GitHub.
 
 ## Get live ads with Apify (optional)
 
@@ -76,11 +76,19 @@ The tests use made-up Apify replies, so they never spend money. Check the ads yo
 
 ## The public example
 
-The website is the same page with the finished AI coaching example. It has no keys, no Claude calls and no live ads. Visitors pick their own top 3 from an empty page. Nothing they do is saved.
+The website is the same page with two finished examples: **AI at Work** and **Speak Up at Work**. A switch at the top changes the example. Each one keeps its own choices while the page is open. The website has no keys, no Claude calls and no live ads. Visitors pick their own top 3 from an empty page. Nothing they do is saved.
 
 - We saved 53 hooks from 31 brands from Meta Ad Library on 29 December 2026. They are in `data/competitor_ads.json`, with a link to each real ad. The example uses 24 of them, from 8 brands.
 - Each saved hook is the first line of the ad text. Some are shortened. The saved bodies are short summaries, not the full ad text.
 - **Kabir Mehta is an invented coach.** His course, AI at Work, is invented too. He has no student results, so we show none. Do not run these ads as real ads for him.
+
+**Speak Up at Work** is a spoken English coach, from the offer in `data/offer.md`.
+
+- **The coach, Ananya Rao, and the students Priya, Rahul and Sneha are invented.** Do not run these ads. The page, the API and MCP all say this too.
+- The 15 approved ads are in `data/speak_up_ads.json`. The approved hooks, the top 3 and the reasons are in `output/new_hooks.json`.
+- The page shows which real coach ads each hook learned from, with a link. These ads are from `data/hooks.json`.
+- 12 of its hooks take more than 5 seconds to say. The page shows a calm note with the time.
+- This example is only on the website and in the API and MCP. In the app, the home page has a link to it.
 
 ### Approve, then update the example
 
@@ -88,7 +96,7 @@ Only what a person approved goes public. All 15 ads are approved now. If you cha
 
 1. Run `python3 agent.py` and open the client **AI at Work (example)**.
 2. In **Create**, press Yes, Edit or No for each ad. In **Launch**, check your top 3 and your reasons.
-3. Run `python3 agent.py build`. It copies the approved ads and your top 3 to the website, to `example/` and to `data/example_ads.json`. A fresh copy of the project starts from that last file. If ads or the top 3 would be lost, it stops and changes nothing.
+3. Run `python3 agent.py build`. It copies the approved ads and your top 3 to the website, to `example/` and to `data/example_ads.json`. A fresh copy of the project starts from that last file. It also makes the file for Speak Up at Work. If an ad, a top 3 or a reason would be lost in either example, it stops and changes nothing.
 
 ## Private client links
 
@@ -139,12 +147,17 @@ Anyone can read the approved example ads. No key is needed, and nothing can be c
 | `/api/hooks/3` | One ad |
 | `/api/hooks?word=email` | Ads with that word |
 | `/api/hooks?move=fear` | Ads that use that move |
+| `/api/top3` | The saved top 3 and why |
+| `/api/examples` | The names of both examples |
+| `/api/hooks?example=speak-up` | The Speak Up at Work ads. This also works with `/api/hooks/18` and `/api/top3` |
+
+Without `example`, you always get AI at Work.
 
 Example: [https://hook-agent.pt-adhooks.workers.dev/api/hooks/3](https://hook-agent.pt-adhooks.workers.dev/api/hooks/3)
 
 ## MCP
 
-MCP lets Claude read the example by itself. It needs no key. Use the web address of the site:
+MCP lets Claude read the examples by itself. It needs no key. Use the web address of the site:
 
 ```bash
 claude mcp add --transport http hook-agent https://hook-agent.pt-adhooks.workers.dev/mcp
@@ -158,6 +171,8 @@ claude mcp add --transport http hook-agent https://hook-agent.pt-adhooks.workers
 | `get_hook` | One ad, by `id` |
 | `get_top3` | The saved example top 3 and why |
 | `get_skill` | A writing guide: `hook`, `ad` or `profit` |
+
+The first 3 tools also take `example`: `ai-at-work` or `speak-up`. Without it, you get AI at Work.
 
 The tools can only read. They never show client links, client ads, offer sheets, the facts table, `projects/` or raw competitor ads. It follows MCP version 2026-07-28 and also answers older clients.
 
@@ -326,11 +341,12 @@ No advertisements were published or run as part of this project. Synthetic stude
 | `app/apify.py` | Gets live ads, with cost limits |
 | `app/links.py` | Client links, the database and going online |
 | `app/commands.py` | The commands `ads`, `top3`, `search` and `help` |
-| `app/build_site.py` | Makes the data file for the public website |
+| `app/build_site.py` | Makes the 2 data files for the public website |
 | `app/pick_ads.py` | Scores the competitor ads and picks the top 3 |
 | `app/profit.py` | Works out if an ad made money |
 | `cloudflare/worker.js` | Runs on Cloudflare: client links and the API |
 | `cloudflare/mcp.js` | MCP: 4 tools that only read |
+| `cloudflare/examples.js` | The two examples, for the API and MCP |
 | `cloudflare/schema.sql` | The database for client links |
 | `tests/tests.py` | Tests for the app |
 | `tests/tests_links.py` | Tests for client links, the API and MCP |

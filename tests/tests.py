@@ -1,4 +1,5 @@
 """Run: python3 agent.py test    (no Claude needed; replies are faked)"""
+import ast
 import http.client
 import csv
 import io
@@ -11,6 +12,7 @@ import re
 import tempfile
 import threading
 import time
+import tokenize
 import unittest
 import urllib.error
 import urllib.request
@@ -316,7 +318,7 @@ class PublicSite(unittest.TestCase):
         return re.search(rf"(?<!\w){re.escape(words)}(?!\w)", self.text, re.I)
 
     def test_only_these_files_are_public(self):
-        self.assertEqual(set(self.files), {"index.html", "data.json", "facts.js", "app.webp", "fonts/inter-latin.woff2", "fonts/newsreader-latin.woff2", "fonts/plex-mono-latin.woff2", "fonts/OFL.txt"})
+        self.assertEqual(set(self.files), {"index.html", "data.json", "speak-up.json", "facts.js", "app.webp", "fonts/inter-latin.woff2", "fonts/newsreader-latin.woff2", "fonts/plex-mono-latin.woff2", "fonts/OFL.txt"})
 
     def test_the_public_file_has_only_the_agreed_parts(self):
         data = agent.read_json(build_site.SITE_DATA)
@@ -325,6 +327,21 @@ class PublicSite(unittest.TestCase):
             self.assertEqual(set(ad), {"id", "hook", "body", "cta", "move", "idea", "status"})
         fresh = build_site.public_data(studio.example_state())
         self.assertEqual({k: data[k] for k in ("offer", "field", "brands", "ads", "patterns")}, {k: fresh[k] for k in ("offer", "field", "brands", "ads", "patterns")})
+
+    def test_the_second_example(self):
+        data, saved, chosen = agent.read_json(build_site.COACH_SITE), agent.read_json(build_site.COACH_ADS), agent.read_json(build_site.COACH_HOOKS)
+        self.assertEqual(data, build_site.coach_data())
+        self.assertEqual(set(data), {"note", "compared", "offer", "field", "brands", "ads", "patterns", "ideas", "written", "top"})
+        self.assertEqual([[a[k] for k in ("id", "hook", "body", "cta")] for a in data["written"]], [[a[k] for k in ("id", "hook", "body", "cta")] for a in saved["written"]])
+        self.assertEqual((len(data["written"]), data["top"]), (15, chosen["top"]))     # the reasons are word for word
+        for word in ("coach", "students", "invented", "do not run"):
+            self.assertIn(word, data["note"])
+        real = {h["id"]: h for h in agent.read_json(agent.DATA / "hooks.json")["hooks"]}
+        for ad in data["ads"]:
+            self.assertEqual((ad["hook"], ad["link"], ad["brand"]), (real[ad["key"]]["hook"], real[ad["key"]]["ad_url"], real[ad["key"]]["advertiser"]))
+        shown = {ad["key"] for ad in data["ads"]}
+        self.assertTrue(all(a["from"] and set(a["from"]) <= shown for a in data["written"]))
+        self.assertTrue(all({p["example"], *p["ids"]} <= shown for p in data["patterns"]))
 
     def test_only_what_a_person_approved_goes_public(self):
         state = studio.example_state()
@@ -393,6 +410,44 @@ class PublicSite(unittest.TestCase):
         self.assertEqual(settings["observability"], {"enabled": False})  # no visitor logs
         self.assertRegex(settings["d1_databases"][0]["database_id"], r"^(not-made-yet|[0-9a-f-]{36})$")
         self.assertLessEqual(set(settings), {"name", "main", "compatibility_date", "workers_dev", "preview_urls", "send_metrics", "observability", "assets", "d1_databases", "rules"})
+
+
+def too_new(source):
+    """Lines with an f-string that Python 3.9 cannot read: the same quote, a backslash or a comment inside { }."""
+    lines, inside = [], []
+    for t in tokenize.generate_tokens(io.StringIO(source).readline):
+        kind = tokenize.tok_name[t.type]
+        quote = re.match(r"[a-zA-Z]*(\"{3}|'{3}|[\"'])", t.string) if kind in ("STRING", "FSTRING_START") else None
+        if inside and (kind == "COMMENT" or quote and (any(quote[1] == q or len(q) == 1 and quote[1][0] == q or len(q) == 3 and q in t.string for q in inside) or kind == "STRING" and "\\" in t.string)):
+            lines.append(t.start[0])
+        if kind == "FSTRING_START":
+            inside.append(quote[1])
+        elif kind == "FSTRING_END":
+            inside.pop()
+    return lines
+
+
+class OldPython(unittest.TestCase):
+    """The README says Python 3.9 or newer."""
+    def test_every_file_works_on_python_3_9(self):
+        files = [agent.ROOT / "agent.py", *(agent.ROOT / "app").glob("*.py"), *(agent.ROOT / "tests").glob("*.py")]
+        self.assertGreater(len(files), 9)
+        for path in files:
+            source = path.read_text(encoding="utf-8")
+            ast.parse(source, str(path), feature_version=(3, 9))   # on an old Python, this alone finds the f-string problem
+            self.assertEqual(too_new(source), [], path.name)
+
+    def test_the_check_finds_the_problem(self):
+        bad = ('f"{"|".join(x)}"', "rf'{d['a']}'", 'f"{x["a"]}"', "f'{\"a\\n\"}'", 'f"""{x["""a"""]}"""')
+        for source in bad:
+            if sys.version_info >= (3, 12):
+                self.assertEqual(too_new(source + "\n"), [1], source)
+            else:
+                with self.assertRaises(SyntaxError, msg=source):
+                    ast.parse(source)
+        for source in ("f'{x[\"a\"]}'", 'f"{x}" + "|".join(y)', 'f"""{x["a"]}"""'):
+            ast.parse(source)
+            self.assertEqual(too_new(source + "\n"), [], source)
 
 
 class FreshCopy(unittest.TestCase):
@@ -464,6 +519,38 @@ class FreshCopy(unittest.TestCase):
         done = self.build()
         self.assertNotEqual(done.returncode, 0)
         self.assertIn("would remove it", done.stderr)
+        self.assertEqual(self.files(), before)
+
+    def test_build_protects_the_second_example(self):
+        ads, hooks, site = self.root / "data" / "speak_up_ads.json", self.root / "output" / "new_hooks.json", self.root / "site" / "speak-up.json"
+        def lose_ad(d): d["written"].pop()
+        def not_approved(d): d["written"][0]["status"] = "waiting"
+        def other_hook(d): d["written"][0]["hook"] = "Another hook"
+        def lose_pick(d): d["top"].pop()
+        def lose_reason(d): d["top"][0]["why"] = " "
+        def lose_hook(d): d["hooks"] = [h for h in d["hooks"] if h["id"] != 2]
+        def more_online(d): d["written"].append({**d["written"][0], "id": 99})
+        for path, change in ((ads, lose_ad), (ads, not_approved), (ads, other_hook), (hooks, lose_pick), (hooks, lose_reason), (hooks, lose_hook), (site, more_online)):
+            with self.subTest(change.__name__):
+                was = path.read_bytes()
+                data = json.loads(was)
+                change(data)
+                path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+                before = self.files()
+                done = self.build()
+                self.assertNotEqual(done.returncode, 0)
+                self.assertIn("Nothing was changed", done.stderr)
+                self.assertNotIn("Traceback", done.stderr)
+                self.assertEqual(self.files(), before)      # AI at Work was not written either
+                path.write_bytes(was)
+
+    def test_build_stops_when_a_reason_would_be_lost(self):
+        saved = self.root / "data" / "example_ads.json"
+        data = json.loads(saved.read_text(encoding="utf-8"))
+        data["top"][0]["why"] = ""
+        saved.write_text(json.dumps(data), encoding="utf-8")
+        before = self.files()
+        self.assertIn("or a reason", self.build().stderr)
         self.assertEqual(self.files(), before)
 
     def test_a_new_choice_reaches_every_file(self):
@@ -941,7 +1028,7 @@ class ApifyAds(ClientBase):
     def test_the_token_is_never_shown_or_saved(self):
         def refuse(request, **_):
             self.assertEqual(request.get_header("Authorization"), f"Bearer {TOKEN}")
-            raise urllib.error.HTTPError(request.full_url, 401, f"bad {TOKEN}", {}, None)
+            raise urllib.error.HTTPError(request.full_url, 401, f"bad {TOKEN}", {}, io.BytesIO())
         self.brands("Plum")
         with mock.patch("urllib.request.OpenerDirector.open", side_effect=lambda r, **k: refuse(r)), mock.patch.object(apify, "price", return_value={"ad": 0.00075, "start": 0.0}):
             self.c.get_ads(0.25)
@@ -1221,6 +1308,43 @@ class Facts(ClientBase):
         self.assertEqual(self.look(hook="Then go get Irani chai.", body="Ask in Hyderabad."), ([], [], ["Irani"]))
         self.assertEqual(self.look(body="Learn with Ananya Rao."), ([], [], ["Ananya Rao"]))
 
+    # Hinglish, for the "Speak Up at Work" offer: free webinar, Sunday 11 AM, 90 minutes, 8 weeks, and "No guarantees"
+    HINGLISH_RIGHT = ("Itvaar, 11 baje, Zoom pe live.", "Subah 11 baje, Sunday.", "Muft webinar.", "Webinar 90 minute ka hai.", "Rahul do saal chup raha.", "No guarantee, only practice.", "Job ki guarantee nahi hai.", "Yeh kaam kar do please.",
+                      "Teen baar socha, phir chup.", 'Client asked, "Any concerns?"', '"Please, mera naam mat lena."', 'What if "Tell me about yourself" pe asli baat nikle?')
+    HINGLISH_RED = {"Somvaar ko webinar join karein.": "Somvaar", "Free webinar, Shanivaar.": "Shanivaar", "Webinar shaam 5 baje hai.": "shaam 5 baje", "Raat 11 baje webinar join karein.": "Raat 11 baje", "Course 6 hafte ka hai.": "6 hafte", "Do hafte ka course.": "Do hafte",
+                    "Webinar do ghante ka hai.": "do ghante", "10 din mein fluent English.": "10 din", "Pakki job milegi.": "Pakki job", "Naukri pakki.": "Naukri pakki", "Guaranteed result.": "Guaranteed", "500 logon ne join kiya.": "500 logon", "Certificate milega.": "Certificate",
+                    "Kuch hi seats.": "Kuch hi seats", "Sirf 499 rupaye.": "499 rupaye", "Aadhe daam mein.": "Aadhe daam"}
+    HINGLISH_YELLOW = {"Somvaar ki meeting, phir wahi chuppi.": "Somvaar", "Raat ke 9 baje bhi wahi email.": "Raat ke 9 baje", "10 saal ka experience, phir bhi chup?": "10 saal", "Do din se wahi line soch rahe hain.": "Do din"}
+
+    def test_hinglish(self):
+        known = facts.facts_of(agent.read_json(agent.DATA / "speak_up_ads.json")["offer"])
+
+        def look(text):
+            found = facts.check_facts({"hook": "Look.", "body": text, "cta": "Go."}, known)
+            return [[w["say"] for w in found["wrong"]], [w["say"] for w in found["maybe"]], found["names"]]
+        for text in self.HINGLISH_RIGHT:
+            self.assertEqual(look(text), [[], [], []], text)
+        for text, words in self.HINGLISH_RED.items():
+            self.assertIn(f"\u201c{words}\u201d is not in your offer.", look(text)[0], text)
+        for text, words in self.HINGLISH_YELLOW.items():
+            self.assertEqual(look(text), [[], [f"\u201c{words}\u201d is not in your offer."], []], text)
+
+    def test_the_15_coach_ads(self):
+        saved = agent.read_json(agent.DATA / "speak_up_ads.json")
+        approved = {h["id"]: h["text"] for h in agent.read_json(agent.ROOT / "output" / "new_hooks.json")["hooks"] if h["status"] == "approved"}
+        self.assertEqual({a["id"]: a["hook"] for a in saved["written"]}, approved)   # the approved hooks never change
+        self.assertEqual({a["status"] for a in saved["written"]}, {"approved"})
+        known = facts.facts_of(saved["offer"])
+        for n, a in enumerate(saved["written"]):
+            self.assertEqual(facts.check_facts(a, known), {"wrong": [], "maybe": [], "names": []}, a["hook"])
+            self.assertEqual(studio.repeats(a["body"], [b["body"] for b in saved["written"][:n]]), [])
+            for words in ("free", "live", "zoom", "sunday", "11 am"):
+                self.assertIn(words, a["cta"].lower())
+        self.assertEqual(len({a["cta"] for a in saved["written"]}), 15)
+        bodies = {a["id"]: a["body"].lower() for a in saved["written"]}
+        self.assertEqual([n for n, b in bodies.items() if "point, reason, example" in b], [2])   # one list, in one ad only
+        self.assertLessEqual({n for n, b in bodies.items() if re.search(r"depend|guarantee|speed alag|pace may", b)}, {1, 2, 6})   # only Rahul, Priya and Sneha
+
     def test_none_of_our_finished_ads_is_blocked(self):
         state = studio.saved_example() if len(studio.saved_example()["top"]) else {**studio.example_state(), **agent.read_json(studio.EXAMPLE_ADS)}
         found = {a["id"]: studio.fact_check(state, a) for a in state["written"]}
@@ -1231,8 +1355,8 @@ class Facts(ClientBase):
         node = shutil.which("node")
         if not node:
             self.skipTest("Node.js is missing")
-        ads = [{"hook": t, "body": f"Now {t}.", "cta": c} for t in (*self.RIGHT, *self.RED, *self.YELLOW) for c in ("Go.", t)] + [{k: h[f] for k, f in (("hook", "text"), ("body", "body"), ("cta", "cta"))} for h in agent.read_json(studio.AI_HOOKS)]
-        cases = [[offer, allowed] for offer in (self.OFFER, GOOD, studio.example_state()["offer"]) for allowed in ([], ["10 years", "6 PM"])]
+        ads = [{"hook": t, "body": f"Now {t}.", "cta": c} for t in (*self.RIGHT, *self.RED, *self.YELLOW, *self.HINGLISH_RIGHT, *self.HINGLISH_RED, *self.HINGLISH_YELLOW) for c in ("Go.", t)] + [{k: h[f] for k, f in (("hook", "text"), ("body", "body"), ("cta", "cta"))} for h in agent.read_json(studio.AI_HOOKS)]
+        cases = [[offer, allowed] for offer in (self.OFFER, GOOD, studio.example_state()["offer"], agent.read_json(agent.DATA / "speak_up_ads.json")["offer"]) for allowed in ([], ["10 years", "6 PM"])]
         code = """import {factsOf,checkFacts,wordCount} from %s;let t="";for await(const c of process.stdin)t+=c;const [cases,ads]=JSON.parse(t);
             console.log(JSON.stringify(cases.map(([o,a])=>{const f=factsOf(o,a);return[f,ads.map(d=>[checkFacts(d,f,["Be10x"]),wordCount(d.hook)])]})))""" % json.dumps((studio.SITE / "facts.js").as_uri())
         done = subprocess.run([node, "--input-type=module", "-e", code], input=json.dumps([cases, ads]), capture_output=True, text=True, encoding="utf-8")

@@ -4,13 +4,21 @@
 
 const WORDS = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, ninety: 90 };
 const NUM = "\\d[\\d,]*(?:\\.\\d+)?", BIG = "(?:\\s*(k|lakhs?|crores?)\\b)?", WORD = Object.keys(WORDS).join("|");
+// Hinglish
+const HINDI = { "do": 2, "teen": 3, "char": 4, "chaar": 4, "paanch": 5, "panch": 5, "chhe": 6, "saat": 7, "aath": 8, "nau": 9, "das": 10, "bees": 20, "tees": 30 };
+const DAYS = { "som": "mon", "mangal": "tue", "budh": "wed", "guru": "thu", "shukra": "fri", "shani": "sat", "ravi": "sun", "it": "sun" };
+const HINDI_UNITS = { "saal": "year", "mahin": "month", "haft": "week", "din": "day", "ghant": "hour", "minut": "minute", "log": "people" };
+const SAY = Object.keys(HINDI).join("|");
 const MONTH = "jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?";
 const UNITS = { sec: "second", min: "minute", hr: "hour", yr: "year", families: "family" };
 const FIND = [
+  ["baje", new RegExp(`(?:(subah|dopahar|shaam|raat)(?: ko| ke| mein)? )?\\b(\\d{1,2}|${SAY})(?:[:.](\\d{2}))? ?baje\\b`, "gi")],
+  ["din", new RegExp(`(?:\\b(\\d[\\d,]*|${SAY})[ -]?(saal|mahin|haft|din|ghant|minut)(?:on|[aeo])?\\b|\\b(\\d[\\d,]*)\\+? (log)(?:on|o)?\\b)`, "gi")],
+  ["vaar", new RegExp(`\\b(${Object.keys(DAYS).join("|")})[vw]aa?r\\b`, "gi")],
   ["time", new RegExp("\\b(\\d{1,2})(?:[:.](\\d{2}))?\\s*([ap])\\.?m\\b\\.?", "gi")],
   ["clock", new RegExp("\\b(\\d{1,2}):(\\d{2})\\b", "g")],
   ["price", new RegExp(`(?:₹|\\brs\\.?|\\binr|[$€£])\\s*(${NUM})${BIG}`, "gi")],
-  ["price", new RegExp(`\\b(${NUM})${BIG}\\s*(?:rupees\\b|rs\\b|/-)`, "gi")],
+  ["price", new RegExp(`\\b(${NUM})${BIG}\\s*(?:rupees\\b|rupa(?:ye|iye|y)\\b|rs\\b|/-)`, "gi")],
   ["percent", new RegExp(`\\b(${NUM})\\s*(?:%|percent\\b|per cent\\b)`, "gi")],
   ["date", new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?(${MONTH})\\b`, "gi")],
   ["date2", new RegExp(`\\b(${MONTH})\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b`, "gi")],
@@ -20,15 +28,15 @@ const FIND = [
   ["number", new RegExp(`\\b(${NUM}|(?:${WORD})\\b)${BIG}(?:st|nd|rd|th)?`, "gi")],
 ];
 const PROMISES = [
-  ["guarantee", /\bguarant\w*/gi],
+  ["guarantee", /\bguarant\w*|\bpakk[aie] (?:job|naukri|results?|selection)\b|\b(?:job|naukri|results?|selection) pakk[aie]\b/gi],
   ["quick", /\b(?:overnight|instant(?:ly)?|risk[- ]free|permanent(?:ly)?|cures?)\b/gi],
-  ["free", /\bfree\b/gi],
+  ["free", /\b(?:free|muft)\b/gi],
   ["result", /\b(?:testimonials?|reviews?|rated|trusted by|loved by|our (?:happy )?(?:students|customers|clients|users)|(?:students|customers|clients) (?:say|love|got|saw))\b/gi],
   ["certificate", /\b(?:certificat\w*|certified)\b/gi],
   ["refund", /\b(?:refund\w*|money[- ]back)\b/gi],
-  ["discount", /\b(?:discount\w*|half price)\b|%\s*off\b/gi],
+  ["discount", /\b(?:discount\w*|half price|aadhe daam)\b|%\s*off\b/gi],
   ["placement", /\b(?:placements?|internships?|job (?:offer|support))\b/gi],
-  ["seats", /\b(?:limited|few|last) (?:seats?|spots?|slots?)\b|\b(?:seats?|spots?|slots?) left\b/gi],
+  ["seats", /\b(?:limited|few|last) (?:seats?|spots?|slots?)\b|\b(?:seats?|spots?|slots?) (?:left|bach\w+)\b|\bkuch (?:hi )?seats?\b/gi],
   ["bonus", /\bbonus(?:es)?\b/gi],
   ["lifetime", /\blifetime\b/gi],
   ["warranty", /\bwarrant(?:y|ies)\b/gi],
@@ -36,26 +44,30 @@ const PROMISES = [
   ["tested", /\b(?:clinically|dermatologist|doctor|lab)[- ](?:tested|proven|approved|recommended)\b/gi],
 ];
 // Is a number about the offer or about the reader? We look at the words next to it. When it is not clear, it is yellow.
-const OFFER = /\b(?:(?<!of )courses?|(?<!\dth )class(?:es)?(?! \d)|webinars?|workshops?|masterclass(?:es)?|programs?|programmes?|batch(?:es)?|sessions?|lessons?|training|cohort|trial|live online|live on (?:zoom|google|youtube|instagram|facebook)|join (?:us|our|free|now|live|today|this)|join the (?:free|live|next)|register|enrol\w*|sign up|book (?:a|your|now)|reserve|seats?|spots|offer|sale|delivery|we (?:teach|start|meet|open|begin|deliver|cover))\b|₹|\brs\b/i;
-const CLAIM = /\b(?:joined|trust\w*|helped|trained|served|taught|enrolled|hired|placed|passed|success\w*|doubled|tripled|our)\b/i;
-const LEARN = /\b(?:learn|master|fluent\w*|speak (?:up|well|confident\w*|english)|become|hired|(?:got|get|land|landed) (?:a|an|the|her|his|their|your) (?:new |dream |first )?(?:job|raise|promotion)|results?|clear skin|glow\w*)\b/i;
+const OFFER = /\b(?:(?<!of )courses?|(?<!\dth )class(?:es)?(?! \d)|webinars?|workshops?|masterclass(?:es)?|programs?|programmes?|batch(?:es)?|sessions?|lessons?|training|cohort|trial|live online|live on (?:zoom|google|youtube|instagram|facebook)|join (?:us|our|free|now|live|today|this)|join the (?:free|live|next)|register|enrol\w*|sign up|book (?:a|your|now)|reserve|seats?|spots|offer|sale|delivery|join (?:karein|karo|kijiye)|jud(?:iye|ein|o)|we (?:teach|start|meet|open|begin|deliver|cover))\b|₹|\brs\b/i;
+const CLAIM = /\b(?:joined|join kiya|trust\w*|helped|trained|served|taught|enrolled|hired|placed|passed|success\w*|doubled|tripled|our)\b/i;
+const LEARN = /\b(?:learn|master|fluent\w*|speak (?:up|well|confident\w*|english)|become|hired|(?:got|get|land|landed) (?:a|an|the|her|his|their|your) (?:new |dream |first )?(?:job|raise|promotion)|results?|clear skin|glow\w*|seekh\w*|naukri|job (?:mil|lag)\w*|mein job)\b/i;
 const SAVE = /\b(?:off|save|cheaper|results?)\b/i, GAIN = /\b(?:lose|lost|gain|gained|score|scored|earn|earned)\b/i;
-const SMALL = /\b(?:every|each|on|at|by|from|this|next|only|just|in|the|and|to|till|until|for|a|an|or)\b/gi, CUT = /[.!?;:,]+["')\]]*\s+|\s[-–—|]\s/g;
+const SMALL = /\b(?:every|each|on|at|by|from|this|next|only|just|in|the|and|to|till|until|for|a|an|or|ko|ke|ki|ka|se|pe|par|mein|hai|tak|har|sirf|bas|agle|is|subah|dopahar|shaam|raat)\b/gi, CUT = /[.!?;:,]+["')\]]*\s+|\s[-–—|]\s/g;
+const NOT_BEFORE = /\b(?:no|not|never|without|zero|koi)\s+(?:(?!only|just)\w+\s+)?$/i, NOT_AFTER = /^\s+(?:\w+\s+)?nahi\b/i;
 const ALWAYS = ["seat", "review", "star", "learner", "student", "member"], SOME = ["customer", "client", "people", "family"];   // units of people
-const KNOWN = new Set("i ok ai am pm rs inr cta emi faq whatsapp facebook instagram google youtube zoom monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december".split(" "));
+const KNOWN = new Set("i ok ai am pm rs inr cta emi faq whatsapp facebook instagram google youtube zoom monday tuesday wednesday thursday friday saturday sunday somvaar mangalvaar budhvaar guruvaar shukravaar shanivaar ravivaar itvaar january february march april may june july august september october november december".split(" "));
 const FULL = ["name", "city", "language", "first_step_more", "results"];   // every word here may be a name
 
 const tidy = text => String(text ?? "").replace(/[०-९]/g, d => String(d.charCodeAt(0) - 0x966)).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim();
 const amount = (raw, big) => {
   const size = !big ? 1 : /^k/i.test(big) ? 1e3 : /^l/i.test(big) ? 1e5 : 1e7, low = raw.toLowerCase();
-  return String(Math.round((WORDS[low] ?? Number(raw.replaceAll(",", ""))) * size * 100) / 100);
+  return String(Math.round((WORDS[low] ?? HINDI[low] ?? Number(raw.replaceAll(",", ""))) * size * 100) / 100);
 };
 const show = text => text.trim().replace(/[\s,.-]+$/, "");
 
 function read(text) {   // every number and date in a text, with its kind
   const found = [];
   for (const [kind, pattern] of FIND) text = text.replace(pattern, (all, ...more) => {
-    const [a, b, c] = more.slice(0, -2), at = more.at(-2), add = (key, ...plain) => found.push({ key, plain, show: show(all), at, end: at + all.length });
+    const [a, b, c, d] = more.slice(0, -2), at = more.at(-2), add = (key, ...plain) => found.push({ key, plain, show: show(all), at, end: at + all.length });
+    if (kind === "baje") add(a ? `time ${amount(b)}:${c || "00"}${a.toLowerCase() === "subah" ? "a" : "p"}` : `clock ${amount(b)}:${c || "00"}`, amount(b));   // without "subah", both 11 AM and 11 PM fit
+    if (kind === "vaar") add("day " + DAYS[a.toLowerCase()]);
+    if (kind === "din") add(`unit ${amount(a || c)} ${HINDI_UNITS[(b || d).toLowerCase()]}`, amount(a || c));
     if (kind === "time") add(`time ${+a}:${b || "00"}${c.toLowerCase()}`, String(+a));
     if (kind === "clock") add(+a >= 13 ? `time ${+a - 12}:${b}p` : `clock ${+a}:${b}`, String(+a));
     if (kind === "price") add("price " + amount(a, b), amount(a, b));
@@ -71,10 +83,11 @@ function read(text) {   // every number and date in a text, with its kind
   return found;
 }
 
-function promises(text) {
+function promises(text) {   // "No guarantee" and "guarantee nahi" promise nothing
   const found = [];
   for (const [key, pattern] of PROMISES) for (const m of text.matchAll(pattern)) {
     const near = text.slice(Math.max(0, m.index - 5), m.index).toLowerCase(), after = text.slice(m.index + m[0].length);
+    if (NOT_BEFORE.test(text.slice(0, m.index)) || NOT_AFTER.test(after)) continue;
     if (key === "free" && (/feel $|-$/.test(near) || /^ (?:up|of|from)\b/i.test(after))) continue;   // "feel free", "sugar-free"
     found.push({ key, show: m[0].trim() });
   }
@@ -103,7 +116,7 @@ function aboutOffer(text, found) {   // for each number in a hook or body: is it
       const unit = key.split(" ")[2];
       if (ALWAYS.includes(unit)) return true;
       if (SOME.includes(unit)) return claim || /^\S*\+/.test(text.slice(start, end));
-      return LEARN.test(words) && /\b(?:in|within|just|only|under) $/i.test(text.slice(0, start));
+      return LEARN.test(words) && (/\b(?:in|within|just|only|under) $/i.test(text.slice(0, start)) || /^ mein\b/i.test(text.slice(end)));
     }
     return /^\d/.test(key) && GAIN.test(words);
   });
@@ -133,7 +146,7 @@ function names(text, words) {   // other names, such as places. They are only sh
   const found = []; let end = -9;
   for (const m of text.matchAll(/[A-Z][A-Za-z0-9]+/g)) {
     if (m.index && /[A-Za-z0-9]/.test(text[m.index - 1])) continue;
-    const before = text.slice(0, m.index).replace(/["'(\s]+$/, ""), starts = !before || /[.!?:;]$/.test(before), odd = /[A-Z]/.test(m[0].slice(1));
+    const before = text.slice(0, m.index).replace(/["'(\s]+$/, ""), starts = !before || /[.!?:;]$/.test(before) || /["'(]/.test(text.slice(before.length, m.index)), odd = /[A-Z]/.test(m[0].slice(1));
     if (KNOWN.has(m[0].toLowerCase()) || words.has(m[0].toLowerCase()) || (starts && !odd)) continue;
     if (m.index === end + 1 && text[end] === " ") found[found.length - 1] += " " + m[0]; else found.push(m[0]);
     end = m.index + m[0].length;
