@@ -1,36 +1,26 @@
 # Hook Agent
 
-You tell Hook Agent what you sell. It studies real ads from your competitors and writes 15 new ads for you.
-You say Yes or No to each ad, then pick your best 3.
+You tell Hook Agent what you sell. It studies real ads from other brands and writes 15 new ads for you.
+You say Yes, Edit or No to each ad, then pick your best 3.
 
-## Try it
+**[Open the website](https://hook-agent.pt-adhooks.workers.dev)** to try two finished examples: **AI at Work** (an AI course) and **Speak Up at Work** (a spoken English coach). Nothing you do there is saved.
 
-**[Open the website](https://hook-agent.pt-adhooks.workers.dev)**
-
-It shows two finished examples that you can click through: **AI at Work** and **Speak Up at Work** (a spoken English coach). Nothing you do there is saved.
+**3-minute video:** link coming soon
 
 [![The Create step, where you say Yes, Edit or No to each ad](site/app.webp)](https://hook-agent.pt-adhooks.workers.dev)
 
-This is the Create step. The yellow note is the fact check. It asks you to look at anything that is not in your offer.
-
 ## How it works
 
-1. **Research:** you fill in a short form about your product. Claude (an AI) finds your competitors. You paste in their ads, or get them with Apify (see [Good to know](#good-to-know)).
-2. **Strategy:** you see what those ads have in common, and 3 to 5 ideas for your own ads.
-3. **Create:** you get 15 ads. Press Yes, Edit or No for each one.
-4. **Launch:** you pick your top 3, say why, and copy or download your ads. Hook Agent does not publish them.
+1. **Research:** fill in your offer and see who else is talking to your customers. You can also search 142 real ads.
+2. **Strategy:** see what we often see in those ads, and 3 to 5 ideas for your own.
+3. **Create:** get 15 ads. Press Yes, Edit or No. A fact check looks for anything that is not in your offer.
+4. **Launch:** pick your top 3, say why, then copy or download your ads. Hook Agent does not publish them.
 
-Each ad has 3 parts: a **hook** (the first line), a **body** (the main text) and a **CTA** (what to do next).
+Each ad has a **hook** (the first line), a **body** (the main text) and a **CTA** (what to do next).
 
 ## Run it on your computer
 
-You need:
-
-- A Mac, and its Terminal app. This is where you type commands. (On Windows, type `python` in place of `python3`.)
-- [Python](https://www.python.org/downloads/) 3.9 or newer. It runs the app.
-- [Claude Code](https://code.claude.com/docs/en/overview). It finds the brands and writes the ads. Type `claude` once and log in.
-
-Then copy these lines into Terminal:
+You need a Mac, [Python](https://www.python.org/downloads/) 3.9 or newer, and [Claude Code](https://code.claude.com/docs/en/overview) (type `claude` once and log in). Copy these lines into Terminal:
 
 ```bash
 git clone https://github.com/harshinik7/hook-agent
@@ -38,60 +28,65 @@ cd hook-agent
 python3 agent.py
 ```
 
-The app opens in your browser. Only you can see it. To stop it, press Control and C in Terminal.
+The app opens in your browser. To stop it, press Control and C in Terminal. On Windows, type `python` in place of `python3`.
 
-## What is in each folder
+## Make ads for a new offer
 
-| Folder | What is inside |
-|---|---|
-| [`app/`](app) | The code for the 4 steps |
-| [`cloudflare/`](cloudflare) | The code that runs online. Cloudflare is the company that hosts the website |
-| [`data/`](data) | Real competitor ads, and the example offer |
-| [`docs/`](docs) | The full guide |
-| [`example/`](example) | The AI at Work example: 15 approved ads and the top 3 |
-| [`output/`](output) | Hooks from the older app |
-| [`site/`](site) | The web page |
-| [`skills/`](skills) | 3 short guides, explained below |
-| [`tests/`](tests) | Checks that everything still works |
-| [`web/`](web) | The page of the older app |
+1. In the app, press **Start with your own product** and type your brand name.
+2. Fill in the form, or paste an offer sheet. Press **Find competitors**.
+3. Add real ads. Press **Paste ads yourself** and copy some from Meta Ad Library. This is free. Apify can also get them, but it can cost money.
+4. Press **Continue to strategy**. Claude studies the ads and shows 3 to 5 ideas.
+5. Go on to **Create**. Claude writes 15 ads. Say Yes to at least 3.
+6. In **Launch**, pick your top 3 and write why.
 
-[`agent.py`](agent.py) starts everything. [`PROMPTS.md`](PROMPTS.md) has every prompt used to build this.
-Your own clients are saved in `projects/`. The app makes that folder on your computer. It never goes to GitHub.
+Your own offers stay on your computer, in the `projects/` folder. They never go to GitHub.
 
-## The 3 skills
+## Our top 3 hooks
 
-- [`hook.md`](skills/hook.md) and [`ad.md`](skills/ad.md) are the rules Claude follows when it writes the 15 ads.
-- [`profit.md`](skills/profit.md) works out if an ad made money, after it has run. It is not in the 4 steps yet.
+| | AI at Work | Speak Up at Work |
+|---|---|---|
+| 1 | Gachibowli traffic takes an hour. Your weekly report shouldn't. | Chai break pe poora issue samjha diya. Meeting mein wahi baat English mein atak gayi. |
+| 2 | Never used AI? Good. No bad habits to fix. | Rahul 2 saal client calls pe chup raha. 8 weeks baad, weekly client call wahi lead karta hai. |
+| 3 | Busy all day. Why does your real work start at 6 PM? | For everyone on the team call thinking, "Please, mera naam mat lena." |
+
+A person picked these. The reasons are on the website, in Launch.
+
+## 3 things we learned
+
+1. **A clear promise showed the biggest gap.** 12 of 24 strong coach ads had one, and 15 of 49 others. It could be luck.
+2. **A problem alone is not enough.** 12 of 24 strong coach ads named one, and 25 of 49 others. That is about the same.
+3. **Few ads make starting feel easy.** Only 5 of 24 education ads did. Our AI course is for beginners, so we do this.
+
+"Strong" only means the ad ran for 180 days or more, or had 4 or more live copies.
+
+## Limits
+
+- The courses, the coach and the students in the examples are invented. Please do not run these ads.
+- A long-running ad is a clue, not proof. Nobody outside the brand can see its sales.
+- Our ads have not run yet, so we have no results.
+- The fact check compares words and numbers. It cannot tell if a sentence is true, so please read each ad.
+
+## API and MCP
+
+Both are free, need no key and can only read.
+
+- **API:** gives the ads to other programs. Try [one ad](https://hook-agent.pt-adhooks.workers.dev/api/hooks/3), [real competitor ads](https://hook-agent.pt-adhooks.workers.dev/api/competitors) or [how it works](https://hook-agent.pt-adhooks.workers.dev/api).
+- **MCP:** lets Claude read them by itself. Run this once in Terminal, then ask Claude for the top 3:
+  `claude mcp add --transport http hook-agent https://hook-agent.pt-adhooks.workers.dev/mcp`
 
 ## Commands
 
 | Command | What it does |
 |---|---|
 | `python3 agent.py` | Opens the app |
-| `python3 agent.py ads` | Shows the 15 example ads |
 | `python3 agent.py top3` | Shows the top 3 and why |
-| `python3 agent.py search "AI"` | Finds a word in the competitor hooks |
-| `python3 agent.py profit 10000 100 30 10 12999` | Works out profit from ad spend, cost per sign-up, % who come, % who buy, and price |
+| `python3 agent.py search "AI"` | Finds a word in the real hooks |
 | `python3 agent.py test` | Runs all tests. Needs [Node.js](https://nodejs.org) |
 | `python3 agent.py help` | Shows every command |
 
-## API and MCP
-
-- **API:** a web link that gives the example ads to other programs. Try [one ad](https://hook-agent.pt-adhooks.workers.dev/api/hooks/3), [both examples](https://hook-agent.pt-adhooks.workers.dev/api/examples), or read [how it works](https://hook-agent.pt-adhooks.workers.dev/api).
-- **MCP:** a way for Claude to read the example ads by itself. Run this once in Terminal, then ask Claude for the top 3:
-
-  `claude mcp add --transport http hook-agent https://hook-agent.pt-adhooks.workers.dev/mcp`
-
-## Good to know
-
-- The courses, the coach and the students in the examples are invented. Please do not run these ads.
-- An ad that has run for a long time is a clue, not proof. Nobody outside the brand can see its sales.
-- Our ads have not run yet, so we have no results.
-- Live ads come through Apify, an outside service that collects public ads. It is optional and can cost money. One real pull brought 26 ads.
-
-More details: [client links, Apify, the fact check, putting it online and the older app](docs/guide.md).
+More: [the full guide](docs/guide.md) and [every prompt we used](PROMPTS.md).
 
 ## What I would build next
 
-- A results step after Launch that uses `profit.md`, to show which ads made money.
-- A website version where you can use your own offer. It is planned, but not built, because each run costs money. For now, [run the free app on your computer](#run-it-on-your-computer).
+- A step after Launch that shows which ads made money, with [`profit.md`](skills/profit.md).
+- A website version for your own offer. It is planned, but not built, because each run costs money.

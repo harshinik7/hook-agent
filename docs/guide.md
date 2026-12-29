@@ -11,9 +11,12 @@ The [README](../README.md) is the short version. This page has the details.
 - [Private client links](#private-client-links)
 - [Put it online](#put-it-online)
 - [The API](#the-api)
+- [The list of real ads](#the-list-of-real-ads)
 - [MCP](#mcp)
 - [All commands](#all-commands)
 - [The older app](#the-older-app)
+- [What is in each folder](#what-is-in-each-folder)
+- [The 3 skills](#the-3-skills)
 - [What each code file does](#what-each-code-file-does)
 
 ## The 4 steps
@@ -64,7 +67,7 @@ python3 agent.py
 - It uses the Actor `curious_coder/facebook-ads-library-scraper`.
 - No token or no credit? Open **Paste ads yourself**, press **Open Meta Ad Library**, copy the ads you like and paste them into the box.
 
-One real pull worked on 29 December 2026. It brought 26 ads.
+One real pull worked on 29 December 2026.
 
 The tests use made-up Apify replies, so they never spend money. Check the ads you get against Meta Ad Library.
 
@@ -202,10 +205,11 @@ Run these from the project folder. On Windows, type `python` instead of `python3
 | `python3 agent.py` | Opens the app |
 | `python3 agent.py ads` | Shows the approved example ads, top 3 first |
 | `python3 agent.py top3` | Shows the saved top 3 and why |
-| `python3 agent.py search "AI"` | Finds a word in the saved competitor hooks. Shows brand, hook and source link |
+| `python3 agent.py search "AI"` | Finds a word in the saved competitor hooks. Shows brand, hook, labels and source link |
 | `python3 agent.py help` | Shows every command |
 | `python3 agent.py profit 10000 100 30 10 12999` | Works out profit from ad spend, cost per lead, % who attend, % of those who buy, and price |
-| `python3 agent.py build` | Updates the public example |
+| `python3 agent.py build` | Updates the public example. It stops and shows you when words would change |
+| `python3 agent.py build --yes` | Updates it with the words you saved in the app |
 | `python3 agent.py setup` | Makes the online database, once. Needs Node.js |
 | `python3 agent.py live` | Puts it online. Needs Node.js |
 | `python3 agent.py test` | Runs all tests, including the client links, the API and MCP, on your computer only. Needs Node.js. The tests never call Claude and never spend money |
@@ -347,6 +351,28 @@ No advertisements were published or run as part of this project. Synthetic stude
 | Cloudflare Workers and D1 | Hosts the public example, the client links and the API |
 | JSON | Stores the ads, labels, lessons and new hooks |
 | CSV | Stores the approved hooks |
+
+## What is in each folder
+
+| Folder | What is inside |
+|---|---|
+| [`app/`](../app) | The code for the 4 steps |
+| [`cloudflare/`](../cloudflare) | The code that runs online. Cloudflare is the company that hosts the website |
+| [`data/`](../data) | Real competitor ads, their labels, and the example offer |
+| [`docs/`](../docs) | The full guide |
+| [`example/`](../example) | The AI at Work example: 15 approved ads and the top 3 |
+| [`output/`](../output) | Hooks from the older app |
+| [`site/`](../site) | The web page |
+| [`skills/`](../skills) | 3 short guides, explained below |
+| [`tests/`](../tests) | Checks that everything still works |
+| [`web/`](../web) | The page of the older app |
+
+`projects/` holds your own clients. The app makes it on your computer. It never goes to GitHub.
+
+## The 3 skills
+
+- [`hook.md`](../skills/hook.md) and [`ad.md`](../skills/ad.md) are the rules Claude follows when it writes the 15 ads.
+- [`profit.md`](../skills/profit.md) works out if an ad made money, after it has run. It is not in the 4 steps yet.
 
 ## What each code file does
 

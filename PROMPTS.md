@@ -2,6 +2,8 @@
 
 Every prompt for growing the Hook Agent, saved word for word.
 
+The first version was built on 28 December 2026. The prompts from that day were not saved. We looked for them and did not find them, so they are not here. We did not write them again from memory.
+
 ## 2026-12-29, prompt 1
 
 ````text
