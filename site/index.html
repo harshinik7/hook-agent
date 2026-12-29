@@ -89,7 +89,7 @@ main { padding:0 var(--gap) 56px } .home { display:grid; grid-template-columns:m
 /* Steps */
 .wrap { display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(12px,1.4vw,20px); padding-top:14px } .head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:24px 40px; padding:clamp(34px,4.6vw,64px) clamp(20px,4vw,60px) } .head h1 { margin:10px 0 12px } .head .lead { font-size:19px; max-width:34em }
 .sheet { background:var(--card); border-radius:clamp(18px,1.8vw,24px); padding:clamp(22px,4vw,56px) } .sheet > h2 + .grey { margin-top:12px; max-width:40em } .sheet > .body { margin-top:clamp(24px,3vw,38px) } .sub { border-top:1px solid var(--line); margin-top:36px; padding-top:30px } .sub > h3 { margin-bottom:12px }
-.next { padding:18px 0 0 } .next:has(> :only-child) { justify-content:center }
+.search { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:16px; margin:24px 0 20px } .found li { padding:28px 0; border-top:1px solid var(--line) } .found .quote { margin-top:4px } .found .labels + .labels { margin-top:6px } .library { margin-top:clamp(12px,1.6vw,20px) } .library .row:empty { display:none } .next { padding:18px 0 0 } .next:has(> :only-child) { justify-content:center }
 .busy { display:grid; gap:2px } .busy b, .alert b { font-weight:500 } .track { height:3px; border-radius:2px; overflow:hidden; background:var(--line); margin-top:16px } .track i { display:block; width:30%; height:100%; background:var(--link); animation:run 1.4s ease-in-out infinite alternate } @keyframes run { to { transform:translateX(233%) } }
 .box { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:24px clamp(20px,3vw,32px) } .alert { border-color:var(--edge) } .box .row { margin-top:18px } .paste { padding-block:8px } .paste[open] { padding-bottom:24px } .note { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px 32px } .note .row { margin:0 } .box h2 { font-size:clamp(28px,2.8vw,36px); margin-bottom:10px } .box p { max-width:40em } .wait { opacity:.45; pointer-events:none } .butterbox { background:var(--butter); color:#171614; border:0; --ink:#171614; --go:#171614; --goink:#FFFCEE; --gohover:#38352F; --edge:#5C5534; --soft:#EFDC88; --link:#171614; --grey:#38342C } .butterbox b { font:400 clamp(24px,2.2vw,30px)/1.2 var(--serif) }
 .howto ol { list-style:decimal; padding-left:22px; margin-top:8px } .howto li { margin-top:10px } .howto code, .url { display:block; margin-top:6px; padding:12px 16px; border-radius:8px; background:var(--soft); border:1px solid var(--line); font:400 16px/1.5 var(--mono); overflow-wrap:anywhere; user-select:all }
@@ -356,7 +356,7 @@ function step1() {
   const ready = S.ads.length || S.ideas.length || (mine() && S.brands.length);
   return page("Research", mine() ? "Tell us what you sell. Then see who else is talking to your customers." : "What we sell, who it is for, and who else is talking to them.", APP && clientPicker(),
     !mine() && exampleNote(), mine() && el("details", { className: "box paste", ontoggle: fitAll }, el("summary", { textContent: "Paste an offer sheet instead" }), paste, wrong, el("div", { className: "row" }, button("Fill in the form", () => { asked = true; run("sheet", { text: paste.value }, wrong); }))),
-    form, rivalPanel(), ready && !S.moved && el("div", { className: "row next" }, button("Continue to strategy", toStrategy, "go big")));
+    form, rivalPanel(), ready && !S.moved && el("div", { className: "row next" }, button("Continue to strategy", toStrategy, "go big")), library());
 }
 async function sendOffer() {   // false when something is missing
   asked = true; forget("offer");
@@ -388,6 +388,38 @@ function rivalPanel(opens) {
     S.brands.length > 0 && el("ul", { className: "brands" }, ...S.brands.flatMap(brandCard)), add, mine() && S.unsure.length > 0 && unsurePages(), mine() && S.brands.length > 0 && getAds());
   box.id = "rivals"; return box;
 }
+/* ---------- all saved real ads ---------- */
+const LIB = { ads: null, word: "", brand: "", field: "", language: "", shown: 10 }, KINDS = { education: "Education brands", coach: "Coaches", d2c: "Skincare brands (D2C)" };
+const longDate = d => new Date(d + "T00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+const tongues = a => a.language.split(" and ");
+function library() {
+  const box = sheet("Search all saved real ads", "", "paper library"), body = box.querySelector(".body"); box.id = "library";
+  const fill = () => {
+    const pick = (id, label, all, groups) => el("div", {}, el("label", { htmlFor: "lib-" + id, textContent: label }), el("select", { className: "in", id: "lib-" + id, onchange: e => { LIB[id] = e.target.value; LIB.shown = 10; list(); } }, el("option", { value: "", textContent: all }), ...groups));
+    const option = (value, words, id) => el("option", { value, textContent: words, selected: LIB[id] === value }), sorted = list => [...new Set(list)].sort((a, b) => a.localeCompare(b));
+    const days = [...new Set(LIB.ads.map(a => a.saved_on))].sort().map(longDate), kinds = Object.keys(KINDS), count = k => LIB.ads.filter(a => a.kind === k).length;
+    const out = el("ul", { className: "found" }), said = el("p", { className: "label", role: "status" }), more = el("div", { className: "row" });
+    const list = from => {
+      const w = LIB.word.trim().toLowerCase(), found = LIB.ads.filter(a => (!w || [a.hook, a.summary, a.cta, a.brand].filter(Boolean).join("\n").toLowerCase().includes(w)) && (!LIB.brand || a.brand === LIB.brand) && (!LIB.field || a.kind === LIB.field || a.kind + ":" + a.field === LIB.field) && (!LIB.language || tongues(a).includes(LIB.language)));
+      const now = found.slice(0, LIB.shown); said.textContent = !found.length ? (LIB.field === "d2c" && !count("d2c") ? "No D2C ads saved yet" : "No saved ads match. Try another word or filter.") : `Showing ${now.length} of ${many(found.length, "ad")}`;
+      out.replaceChildren(...now.map(savedAd)); more.replaceChildren(...(found.length > now.length ? [button("Show more", () => { const at = LIB.shown; LIB.shown += 10; list(at); })] : []));
+      if (from) { const next = out.children[from]; next.tabIndex = -1; next.focus({ preventScroll: true }); }
+    };
+    body.replaceChildren(el("p", { className: "grey", style: "max-width:760px", textContent: `${count("education")} ads from education brands, ${count("coach")} from coaches and ${count("d2c") || "no"} from skincare brands, all in India. We saved them on ${days.join(" and ")}, and counted the days up to then. A long-running ad is a clue, not proof that it works.` }),
+      count("d2c") ? el("p", { className: "small grey", style: "margin-top:8px", textContent: "The skincare ads are only here to look at. We never use them as lessons for a coach." }) : "",
+      el("div", { className: "search" }, el("div", {}, el("label", { htmlFor: "lib-word", textContent: "Search" }), el("input", { className: "in", id: "lib-word", type: "search", maxLength: 80, value: LIB.word, placeholder: "A word, like free", oninput: e => { LIB.word = e.target.value; LIB.shown = 10; list(); } })),
+        pick("brand", "Brand", "All brands", sorted(LIB.ads.map(a => a.brand)).map(b => option(b, b, "brand"))),
+        pick("field", "Field", "All fields", kinds.flatMap(k => [option(k, KINDS[k], "field"), ...(k === "coach" ? sorted(LIB.ads.filter(a => a.kind === k).map(a => a.field)).map(f => option(k + ":" + f, "Coaches: " + f, "field")) : [])])),
+        pick("language", "Language", "All languages", sorted(LIB.ads.flatMap(tongues)).map(l => option(l, l, "language")))), said, out, more);
+    list();
+  };
+  const load = () => { body.replaceChildren(el("p", { textContent: "Opening the list\u2026" })); fetch("/competitors.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => { LIB.ads = d.ads; fill(); }).catch(() => body.replaceChildren(el("p", { textContent: "The list did not open. Check your internet, then try again." }), el("div", { className: "row", style: "margin-top:14px" }, button("Try again", load)))); };
+  LIB.ads ? fill() : load(); return box;
+}
+const savedAd = a => el("li", {}, el("p", { className: "small grey", textContent: `${a.brand} \u00b7 ${a.kind === "d2c" ? "Skincare (D2C)" : a.kind === "coach" ? "Coach: " + a.field : "Education"}` }), el("p", { className: "quote", textContent: a.hook }),
+  el("div", { className: "meta" }, mono(a.days === null ? "Days running: Not saved" : `Running for ${many(a.days, "day")} when saved`), a.kind === "d2c" ? mono(`Started ${longDate(a.started)}`) : mono(a.copies ? many(a.copies, "live copy", "live copies") : "Live copies: Not saved"), outside(a.link, "View ad", "View ad by " + a.brand)),
+  el("dl", { className: "labels" }, ...[["Summary", a.summary], ["CTA", a.cta]].map(([k, v]) => el("div", {}, mono(k, "dt"), el("dd", { className: v ? "" : "grey", textContent: v || "Not saved" })))),
+  a.kind !== "d2c" && (theirLabels(a) || el("p", { className: "small grey", style: "margin-top:8px", textContent: "Labels: Not saved" })));
 function brandCard(b) {
   const ads = S.ads.filter(a => a.brand === b.name), on = looking === b.name && ads.length > 0;
   const see = ads.length ? el("button", { type: "button", className: "plain", textContent: on ? "Close" : `See their ads (${ads.length})`, ariaExpanded: String(on), ariaLabel: `${on ? "Close" : "See"} the ads of ${b.name}`, "data-brand": b.name, onclick: () => { looking = on ? "" : b.name; stay(); document.querySelector(`[data-brand="${CSS.escape(b.name)}"]`)?.focus({ preventScroll: true }); } }) : outside(b.look, "Look on Meta", `Look for ads of ${b.name} in Meta Ad Library`);

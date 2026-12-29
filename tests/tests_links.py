@@ -246,9 +246,9 @@ class Mcp(unittest.TestCase):
         self.assertEqual(code, 200)
         return got["result"].get("isError", False), got["result"]["content"][0]["text"]
 
-    def test_only_4_tools_that_read(self):
+    def test_only_5_tools_that_read(self):
         tools = mcp("tools/list")[1]["result"]["tools"]
-        self.assertEqual([t["name"] for t in tools], ["list_hooks", "get_hook", "get_top3", "get_skill"])
+        self.assertEqual([t["name"] for t in tools], ["list_hooks", "get_hook", "get_top3", "get_skill", "search_competitors"])
         self.assertTrue(all(t["annotations"]["readOnlyHint"] for t in tools))
 
     def test_the_tools(self):
@@ -272,6 +272,12 @@ class Mcp(unittest.TestCase):
             self.assertIn(coach["note"], got["note"])
         self.assertTrue(self.tool("list_hooks", example="nope")[0])
         self.assertTrue(self.tool("get_hook", id=4, example="speak-up")[0])
+
+    def test_search_competitors(self):
+        for query, given in (("", {}), ("?page=2&field=coach", {"page": 2, "field": "coach"}), ("?word=FREE&language=english", {"word": "FREE", "language": "english"}), ("?brand=dot%20%26%20key", {"brand": "dot & key"})):
+            self.assertEqual(json.loads(self.tool("search_competitors", **given)[1]), call("GET", "/api/competitors" + query)[1])
+        for given in ({"page": 0}, {"page": "2"}, {"word": "x" * 81}, {"client": "x"}):
+            self.assertTrue(self.tool("search_competitors", **given)[0], given)
 
     def test_wrong_inputs(self):
         for name, given in (("get_hook", {"id": 99}), ("get_hook", {"id": "3"}), ("get_hook", {}), ("get_skill", {"name": "../facts"}), ("list_hooks", {"word": "x" * 200}), ("list_hooks", {"word": 5}), ("list_hooks", {"code": "x"}), ("get_top3", {"client": "x"})):
@@ -319,6 +325,17 @@ class Api(unittest.TestCase):
         self.assertEqual({h["move"] for h in move["hooks"]}, {"Remove the fear first"})
         self.assertEqual(call("GET", "/api/hooks?word=zzzz")[1], {"count": 0, "hooks": []})
         self.assertEqual(call("GET", f"/api/hooks?word={'x' * 51}")[0], 400)
+
+    def test_competitors(self):
+        saved = agent.read_json(build_site.LIST_SITE)["ads"]
+        got = [call("GET", f"/api/competitors?page={n}")[1] for n in range(1, 17)]
+        self.assertEqual((got[0]["count"], got[0]["pages"]), (len(saved), 15))
+        self.assertEqual([a for g in got for a in g["ads"]], saved)            # every ad once. Page 16 is empty
+        self.assertIn("a clue, not proof", got[0]["note"])
+        for query, count in (("field=education", 53), ("field=Coach", 73), ("field=d2c", 16), ("field=career", 7), ("language=tamil", 3), ("brand=plum", 1), ("word=zzzz", 0), ("field=d2c&language=hindi", 0)):
+            self.assertEqual(call("GET", "/api/competitors?" + query)[1]["count"], count, query)
+        self.assertEqual([call("GET", "/api/competitors" + q)[0] for q in ("?page=0", "?page=x", "?page=-1", "?word=" + "x" * 81, "/C01")], [400, 400, 400, 400, 404])
+        self.assertEqual([call(m, "/api/competitors", b"{}")[0] for m in ("POST", "PUT", "DELETE")], [405] * 3)
 
     def test_read_only(self):
         self.assertEqual([call(m, "/api/hooks", b"{}")[0] for m in ("POST", "PUT", "PATCH", "DELETE")], [405] * 4)

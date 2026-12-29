@@ -151,11 +151,25 @@ Anyone can read the approved example ads. No key is needed, and nothing can be c
 | `/api/hooks?move=fear` | Ads that use that move |
 | `/api/top3` | The saved top 3 and why |
 | `/api/examples` | The names of both examples |
+| `/api/competitors` | Real saved ads, 10 on each page. Filters: `word`, `brand`, `field`, `language` and `page` |
 | `/api/hooks?example=speak-up` | The Speak Up at Work ads. This also works with `/api/hooks/18` and `/api/top3` |
 
 Without `example`, you always get AI at Work.
 
 Example: [https://hook-agent.pt-adhooks.workers.dev/api/hooks/3](https://hook-agent.pt-adhooks.workers.dev/api/hooks/3)
+
+## The list of real ads
+
+Research has a list of 142 real ads that you can search: 53 from education brands, 73 from coaches and 16 from skincare brands (D2C). All were shown in India. You can filter by brand, field and language.
+
+- The coach ads were saved on 26 December 2026. The others were saved on 29 December 2026. The days running are counted up to then.
+- A long-running ad is a clue, not proof that it works.
+- We did not save the body or CTA of the coach ads, so the page says "Not saved".
+- The full body of an ad is never public. You see a short summary in our words and the Meta link.
+- The skincare ads are in `data/d2c_ads.json`. They are only there to look at. They are never used as lessons for a coach.
+- In the app on your computer, new ads from Apify or from paste keep their full body and CTA. They stay in `projects/`.
+
+`python3 agent.py build` makes the public list, `site/competitors.json`.
 
 ## MCP
 
@@ -173,10 +187,11 @@ claude mcp add --transport http hook-agent https://hook-agent.pt-adhooks.workers
 | `get_hook` | One ad, by `id` |
 | `get_top3` | The saved example top 3 and why |
 | `get_skill` | A writing guide: `hook`, `ad` or `profit` |
+| `search_competitors` | Real saved ads, with the same filters as `/api/competitors` |
 
 The first 3 tools also take `example`: `ai-at-work` or `speak-up`. Without it, you get AI at Work.
 
-The tools can only read. They never show client links, client ads, offer sheets, the facts table, `projects/` or raw competitor ads. It follows MCP version 2026-07-28 and also answers older clients.
+The tools can only read. They never show client links, client ads, offer sheets, the facts table, `projects/` or the full body of a competitor ad. It follows MCP version 2026-07-28 and also answers older clients.
 
 ## All commands
 
@@ -343,11 +358,12 @@ No advertisements were published or run as part of this project. Synthetic stude
 | `app/apify.py` | Gets live ads, with cost limits |
 | `app/links.py` | Client links, the database and going online |
 | `app/commands.py` | The commands `ads`, `top3`, `search` and `help` |
-| `app/build_site.py` | Makes the 2 data files for the public website |
+| `app/build_site.py` | Makes the 3 data files for the public website |
 | `app/pick_ads.py` | Scores the competitor ads and picks the top 3 |
 | `app/profit.py` | Works out if an ad made money |
 | `cloudflare/worker.js` | Runs on Cloudflare: client links and the API |
-| `cloudflare/mcp.js` | MCP: 4 tools that only read |
+| `cloudflare/mcp.js` | MCP: 5 tools that only read |
+| `cloudflare/competitors.js` | The search in the saved real ads, for the API and MCP |
 | `cloudflare/examples.js` | The two examples, for the API and MCP |
 | `cloudflare/schema.sql` | The database for client links |
 | `tests/tests.py` | Tests for the app |

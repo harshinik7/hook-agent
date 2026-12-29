@@ -225,7 +225,7 @@ def read_ad(item):
         started = datetime.fromtimestamp(stamp).date().isoformat()
     elif re.match(r"\d{4}-\d\d-\d\d", str(item.get("start_date_formatted") or "")):
         started = item["start_date_formatted"][:10]
-    return {"ids": [number], "hook": hook[:500], "body": body[:3000], "cta": first("cta_text")[:200], "started": started,
+    return {"ids": [number], "hook": hook[:500], "body": body, "cta": first("cta_text"), "started": started,
             "copies": copies if isinstance(copies, int) and not isinstance(copies, bool) and copies > 0 else None,
             "link": LIBRARY + number, "group": str(item.get("collation_id") or ""), "from": "apify", "seen_on": date.today().isoformat(),
             "page_name": words(item.get("page_name")) or words(shot.get("page_name")), "page_id": str(item.get("page_id") or ""),

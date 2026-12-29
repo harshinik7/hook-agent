@@ -12,6 +12,8 @@ import studio
 SITE_DATA = studio.SITE / "data.json"
 FILES = agent.ROOT / "example"
 COACH_SITE = studio.SITE / "speak-up.json"
+LIST_SITE = studio.SITE / "competitors.json"
+D2C_ADS = agent.DATA / "d2c_ads.json"
 COACH_ADS, COACH_HOOKS = agent.DATA / "speak_up_ads.json", agent.ROOT / "output" / "new_hooks.json"   # "build" only reads these two
 INVENTED = "The coach and the students are invented. Please do not run these ads."
 STARTS = {"story": "Tell a short story", "number_statement": "Start with a number", "empathy_statement": "Show that you understand", "timely_question": "Ask about this time of year", "curiosity_statement": "Leave one thing open",
@@ -84,6 +86,27 @@ def coach_data():
             "top": [{"id": t["id"], "why": t["why"]} for t in chosen["top"]]}
 
 
+def ad_list():
+    """All saved real ads for the search list, the API and MCP. A missing part is None, never a guess. Full bodies are never in it."""
+    known, rows = studio.education_labels(), []
+    seen = lambda words: None if not words or words.lower() == "not seen" else words
+    for a in agent.read_json(studio.RIVAL_ADS):
+        first = min(a["ads"], key=lambda x: x["started"])
+        rows.append({"id": a["id"], "kind": "education", "brand": a["brand"], "field": "education", "language": a["language"], "hook": a["hook"], "summary": seen(a["body_summary"]),
+                     "cta": seen(a["cta_text"]) or seen(a["cta_button"]), "labels": known[a["id"]], "started": first["started"], "saved_on": a["seen_on"],
+                     "copies": sum(x["copies"] for x in a["ads"]), "link": first["link"]})
+    saved, hooks = agent.read_json(agent.DATA / "hooks.json"), agent.load_hooks()
+    labels = agent.load_labels(hooks)
+    for h in hooks:
+        rows.append({"id": h["id"], "kind": "coach", "brand": h["advertiser"], "field": h["niche"], "language": h["language"], "hook": h["hook"], "summary": None,
+                     "cta": None, "labels": studio.filled({**labels[h["id"]], "who": labels[h["id"]]["target"]}), "started": h["start_date"], "saved_on": saved["collected_on"],
+                     "copies": h["live_ads"], "link": h["ad_url"]})
+    rows += [{"kind": "d2c", **a} for a in agent.read_json(D2C_ADS)]
+    for r in rows:
+        r["days"] = apify.days({"seen_on": r["saved_on"], "started": r["started"]})
+    return {"ads": rows}
+
+
 def finished(data):
     return [a for a in data["written"] if a["body"] and a["cta"]]
 
@@ -116,7 +139,7 @@ def differences(now, data):
 def main(yes=False):
     """Updates the website, example/ and the saved example together. It checks both examples before it writes anything."""
     state = current()
-    data, coach = public_data(state), coach_data()
+    data, coach, others = public_data(state), coach_data(), ad_list()
     protect(SITE_DATA, data, "Say Yes to the missing ads in the app, then run this again.")
     protect(COACH_SITE, coach, "Check data/speak_up_ads.json.")
     mine = (studio.PROJECTS / studio.EXAMPLE / "project.json").exists()
@@ -127,10 +150,12 @@ def main(yes=False):
     full = finished(data)
     studio.write_file(SITE_DATA, json.dumps(data, ensure_ascii=False, indent=1) + "\n")
     studio.write_file(COACH_SITE, json.dumps(coach, ensure_ascii=False, indent=1) + "\n")
+    studio.write_file(LIST_SITE, "{\"ads\": [\n" + ",\n".join(json.dumps(a, ensure_ascii=False) for a in others["ads"]) + "\n]}\n")
     studio.write_file(studio.EXAMPLE_ADS, json.dumps({"written": [{k: a[k] for k in ("id", "hook", "body", "cta")} for a in full], "top": data["top"]}, ensure_ascii=False, indent=1) + "\n")
     studio.write_file(FILES / "approved_ads.csv", studio.ads_file(state))
     studio.write_file(FILES / "report.md", studio.report_file(state, True))
     print(f"Saved AI at Work: {len(data['written'])} ads ({len(full)} with a body and CTA) and a top {len(data['top'])}.")
     print(f"Saved Speak Up at Work: {len(coach['written'])} ads and a top {len(coach['top'])}.")
+    print(f"Saved the list of {len(others['ads'])} real ads.")
     if len(full) < studio.HOW_MANY:
         print("Ads without your Yes stay on this Mac. Say Yes to them in the app, then run this again.")

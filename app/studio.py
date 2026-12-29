@@ -736,7 +736,7 @@ Do not include these: {data([b["name"] for b in have] + state["removed"] + [offe
                         started = ""
                     if isinstance(copies, bool) or not isinstance(copies, int) or copies < 1 or not re.search(rf"(?<!\d){copies}(?!\d)", pasted):
                         copies = None
-                    ads.append({"ids": [number] if number else [], "brand": brand, "hook": hook[:500], "body": body[:3000], "cta": cta[:200],
+                    ads.append({"ids": [number] if number else [], "brand": brand, "hook": hook[:500], "body": body, "cta": cta,
                                 "started": started, "copies": copies, "link": apify.LIBRARY + number if number else "",
                                 "seen_on": date.today().isoformat(), "from": "pasted", "page_name": ""})
                 if not ads:
@@ -842,7 +842,7 @@ A short breakdown, for a busy shop owner. One short sentence each, at most 18 wo
 - avoid: one thing we should not copy, such as a vague word, a big claim or a slow start
 Never say an ad is winning, successful or proven, and never say what it sold. Nobody outside the brand knows.
 
-<ads>{data([{"id": a["key"], "hook": a["hook"], "body": a["body"], "cta": a["cta"]} for a in ads])}</ads>""", check)
+<ads>{data([{"id": a["key"], "hook": a["hook"], "body": a["body"][:3000], "cta": a["cta"][:200]} for a in ads])}</ads>""", check)
 
         def edit(s):
             for key, row in got.items():
@@ -1407,7 +1407,7 @@ def act(studio, action, body):
     return {}
 
 
-FILES = {"/facts.js": "text/javascript; charset=utf-8", "/fonts/inter-latin.woff2": "font/woff2", "/fonts/newsreader-latin.woff2": "font/woff2", "/fonts/plex-mono-latin.woff2": "font/woff2", "/fonts/OFL.txt": "text/plain; charset=utf-8", "/app.webp": "image/webp"}
+FILES = {"/competitors.json": "application/json; charset=utf-8", "/facts.js": "text/javascript; charset=utf-8", "/fonts/inter-latin.woff2": "font/woff2", "/fonts/newsreader-latin.woff2": "font/woff2", "/fonts/plex-mono-latin.woff2": "font/woff2", "/fonts/OFL.txt": "text/plain; charset=utf-8", "/app.webp": "image/webp"}
 
 
 def page_for(studio):

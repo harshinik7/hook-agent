@@ -939,6 +939,69 @@ PART B. STEP 5: MAKE THE BREAKDOWN HONEST AND USEFUL
 Run all tests on both Pythons. Do not commit, push or deploy Part B. Show me what changed, the changed files and the exact commit commands. Save this message word for word in PROMPTS.md. Then wait for my OK before Step 7.
 `````
 
+## 2026-12-30, prompt 28
+
+`````text
+My answers: 1 Yes, with 2 changes below. 2 Use my list below. 3 Yes, after Part A is done.
+
+PART A. FINISH STEP 5
+1. Save the 29 labels, with these changes. C37 pain: "Still thinking about GATE preparation". C52 number: "February 2027 batch".
+2. On the page, show only these sources for Speak Up at Work: 1: h34. 2: h34. 3: h17. 5: h09. 6: none, pattern only. 7: h22. 8: h73. 9: h15 and h39. 11: h16. 13: h45 and h56. 14: h46. 16: h73 and h16. 17: h15 and h39. 18: h17 and h19. 19: none, pattern only. Save this list outside output/ and do not change output/. Read each pair yourself and tell me if one still does not fit.
+3. Make the words above the sources true: "Real ads that use a similar idea. No words were copied."
+4. If someone has an old projects/ folder and gets the new version, build quietly brings back the old hooks. Make build stop when the saved words in projects/ are different from the website, show which ads would change, and ask the person to run build with --yes if they want that. Add a test.
+5. Run all tests on Python 3.9 (/usr/bin/python3) and my newer Python, and the browser checks at laptop and phone size.
+6. Only if everything passes: I give you permission to commit only the Step 5 files, push to main, and run python3 agent.py live. The message is "Honest breakdown: what we see often, sources and labels". Do not add Claude as author or co-author. This permission is for Step 5 only. Then check the live website, API and MCP.
+If anything fails, stop and tell me. Do not start Part B.
+
+PART B. STEP 7: COMPETITOR AD LIST
+1. Inside Research, not in a new tab, add a simple list of all our saved real ads: the 53 education ads and the 73 coach ads. Show 10 at a time, with a "Show more" button.
+2. Add search and filters for brand, field and language.
+3. For each ad show: hook, short body summary, CTA, labels, days running on the day we saved it, live copies, and the Meta Ad Library link. If something was not saved, show "Not saved". Never make it up.
+4. Say on the page when the ads were saved, and that a long-running ad is a clue, not proof.
+5. D2C: first check the 16 ads in my saved Mamearth client. Tell me how many have a real Meta Ad Library link, start date, hook, body and CTA, and that they are ads for India. Show me exactly what would become public, and wait for my OK. Do not publish anything else from projects/. Never use D2C ads as lessons for a coach. Do not spend money on Apify.
+6. Add /api/competitors with filters for word, brand, field and language, and pages of results. Add an MCP tool, search_competitors, with the same data. Both only read.
+7. Do not show the full copied body of an ad in public. Show a short summary and the link.
+8. In the Mac app, save the full body and CTA of new ads from Apify or paste.
+9. Old API addresses and MCP tools must work as before.
+
+Test on both Pythons and at both sizes. Do not commit, push or deploy Part B. Show me what changed, the Mamearth check, the changed files and the exact commit commands. Save this message word for word in PROMPTS.md. Then wait for my OK. We will skip Step 8, so the next one is Step 9.
+`````
+
+## 2026-12-30, prompt 29
+
+`````text
+Finish everything that is left, in this order, without stopping for my OK between parts. If something is already done, skip it. This replaces my earlier "wait for my OK" rules for this work only.
+
+PERMISSION: after each part, if all tests pass, you may commit only that part's files, push to main and run python3 agent.py live. Do not add Claude as author or co-author. Do not spend money: no Apify, no Claude API, no real Claude runs of the app. Do not delete anything in projects/ or output/. Never publish secrets or private data. If a test fails and you cannot fix it, stop, leave the last good version live, and tell me.
+
+PART 1. FINISH STEP 5
+- Save the 29 labels. Changes: C37 pain is "Still thinking about GATE preparation". C52 number is "February 2027 batch".
+- Speak Up at Work sources to show: 1: h34. 2: h34. 3: h17. 5: h09. 6: none. 7: h22. 8: h73. 9: h15, h39. 11: h16. 13: h45, h56. 14: h46. 16: h73, h16. 17: h15, h39. 18: h17, h19. 19: none. "None" means show the pattern only. Save this outside output/. The words above them: "Real ads that use a similar idea. No words were copied."
+- build must stop if the saved words in projects/ are different from the website, show which ads would change, and need --yes to go on. Add a test.
+
+PART 2. COMPETITOR AD LIST
+- Inside Research, not in a new tab, add a searchable list of the 53 education ads and 73 coach ads. Show 10 at a time, with "Show more". Filter by brand, field and language.
+- Show hook, short body summary, CTA, labels, days running when saved, live copies and the Meta Ad Library link. If something is missing, show "Not saved". Never make it up. Never show a full copied body in public.
+- Say when the ads were saved, and that a long-running ad is a clue, not proof.
+- D2C: check the 16 ads in my saved Mamearth client. Publish only those that are real India ads with a Meta Ad Library link, a start date and a hook. Show only the brand, hook, a short summary, CTA, dates and link. Publish nothing else from projects/. If none are good, show "No D2C ads saved yet". Never use D2C ads as lessons for a coach.
+- Add read-only /api/competitors with filters and pages, and an MCP tool search_competitors. Old addresses and tools must still work.
+- In the Mac app, save the full body and CTA of new ads.
+
+PART 3. README AND GUIDE
+- README.md: at most 100 lines, very simple words. Include: what it does, the website, how to run it, how to make ads for a new offer, the top 3 hooks from both examples, the 3 things we learned, limits, API, MCP, commands, and what I would build next. Move long details to docs/guide.md.
+- Leave one clear line for my video link.
+- The "26 ads" number: keep it only if the saved files prove it.
+- PROMPTS.md: say that the prompts from 28 December were not saved, unless you find them. If you find them, tell me, but do not publish them. Save this message word for word.
+- Update the handoff PDF with the new commands. Do not put it on GitHub.
+
+PART 4. FINAL CHECK
+- Download a fresh copy from GitHub and follow the README like a stranger. Test on Python 3.9 (/usr/bin/python3) and my newer Python.
+- Check the live website at laptop and phone size: both examples, all 4 steps, Yes, Edit, No, Undo, top 3, download, the ad list, API and MCP.
+- Check every link in the README. Check that there are no keys in the files or Git history.
+
+At the end, give me one short report: what is done, what is not, anything you decided for me, and the exact steps for me to test one new offer with real Claude and record my 3-minute video.
+`````
+
 # Prompts inside the app
 
 These are the prompts that the app sends to Claude, copied from the code. The parts in { } are filled in when the app runs, for example with the offer. No client data is shown here. The writing rules come from `skills/hook.md` and `skills/ad.md`.
@@ -1032,7 +1095,7 @@ A short breakdown, for a busy shop owner. One short sentence each, at most 18 wo
 - avoid: one thing we should not copy, such as a vague word, a big claim or a slow start
 Never say an ad is winning, successful or proven, and never say what it sold. Nobody outside the brand knows.
 
-<ads>{data([{"id": a["key"], "hook": a["hook"], "body": a["body"], "cta": a["cta"]} for a in ads])}</ads>
+<ads>{data([{"id": a["key"], "hook": a["hook"], "body": a["body"][:3000], "cta": a["cta"][:200]} for a in ads])}</ads>
 `````
 
 ### Find what works in the field (app/studio.py, study)

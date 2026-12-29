@@ -318,7 +318,25 @@ class PublicSite(unittest.TestCase):
         return re.search(rf"(?<!\w){re.escape(words)}(?!\w)", self.text, re.I)
 
     def test_only_these_files_are_public(self):
-        self.assertEqual(set(self.files), {"index.html", "data.json", "speak-up.json", "facts.js", "app.webp", "fonts/inter-latin.woff2", "fonts/newsreader-latin.woff2", "fonts/plex-mono-latin.woff2", "fonts/OFL.txt"})
+        self.assertEqual(set(self.files), {"index.html", "data.json", "speak-up.json", "competitors.json", "facts.js", "app.webp", "fonts/inter-latin.woff2", "fonts/newsreader-latin.woff2", "fonts/plex-mono-latin.woff2", "fonts/OFL.txt"})
+
+    def test_the_list_of_real_ads(self):
+        ads = agent.read_json(build_site.LIST_SITE)["ads"]
+        self.assertEqual({"ads": ads}, build_site.ad_list())
+        kinds = {k: [a for a in ads if a["kind"] == k] for k in ("education", "coach", "d2c")}
+        self.assertEqual([len(k) for k in kinds.values()], [53, 73, 16])
+        self.assertEqual(len({a["id"] for a in ads}), 142)
+        both = {"id", "kind", "brand", "field", "language", "hook", "summary", "cta", "started", "saved_on", "days", "link"}
+        for a in ads:
+            self.assertEqual(set(a), both if a["kind"] == "d2c" else both | {"labels", "copies"})
+            self.assertRegex(a["link"], r"^https://www\.facebook\.com/ads/library/\?id=\d+$")
+            self.assertTrue(a["hook"] and a["started"] and a["days"] >= 0)
+            self.assertLess(len(a["summary"] or ""), 90)                       # a short summary, never the body
+        self.assertTrue(all(a["summary"] is None and a["cta"] is None for a in kinds["coach"]))   # not saved, so not guessed
+        self.assertFalse([a["id"] for a in ads if "not seen" in (str(a["summary"]).lower(), str(a["cta"]).lower())])
+        self.assertNotIn("mamearth", json.dumps(ads).lower())
+        lessons = json.dumps([agent.read_json(p) for p in (build_site.SITE_DATA, build_site.COACH_SITE)])
+        self.assertFalse([a["link"] for a in kinds["d2c"] if a["link"] in lessons])
 
     def test_the_public_file_has_only_the_agreed_parts(self):
         data = agent.read_json(build_site.SITE_DATA)
@@ -1137,6 +1155,17 @@ class PastedAds(ClientBase):
         self.assertEqual(m.call_count, 2)
         ad = self.c.state()["ads"][0]
         self.assertEqual((ad["hook"], ad["started"], ad["copies"], ad["link"]), ("Oily by noon?", "2026-11-05", 3, apify.LIBRARY + "123456789012"))
+
+    def test_the_full_body_and_cta_are_kept(self):
+        self.brands("Plum")
+        body, cta = "Try our neem wash today. " * 200 + "The end.", "Shop now and get " + "one more " * 30 + "free"
+        got = apify.read_ad(ad_item(123456789012, "Plum", "Oily by noon?\n" + body, snapshot={"body": {"text": "Oily by noon?\n" + body}, "cta_text": cta}))
+        self.assertEqual((got["body"], got["cta"]), (body, cta))
+        with self.claude([{"hook": "Oily by noon?", "body": body, "cta": cta, "started": "", "copies": None, "library_id": ""}]):
+            self.c.paste_ads("Plum", f"Oily by noon?\n{body}\n{cta}")
+            self.assertIsNone(self.done())
+        ad = agent.read_json(self.c.path)["ads"][0]
+        self.assertEqual((ad["body"], ad["cta"]), (body, cta))
 
     def test_guessed_details_stay_empty(self):
         self.brands("Plum")
