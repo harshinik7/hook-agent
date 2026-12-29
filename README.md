@@ -94,4 +94,4 @@ More details: [client links, Apify, the fact check, putting it online and the ol
 ## What I would build next
 
 - A results step after Launch that uses `profit.md`, to show which ads made money.
-- A version where clients can add their own offer online.
+- A website version where you can use your own offer. It is planned, but not built, because each run costs money. For now, [run the free app on your computer](#run-it-on-your-computer).

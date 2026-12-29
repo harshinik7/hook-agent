@@ -328,6 +328,13 @@ class PublicSite(unittest.TestCase):
         fresh = build_site.public_data(studio.example_state())
         self.assertEqual({k: data[k] for k in ("offer", "field", "brands", "ads", "patterns")}, {k: fresh[k] for k in ("offer", "field", "brands", "ads", "patterns")})
 
+    def test_the_page_says_how_to_use_your_own_offer(self):
+        readme = (agent.ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("These are finished examples. To make ads for your own offer, ", self.page)
+        self.assertIn("hook-agent#run-it-on-your-computer", self.page)
+        self.assertIn("\n## Run it on your computer\n", readme)      # the link needs this heading
+        self.assertIn("planned, but not built, because each run costs money", readme)
+
     def test_the_second_example(self):
         data, saved, chosen = agent.read_json(build_site.COACH_SITE), agent.read_json(build_site.COACH_ADS), agent.read_json(build_site.COACH_HOOKS)
         self.assertEqual(data, build_site.coach_data())
