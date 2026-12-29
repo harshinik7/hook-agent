@@ -1,5 +1,6 @@
 """Run: python tests.py    (no Claude needed; replies are faked)"""
 import json
+import re
 import tempfile
 import time
 import unittest
@@ -291,28 +292,68 @@ class Server(Base):
         self.assertIn("damaged", body["error"])
 
 
-class PublicSite(Base):
-    def test_only_approved_hooks_are_public_and_nothing_is_changed(self):
-        self.p.save_offer(OFFER)
-        self.write(fake(22), fake(15))
-        ids = [r["id"] for r in self.p.saved()["hooks"]]
-        for n, i in enumerate(ids):
-            self.p.decide({"id": i, "status": "rejected" if n == 0 else "waiting" if n == 1 else "approved"})
-        before = {f.name: f.read_bytes() for f in self.p.out.iterdir() if f.is_file()}
-        with mock.patch.object(agent, "Project", return_value=self.p) as project:
-            project.top3 = self.p.top3
-            data = build_site.public_data()
-        self.assertEqual([h["id"] for h in data["approved"]], ids[2:])
-        self.assertFalse(data["top_picked_by_person"])
-        self.assertNotIn("offer", data)
-        self.assertEqual(data["review"], {"written": 15, "rejected": 1, "edited": 0})
-        for n, row in enumerate(data["patterns"]):  # the drawing and the numbers must agree
-            for strong, count in ((True, row["strong"]), (False, row["other"])):
-                self.assertEqual(sum(a["shows"][n] for a in data["ads_seen"] if a["strong"] == strong), count)
-        self.assertEqual(before, {f.name: f.read_bytes() for f in self.p.out.iterdir() if f.is_file()})
+class PublicSite(unittest.TestCase):
+    def setUp(self):
+        self.hooks = agent.read_json(build_site.AI_HOOKS)
+        self.files = {f.relative_to(build_site.SITE_DATA.parent).as_posix(): f for f in build_site.SITE_DATA.parent.rglob("*")
+                      if f.is_file() and f.name != ".DS_Store"}
+        self.text = "\n".join(f.read_text(encoding="utf-8") for f in self.files.values() if f.suffix in (".html", ".json"))
 
-    def test_site_file_matches_the_saved_hooks(self):
+    def has(self, words):
+        return re.search(rf"(?<!\w){re.escape(words)}(?!\w)", self.text, re.I)
+
+    def test_only_these_files_are_public(self):
+        self.assertEqual(set(self.files), {"index.html", "data.json", "fonts/anek-latin.woff2", "fonts/OFL.txt"})
+
+    def test_site_file_is_up_to_date(self):
         self.assertEqual(agent.read_json(build_site.SITE_DATA), build_site.public_data())
+
+    def test_the_ten_approved_hooks_are_shown_with_only_text_and_move(self):
+        self.assertEqual([h["id"] for h in self.hooks if h["status"] == "approved"], list(range(1, 11)))
+        self.assertEqual(build_site.public_data()["approved"], [{k: h[k] for k in ("id", "text", "move")} for h in self.hooks])
+
+    def test_rejected_hooks_stay_out_and_another_hook_takes_the_place(self):
+        for h in self.hooks:
+            h["status"] = "rejected" if h["id"] in (2, 4) else "waiting" if h["id"] == 5 else "approved"
+        data = build_site.public_data(self.hooks)
+        self.assertEqual([h["id"] for h in data["approved"]], [1, 3, 6, 7, 8, 9, 10])
+        self.assertEqual(data["write"], [1, 6, 3, 7])  # 2 used "Remove the fear first"
+        for h in self.hooks:
+            if h["status"] != "approved":
+                self.assertNotIn(h["text"], json.dumps(data, ensure_ascii=False))
+            h["status"] = "rejected"
+        with self.assertRaises(agent.AgentError):
+            build_site.public_data(self.hooks)
+
+    def test_no_advertiser_or_ad_is_public(self):
+        for ad in agent.read_json(pick_ads.DATA):
+            for words in (ad["brand"], ad["page"], ad["hook"]):
+                self.assertFalse(self.has(words), words)
+        for h in agent.load_hooks():
+            self.assertFalse(self.has(h["advertiser"]), h["advertiser"])
+        for words in ("facebook.com", "learned_from", "score_", "live copies", "Meta Ad Library"):
+            self.assertNotIn(words, self.text)
+
+    def test_no_older_hook_or_offer_sheet_is_public(self):
+        state = agent.Project().saved()
+        for r in state["hooks"] + state["replaced"]:
+            self.assertNotIn(r["text"], self.text)
+            self.assertNotIn(r["original"], self.text)
+        for words in ("Kabir", "Mehta", "AI at Work", "4,999", "Ananya", "Rao"):
+            self.assertFalse(self.has(words), words)
+
+    def test_the_page_says_the_agreed_words(self):
+        for words in ("Hook Agent studies real ads and writes new first lines for coaches, education and AI brands. You choose the best.",
+                      "Sample made for Hyderabad.", "Invented coach", "Not a real ad"):
+            self.assertIn(words, self.text)
+        for h in self.hooks:
+            self.assertIn(f'"{h["move"]}": ', build_site.SITE_DATA.with_name("index.html").read_text(encoding="utf-8"))  # it has a drawing
+
+    def test_cloudflare_uploads_only_the_site_folder(self):
+        text = (agent.ROOT / "wrangler.jsonc").read_text(encoding="utf-8")
+        settings = json.loads("\n".join(line for line in text.splitlines() if not line.strip().startswith("//")))
+        self.assertEqual((settings["name"], settings["assets"]), ("hook-agent", {"directory": "./site"}))
+        self.assertLessEqual(set(settings), {"name", "compatibility_date", "workers_dev", "preview_urls", "send_metrics", "assets"})
 
 
 class Profit(unittest.TestCase):
@@ -362,20 +403,31 @@ class Skills(unittest.TestCase):
 
     def test_ad_example_uses_an_approved_hook_and_offer_numbers(self):
         example = self.read("ad.md").split("## Example")[1]
-        self.assertTrue(any(h["text"] in example for h in build_site.public_data()["approved"]))
+        self.assertTrue(any(h["text"] in example for h in agent.Project().saved()["hooks"] if h["status"] == "approved"))
         self.assertLessEqual(agent.numbers_in(example), agent.numbers_in(agent.Project().offer()))
+
+    def test_hook_skill_has_all_ten_moves_and_short_examples(self):
+        for h in agent.read_json(build_site.AI_HOOKS):
+            self.assertIn(f"**{h['move']}.**", self.read("hook.md"))
+            self.assertIn(h["text"], self.read("hook.md"))
+            self.assertLessEqual(len(h["text"].split()), 15)  # about 5 seconds at 3 words a second
 
 
 class Competitors(unittest.TestCase):
     def setUp(self):
         self.saved = agent.read_json(pick_ads.DATA)
-        self.site = build_site.public_competitors()
 
-    def test_top_three_and_their_scores(self):
-        self.assertEqual([(t["id"], t["score"]) for t in self.site["top"]], [("C01", 100), ("C06", 97), ("C10", 54)])
-        self.assertEqual(self.site["top"][1]["why"], {"time": 37, "copies": 40, "fit": 20})
-        brands = {a["id"]: a["brand"] for a in self.saved}
-        self.assertEqual(len({brands[t["id"]] for t in self.site["top"]}), 3)
+    def test_the_saved_ads(self):
+        self.assertEqual((len(self.saved), len({a["brand"] for a in self.saved}), len({a["id"] for a in self.saved})), (53, 31, 53))
+        self.assertEqual({a["seen_on"] for a in self.saved}, {"2026-12-29"})  # the README says these three facts
+        for ad in self.saved:
+            for a in ad["ads"]:
+                self.assertTrue(a["link"].startswith("https://www.facebook.com/ads/library/?id="))
+
+    def test_top_three_are_from_three_brands(self):
+        top = pick_ads.pick(self.saved)
+        self.assertEqual([(t["id"], t["score"]) for t in top], [("C01", 100), ("C06", 97), ("C44", 75)])
+        self.assertEqual(len({t["brand"] for t in top}), 3)
 
     def test_days_are_the_longest_ad_and_copies_are_added_up(self):
         ad = {"id": "X", "brand": "B", "fit": 0, "seen_on": "2026-12-29",
@@ -383,31 +435,17 @@ class Competitors(unittest.TestCase):
         scored = pick_ads.score(ad)
         self.assertEqual((scored["days"], scored["copies"]), (10, 5))
 
-    def test_every_ad_is_shown_as_saved(self):
-        shown = {a["id"]: a for a in self.site["ads"]}
-        self.assertEqual(set(shown), {a["id"] for a in self.saved})
-        for ad in self.saved:
-            self.assertEqual(ad["hook_type"], "first line of ad text")  # the page says this about all of them
-            for k in ("brand", "hook", "body_summary", "cta_text", "cta_button", "language"):
-                self.assertEqual(shown[ad["id"]][k], ad[k])
-            self.assertEqual({x["link"] for x in shown[ad["id"]]["links"]}, {x["link"] for x in ad["ads"]})
-        self.assertIn("not seen", {a["cta_button"] for a in self.site["ads"]})
-
-    def test_strange_links_are_refused(self):
-        self.saved[0]["ads"][0]["link"] = "javascript:alert(1)"
-        with mock.patch.object(agent, "read_json", return_value=self.saved), self.assertRaises(agent.AgentError):
-            build_site.public_competitors()
+    def test_every_ai_hook_names_its_source_and_copies_no_ad(self):
+        brands = {a["id"]: a["brand"] for a in self.saved}
+        real = {a["hook"].lower() for a in self.saved}
+        for h in agent.read_json(build_site.AI_HOOKS):
+            self.assertEqual(brands[h["learned_from"]], h["learned_from_brand"])
+            self.assertNotIn(h["text"].lower(), real)
 
     def test_competitors_and_coach_ads_never_mix(self):
-        coach = build_site.public_data()
-        self.assertEqual((coach["source"]["ads"], len(coach["ads_seen"])), (73, 73))
         links = {h["ad_url"] for h in agent.load_hooks()}
-        self.assertFalse(links & {x["link"] for a in self.site["ads"] for x in a["links"]})
-        for ad in self.site["ads"]:
-            self.assertNotIn(ad["hook"], json.dumps(coach, ensure_ascii=False))
-
-    def test_site_file_is_up_to_date(self):
-        self.assertEqual(agent.read_json(build_site.COMPETITORS), self.site)
+        self.assertEqual(len(agent.load_hooks()), 73)
+        self.assertFalse(links & {x["link"] for a in self.saved for x in a["ads"]})
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@ Writes hooks. A hook is what people hear or read in the first 0-5 seconds. Its j
 
 ## What it needs from you
 
-- The offer sheet: who it is for, what they get, and real student results
+- The offer sheet: who it is for, what they get, and real student results, if there are any
 - The language: English, Hindi or Hinglish
 - How many hooks you want
 
@@ -15,11 +15,34 @@ If something is missing, ask for it.
 ## Steps
 
 1. Read the offer sheet. Find one moment this person knows well.
-2. Pick one pattern from the list below.
+2. Pick one move or one pattern from the lists below.
 3. Write the hook the way this person talks.
 4. Say it out loud with a timer. If it takes more than 5 seconds, cut words.
 5. Check every fact against the offer sheet.
 6. Show the hooks. A person says Yes, Edit or No.
+
+**10 moves we learned from competitor ads.** Each example is our own hook, for an invented coach:
+
+1. **Call out one exact person.** Name who it is for, so that person feels seen.
+   - 10 years of experience. Zero with AI? This is for you.
+2. **Remove the fear first.** Say the worry is fine before you ask for anything.
+   - Never used AI? Good. No bad habits to fix.
+3. **Not this, but that.** Put two things side by side. One is the real problem.
+   - Gachibowli traffic takes an hour. Your weekly report shouldn't.
+4. **Ask a quick yes-or-no question.** Ask something they can answer in one second.
+   - Typed the same email twice this week? Let AI write the third.
+5. **Name the confusion.** Say the choice they are stuck on.
+   - ChatGPT, Gemini or Claude? Start with your work, not the tool.
+6. **Something to do tomorrow.** Give one small job they can try very soon.
+   - Make tomorrow's report with AI today. Then go get Irani chai.
+7. **Ask the painful why.** Show the problem, then ask why it is still there.
+   - Busy all day. So why does your real work start at 6 PM?
+8. **Be the first.** Let them picture being the first in their group.
+   - What if you were the first in your team to finish by 6?
+9. **Tired of this?.** Describe the boring thing they do again and again.
+   - Same report. Every Monday. By hand. How much longer?
+10. **Show the journey.** Show where they were, where they are, and what is next.
+   - First, Ameerpet classes. Then, a HITEC City job. Next, AI.
 
 **Patterns we found in 73 real coach ads:**
 
@@ -33,10 +56,12 @@ If something is missing, ask for it.
 
 ## Rules
 
+- 5 seconds or less when you say it out loud.
+- Never copy a real ad. Learn the move, then write your own words.
 - Never invent a result, a number or a student.
+- Use an emoji only if it shows a feeling.
 - No guarantees.
 - Do not shame people. Do not point at their health or money problems.
-- Do not copy a real ad.
 - One idea in each hook.
 
 ## Example

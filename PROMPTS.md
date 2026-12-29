@@ -154,3 +154,47 @@ Do not change the output folder. Add tests. Add this prompt to PROMPTS.md.
 Do not commit. Show me when it is done.
 Do this in 2 parts, one after the other. Part 1: Home fixes and skill files. Part 2: Competitors page. Run all tests after each part. Don't wait for me in between.
 ````
+
+## 2026-12-29, prompt 8
+
+````text
+Answer to your question: yes, AI skills is the right topic. Don't commit, I do that myself. This is the full next task.
+Hooks I approve: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+
+GOAL
+Hook Agent is for coaches, education brands and AI brands. It learns from real hooks competitors are running now, then writes better new ones. The public site must show this simply. It must not read like a report.
+
+FILES
+Use the newest final-hooks (a zip or a folder) in my Downloads. The right one has 53 hooks in competitor_ads.json. If you find fewer, stop and tell me. Ignore the older ai-hooks and competitor-ads files.
+- Put competitor_ads.json, ai_hooks.json and ai_offer.md into data/, replacing older copies. Keep pick_ads.py.
+- In ai_hooks.json, mark the hooks I approved as "approved" and the rest as "rejected".
+- Do not change the output folder, the Mac app or my 15 older hooks.
+
+PUBLIC SITE (site/ only)
+1. Remove the Competitors page, its tab and site/competitors.json.
+2. Home line: "Hook Agent studies real ads and writes new first lines for coaches, education and AI brands. You choose the best."
+3. Add a small line on Home: "Sample made for Hyderabad."
+4. The phone on Home shows my first 3 approved AI hooks.
+5. "Learn" scene: show 4 moves one by one as I scroll: "Call out one exact person", "Remove the fear first", "Not this, but that", "Ask the painful why". No brand names and no counts.
+6. "Write" scene: for each move, show my approved hook that uses it, word by word. If I did not approve that one, use another approved hook and its own move.
+7. "Approve" scene: keep the animation, remove the numbers.
+8. Approve page: use only my approved AI hooks, with the move in a few words under each one.
+9. English only. The older speaking-coach hooks do not appear on the public site.
+10. Remove scores, points, ad counts, dates and method notes. Keep the small "Invented coach" and "Not a real ad" labels.
+11. Simple drawings that match the hooks: laptop, email, report, office clock, traffic, a cup of chai, a city skyline. No real logos. Keep the design, colours, font and animation style.
+
+SKILL AND README
+- skills/hook.md: add all 10 moves from ai_hooks.json, each with our example. Rules: 5 seconds or less, never copy a real ad, never invent results, and use an emoji only if it shows a feeling.
+- README: say in simple words where the ads came from, that Kabir Mehta is an invented coach, and that a long-running ad is a clue, not proof.
+
+CHECK
+Update the tests and run them all. Check Home and Approve on phone and laptop, light and dark. No advertiser names, rejected hooks or offer sheet in site/. AI tool names inside my approved hooks, like ChatGPT, are fine.
+
+GET READY FOR CLOUDFLARE (only after everything above passes)
+- Set it up for Cloudflare Workers on the free plan, with the name hook-agent.
+- Upload only the site/ folder. No keys, no Claude calls and no paid features.
+- Test it on my Mac with Wrangler's local preview.
+
+Add this prompt to PROMPTS.md. Do not commit and do not put anything online.
+At the end, show me: what changed, the list of files that will be public, and the one command I should run to go live.
+````

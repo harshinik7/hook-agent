@@ -410,5 +410,941 @@
         "link": "https://www.facebook.com/ads/library/?id=1911377323645985"
       }
     ]
+  },
+  {
+    "id": "C17",
+    "niche": "education",
+    "brand": "GrowthSchool",
+    "page": "GrowthSchool",
+    "hook": "Become the Top 1% Marketer in AI first world.",
+    "hook_type": "first line of ad text",
+    "body_summary": "App with expert sessions.",
+    "cta_button": "Install Now",
+    "cta_text": "Download the app",
+    "fit": 2,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "1124736259103044",
+        "started": "2025-01-22",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=1124736259103044"
+      }
+    ]
+  },
+  {
+    "id": "C18",
+    "niche": "education",
+    "brand": "GrowthSchool",
+    "page": "GrowthSchool",
+    "hook": "💡 Supercharge your Product Management skills in AI first world.",
+    "hook_type": "first line of ad text",
+    "body_summary": "App with expert sessions.",
+    "cta_button": "Install Now",
+    "cta_text": "Download the app",
+    "fit": 2,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "628263286337560",
+        "started": "2025-01-22",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=628263286337560"
+      }
+    ]
+  },
+  {
+    "id": "C19",
+    "niche": "education",
+    "brand": "GrowthSchool",
+    "page": "GrowthSchool",
+    "hook": "Become the Top 1% Professional in AI first world.",
+    "hook_type": "first line of ad text",
+    "body_summary": "Workshops, guides and audiobooks in one app.",
+    "cta_button": "Install now",
+    "cta_text": "Download the app",
+    "fit": 2,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "1432489690847350",
+        "started": "2025-01-24",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=1432489690847350"
+      }
+    ]
+  },
+  {
+    "id": "C20",
+    "niche": "education",
+    "brand": "GrowthSchool",
+    "page": "Growth school",
+    "hook": "Build with AI in 7 days! ✨",
+    "hook_type": "first line of ad text",
+    "body_summary": "Skills over hype, one topic each day.",
+    "cta_button": "Learn More",
+    "cta_text": "Join for ₹499",
+    "fit": 2,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "1539865097982092",
+        "started": "2026-12-01",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=1539865097982092"
+      },
+      {
+        "library_id": "2209213663139686",
+        "started": "2026-12-05",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=2209213663139686"
+      }
+    ]
+  },
+  {
+    "id": "C21",
+    "niche": "education",
+    "brand": "GrowthSchool",
+    "page": "Growth school",
+    "hook": "🚀 7-Day AI Challenge Is Here!",
+    "hook_type": "first line of ad text",
+    "body_summary": "Go past simple prompts and build with AI.",
+    "cta_button": "See Details",
+    "cta_text": "Register now",
+    "fit": 2,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "1721285512923235",
+        "started": "2026-12-17",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=1721285512923235"
+      },
+      {
+        "library_id": "1152555140721563",
+        "started": "2026-12-17",
+        "copies": 2,
+        "link": "https://www.facebook.com/ads/library/?id=1152555140721563"
+      }
+    ]
+  },
+  {
+    "id": "C22",
+    "niche": "education",
+    "brand": "GrowthSchool",
+    "page": "Growth school",
+    "hook": "Join 7-Day AI Challenge ✨",
+    "hook_type": "first line of ad text",
+    "body_summary": "Its second line does the real work: AI hype is tiring, but the skill is not.",
+    "cta_button": "Learn More",
+    "cta_text": "Join for ₹499",
+    "fit": 2,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "4558961427678382",
+        "started": "2026-10-30",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=4558961427678382"
+      },
+      {
+        "library_id": "937610166105894",
+        "started": "2026-12-17",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=937610166105894"
+      }
+    ]
+  },
+  {
+    "id": "C23",
+    "niche": "education",
+    "brand": "Siddharth Rajsekar",
+    "page": "Coach Sidz",
+    "hook": "🚀 Tired of trading time for money in your coaching business?",
+    "hook_type": "first line of ad text",
+    "body_summary": "Turn one-to-one coaching into AI-powered courses.",
+    "cta_button": "Sign up",
+    "cta_text": "Book your free seat",
+    "fit": 1,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "1583603505966997",
+        "started": "2025-12-17",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=1583603505966997"
+      }
+    ]
+  },
+  {
+    "id": "C24",
+    "niche": "education",
+    "brand": "Siddharth Rajsekar",
+    "page": "Siddharth Rajsekar",
+    "hook": "Thinking about starting your own online coaching business? Here's where to begin.",
+    "hook_type": "first line of ad text",
+    "body_summary": "Find a niche, make a first offer, use AI to build it.",
+    "cta_button": "Get offer",
+    "cta_text": "Join for free",
+    "fit": 1,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "2679158825847461",
+        "started": "2026-12-14",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=2679158825847461"
+      }
+    ]
+  },
+  {
+    "id": "C25",
+    "niche": "education",
+    "brand": "Sanghamitra Sabat",
+    "page": "Sanghamitra Sabat",
+    "hook": "Your expertise isn’t the problem. Your visibility is.",
+    "hook_type": "first line of ad text",
+    "body_summary": "For coaches and trainers. Turn what you know into videos, with AI for ideas.",
+    "cta_button": "not seen",
+    "cta_text": "Reserve your free seat",
+    "fit": 1,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "1108218655483074",
+        "started": "2026-09-13",
+        "copies": 5,
+        "link": "https://www.facebook.com/ads/library/?id=1108218655483074"
+      }
+    ]
+  },
+  {
+    "id": "C26",
+    "niche": "education",
+    "brand": "Sandeep Das",
+    "page": "Sandeep Das",
+    "hook": "👩‍💼 You solve tough problems—but don’t get paid like a consultant. Why?",
+    "hook_type": "first line of ad text",
+    "body_summary": "A clear path from employee to consultant.",
+    "cta_button": "Sign up",
+    "cta_text": "Join the 2-hour masterclass",
+    "fit": 1,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "1196535093259855",
+        "started": "2026-11-25",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=1196535093259855"
+      },
+      {
+        "library_id": "1480605950707170",
+        "started": "2026-11-25",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=1480605950707170"
+      }
+    ]
+  },
+  {
+    "id": "C27",
+    "niche": "education",
+    "brand": "Coach CKC",
+    "page": "Coach ckc community",
+    "hook": "Studying coding in college doesn't automatically make you job-ready.",
+    "hook_type": "first line of ad text",
+    "body_summary": "Knowing the tools is not the same as building a full app.",
+    "cta_button": "See details",
+    "cta_text": "Register for free",
+    "fit": 1,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "1145494254990077",
+        "started": "2026-12-14",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=1145494254990077"
+      },
+      {
+        "library_id": "3902324339919771",
+        "started": "2026-12-15",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=3902324339919771"
+      }
+    ]
+  },
+  {
+    "id": "C28",
+    "niche": "education",
+    "brand": "Amulya Kamarapu",
+    "page": "Amulya Kamarapu",
+    "hook": "In this workshop, you will learn about:",
+    "hook_type": "first line of ad text",
+    "body_summary": "A long list about building a coaching business.",
+    "cta_button": "not seen",
+    "cta_text": "not seen",
+    "fit": 1,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "1571102420980465",
+        "started": "2026-10-13",
+        "copies": 2,
+        "link": "https://www.facebook.com/ads/library/?id=1571102420980465"
+      }
+    ]
+  },
+  {
+    "id": "C29",
+    "niche": "education",
+    "brand": "Tutedude",
+    "page": "TutedudeOfficial",
+    "hook": "Learn Gen AI for FREE!",
+    "hook_type": "first line of ad text",
+    "body_summary": "Money back when you finish the course.",
+    "cta_button": "Learn more",
+    "cta_text": "Enroll now",
+    "fit": 1,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "1935483177111266",
+        "started": "2026-06-17",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=1935483177111266"
+      }
+    ]
+  },
+  {
+    "id": "C30",
+    "niche": "education",
+    "brand": "Masai",
+    "page": "I-Hub IIT Patna x Masai",
+    "hook": "Learn Python, ML & Agentic AI live from iHub IIT Patna",
+    "hook_type": "first line of ad text",
+    "body_summary": "Build real AI projects.",
+    "cta_button": "Apply Now",
+    "cta_text": "Apply now, limited seats",
+    "fit": 1,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "1510502111222480",
+        "started": "2026-12-16",
+        "copies": 2,
+        "link": "https://www.facebook.com/ads/library/?id=1510502111222480"
+      }
+    ]
+  },
+  {
+    "id": "C31",
+    "niche": "education",
+    "brand": "HCL GUVI",
+    "page": "GUVI",
+    "hook": "Data Science + Generative AI is now one of the most in-demand skill sets, and you can learn it while you work.",
+    "hook_type": "first line of ad text",
+    "body_summary": "Live classes, projects, mentors, placement help.",
+    "cta_button": "not seen",
+    "cta_text": "Enroll now",
+    "fit": 2,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "1866710062126289",
+        "started": "2026-12-10",
+        "copies": 2,
+        "link": "https://www.facebook.com/ads/library/?id=1866710062126289"
+      }
+    ]
+  },
+  {
+    "id": "C32",
+    "niche": "education",
+    "brand": "edureka",
+    "page": "edureka",
+    "hook": "People are already building AI agents and moving ahead.",
+    "hook_type": "first line of ad text",
+    "body_summary": "Do not fall behind. Live training and projects.",
+    "cta_button": "Apply Now",
+    "cta_text": "Apply now",
+    "fit": 2,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "1853899268948179",
+        "started": "2026-11-19",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=1853899268948179"
+      }
+    ]
+  },
+  {
+    "id": "C33",
+    "niche": "education",
+    "brand": "DataMites",
+    "page": "DataMites",
+    "hook": "🚀 AI Is Changing the Job Market. Are You Ready to Become an AI Engineer?",
+    "hook_type": "first line of ad text",
+    "body_summary": "Long course with projects, internship and placement help.",
+    "cta_button": "Get offer",
+    "cta_text": "Get course details",
+    "fit": 1,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "1120660857384497",
+        "started": "2026-11-10",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=1120660857384497"
+      }
+    ]
+  },
+  {
+    "id": "C34",
+    "niche": "education",
+    "brand": "Boston Institute of Analytics",
+    "page": "Boston Institute of Analytics - Panaji, Goa Campus",
+    "hook": "Still deciding your career path?",
+    "hook_type": "first line of ad text",
+    "body_summary": "Data science course, no coding needed, keep your job.",
+    "cta_button": "Apply now",
+    "cta_text": "Apply free today",
+    "fit": 1,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "1436023985117932",
+        "started": "2026-09-27",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=1436023985117932"
+      }
+    ]
+  },
+  {
+    "id": "C35",
+    "niche": "education",
+    "brand": "Boston Institute of Analytics",
+    "page": "Boston Institute of Analytics - Maraimalai Nagar",
+    "hook": "Looking to build a career in Data Science & AI?",
+    "hook_type": "first line of ad text",
+    "body_summary": "Industry-focused AI training.",
+    "cta_button": "See Details",
+    "cta_text": "Fill the form",
+    "fit": 1,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "1727293939021012",
+        "started": "2026-12-16",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=1727293939021012"
+      }
+    ]
+  },
+  {
+    "id": "C36",
+    "niche": "education",
+    "brand": "StarAgile",
+    "page": "StarAgile",
+    "hook": "Build Your Future in AI-Native DevOps & Cloud Engineering!",
+    "hook_type": "first line of ad text",
+    "body_summary": "Hands-on projects and placement help.",
+    "cta_button": "not seen",
+    "cta_text": "Enroll today",
+    "fit": 1,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "1879957493028444",
+        "started": "2026-12-11",
+        "copies": 2,
+        "link": "https://www.facebook.com/ads/library/?id=1879957493028444"
+      }
+    ]
+  },
+  {
+    "id": "C37",
+    "niche": "education",
+    "brand": "Physics Wallah",
+    "page": "GATE Wallah by Physics Wallah",
+    "hook": "⏳ Still thinking about GATE preparation?",
+    "hook_type": "first line of ad text",
+    "body_summary": "Others have started while you decide. Free classes.",
+    "cta_button": "Install Now",
+    "cta_text": "Join the free batch",
+    "fit": 1,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "2480964392350101",
+        "started": "2026-07-21",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=2480964392350101"
+      }
+    ]
+  },
+  {
+    "id": "C38",
+    "niche": "education",
+    "brand": "Physics Wallah",
+    "page": "Banking Wallah By Physics Wallah",
+    "hook": "Banking exam ki taiyaari shuru karni hai, par samajh nahi aa raha kya padhein aur kahan se start karein?",
+    "hook_type": "first line of ad text",
+    "body_summary": "Free one-to-one call gives a study plan.",
+    "cta_button": "Book Now",
+    "cta_text": "Book a free session",
+    "fit": 1,
+    "language": "Hinglish",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "1561794054926263",
+        "started": "2026-03-04",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=1561794054926263"
+      }
+    ]
+  },
+  {
+    "id": "C39",
+    "niche": "education",
+    "brand": "Physics Wallah",
+    "page": "PW SuperClass by Physics Wallah",
+    "hook": "Your dream career deserves the right guidance 🚀",
+    "hook_type": "first line of ad text",
+    "body_summary": "Offline exam classes, small batches, scholarships.",
+    "cta_button": "Apply Now",
+    "cta_text": "Enroll today",
+    "fit": 1,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "1502414654999395",
+        "started": "2026-06-05",
+        "copies": 3,
+        "link": "https://www.facebook.com/ads/library/?id=1502414654999395"
+      }
+    ]
+  },
+  {
+    "id": "C40",
+    "niche": "education",
+    "brand": "upGrad",
+    "page": "upGrad Abroad",
+    "hook": "Scored 70% or above?",
+    "hook_type": "first line of ad text",
+    "body_summary": "You may qualify for a lower-cost degree in Europe.",
+    "cta_button": "Apply Now",
+    "cta_text": "Check your eligibility",
+    "fit": 1,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "988262390796695",
+        "started": "2026-06-02",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=988262390796695"
+      },
+      {
+        "library_id": "4511320389152974",
+        "started": "2026-08-12",
+        "copies": 2,
+        "link": "https://www.facebook.com/ads/library/?id=4511320389152974"
+      }
+    ]
+  },
+  {
+    "id": "C41",
+    "niche": "education",
+    "brand": "upGrad",
+    "page": "upGrad Abroad",
+    "hook": "Delayed your study-abroad plans due to low IELTS Band score?",
+    "hook_type": "first line of ad text",
+    "body_summary": "Live classes to raise the score.",
+    "cta_button": "not seen",
+    "cta_text": "Connect today",
+    "fit": 1,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "2245626709525685",
+        "started": "2026-08-23",
+        "copies": 2,
+        "link": "https://www.facebook.com/ads/library/?id=2245626709525685"
+      }
+    ]
+  },
+  {
+    "id": "C42",
+    "niche": "education",
+    "brand": "Scaler",
+    "page": "SCALER",
+    "hook": "Confused between DevOps, Full-Stack or Back-End?",
+    "hook_type": "first line of ad text",
+    "body_summary": "An expert gives a clear roadmap.",
+    "cta_button": "Apply Now",
+    "cta_text": "Register for the free career session",
+    "fit": 1,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "4252540371633527",
+        "started": "2026-06-16",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=4252540371633527"
+      }
+    ]
+  },
+  {
+    "id": "C43",
+    "niche": "education",
+    "brand": "Scaler",
+    "page": "SCALER",
+    "hook": "AI is transforming software engineering.",
+    "hook_type": "first line of ad text",
+    "body_summary": "Learn to build real AI apps.",
+    "cta_button": "Apply Now",
+    "cta_text": "Apply now",
+    "fit": 1,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "28321845324151415",
+        "started": "2026-09-25",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=28321845324151415"
+      },
+      {
+        "library_id": "3678129829003594",
+        "started": "2026-10-21",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=3678129829003594"
+      },
+      {
+        "library_id": "2223757608511719",
+        "started": "2026-12-20",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=2223757608511719"
+      }
+    ]
+  },
+  {
+    "id": "C44",
+    "niche": "education",
+    "brand": "Simplilearn",
+    "page": "Simplilearn",
+    "hook": "Master AI-powered business analysis that top companies are looking for.",
+    "hook_type": "first line of ad text",
+    "body_summary": "Live training, projects and AI tools.",
+    "cta_button": "not seen",
+    "cta_text": "Apply now",
+    "fit": 2,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "1689732419524382",
+        "started": "2026-11-26",
+        "copies": 4,
+        "link": "https://www.facebook.com/ads/library/?id=1689732419524382"
+      },
+      {
+        "library_id": "2210897939529483",
+        "started": "2026-12-07",
+        "copies": 4,
+        "link": "https://www.facebook.com/ads/library/?id=2210897939529483"
+      },
+      {
+        "library_id": "1158577176583190",
+        "started": "2026-12-09",
+        "copies": 3,
+        "link": "https://www.facebook.com/ads/library/?id=1158577176583190"
+      },
+      {
+        "library_id": "2318622372033077",
+        "started": "2026-12-16",
+        "copies": 4,
+        "link": "https://www.facebook.com/ads/library/?id=2318622372033077"
+      },
+      {
+        "library_id": "3811862135642866",
+        "started": "2026-12-16",
+        "copies": 4,
+        "link": "https://www.facebook.com/ads/library/?id=3811862135642866"
+      }
+    ]
+  },
+  {
+    "id": "C45",
+    "niche": "education",
+    "brand": "Simplilearn",
+    "page": "Simplilearn",
+    "hook": "Wondering how to future-proof your cybersecurity career?",
+    "hook_type": "first line of ad text",
+    "body_summary": "Certificate course with AI-powered learning.",
+    "cta_button": "Learn More",
+    "cta_text": "Learn from faculty",
+    "fit": 1,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "1565895485467630",
+        "started": "2026-12-24",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=1565895485467630"
+      }
+    ]
+  },
+  {
+    "id": "C46",
+    "niche": "education",
+    "city": "Hyderabad",
+    "brand": "NxtWave",
+    "page": "NxtWave Intensive Tech",
+    "hook": "Join Live Demo and Get Guidance to Crack IT Job",
+    "hook_type": "first line of ad text",
+    "body_summary": "Short video about tech hiring and AI skills.",
+    "cta_button": "Book Now",
+    "cta_text": "Book a free live demo",
+    "fit": 1,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "1319297410248736",
+        "started": "2026-10-29",
+        "copies": 2,
+        "link": "https://www.facebook.com/ads/library/?id=1319297410248736"
+      },
+      {
+        "library_id": "1540570224795051",
+        "started": "2026-11-29",
+        "copies": 2,
+        "link": "https://www.facebook.com/ads/library/?id=1540570224795051"
+      },
+      {
+        "library_id": "2740982676363364",
+        "started": "2026-11-29",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=2740982676363364"
+      }
+    ]
+  },
+  {
+    "id": "C47",
+    "niche": "education",
+    "city": "Hyderabad",
+    "brand": "NxtWave",
+    "page": "NxtWave Academy Tribe",
+    "hook": "What if you became the first in your family to crack an internship in your 1st year? 🔥",
+    "hook_type": "first line of ad text",
+    "body_summary": "Most students start late. Start in the first semester.",
+    "cta_button": "Book now",
+    "cta_text": "Book now",
+    "fit": 1,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "1180387721044130",
+        "started": "2026-12-22",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=1180387721044130"
+      },
+      {
+        "library_id": "1657702102798146",
+        "started": "2026-12-22",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=1657702102798146"
+      },
+      {
+        "library_id": "1480120534297522",
+        "started": "2026-12-22",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=1480120534297522"
+      }
+    ]
+  },
+  {
+    "id": "C48",
+    "niche": "education",
+    "city": "Hyderabad",
+    "brand": "NxtWave",
+    "page": "NxtWave Intensive Tech",
+    "hook": "Book a Free Live Demo",
+    "hook_type": "first line of ad text",
+    "body_summary": "No other text. The video does the work.",
+    "cta_button": "Book Now",
+    "cta_text": "Book a free live demo",
+    "fit": 1,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "4310705169074475",
+        "started": "2026-11-27",
+        "copies": 2,
+        "link": "https://www.facebook.com/ads/library/?id=4310705169074475"
+      },
+      {
+        "library_id": "2741890192892742",
+        "started": "2026-12-06",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=2741890192892742"
+      },
+      {
+        "library_id": "1776909813406680",
+        "started": "2026-12-06",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=1776909813406680"
+      }
+    ]
+  },
+  {
+    "id": "C49",
+    "niche": "education",
+    "city": "Hyderabad",
+    "brand": "Innomatics",
+    "page": "Innomatics Research Labs",
+    "hook": "Celebrating Success: a student's journey to a Power BI job",
+    "hook_type": "shortened first line of ad text",
+    "body_summary": "A student story. The name is left out here.",
+    "cta_button": "not seen",
+    "cta_text": "Start your career today",
+    "fit": 1,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "2020006605595943",
+        "started": "2026-03-29",
+        "copies": 2,
+        "link": "https://www.facebook.com/ads/library/?id=2020006605595943"
+      }
+    ]
+  },
+  {
+    "id": "C50",
+    "niche": "education",
+    "city": "Hyderabad",
+    "brand": "Innomatics",
+    "page": "Innomatics Research Labs",
+    "hook": "From ECE to Data Science – Transform Your Engineering Knowledge into Tomorrow’s Tech Career!",
+    "hook_type": "first line of ad text",
+    "body_summary": "How an electronics graduate can move into data and AI.",
+    "cta_button": "Contact us",
+    "cta_text": "Call or visit",
+    "fit": 1,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "1198823739246059",
+        "started": "2026-12-18",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=1198823739246059"
+      }
+    ]
+  },
+  {
+    "id": "C51",
+    "niche": "education",
+    "city": "Hyderabad",
+    "brand": "Sivasoft",
+    "page": "Sivasoft Technologies Pvt Ltd",
+    "hook": "Data Science with Generative AI, ML, RAG & Agentic AI - with Internship 100% Job Placement",
+    "hook_type": "first line of ad text",
+    "body_summary": "Institute near Ameerpet. Sells on price and placement.",
+    "cta_button": "Send WhatsApp message",
+    "cta_text": "Message on WhatsApp",
+    "fit": 1,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "1342113251332893",
+        "started": "2026-12-01",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=1342113251332893"
+      },
+      {
+        "library_id": "1136524909120651",
+        "started": "2026-12-01",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=1136524909120651"
+      }
+    ]
+  },
+  {
+    "id": "C52",
+    "niche": "education",
+    "city": "Hyderabad",
+    "brand": "C-DAC Hyderabad",
+    "page": "Advanced Computing Training School - ACTS, C-DAC, Hyderabad",
+    "hook": "Admissions Open for PG certificate Programmes February 2027 Batch!",
+    "hook_type": "first line of ad text",
+    "body_summary": "Dates, entrance test and course list.",
+    "cta_button": "not seen",
+    "cta_text": "Register now",
+    "fit": 1,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "1108350862218481",
+        "started": "2026-12-22",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=1108350862218481"
+      }
+    ]
+  },
+  {
+    "id": "C53",
+    "niche": "education",
+    "city": "Hyderabad",
+    "brand": "Orion AI",
+    "page": "orionai_technologies",
+    "hook": "Kickstart your career in Embedded Systems & AI!",
+    "hook_type": "first line of ad text",
+    "body_summary": "Hands-on training with boards and robotics kits.",
+    "cta_button": "Apply now",
+    "cta_text": "Enroll today",
+    "fit": 1,
+    "language": "English",
+    "seen_on": "2026-12-29",
+    "ads": [
+      {
+        "library_id": "1704943660498226",
+        "started": "2026-03-30",
+        "copies": 1,
+        "link": "https://www.facebook.com/ads/library/?id=1704943660498226"
+      }
+    ]
   }
 ]

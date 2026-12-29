@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "text": "10 years of experience. Zero with AI? This is for you.",
+    "move": "Call out one exact person",
+    "learned_from": "C01",
+    "learned_from_brand": "Be10x",
+    "language": "English",
+    "status": "approved"
+  },
+  {
+    "id": 2,
+    "text": "Never used AI? Good. No bad habits to fix.",
+    "move": "Remove the fear first",
+    "learned_from": "C06",
+    "learned_from_brand": "Outskill",
+    "language": "English",
+    "status": "approved"
+  },
+  {
+    "id": 3,
+    "text": "Gachibowli traffic takes an hour. Your weekly report shouldn't.",
+    "move": "Not this, but that",
+    "learned_from": "C25",
+    "learned_from_brand": "Sanghamitra Sabat",
+    "language": "English",
+    "status": "approved"
+  },
+  {
+    "id": 4,
+    "text": "Typed the same email twice this week? Let AI write the third.",
+    "move": "Ask a quick yes-or-no question",
+    "learned_from": "C40",
+    "learned_from_brand": "upGrad",
+    "language": "English",
+    "status": "approved"
+  },
+  {
+    "id": 5,
+    "text": "ChatGPT, Gemini or Claude? Start with your work, not the tool.",
+    "move": "Name the confusion",
+    "learned_from": "C42",
+    "learned_from_brand": "Scaler",
+    "language": "English",
+    "status": "approved"
+  },
+  {
+    "id": 6,
+    "text": "Make tomorrow's report with AI today. Then go get Irani chai.",
+    "move": "Something to do tomorrow",
+    "learned_from": "C09",
+    "learned_from_brand": "Outskill",
+    "language": "English",
+    "status": "approved"
+  },
+  {
+    "id": 7,
+    "text": "Busy all day. So why does your real work start at 6 PM?",
+    "move": "Ask the painful why",
+    "learned_from": "C26",
+    "learned_from_brand": "Sandeep Das",
+    "language": "English",
+    "status": "approved"
+  },
+  {
+    "id": 8,
+    "text": "What if you were the first in your team to finish by 6?",
+    "move": "Be the first",
+    "learned_from": "C47",
+    "learned_from_brand": "NxtWave",
+    "language": "English",
+    "status": "approved"
+  },
+  {
+    "id": 9,
+    "text": "Same report. Every Monday. By hand. How much longer?",
+    "move": "Tired of this?",
+    "learned_from": "C23",
+    "learned_from_brand": "Siddharth Rajsekar",
+    "language": "English",
+    "status": "approved"
+  },
+  {
+    "id": 10,
+    "text": "First, Ameerpet classes. Then, a HITEC City job. Next, AI.",
+    "move": "Show the journey",
+    "learned_from": "C50",
+    "learned_from_brand": "Innomatics",
+    "language": "English",
+    "status": "approved"
+  }
+]

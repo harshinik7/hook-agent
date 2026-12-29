@@ -3,7 +3,7 @@
 
 Turn real advertising research into better hooks, with AI and human approval.
 
-Hook Agent studies real coach advertisements, finds what long-running or widely used ads have in common, and generates new hooks for a sample coaching offer.
+Hook Agent is for coaches, education brands and AI brands. It studies real ads, finds what they have in common, and writes new hooks. A hook is the first line of an ad.
 
 Instead of accepting AI-generated copy blindly, every hook goes through a human review process: **Yes, Edit, or No.**
 
@@ -15,6 +15,45 @@ Instead of accepting AI-generated copy blindly, every hook goes through a human 
 - **Review:** Lets a human approve, edit, or reject every generated hook.
 - **Save:** Stores approved hooks for future use.
 - **Top 3:** The app suggests three hooks. You pick your own three and say why.
+
+## The public website
+
+The website shows 10 new hooks for a sample AI course in Hyderabad. A person approved each one.
+
+**Where the ads came from**
+
+- We looked at Meta Ad Library. It is a public website that shows ads running on Facebook and Instagram.
+- We saved 53 hooks from 31 brands on 29 December 2026. They are in `data/competitor_ads.json`, with a link to each real ad.
+- Each saved hook is the first line of the ad text. Some are shortened. They are not the words spoken in a video.
+- We learned 10 simple moves from them, such as "Remove the fear first". Then we wrote our own hooks. We did not copy any ad.
+
+**Kabir Mehta is an invented coach.** His course, AI at Work, is invented too. He has no student results, so we show none. Do not run these hooks as real ads for him.
+
+**A long-running ad is a clue, not proof.** A brand may keep an ad because it works, but we cannot know. Meta does not show sales.
+
+The app on your computer uses a different sample: 73 older coach ads and 15 hooks for a speaking coach. The two sets are never mixed.
+
+### See the website on your computer
+
+```bash
+python3 build_site.py
+python3 -m http.server 8788 --directory site
+```
+
+Then open http://127.0.0.1:8788/ in your browser.
+
+### Put the website online
+
+It uses Cloudflare Workers, on the free plan. Only the `site/` folder is uploaded. The settings are in `wrangler.jsonc`. There are no keys in it.
+
+1. Install [Node.js](https://nodejs.org) once. Choose the LTS version.
+2. In the project folder, run this:
+
+```bash
+npx wrangler@4.177.0 deploy
+```
+
+The first time, your browser opens so you can log in to Cloudflare. To test on your computer first, use `dev` in place of `deploy`.
 
 ## Getting Started
 
@@ -58,7 +97,7 @@ On Windows, the second line is `.venv\Scripts\activate`. Never save your key in 
 | `python3 agent.py check` | Checks the data and asks Claude one test question. |
 | `python3 agent.py label` | Asks Claude to label the ads and find the lessons again. This replaces the saved ones. |
 | `python3 tests.py` | Runs the tests. No Claude needed. |
-| `python3 build_site.py` | Updates the data for the new public website. |
+| `python3 build_site.py` | Updates the public website after you change `data/ai_hooks.json`. |
 | `python3 pick_ads.py` | Shows the top 3 competitor hooks. |
 | `python3 profit.py 10000 100 30 10 12999` | Works out profit from ad spend, cost per lead, % who attend, % of those who buy, and price. |
 
@@ -179,8 +218,8 @@ For this analysis, a hook was classified as strong when the associated ad had be
 
 This project keeps real research separate from synthetic demonstration data.
 
-- **Real data:** Publicly available coach advertisements collected from Meta Ad Library.
-- **Synthetic data:** Sample coach profile, offer details, and student results created for this challenge.
+- **Real data:** Public ads from coaches and education brands, collected from Meta Ad Library.
+- **Synthetic data:** Both sample coaches and their offers. The speaking coach also has invented student results.
 - **AI-generated content:** New hooks generated using Claude.
 - **Human decisions:** Every generated hook is reviewed before approval.
 
@@ -198,10 +237,11 @@ hook-agent/
 ├── skills/           # Short guides: write a hook, write an ad, work out profit
 ├── tests.py          # Tests
 ├── requirements.txt  # Only needed with an API key
-├── data/             # Real ads, labels, lessons and the offer sheet. Competitor ads are in their own file
+├── data/             # Real ads, labels, lessons, offer sheets and the AI hooks. Competitor ads are in their own file
 ├── output/           # Your hooks, approved list and report
 ├── web/              # The app's page
-├── site/             # The new public website (not finished, not online yet)
+├── site/             # The public website. Only this folder goes online
+├── wrangler.jsonc    # Settings for Cloudflare
 ├── PROMPTS.md        # The prompts used to grow this project
 └── README.md
 ```

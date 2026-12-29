@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers settings. Only the files in site/ go online. No code runs, so there are no keys and no paid features.
+  "name": "hook-agent",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+  "assets": { "directory": "./site" }
+}
