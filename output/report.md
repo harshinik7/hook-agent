@@ -2,16 +2,7 @@
 
 The offer sheet is synthetic, so do not run these hooks as real ads.
 
-## 1. Chai break pe poora issue samjha diya. Meeting mein wahi baat English mein atak gayi.
-
-**Why:** It shows the same person explaining the same thing, easily at chai and badly in the meeting. So the reader sees the problem is speaking English, not knowledge.
-
-**Learned from:**
-
-- [On Spot Speaking by UnmutedWorld](https://www.facebook.com/ads/library/?id=1142416274941820): 51 days running, 1 live
-- [Charismatic Growth Hub](https://www.facebook.com/ads/library/?id=3992859274204898): 9 days running, 2 live
-
-## 2. Rahul 2 saal client calls pe chup raha. 8 weeks baad, weekly client call wahi lead karta hai.
+## 1. Rahul 2 saal client calls pe chup raha. 8 weeks baad, weekly client call wahi lead karta hai.
 
 **Why:** It shows a big change with a clear time, from silent for 2 years to leading the call. It doesn't say how, so people will want to know.
 
@@ -19,6 +10,15 @@ The offer sheet is synthetic, so do not run these hooks as real ads.
 
 - [Avijit Roy](https://www.facebook.com/ads/library/?id=2133585567184538): 214 days running, 4 live
 - [Sandeep Bhansali](https://www.facebook.com/ads/library/?id=1252648833434850): 200 days running, 5 live
+
+## 2. Chai break pe poora issue samjha diya. Meeting mein wahi baat English mein atak gayi.
+
+**Why:** It shows the same person explaining the same thing, easily at chai and badly in the meeting. So the reader sees the problem is speaking English, not knowledge.
+
+**Learned from:**
+
+- [On Spot Speaking by UnmutedWorld](https://www.facebook.com/ads/library/?id=1142416274941820): 51 days running, 1 live
+- [Charismatic Growth Hub](https://www.facebook.com/ads/library/?id=3992859274204898): 9 days running, 2 live
 
 ## 3. For everyone on the team call thinking, "Please, mera naam mat lena."
 
@@ -39,6 +39,6 @@ The offer sheet is synthetic, so do not run these hooks as real ads.
 
 ## Review
 
-19 hooks written: 15 approved (6 edited by a person), 4 rejected, 0 not reviewed.
+21 hooks written: 15 approved (4 edited by a person), 6 rejected, 0 not reviewed.
 
 Meta does not publish clicks or lead cost, so these hooks are strong ideas, not proven winners. The next step is a small live test.

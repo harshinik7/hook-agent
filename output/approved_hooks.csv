@@ -1,6 +1,5 @@
 ﻿hook,opener,edited
 "Rahul 2 saal client calls pe chup raha. 8 weeks baad, weekly client call wahi lead karta hai.",story,no
-4 interviews. 4 rejections. Phir Priya ne jawab dene ka tareeka badla. Week 6 mein job.,number_statement,yes
 You made the whole deck. Someone else presented it to the client.,empathy_statement,no
 "Naye saal ki pehli meeting. Apna point bologe, ya phir se ""No updates from my side""?",timely_question,yes
 "Sneha avoided every presentation at the bank. In week 5, she gave her first one, to 20 people.",story,no
@@ -13,4 +12,5 @@ Client call khatam. Laptop band. Aur tabhi perfect answer yaad aata hai. There's
 Aap mann mein line banate rahe. Meeting mein kisi aur ne wahi point bol diya.,story,no
 "For everyone on the team call thinking, ""Please, mera naam mat lena.""",callout,no
 Chai break pe poora issue samjha diya. Meeting mein wahi baat English mein atak gayi.,empathy_statement,no
-"What if ""Tell me about yourself"" pe ratta hua answer nahi, apni asli baat nikle?",what_if,yes
+"Manager ne achanak pucha, ""What do you think?"" Poora answer pata tha. Bola bas, ""I agree.""",story,no
+"Manager asks, ""Why is this delayed?"" Pehle kya bologe: reason, ya apna point?",curiosity_question,no
