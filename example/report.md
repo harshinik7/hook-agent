@@ -10,25 +10,25 @@ A person picked these. They have not run yet, so they are not results.
 
    You can't move the traffic. But you can stop building the same report by hand. Let AI write the first draft, then you check it.
 
-   Call to action: Learn how, free. Live online, Sunday, 11 AM.
+   Call to action: Join before the next report is due. Free live class, Sunday, 11 AM.
 
    Why: Everyone in Hyderabad knows this traffic, so they stop and read.
 
-2. **Busy all day. So why does your real work start at 6 PM?**
+2. **Never used AI? Good. No bad habits to fix.**
+
+   You don't have to catch up with anyone. We start at the very beginning, in plain words, with no coding.
+
+   Call to action: Start from zero this Sunday. Free class, 11 AM.
+
+   Why: Many people feel late with AI. This line makes being new sound like a good thing.
+
+3. **Busy all day. Why does your real work start at 6 PM?**
 
    Emails in the morning. Meetings after lunch. Notes in the evening. Your own work waits till last. Learn to hand the small jobs to AI.
 
    Call to action: Give us 2 hours. Free class, Sunday, 11 AM.
 
    Why: Busy people feel this every day, and they want to know the answer.
-
-3. **Same report. Every Monday. By hand. How much longer?**
-
-   New week, same table, same copy and paste. You do it this way because nobody showed you another way. We will.
-
-   Call to action: See the other way. Free class, Sunday, 11 AM.
-
-   Why: It is short, and it is about a boring job people repeat every week.
 
 ## All approved ads
 

@@ -144,7 +144,7 @@ function approve() {
           el("button", { className: "yes", textContent: "Yes", onclick: () => send("/decide", { id: h.id, status: "approved" }) }),
           el("button", { textContent: "Edit", onclick: () => { editing = true; draw(); } }),
           el("button", { className: "no", textContent: "No", onclick: () => send("/decide", { id: h.id, status: "rejected" }) })),
-        el("details", { style: "margin-top:14px" }, el("summary", { className: "small", textContent: "Real ads it learned from" }), ...h.based_on.map(real).filter(Boolean).map(realHook)));
+        el("details", { style: "margin-top:14px" }, el("summary", { className: "small", textContent: h.based_on.length ? "Real ads it learned from" : "No real ad fits this hook. It uses only the pattern." }), ...h.based_on.map(real).filter(Boolean).map(realHook)));
     }
     out.push(card, p("Keys: Y yes, E edit, N no. Every choice saves at once.", "soft small"));
   } else {

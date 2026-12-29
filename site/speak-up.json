@@ -530,14 +530,11 @@
   },
   {
    "id": 19,
-   "hook": "What if \"Tell me about yourself\" pe ratta hua answer nahi, apni asli baat nikle?",
-   "body": "Ratta tab tak chalta hai, jab tak interviewer doosra sawaal na pooche. Phir sab blank. Script ki jagah ek simple tareeka seekhiye. Phir wahi boliye jo aapne sach mein kiya hai.",
+   "hook": "\"Tell me about yourself.\" Ratta hua answer khatam. Interviewer ne kaha, \"Aur?\"",
+   "body": "Ek sawaal ke liye ratta chal jata hai, agle ke liye nahi. Script ki jagah ek simple tareeka seekhiye. Phir wahi boliye jo aapne sach mein kiya hai.",
    "cta": "Script chhodiye, webinar join kijiye. Free, live on Zoom, Sunday, 11 AM.",
-   "move": "Ask \"what if\"",
-   "from": [
-    "h38",
-    "h46"
-   ],
+   "move": "Tell a short story",
+   "from": [],
    "status": "waiting"
   }
  ],

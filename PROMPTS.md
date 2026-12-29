@@ -874,6 +874,45 @@ Run all tests on Python 3.9 (/usr/bin/python3) and my newer Python. Do not commi
 Save this message word for word in PROMPTS.md.
 `````
 
+## 2026-12-30, prompt 25
+
+`````text
+The new-offer flow works with real Claude. I have saved, pushed and updated the website. Step 2 is skipped. Start Step 4, and only suggest changes. Change nothing until I choose.
+
+1. Three AI at Work hooks are over 12 words: "Busy all day. So why does your real work start at 6 PM?", "What if you were the first in your team to finish by 6?" and "HITEC City has the tech jobs. AI is for the rest of us too." Give 2 shorter versions of each.
+2. For my top 3 "Speak Up at Work" hooks, give one shorter version only if it is just as good. Keep the same moment and feeling. If the long one is better, say so.
+3. My AI at Work top 3 has two hooks about the same weekly report. Suggest a more varied top 3, with a reason for each.
+4. Many AI at Work CTAs sound the same. Suggest better ones. Keep one action, and keep the facts right.
+5. Review all 30 hooks like a strict ad buyer: is there a real moment, is it clear in 5 seconds, would the right person stop, could any other brand say it? List the 5 weakest and give a better version of each.
+
+Show everything as a numbered list: old, new, and why in one short line. Wait for my Yes, Edit or No on each one.
+
+After I choose, update both examples, the website data, API and MCP. Run all tests on Python 3.9 (/usr/bin/python3) and my newer Python. Do not commit, push or deploy. Show me the changed files and the exact commit commands. Save this message word for word in PROMPTS.md.
+`````
+
+**Note:** this is not right. I have not tested the new-offer flow with real Claude yet. It was tested only with a made-up Claude.
+
+## 2026-12-30, prompt 26
+
+`````text
+My choices: 1A, 2A, 3B. 4 No, keep the old hook. 5 and 6 stay the same. 7 Yes. 8 to 16 Yes. 17 No, keep the old CTA. 18 to 22 Yes.
+
+For number 7, my reason for "Never used AI? Good. No bad habits to fix." is: "Many people feel late with AI. This line makes being new sound like a good thing." Use my old reasons for the other two.
+
+Correction: I have not tested the new-offer flow with real Claude yet. When you save my last message in PROMPTS.md, add a short note under it that says this.
+
+When you apply the changes:
+1. Number 22 changes one approved hook. You may change only that hook in output/new_hooks.json. Back up the file outside the repo first. Change nothing else in output/.
+2. Update the move or start label of each new hook, so it matches the new words.
+3. "Learned from": keep a source ad only if it truly fits the new hook. If not, remove it and show the pattern only. Never keep a wrong source.
+4. Check that each body and CTA still fits its new hook, and does not repeat it. Tell me if one does not. Do not change it without asking.
+5. Replace the old hooks everywhere they are shown: home page, screenshot, README, guide, skills/hook.md, reports, API and MCP. Do not change old prompts in PROMPTS.md.
+6. My saved choices in projects/ must not be lost. If the example there still has the old words, show me the safest way to update it.
+7. Run build and check that both examples still have 15 ads and a top 3 with reasons.
+
+Run all tests on Python 3.9 (/usr/bin/python3) and my newer Python. Do not commit, push or deploy. Show me both final lists of 15 ads, the changed files and the exact commit commands. Save this message word for word in PROMPTS.md. Then wait for my OK before Step 5.
+`````
+
 # Prompts inside the app
 
 These are the prompts that the app sends to Claude, copied from the code. The parts in { } are filled in when the app runs, for example with the offer. No client data is shown here. The writing rules come from `skills/hook.md` and `skills/ad.md`.

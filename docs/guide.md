@@ -86,8 +86,8 @@ The website is the same page with two finished examples: **AI at Work** and **Sp
 
 - **The coach, Ananya Rao, and the students Priya, Rahul and Sneha are invented.** Do not run these ads. The page, the API and MCP all say this too.
 - The 15 approved ads are in `data/speak_up_ads.json`. The approved hooks, the top 3 and the reasons are in `output/new_hooks.json`.
-- The page shows which real coach ads each hook learned from, with a link. These ads are from `data/hooks.json`.
-- 12 of its hooks take more than 5 seconds to say. The page shows a calm note with the time.
+- The page shows which real coach ads each hook learned from, with a link. If no real ad truly fits a hook, it shows only the pattern. These ads are from `data/hooks.json`.
+- 11 of its hooks take more than 5 seconds to say. The page shows a calm note with the time.
 - This example is only on the website and in the API and MCP. In the app, the home page has a link to it.
 
 ### Approve, then update the example

@@ -347,7 +347,9 @@ class PublicSite(unittest.TestCase):
         for ad in data["ads"]:
             self.assertEqual((ad["hook"], ad["link"], ad["brand"]), (real[ad["key"]]["hook"], real[ad["key"]]["ad_url"], real[ad["key"]]["advertiser"]))
         shown = {ad["key"] for ad in data["ads"]}
-        self.assertTrue(all(a["from"] and set(a["from"]) <= shown for a in data["written"]))
+        self.assertTrue(all(set(a["from"]) <= shown for a in data["written"]))
+        self.assertEqual([a["id"] for a in data["written"] if not a["from"]], [19])      # no real ad truly fits it, so the page shows only the pattern
+        self.assertTrue(all(a["move"] for a in data["written"]))
         self.assertTrue(all({p["example"], *p["ids"]} <= shown for p in data["patterns"]))
 
     def test_only_what_a_person_approved_goes_public(self):
@@ -566,8 +568,8 @@ class FreshCopy(unittest.TestCase):
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertEqual(self.build().returncode, 0)
         now = self.files()
-        self.assertEqual({k for k in now if now[k] != self.before.get(k)}, {"site/data.json", "data/example_ads.json", "example/approved_ads.csv"})
-        self.assertTrue(all("Good. Start here." in now[k].decode() for k in ("site/data.json", "data/example_ads.json", "example/approved_ads.csv")))
+        self.assertEqual({k for k in now if now[k] != self.before.get(k)}, {"site/data.json", "data/example_ads.json", "example/approved_ads.csv", "example/report.md"})   # ad 2 is in the top 3
+        self.assertTrue(all("Good. Start here." in now[k].decode() for k in ("site/data.json", "data/example_ads.json", "example/approved_ads.csv", "example/report.md")))
 
 
 class Commands(unittest.TestCase):
@@ -665,10 +667,26 @@ class Skills(unittest.TestCase):
         self.assertLessEqual(agent.numbers_in(example), agent.numbers_in(agent.Project().offer()))
 
     def test_hook_skill_has_all_ten_moves_and_short_examples(self):
-        for h in agent.read_json(studio.AI_HOOKS)[:10]:
-            self.assertIn(f"**{h['move']}.**", self.read("hook.md"))
-            self.assertIn(h["text"], self.read("hook.md"))
-            self.assertLessEqual(len(h["text"].split()), 15)  # about 5 seconds at 3 words a second
+        hooks = {h["text"]: h for h in agent.read_json(studio.AI_HOOKS)}
+        shown = re.findall(r"(?m)^\d+\. \*\*(.+)\.\*\* .*\n   - (.+)$", self.read("hook.md"))
+        self.assertEqual((len(shown), len({m for m, _ in shown})), (10, 10))
+        for move, text in shown:
+            self.assertEqual(hooks[text]["move"], move)
+        for h in hooks.values():
+            self.assertLessEqual(facts.word_count(h["text"]), studio.HOOK_WORDS, h["text"])
+            if h["learned_from"]:                        # a move from a real ad is in the list of 10
+                self.assertIn(h["move"], {m for m, _ in shown})
+
+    def test_both_examples_are_complete(self):
+        for name in ("data.json", "speak-up.json"):
+            data = agent.read_json(studio.SITE / name)
+            self.assertEqual(len(build_site.finished(data)), 15)
+            self.assertEqual((len(data["top"]), all(t["why"].strip() for t in data["top"])), (3, True))
+        ours = agent.read_json(studio.SITE / "data.json")
+        self.assertEqual(len({a["cta"] for a in ours["written"]}), 15)
+        saved = {h["id"]: h for h in agent.read_json(studio.AI_HOOKS)}
+        for a in ours["written"]:                        # the first list and the website say the same
+            self.assertEqual([a[k] for k in ("hook", "body", "cta", "move")], [saved[a["id"]][k] for k in ("text", "body", "cta", "move")])
 
 
 class Competitors(unittest.TestCase):
@@ -1356,7 +1374,7 @@ class Facts(ClientBase):
         state = studio.saved_example() if len(studio.saved_example()["top"]) else {**studio.example_state(), **agent.read_json(studio.EXAMPLE_ADS)}
         found = {a["id"]: studio.fact_check(state, a) for a in state["written"]}
         self.assertEqual([n for n, f in found.items() if f["wrong"]], [])
-        self.assertEqual({n: f["maybe"][0]["say"] for n, f in found.items() if f["maybe"]}, {n: f"\u201c{w}\u201d is not in your offer." for n, w in {1: "10 years", 7: "6 PM", 8: "6", 9: "Monday"}.items()})
+        self.assertEqual({n: f["maybe"][0]["say"] for n, f in found.items() if f["maybe"]}, {n: f"\u201c{w}\u201d is not in your offer." for n, w in {7: "6 PM", 8: "6", 9: "Monday"}.items()})
 
     def test_the_website_checks_the_same_way(self):
         node = shutil.which("node")
@@ -1372,10 +1390,10 @@ class Facts(ClientBase):
 
     def test_a_wrong_fact_cannot_get_a_yes(self):
         c = self.studio.client(studio.EXAMPLE)
-        c.choose({"id": 1, "status": "yes"})         # "10 years" is about the reader, so it is only yellow
-        self.assertTrue(c.view()["written"][0]["check"]["maybe"])
+        c.choose({"id": 7, "status": "yes"})         # "6 PM" is about the reader, so it is only yellow
+        self.assertTrue(c.view()["written"][6]["check"]["maybe"])
         with self.assertRaises(ValueError):
-            c.allow("10 years")                      # a warning needs no "This is right"
+            c.allow("6 PM")                          # a warning needs no "This is right"
         with self.assertRaisesRegex(ValueError, "Rs 99"):
             c.choose({"id": 2, "status": "yes", "body": "It costs Rs 99."})
         monday = {"id": 2, "status": "yes", "cta": "Join the free class on Monday."}

@@ -36,7 +36,7 @@ Never say an ad is winning. Nobody outside the brand knows what it sells.
 **10 moves we learned from competitor ads.** Each example is our own hook, for an invented coach:
 
 1. **Call out one exact person.** Name who it is for, so that person feels seen.
-   - 10 years of experience. Zero with AI? This is for you.
+   - No HITEC City job? AI can still help with your emails.
 2. **Remove the fear first.** Say the worry is fine before you ask for anything.
    - Never used AI? Good. No bad habits to fix.
 3. **Not this, but that.** Put two things side by side. One is the real problem.
@@ -48,13 +48,15 @@ Never say an ad is winning. Nobody outside the brand knows what it sells.
 6. **Something to do tomorrow.** Give one small job they can try very soon.
    - Make tomorrow's report with AI today. Then go get Irani chai.
 7. **Ask the painful why.** Show the problem, then ask why it is still there.
-   - Busy all day. So why does your real work start at 6 PM?
+   - Busy all day. Why does your real work start at 6 PM?
 8. **Be the first.** Let them picture being the first in their group.
-   - What if you were the first in your team to finish by 6?
+   - What if you were the first to leave by 6?
 9. **Tired of this?.** Describe the boring thing they do again and again.
    - Same report. Every Monday. By hand. How much longer?
 10. **Show the journey.** Show where they were, where they are, and what is next.
-   - First, Ameerpet classes. Then, a HITEC City job. Next, AI.
+   - Remember your first Excel class in Ameerpet? AI is next.
+
+**One move of our own, not from an ad:** Show a moment they know. Pick one small scene from their day, so they think "that is me".
 
 **Patterns we found in 73 real coach ads:**
 
