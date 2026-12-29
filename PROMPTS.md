@@ -122,3 +122,35 @@ Keep animations smooth on phones and turn them off for people who prefer less mo
 
 Check it at phone and laptop size, fix anything that looks wrong, then show me. Don't commit and don't change the output folder.
 ````
+
+## 2026-12-29, prompt 7
+
+````text
+I like the design. Keep it. Make only these 3 small fixes on Home:
+1. Add the blue "Try it yourself" button under the text on the first screen. Keep the one at the end too.
+2. Change the line to: "Hook Agent studies real ads, writes new first lines for coaches, and you choose the best."
+3. Make sure the floating bar has a little space above it and is never cut off.
+
+Then make 3 short skill files in a new folder called skills/. Use very simple words. Each one says: what it does, what it needs from me, the steps, the rules, and one example.
+- hook.md: writes hooks for the first 0-5 seconds, using the patterns we found. No invented results.
+- ad.md: turns one approved hook into a full ad with Hook, Body and CTA. Uses only facts from the offer sheet.
+- profit.md: asks for ad spend, cost per lead, % who attend, % of those who buy, and price. Works out leads, buyers, sales, profit after ad spend, and cost per buyer. If a number is missing, ask. Never guess. Say that other costs are not included.
+
+For profit.md, also write a small Python function with tests, so the maths is always right. Use this made-up example as a test: spend 10000, cost per lead 100, 30% attend, 10% buy, price 12999. Answer: 100 leads, 3 buyers, sales 38997, profit 28997, cost per buyer about 3333.
+
+Add this prompt to PROMPTS.md. Do not change the output folder. Do not commit. Show me when done.In my Downloads there is competitor-ads (a zip or a folder). Read the files first.
+Copy pick_ads.py into this project and competitor_ads.json into data/. Do not overwrite anything.
+
+Then add a "Competitors" page to the public site:
+- Show each ad as Hook, Body, CTA, with brand, days running, live copies and a link to the real ad.
+- Say that the hook is the first line of the ad text, not the spoken words in the video.
+- The body is a short summary. If cta_button says "not seen", show "Not seen". Never guess.
+- Add search by brand, and a filter for language.
+- Show the top 3 from pick_ads.py, with the score explained in simple words.
+- Say: "A high score is a clue, not proof. Meta does not show sales."
+
+Keep the 73 coach hooks and these competitor ads separate. Do not mix their numbers.
+Do not change the output folder. Add tests. Add this prompt to PROMPTS.md.
+Do not commit. Show me when it is done.
+Do this in 2 parts, one after the other. Part 1: Home fixes and skill files. Part 2: Competitors page. Run all tests after each part. Don't wait for me in between.
+````

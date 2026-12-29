@@ -1,12 +1,14 @@
-"""Build the public website's data file from the real data. Only reads the output folder.
+"""Build the public website's two data files from the real data. Only reads the output folder.
 
   python build_site.py
 """
 import json
 
 import agent
+import pick_ads
 
 SITE_DATA = agent.ROOT / "site" / "data.json"
+COMPETITORS = agent.ROOT / "site" / "competitors.json"  # kept apart from the coach ads on purpose
 
 
 def public_data():
@@ -38,9 +40,27 @@ def public_data():
     }
 
 
+def public_competitors():
+    """Competitor ads as they were saved. Days, copies and scores come from pick_ads.py."""
+    saved = agent.read_json(pick_ads.DATA)
+    ads = []
+    for ad in pick_ads.rank(saved):
+        for a in ad["ads"]:
+            if not a["link"].startswith("https://www.facebook.com/ads/library/?id="):
+                raise agent.AgentError(f"{ad['id']} has a link that is not from Meta Ad Library")
+        shown = ("id", "brand", "page", "hook", "body_summary", "cta_text", "cta_button", "language", "seen_on", "days", "copies")
+        ads.append({**{k: ad[k] for k in shown}, "links": [{k: a[k] for k in ("link", "started", "copies")}
+                                                          for a in sorted(ad["ads"], key=lambda a: a["started"])]})
+    return {"full_marks": pick_ads.WEIGHTS, "ads": ads,
+            "top": [{"id": ad["id"], "score": ad["score"], "why": ad["why"]} for ad in pick_ads.pick(saved)]}
+
+
 def main():
     data = public_data()
     agent.write_text(SITE_DATA, json.dumps(data, ensure_ascii=False, indent=1) + "\n")
+    rivals = public_competitors()
+    agent.write_text(COMPETITORS, json.dumps(rivals, ensure_ascii=False, indent=1) + "\n")
+    print(f"Saved site/competitors.json: {len(rivals['ads'])} competitor hooks")
     print(f"Saved site/data.json: {len(data['approved'])} approved hooks, top {len(data['top'])}")
 
 

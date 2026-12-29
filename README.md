@@ -59,6 +59,8 @@ On Windows, the second line is `.venv\Scripts\activate`. Never save your key in 
 | `python3 agent.py label` | Asks Claude to label the ads and find the lessons again. This replaces the saved ones. |
 | `python3 tests.py` | Runs the tests. No Claude needed. |
 | `python3 build_site.py` | Updates the data for the new public website. |
+| `python3 pick_ads.py` | Shows the top 3 competitor hooks. |
+| `python3 profit.py 10000 100 30 10 12999` | Works out profit from ad spend, cost per lead, % who attend, % of those who buy, and price. |
 
 ## How to Use Hook Agent
 
@@ -191,9 +193,12 @@ hook-agent/
 │
 ├── agent.py          # The app
 ├── build_site.py     # Makes the data file for the public website
+├── pick_ads.py       # Scores the competitor ads and picks the top 3
+├── profit.py         # Works out if an ad made money
+├── skills/           # Short guides: write a hook, write an ad, work out profit
 ├── tests.py          # Tests
 ├── requirements.txt  # Only needed with an API key
-├── data/             # Real ads, labels, lessons and the offer sheet
+├── data/             # Real ads, labels, lessons and the offer sheet. Competitor ads are in their own file
 ├── output/           # Your hooks, approved list and report
 ├── web/              # The app's page
 ├── site/             # The new public website (not finished, not online yet)

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Hook Agent studies real ads, writes new first lines, and you choose the best.">
+<meta name="description" content="Hook Agent studies real ads, writes new first lines for coaches, and you choose the best.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFC21A" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#14120F" media="(prefers-color-scheme:dark)">
@@ -19,7 +19,7 @@
   --page:#fff; --ink:var(--black); --soft:#5b564c; --line:#e4dfd3;       /* the quiet areas */
   --card:#fff; --card-ink:var(--black); --card-soft:#5b564c; --card-line:#e4dfd3; --photo:#efeade; --tile:#d9d2c1; --star:var(--mango); --shy:var(--black); --stamp:var(--black); --smile:var(--mango);
   --glass:rgba(255,255,255,.5); --edge:rgba(255,255,255,.95); --rim:rgba(20,18,15,.12); --shade:rgba(84,58,0,.28); --hover:rgba(20,18,15,.1);
-  --ease:cubic-bezier(.2,.8,.2,1);
+  --ease:cubic-bezier(.2,.8,.2,1); --safe:env(safe-area-inset-top,0px);
 }
 @media (prefers-color-scheme:dark) { :root {
   --ground:var(--black); --title:var(--mango); --on-ground:#d8d2c4;
@@ -43,7 +43,7 @@ button, textarea { font:inherit; color:inherit } a { color:inherit }
   border:1px solid var(--rim); border-radius:999px; box-shadow:inset 0 1.5px 0 var(--edge), inset 0 -1px 0 var(--rim), 0 12px 32px var(--shade) }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) { .glass { background:var(--page) } }
 @media (prefers-reduced-transparency:reduce) { .glass { background:var(--page); -webkit-backdrop-filter:none; backdrop-filter:none } }
-.bar { position:fixed; z-index:9; top:max(12px,env(safe-area-inset-top)); left:50%; transform:translateX(-50%); display:flex; padding:5px; white-space:nowrap }
+.bar { position:fixed; z-index:9; top:calc(var(--safe) + 16px); left:50%; transform:translateX(-50%); display:flex; max-width:calc(100vw - 20px); padding:5px; white-space:nowrap }
 .bar a { display:flex; align-items:center; min-height:44px; padding:3px 20px 0; border-radius:999px; text-decoration:none; font-size:18px; font-weight:650 }
 .bar a[aria-current=page] { background:var(--ink); color:var(--page) }
 .go { display:inline-flex; align-items:center; justify-content:center; border:0; border-radius:999px; background:var(--blue); color:#fff; font-weight:700; text-decoration:none; cursor:pointer; transition:transform .25s var(--ease) }
@@ -61,10 +61,11 @@ button, textarea { font:inherit; color:inherit } a { color:inherit }
 .photo .t { fill:var(--tile) } .photo .h { fill:var(--card) } .photo .st { fill:var(--star) } .photo .sh { fill:var(--shy) } .photo .m { stroke:var(--card-ink); fill:none; stroke-width:4; stroke-linecap:round }
 
 /* Home: first screen */
-.hero { background:var(--ground); min-height:100vh; min-height:100svh; overflow:clip; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:24px clamp(32px,6vw,110px); padding:96px clamp(24px,7vw,120px) 40px }
+.hero { background:var(--ground); min-height:100vh; min-height:100svh; overflow:clip; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:24px clamp(32px,6vw,110px); padding:calc(var(--safe) + 96px) clamp(24px,7vw,120px) 40px }
 .hero h1 { color:var(--title); font-size:clamp(5rem,min(13.2vw,18vw - 56px),13rem); line-height:.82; letter-spacing:-.04em }
 .hero h1 span { display:block; white-space:nowrap }
 .hero h1 + p { color:var(--on-ground); font-size:clamp(1.25rem,1.9vw,1.75rem); font-weight:500; line-height:1.3; max-width:25em; margin-top:clamp(20px,3.4vh,40px); text-wrap:balance }
+.hero .go { min-height:64px; padding:4px 34px 0; font-size:23px; margin-top:clamp(22px,3.6vh,38px) }
 .phonebox { position:relative; display:grid; place-items:center }
 @media (prefers-color-scheme:dark) { .phonebox::before { content:""; position:absolute; background:var(--mango); inset:-100vh -50vw -100vh -72px } }
 .phone { position:relative; width:min(340px,40vw); height:min(690px,calc(100svh - 150px)); min-height:460px; background:var(--black); border-radius:52px; padding:11px; box-shadow:0 30px 60px -20px rgba(60,42,0,.55) }
@@ -84,7 +85,7 @@ button, textarea { font:inherit; color:inherit } a { color:inherit }
 
 /* Home: three scenes. Each one stays still while the scroll moves its story. */
 .scene { background:var(--page); height:280vh; overflow:clip }
-.hold { position:sticky; top:0; height:100vh; height:100svh; padding:92px clamp(24px,7vw,120px) 36px; display:grid; align-items:center; gap:clamp(20px,3.5vh,40px) clamp(40px,7vw,130px); max-width:1560px; margin:0 auto }
+.hold { position:sticky; top:0; height:100vh; height:100svh; padding:calc(var(--safe) + 92px) clamp(24px,7vw,120px) 36px; display:grid; align-items:center; gap:clamp(20px,3.5vh,40px) clamp(40px,7vw,130px); max-width:1560px; margin:0 auto }
 .scene h2 { font-size:clamp(3.5rem,7.6vw,7.5rem) }
 .lead { font-size:clamp(1.25rem,1.8vw,1.625rem); line-height:1.3; font-weight:500; margin-top:14px; max-width:24em; text-wrap:balance }
 .fine { font-size:17px; color:var(--soft); max-width:34em; text-wrap:pretty }
@@ -126,9 +127,47 @@ button, textarea { font:inherit; color:inherit } a { color:inherit }
 .end .go { font-size:clamp(1.9rem,4.6vw,4rem); font-weight:800; letter-spacing:-.02em; line-height:1; padding:.62em 1.1em .48em; box-shadow:0 18px 40px -14px rgba(20,18,15,.5) }
 .end p { max-width:40em; margin:clamp(90px,16vh,170px) auto 0; font-size:17px; color:#3d3109; text-wrap:balance }
 
+/* Competitors */
+#competitors { background:var(--ground); color:var(--on-ground) }
+.wrap { max-width:1240px; margin:0 auto; padding-left:clamp(20px,5vw,64px); padding-right:clamp(20px,5vw,64px) }
+.intro { padding-top:calc(var(--safe) + clamp(120px,19vh,190px)); padding-bottom:clamp(56px,9vh,96px) }
+.intro h1 { color:var(--title); font-size:clamp(3.4rem,9.4vw,9rem); max-width:9em }
+.intro p { font-size:clamp(1.2rem,1.8vw,1.55rem); line-height:1.35; font-weight:500; max-width:32em; margin-top:22px; text-wrap:pretty }
+.best { background:var(--page); color:var(--ink); padding:clamp(64px,11vh,120px) 0 }
+.best h2, .every h2 { font-size:clamp(2.6rem,5.6vw,5rem) }
+.best .clue { font-size:clamp(1.25rem,1.9vw,1.6rem); line-height:1.3; font-weight:650; margin-top:12px }
+.rank { display:grid; grid-template-columns:1fr 1fr; gap:clamp(44px,6vw,76px); margin:clamp(36px,6vh,64px) 0 }
+.rank li:first-child { grid-column:1/-1; display:grid; grid-template-columns:1.25fr 1fr; gap:24px clamp(32px,6vw,90px); align-items:center }
+.rank h3 { margin:0; font-size:21px; line-height:1.2; font-weight:650 }
+.rank .said { font-weight:750; font-size:clamp(1.5rem,2.3vw,2.1rem); line-height:1.12; letter-spacing:-.015em; margin:10px 0 22px; text-wrap:pretty; overflow-wrap:break-word }
+.rank li:first-child .said { font-size:clamp(1.8rem,3.9vw,3.7rem); line-height:1.04; margin-bottom:0 }
+.total { font-weight:800; font-size:clamp(3rem,5vw,4.6rem); line-height:.9; letter-spacing:-.03em }
+.total small { font-size:.4em; font-weight:650; letter-spacing:0 }
+.parts { display:grid; gap:14px; margin-top:18px }
+.parts p { display:flex; justify-content:space-between; gap:16px; font-size:18px; line-height:1.25 }
+.parts b { font-weight:750; white-space:nowrap }
+.meter { height:14px; border-radius:7px; border:2px solid var(--ink); margin-top:6px; overflow:hidden } .meter i { display:block; height:100%; background:var(--mango); border-right:2px solid var(--ink) } .meter i[style*="100%"] { border:0 }
+.how { font-size:18px; line-height:1.4; max-width:44em; color:var(--soft) } .how strong { color:var(--ink) }
+.every { padding-top:clamp(64px,11vh,120px); padding-bottom:80px }
+.every h2 { color:var(--title) }
+.find { position:sticky; z-index:4; top:calc(var(--safe) + 84px); display:flex; align-items:center; width:min(560px,100%); margin:26px 0 14px; padding:5px }
+.find input, .find select { min-height:48px; border:0; background:none; color:inherit; font:inherit; font-size:18px; font-weight:600; padding:4px 18px 0; border-radius:999px; min-width:0 }
+.find input { flex:1; -webkit-appearance:none; appearance:none } .find input::placeholder { color:inherit; opacity:1 } .find select option { color:#14120F; background:#fff }
+.find span { width:1px; height:26px; background:currentColor; opacity:.35 }
+.find :focus-visible { outline:3px solid currentColor; outline-offset:-3px }
+.found-count { font-weight:650; margin-bottom:22px }
+.ads { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr)); gap:22px }
+.rival { background:var(--card); color:var(--card-ink); border-radius:26px; padding:24px; display:flex; flex-direction:column; gap:16px; min-width:0 }
+.rival .who i { width:42px; height:42px; border-radius:50%; background:var(--black); color:var(--mango); display:grid; place-items:center; font-style:normal; font-weight:800; font-size:21px; padding-top:3px; flex:none }
+.rival dl { margin:0; display:grid; gap:13px } .rival dt { font-size:16px; line-height:1.2; font-weight:650; color:var(--card-soft) } .rival dd { margin:1px 0 0; line-height:1.35; overflow-wrap:break-word }
+.rival .main { font-weight:700; font-size:25px; line-height:1.14; letter-spacing:-.01em; text-wrap:pretty }
+.facts { margin-top:auto; padding-top:14px; border-top:2px solid var(--card-line); line-height:1.35; font-weight:650 }
+.rival a, .rival summary { display:inline-flex; align-items:center; min-height:44px; font-weight:700; text-underline-offset:4px; text-decoration-thickness:2px; cursor:pointer }
+.rival summary { text-decoration:underline } .rival details li { line-height:1.3; font-size:17px } .rival details a { min-height:40px }
+
 /* Approve */
 #approve { background:var(--ground); overflow:clip }
-.review { min-height:100vh; min-height:100svh; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,440px) minmax(0,1fr); grid-template-rows:1fr auto; gap:0 clamp(28px,5vw,88px); padding:90px clamp(20px,5vw,80px) 20px; align-items:center; color:var(--on-ground) }
+.review { min-height:100vh; min-height:100svh; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,440px) minmax(0,1fr); grid-template-rows:1fr auto; gap:0 clamp(28px,5vw,88px); padding:calc(var(--safe) + 90px) clamp(20px,5vw,80px) 20px; align-items:center; color:var(--on-ground) }
 .review h1 { color:var(--title); font-size:clamp(3rem,5.4vw,5.6rem) }
 .middle { display:flex; flex-direction:column; min-width:0 }
 .stage { position:relative; display:grid }
@@ -160,7 +199,7 @@ textarea.hook { display:block; width:100%; border:0; border-radius:0; padding:0;
 kbd { font:inherit; font-weight:800; color:var(--title) }
 @media (hover:none) { .keys { display:none } }
 
-.done { max-width:860px; margin:0 auto; padding:140px 24px 80px; color:var(--on-ground); min-height:100vh }
+.done { max-width:860px; margin:0 auto; padding:calc(var(--safe) + 140px) 24px 80px; color:var(--on-ground); min-height:100vh }
 .done h1 { font-size:clamp(3.6rem,10vw,8rem); color:var(--title) }
 .done > p { margin:20px 0 36px; max-width:34em; font-size:21px; line-height:1.35 }
 .done ul { background:var(--page); color:var(--ink); border-radius:26px; padding:8px 24px }
@@ -171,12 +210,16 @@ kbd { font:inherit; font-weight:800; color:var(--title) }
 .done .go { min-height:62px; padding:4px 34px 0; font-size:22px; margin-top:32px }
 
 @media (max-width:820px) {
-  .hero { grid-template-columns:1fr; align-content:start; justify-items:center; text-align:center; padding:104px 20px 0; gap:34px }
+  .bar a { padding:3px 13px 0; font-size:17px }
+  .rank, .rank li:first-child { grid-template-columns:1fr }
+  .find { top:calc(var(--safe) + 80px) } .find select { max-width:44% } .find input, .find select { padding:4px 14px 0 }
+  .rival { padding:20px }
+  .hero { grid-template-columns:1fr; align-content:start; justify-items:center; text-align:center; padding:calc(var(--safe) + 104px) 20px 0; gap:34px }
   .hero h1 { font-size:min(24vw,9rem) }
   .phone { width:min(320px,84vw); height:600px; margin-bottom:44px }
   .pause { right:-12px; bottom:auto; top:300px }
   @media (prefers-color-scheme:dark) { .hero { gap:62px } .phonebox::before { inset:-32px -50vw -200px } }
-  .hold { padding:84px 24px 24px }
+  .hold { padding:calc(var(--safe) + 84px) 24px 24px }
   .scene h2 { font-size:clamp(3.2rem,16vw,5rem) }
   .lead { margin-top:8px }
   #learn .hold, #judge .hold { grid-template-columns:1fr; align-content:center }
@@ -186,7 +229,7 @@ kbd { font:inherit; font-weight:800; color:var(--title) }
   .fine { font-size:15px; line-height:1.3 }
   .stamp { right:2px; top:-44px; width:98px; height:98px }
   .deck .hook { font-size:29px } .deck .photo { height:120px }
-  .review { grid-template-columns:minmax(0,440px); grid-template-rows:auto; justify-content:center; padding:80px 20px 16px; gap:0; align-content:start }
+  .review { grid-template-columns:minmax(0,440px); grid-template-rows:auto; justify-content:center; padding:calc(var(--safe) + 82px) 20px 16px; gap:0; align-content:start }
   .review h1 { font-size:clamp(1.9rem,8.6vw,2.6rem); text-align:center }
   .side { order:0; display:grid; grid-template-columns:1fr auto; align-items:center }
   .middle { order:1; margin-top:14px } .foot { order:2 }
@@ -198,6 +241,7 @@ kbd { font:inherit; font-weight:800; color:var(--title) }
   .dock button { min-width:88px }
   .done > p { font-size:19px } .done ul { padding:6px 18px }
 }
+@media (max-width:359px) { .bar a { padding:3px 10px 0; font-size:15.5px } }
 /* No movement: reduced motion, or a screen too short for the scenes */
 .still .scene:is(#learn,#write,#judge) { height:auto } .still .hold { position:static; height:auto; padding-top:110px; padding-bottom:110px }
 .still .lines { gap:.5em; } .still .lines p { grid-area:auto }
@@ -208,6 +252,7 @@ kbd { font:inherit; font-weight:800; color:var(--title) }
 <body>
 <nav class="bar glass" aria-label="Main">
   <a href="#home">Hook Agent</a>
+  <a href="#competitors">Competitors</a>
   <a href="#approve">Approve</a>
 </nav>
 <div id="live" class="sr" aria-live="polite"></div>
@@ -216,7 +261,8 @@ kbd { font:inherit; font-weight:800; color:var(--title) }
   <section class="hero">
     <div>
       <h1 class="big" tabindex="-1"><span>Stop the</span> <span>scroll.</span></h1>
-      <p>Hook Agent studies real ads, writes new first lines, and you choose the best.</p>
+      <p>Hook Agent studies real ads, writes new first lines for coaches, and you choose the best.</p>
+      <a class="go" href="#approve">Try it yourself</a>
     </div>
     <div class="phonebox">
       <div class="phone" id="phone">
@@ -249,6 +295,30 @@ kbd { font:inherit; font-weight:800; color:var(--title) }
   <section class="end">
     <a class="go" href="#approve">Try it yourself</a>
     <p id="source"></p>
+  </section>
+</main>
+
+<main id="competitors" hidden>
+  <section class="intro wrap">
+    <h1 class="big" tabindex="-1">Who else stops the scroll?</h1>
+    <p id="rivalintro"></p>
+    <p>Each hook is the first line of the ad text, not the spoken words in the video.</p>
+  </section>
+  <section class="best"><div class="wrap">
+    <h2 class="big">Top 3 to learn from</h2>
+    <p class="clue">A high score is a clue, not proof. Meta does not show sales.</p>
+    <ol class="rank" id="rank"></ol>
+    <p class="how" id="how"></p>
+  </div></section>
+  <section class="every wrap">
+    <h2 class="big">All the hooks</h2>
+    <form class="find glass" id="find" role="search">
+      <input id="brand" type="search" placeholder="Search a brand" aria-label="Search by brand" autocomplete="off" maxlength="60"><span></span>
+      <select id="language" aria-label="Filter by language"><option value="">All languages</option></select>
+    </form>
+    <p class="found-count" id="foundcount" role="status"></p>
+    <div class="ads" id="ads"></div>
+    <button class="go" id="clear" hidden>Show all hooks</button>
   </section>
 </main>
 
@@ -539,6 +609,57 @@ document.addEventListener("keydown", e => {
   if (act) { e.preventDefault(); act(); }
 });
 
+/* ---------- competitors ---------- */
+let rivals = null;
+const many = (n, one, more = one + "s") => `${n} ${n === 1 ? one : more}`;
+const longDay = d => new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+const outside = (link, text) => el("a", { href: link, target: "_blank", rel: "noopener", textContent: text });
+function rivalCard(ad) {
+  const line = (name, text, cls = "") => el("div", {}, el("dt", { textContent: name }), el("dd", { textContent: text, className: cls }));
+  const unseen = ad.cta_button.toLowerCase() === "not seen";
+  const links = ad.links.length === 1 ? outside(ad.links[0].link, "See the real ad")
+    : el("details", {}, el("summary", { textContent: `See the ${ad.links.length} real ads` }),
+      el("ul", {}, ...ad.links.map(x => el("li", {}, outside(x.link, `Started ${longDay(x.started)}`), `, ${many(x.copies, "live copy", "live copies")}`))));
+  if (ad.links.length === 1) links.setAttribute("aria-label", `See the real ad by ${ad.brand}`);
+  return el("article", { className: "rival" },
+    el("div", { className: "who" }, el("i", { textContent: ad.brand[0], ariaHidden: "true" }), el("div", {}, el("b", { textContent: ad.brand }), el("span", { textContent: ad.language }))),
+    el("dl", {}, line("Hook", ad.hook, "main"), line("Body, in short", ad.body_summary), line("CTA", ad.cta_text), line("CTA button", unseen ? "Not seen" : ad.cta_button)),
+    el("div", { className: "facts" }, el("p", { textContent: `${many(ad.days, "day")} running, ${many(ad.copies, "live copy", "live copies")}` }), links));
+}
+function showRivals() {
+  const find = $("brand").value.trim().toLowerCase(), language = $("language").value;
+  const shown = rivals.ads.filter(a => a.brand.toLowerCase().includes(find) && (!language || a.language === language));
+  $("ads").replaceChildren(...shown.map(rivalCard));
+  $("foundcount").textContent = shown.length ? `Showing ${shown.length} of ${many(rivals.ads.length, "hook")}` : "No hooks match. Try another brand or language.";
+  $("clear").hidden = shown.length > 0;
+}
+function fillRivals() {
+  const { ads, top, full_marks: full } = rivals, brands = new Set(ads.map(a => a.brand)).size;
+  $("rivalintro").textContent = `${ads.length} hooks from ${brands} brands, seen in Meta Ad Library on ${longDay(ads.map(a => a.seen_on).sort().at(-1))}. They are separate from our ${data.source.ads} coach ads, and the numbers are never mixed.`;
+  $("rank").replaceChildren(...top.map((t, i) => {
+    const ad = ads.find(a => a.id === t.id);
+    const row = (text, got, of) => el("div", {}, el("p", {}, el("span", { textContent: text }), el("b", { textContent: `${got} of ${of}` })), el("div", { className: "meter", ariaHidden: "true" }, el("i", { style: `width:${got / of * 100}%` })));
+    return el("li", {}, el("div", {}, el("h3", { textContent: `${i + 1}. ${ad.brand}` }), el("p", { className: "said", textContent: ad.hook })),
+      el("div", {}, el("p", { className: "total" }, String(t.score), el("small", { textContent: " out of 100" })),
+        el("div", { className: "parts" }, row(`Running for ${many(ad.days, "day")}`, t.why.time, full.time), row(many(ad.copies, "live copy", "live copies"), t.why.copies, full.copies),
+          row("Topic: AI skills for work", t.why.fit, full.fit))));
+  }));
+  $("how").replaceChildren(el("strong", { textContent: "How the score works. " }),
+    `Time gives up to ${full.time} points, with full points at 90 days. Live copies give up to ${full.copies}, with full points at 10. Topic gives up to ${full.fit}: all of them for AI skills for working people, half for other career courses. Only the best hook from each brand can be in the top 3.`);
+  $("language").append(...[...new Set(ads.map(a => a.language))].sort().map(l => el("option", { value: l, textContent: l })));
+  showRivals();
+}
+async function openRivals() {
+  if (rivals) return;
+  try {
+    const r = await fetch("competitors.json"); if (!r.ok) throw new Error("not found");
+    rivals = await r.json(); fillRivals();
+  } catch (e) { console.error(e); rivals = null; $("rivalintro").textContent = "Could not load the competitor ads. Check your internet, then refresh this page."; }
+}
+$("find").onsubmit = e => e.preventDefault();
+$("brand").oninput = $("language").onchange = () => { if (rivals) showRivals(); };
+$("clear").onclick = () => { $("find").reset(); showRivals(); $("brand").focus(); };
+
 /* ---------- start ---------- */
 function fill() {
   const s = data.source, day = new Date(s.collected_on + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -550,14 +671,14 @@ function fill() {
   document.querySelectorAll("[data-synthetic]").forEach(n => { n.hidden = !data.synthetic_offer; });
 }
 function route(move) {
-  const page = location.hash === "#approve" ? "approve" : "home";
+  const page = ["#approve", "#competitors"].includes(location.hash) ? location.hash.slice(1) : "home";
   editing = false;
-  for (const id of ["home", "approve"]) $(id).hidden = id !== page;
+  for (const id of ["home", "competitors", "approve"]) $(id).hidden = id !== page;
   document.querySelectorAll(".bar a").forEach(a => a.hash === "#" + page ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  document.title = page === "approve" ? "Approve · Hook Agent" : "Hook Agent";
+  document.title = { approve: "Approve · Hook Agent", competitors: "Competitors · Hook Agent", home: "Hook Agent" }[page];
   scrollTo(0, 0);
-  if (page === "approve") draw(); else { measure(); runPhone(); }
-  if (move) (page === "home" ? $("home").querySelector("h1") : current() ? $("count") : $("score")).focus({ preventScroll: true });
+  if (page === "approve") draw(); else if (page === "competitors") openRivals(); else { measure(); runPhone(); }
+  if (move) (page !== "approve" ? $(page).querySelector("h1") : current() ? $("count") : $("score")).focus({ preventScroll: true });
 }
 fetch("data.json").then(r => { if (!r.ok) throw r; return r.json(); }).then(d => {
   data = d; load(); fill(); route(false);

@@ -1,0 +1,408 @@
+{
+ "full_marks": {
+  "time": 40,
+  "copies": 40,
+  "fit": 20
+ },
+ "ads": [
+  {
+   "id": "C01",
+   "brand": "Be10x",
+   "page": "Be10x",
+   "hook": "If you’re in your 30s, working full-time, and still doing repetitive tasks manually, this is for you.",
+   "body_summary": "Let AI do the boring work. Cheap entry offer.",
+   "cta_text": "Join the AI Tools Workshop for just ₹9",
+   "cta_button": "Sign up",
+   "language": "English",
+   "seen_on": "2026-12-29",
+   "days": 96,
+   "copies": 10,
+   "links": [
+    {
+     "link": "https://www.facebook.com/ads/library/?id=1687226445708974",
+     "started": "2026-09-24",
+     "copies": 4
+    },
+    {
+     "link": "https://www.facebook.com/ads/library/?id=1161068899578090",
+     "started": "2026-10-20",
+     "copies": 1
+    },
+    {
+     "link": "https://www.facebook.com/ads/library/?id=2391794191561816",
+     "started": "2026-10-22",
+     "copies": 1
+    },
+    {
+     "link": "https://www.facebook.com/ads/library/?id=2013194179377851",
+     "started": "2026-11-25",
+     "copies": 4
+    }
+   ]
+  },
+  {
+   "id": "C06",
+   "brand": "Outskill",
+   "page": "Outskill",
+   "hook": "Never opened Claude before? No problem!",
+   "body_summary": "Starts from zero, saves hours each week, no coding.",
+   "cta_text": "Free 2-hour workshop",
+   "cta_button": "Sign Up",
+   "language": "English",
+   "seen_on": "2026-12-29",
+   "days": 83,
+   "copies": 15,
+   "links": [
+    {
+     "link": "https://www.facebook.com/ads/library/?id=1792888555050266",
+     "started": "2026-10-07",
+     "copies": 2
+    },
+    {
+     "link": "https://www.facebook.com/ads/library/?id=1833804884295336",
+     "started": "2026-10-16",
+     "copies": 3
+    },
+    {
+     "link": "https://www.facebook.com/ads/library/?id=1431379885802328",
+     "started": "2026-10-16",
+     "copies": 1
+    },
+    {
+     "link": "https://www.facebook.com/ads/library/?id=2069423937028635",
+     "started": "2026-10-21",
+     "copies": 1
+    },
+    {
+     "link": "https://www.facebook.com/ads/library/?id=2148490305771691",
+     "started": "2026-11-30",
+     "copies": 4
+    },
+    {
+     "link": "https://www.facebook.com/ads/library/?id=1467205351492697",
+     "started": "2026-11-30",
+     "copies": 2
+    },
+    {
+     "link": "https://www.facebook.com/ads/library/?id=1541558134544026",
+     "started": "2026-12-25",
+     "copies": 1
+    },
+    {
+     "link": "https://www.facebook.com/ads/library/?id=1694087105430065",
+     "started": "2026-12-27",
+     "copies": 1
+    }
+   ]
+  },
+  {
+   "id": "C07",
+   "brand": "Outskill",
+   "page": "Outskill",
+   "hook": "⏳ Six months ago, \"I use AI\" was impressive. Today it's the baseline.",
+   "body_summary": "Others at work are pulling ahead. A live class closes the gap.",
+   "cta_text": "Register free",
+   "cta_button": "Sign Up",
+   "language": "English",
+   "seen_on": "2026-12-29",
+   "days": 69,
+   "copies": 1,
+   "links": [
+    {
+     "link": "https://www.facebook.com/ads/library/?id=2244490796331489",
+     "started": "2026-10-21",
+     "copies": 1
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "brand": "Unicliff",
+   "page": "Unicliff.in",
+   "hook": "🚀 Build a Profitable Digital Product Business with the Power of AI – Even If You’re a Complete Beginner! 💻✨",
+   "body_summary": "For people tired of 9-5. Live workshop, 5 steps, free tools, bonus kit.",
+   "cta_text": "Join the free workshop",
+   "cta_button": "Learn more",
+   "language": "English",
+   "seen_on": "2026-12-29",
+   "days": 235,
+   "copies": 1,
+   "links": [
+    {
+     "link": "https://www.facebook.com/ads/library/?id=1609840966796510",
+     "started": "2026-05-08",
+     "copies": 1
+    }
+   ]
+  },
+  {
+   "id": "C02",
+   "brand": "Be10x",
+   "page": "RealBe10x.in",
+   "hook": "AI Is Replacing People Who Don't Use AI. Don't Be Next.",
+   "body_summary": "Proof points: learners trained, trainers, ratings, certificate, bonuses.",
+   "cta_text": "Grab a seat for ₹9",
+   "cta_button": "not seen",
+   "language": "English",
+   "seen_on": "2026-12-29",
+   "days": 28,
+   "copies": 3,
+   "links": [
+    {
+     "link": "https://www.facebook.com/ads/library/?id=1520808323246300",
+     "started": "2026-12-01",
+     "copies": 3
+    }
+   ]
+  },
+  {
+   "id": "C03",
+   "brand": "Be10x",
+   "page": "RealBe10x",
+   "hook": "Stop doing tasks manually.",
+   "body_summary": "Let AI do the heavy work.",
+   "cta_text": "Join the workshop for ₹9",
+   "cta_button": "not seen",
+   "language": "English",
+   "seen_on": "2026-12-29",
+   "days": 19,
+   "copies": 4,
+   "links": [
+    {
+     "link": "https://www.facebook.com/ads/library/?id=1143563208312443",
+     "started": "2026-12-10",
+     "copies": 4
+    }
+   ]
+  },
+  {
+   "id": "C04",
+   "brand": "Be10x",
+   "page": "Be10x.co",
+   "hook": "🚀 Supercharge Your Career with AI Tools Workshop! Join Now! 🤖",
+   "body_summary": "Save time daily, no experience needed, certificate for your resume.",
+   "cta_text": "Only ₹9, limited seats",
+   "cta_button": "Sign up",
+   "language": "English",
+   "seen_on": "2026-12-29",
+   "days": 34,
+   "copies": 1,
+   "links": [
+    {
+     "link": "https://www.facebook.com/ads/library/?id=998304359504528",
+     "started": "2026-11-25",
+     "copies": 1
+    }
+   ]
+  },
+  {
+   "id": "C05",
+   "brand": "Be10x",
+   "page": "Be10x.com",
+   "hook": "Unlock the Power of AI Tools — Fast, Practical, Transformative 🚀",
+   "body_summary": "Hands-on: automate tasks you hate, find new tools.",
+   "cta_text": "Seats are limited",
+   "cta_button": "not seen",
+   "language": "English",
+   "seen_on": "2026-12-29",
+   "days": 26,
+   "copies": 1,
+   "links": [
+    {
+     "link": "https://www.facebook.com/ads/library/?id=999377786117602",
+     "started": "2026-12-03",
+     "copies": 1
+    }
+   ]
+  },
+  {
+   "id": "C08",
+   "brand": "Outskill",
+   "page": "Outskill.com",
+   "hook": "Build your first AI workflow with Claude.",
+   "body_summary": "Set up a workflow for tasks you repeat each week.",
+   "cta_text": "Register now, free",
+   "cta_button": "Sign Up",
+   "language": "English",
+   "seen_on": "2026-12-29",
+   "days": 20,
+   "copies": 1,
+   "links": [
+    {
+     "link": "https://www.facebook.com/ads/library/?id=2098075420893972",
+     "started": "2026-12-09",
+     "copies": 1
+    }
+   ]
+  },
+  {
+   "id": "C09",
+   "brand": "Outskill",
+   "page": "Outskill.com",
+   "hook": "Never used Claude? Start with tomorrow's meeting.",
+   "body_summary": "Learn to sum up a brief and prepare questions fast.",
+   "cta_text": "Register now, free",
+   "cta_button": "not seen",
+   "language": "English",
+   "seen_on": "2026-12-29",
+   "days": 19,
+   "copies": 1,
+   "links": [
+    {
+     "link": "https://www.facebook.com/ads/library/?id=2356749258494750",
+     "started": "2026-12-10",
+     "copies": 1
+    }
+   ]
+  },
+  {
+   "id": "C11",
+   "brand": "IPCS Global",
+   "page": "IPCS Global",
+   "hook": "Your degree is just the beginning.",
+   "body_summary": "Pick an IT course. Practical training, internship, placement help.",
+   "cta_text": "Attend a free demo class",
+   "cta_button": "See details",
+   "language": "English",
+   "seen_on": "2026-12-29",
+   "days": 30,
+   "copies": 1,
+   "links": [
+    {
+     "link": "https://www.facebook.com/ads/library/?id=2284887272054960",
+     "started": "2026-11-29",
+     "copies": 1
+    }
+   ]
+  },
+  {
+   "id": "C14",
+   "brand": "CHRMP",
+   "page": "Certified Human Resource Management Professional",
+   "hook": "Learn to analyse people data, build HR dashboards and back every workforce decision with evidence.",
+   "body_summary": "Excel, Tableau, Power BI, one year of recordings, certificate.",
+   "cta_text": "HR Analytics Certification",
+   "cta_button": "See Details",
+   "language": "English",
+   "seen_on": "2026-12-29",
+   "days": 20,
+   "copies": 2,
+   "links": [
+    {
+     "link": "https://www.facebook.com/ads/library/?id=1176723278280292",
+     "started": "2026-12-09",
+     "copies": 2
+    }
+   ]
+  },
+  {
+   "id": "C16",
+   "brand": "VEBBOX",
+   "page": "Vebboxofficial",
+   "hook": "🎓 KUMBAKONAM! Course Join Pannathukku Munnaadi Class Experience Pannanum-nu Nenaikireengala?",
+   "body_summary": "Try the class first, clear doubts, then decide.",
+   "cta_text": "First 3 days free",
+   "cta_button": "See details",
+   "language": "Tanglish",
+   "seen_on": "2026-12-29",
+   "days": 22,
+   "copies": 1,
+   "links": [
+    {
+     "link": "https://www.facebook.com/ads/library/?id=1911377323645985",
+     "started": "2026-12-07",
+     "copies": 1
+    }
+   ]
+  },
+  {
+   "id": "C13",
+   "brand": "VCube",
+   "page": "Data Science",
+   "hook": "Technical skills get you the interview. Soft skills get you the job. 🎯",
+   "body_summary": "IT course plus communication and interview practice.",
+   "cta_text": "Join the free demo class",
+   "cta_button": "Sign up",
+   "language": "English",
+   "seen_on": "2026-12-29",
+   "days": 6,
+   "copies": 1,
+   "links": [
+    {
+     "link": "https://www.facebook.com/ads/library/?id=946000785174880",
+     "started": "2026-12-23",
+     "copies": 1
+    }
+   ]
+  },
+  {
+   "id": "C12",
+   "brand": "CEC",
+   "page": "Computer Education And Cybernetics",
+   "hook": "Most students wait until graduation to figure out how to get practical experience.",
+   "body_summary": "Internship letter comes before the first class. Seven career courses.",
+   "cta_text": "Book a free counselling call",
+   "cta_button": "See details",
+   "language": "English",
+   "seen_on": "2026-12-29",
+   "days": 5,
+   "copies": 1,
+   "links": [
+    {
+     "link": "https://www.facebook.com/ads/library/?id=1760251389038276",
+     "started": "2026-12-24",
+     "copies": 1
+    }
+   ]
+  },
+  {
+   "id": "C15",
+   "brand": "CodeSpyder",
+   "page": "CodeSpyder Technologies Pvt. Ltd.",
+   "hook": "Are you a graduate or working professional who wants to move into AI & Data Science?",
+   "body_summary": "Evening batch, live classes in three languages, placement help.",
+   "cta_text": "Apply now for a free demo seat",
+   "cta_button": "not seen",
+   "language": "English",
+   "seen_on": "2026-12-29",
+   "days": 2,
+   "copies": 1,
+   "links": [
+    {
+     "link": "https://www.facebook.com/ads/library/?id=2404846740357329",
+     "started": "2026-12-27",
+     "copies": 1
+    }
+   ]
+  }
+ ],
+ "top": [
+  {
+   "id": "C01",
+   "score": 100,
+   "why": {
+    "time": 40,
+    "copies": 40,
+    "fit": 20
+   }
+  },
+  {
+   "id": "C06",
+   "score": 97,
+   "why": {
+    "time": 37,
+    "copies": 40,
+    "fit": 20
+   }
+  },
+  {
+   "id": "C10",
+   "score": 54,
+   "why": {
+    "time": 40,
+    "copies": 4,
+    "fit": 10
+   }
+  }
+ ]
+}

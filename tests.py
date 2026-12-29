@@ -12,6 +12,8 @@ from unittest import mock
 
 import agent
 import build_site
+import pick_ads
+import profit
 
 OFFER = (agent.DATA / "offer.sample.md").read_text(encoding="utf-8").replace("MADE UP, for testing only", "real")
 IDEAS = ["Boss calls. You freeze", "Emails perfect, calls scary", "Nobody hears your best idea", "Mute button is your friend",
@@ -311,6 +313,101 @@ class PublicSite(Base):
 
     def test_site_file_matches_the_saved_hooks(self):
         self.assertEqual(agent.read_json(build_site.SITE_DATA), build_site.public_data())
+
+
+class Profit(unittest.TestCase):
+    def test_the_example(self):
+        r = profit.work_out(10000, 100, 30, 10, 12999)
+        self.assertEqual((r["leads"], r["attend"], r["buyers"], r["sales"], r["profit"]), (100, 30, 3, 38997, 28997))
+        self.assertAlmostEqual(r["cost_per_buyer"], 3333.33)
+
+    def test_a_loss_is_shown_as_a_loss(self):
+        self.assertEqual(profit.work_out(10000, 100, 30, 10, 1000)["profit"], -7000)
+
+    def test_part_buyers_are_kept_not_rounded_up(self):
+        r = profit.work_out(1000, 100, 25, 10, 1000)
+        self.assertEqual((r["buyers"], r["sales"], r["profit"]), (0.25, 250, -750))
+
+    def test_no_buyers_has_no_cost_per_buyer(self):
+        for attend, buy in ((0, 10), (30, 0)):
+            r = profit.work_out(10000, 100, attend, buy, 12999)
+            self.assertEqual((r["buyers"], r["profit"], r["cost_per_buyer"]), (0, -10000, None))
+
+    def test_missing_numbers_are_asked_for_never_guessed(self):
+        with self.assertRaises(ValueError) as e:
+            profit.work_out(10000, None, 30, "", 12999)
+        self.assertIn("cost per lead, % of those who buy", str(e.exception))
+
+    def test_wrong_numbers_are_refused(self):
+        for bad in ((-1, 100, 30, 10, 1), (1, 0, 30, 10, 1), (1, 100, 101, 10, 1), (1, 100, 30, -5, 1),
+                    ("abc", 100, 30, 10, 1), (float("nan"), 100, 30, 10, 1), (float("inf"), 100, 30, 10, 1), (True, 100, 30, 10, 1)):
+            with self.assertRaises(ValueError, msg=bad):
+                profit.work_out(*bad)
+
+
+class Skills(unittest.TestCase):
+    def read(self, name):
+        return (agent.ROOT / "skills" / name).read_text(encoding="utf-8")
+
+    def test_each_skill_has_the_same_five_parts(self):
+        for name in ("hook.md", "ad.md", "profit.md"):
+            for part in ("What it does", "What it needs from you", "Steps", "Rules", "Example"):
+                self.assertIn(f"## {part}", self.read(name), name)
+
+    def test_hook_skill_numbers_match_the_data(self):
+        hooks = agent.load_hooks()
+        rows = {r["name"]: r for r in agent.find_patterns(hooks, agent.load_labels(hooks))["rows"]}
+        for name in ("Makes a promise", "Leaves a question open", "Is a question", "Names a pain", "Says free, webinar or masterclass"):
+            self.assertIn(f"{rows[name]['strong']} of 24 strong ads, {rows[name]['other']} of 49 others", self.read("hook.md"))
+
+    def test_ad_example_uses_an_approved_hook_and_offer_numbers(self):
+        example = self.read("ad.md").split("## Example")[1]
+        self.assertTrue(any(h["text"] in example for h in build_site.public_data()["approved"]))
+        self.assertLessEqual(agent.numbers_in(example), agent.numbers_in(agent.Project().offer()))
+
+
+class Competitors(unittest.TestCase):
+    def setUp(self):
+        self.saved = agent.read_json(pick_ads.DATA)
+        self.site = build_site.public_competitors()
+
+    def test_top_three_and_their_scores(self):
+        self.assertEqual([(t["id"], t["score"]) for t in self.site["top"]], [("C01", 100), ("C06", 97), ("C10", 54)])
+        self.assertEqual(self.site["top"][1]["why"], {"time": 37, "copies": 40, "fit": 20})
+        brands = {a["id"]: a["brand"] for a in self.saved}
+        self.assertEqual(len({brands[t["id"]] for t in self.site["top"]}), 3)
+
+    def test_days_are_the_longest_ad_and_copies_are_added_up(self):
+        ad = {"id": "X", "brand": "B", "fit": 0, "seen_on": "2026-12-29",
+              "ads": [{"started": "2026-12-19", "copies": 2}, {"started": "2026-12-27", "copies": 3}]}
+        scored = pick_ads.score(ad)
+        self.assertEqual((scored["days"], scored["copies"]), (10, 5))
+
+    def test_every_ad_is_shown_as_saved(self):
+        shown = {a["id"]: a for a in self.site["ads"]}
+        self.assertEqual(set(shown), {a["id"] for a in self.saved})
+        for ad in self.saved:
+            self.assertEqual(ad["hook_type"], "first line of ad text")  # the page says this about all of them
+            for k in ("brand", "hook", "body_summary", "cta_text", "cta_button", "language"):
+                self.assertEqual(shown[ad["id"]][k], ad[k])
+            self.assertEqual({x["link"] for x in shown[ad["id"]]["links"]}, {x["link"] for x in ad["ads"]})
+        self.assertIn("not seen", {a["cta_button"] for a in self.site["ads"]})
+
+    def test_strange_links_are_refused(self):
+        self.saved[0]["ads"][0]["link"] = "javascript:alert(1)"
+        with mock.patch.object(agent, "read_json", return_value=self.saved), self.assertRaises(agent.AgentError):
+            build_site.public_competitors()
+
+    def test_competitors_and_coach_ads_never_mix(self):
+        coach = build_site.public_data()
+        self.assertEqual((coach["source"]["ads"], len(coach["ads_seen"])), (73, 73))
+        links = {h["ad_url"] for h in agent.load_hooks()}
+        self.assertFalse(links & {x["link"] for a in self.site["ads"] for x in a["links"]})
+        for ad in self.site["ads"]:
+            self.assertNotIn(ad["hook"], json.dumps(coach, ensure_ascii=False))
+
+    def test_site_file_is_up_to_date(self):
+        self.assertEqual(agent.read_json(build_site.COMPETITORS), self.site)
 
 
 if __name__ == "__main__":
