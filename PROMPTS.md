@@ -90,3 +90,35 @@ cd ~/Downloads/hook-agent && git add -A && git commit -m "Add first version of h
 ````text
 Not step 2 yet. First fix the README problems from your table in very simple words, then do the redesign below.
 ````
+
+## 2026-12-29, prompt 6
+
+````text
+This redesign is only for the new public website (site/). Don't change my Mac app (web/).
+
+The screens work, but they look plain and like a typical AI website. Redesign Home and Approve only. Keep all the buttons, keys, Undo and tests working.
+
+Main idea: show what a hook does. A hook makes people stop scrolling.
+
+Home:
+- Big headline: "Stop the scroll."
+- One line under it: "Hook Agent studies real ads, writes new first lines, and you choose the best."
+- Next to it, a phone drawn in code. Plain grey ad cards scroll past fast, then it slows and stops on one of my approved hooks, which lights up. Repeat slowly with my top 3 hooks.
+- Below, tell the story in 3 short scenes that move as I scroll: 1. Learn: 73 real ads become a few clear patterns. 2. Write: new hooks appear word by word. 3. Approve: a person says Yes, Edit or No.
+- End with one big button: "Try it yourself".
+
+Approve:
+- Show the hook inside a phone-style ad, so it feels real, not like text in a box.
+- Yes moves the card right with a small, happy stamp. No drops it away. Edit feels like writing on the card.
+- Show progress in a fun but simple way.
+
+Colours: mango yellow #FFC21A, near-black #14120F and white, with deep blue #1F35C7 only for the main action. Use big areas of yellow, not small dots of it. Make a proper dark mode too. Check that all text is easy to read.
+
+Style: bold, playful and clean, with Apple-level spacing and smoothness. Use one font with real character, saved in the project with a free licence, and make sure Hindi words written in English look good. Liquid glass only on the floating bar and buttons, over the yellow, so you can see the effect.
+
+Do not use: purple or rainbow gradients, glowing blobs, emoji as icons, rows of three identical cards, small capital labels above headings, fake numbers, fake reviews, or real brand logos.
+
+Keep animations smooth on phones and turn them off for people who prefer less motion. Keep saying the coach is invented and the results are clues, not proof.
+
+Check it at phone and laptop size, fix anything that looks wrong, then show me. Don't commit and don't change the output folder.
+````

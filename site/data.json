@@ -1,4 +1,616 @@
 {
+ "strong_rule": {
+  "days": 180,
+  "live": 4
+ },
+ "patterns": [
+  {
+   "name": "Makes a promise",
+   "strong": 12,
+   "other": 15
+  },
+  {
+   "name": "Leaves a question open",
+   "strong": 13,
+   "other": 20
+  },
+  {
+   "name": "Names a pain",
+   "strong": 12,
+   "other": 25
+  }
+ ],
+ "ads_seen": [
+  {
+   "strong": true,
+   "shows": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    true,
+    true
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    true,
+    false,
+    true
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "strong": true,
+   "shows": [
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    true,
+    true
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "strong": true,
+   "shows": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "strong": true,
+   "shows": [
+    false,
+    true,
+    true
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    true,
+    true
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    true,
+    true
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    true,
+    false,
+    true
+   ]
+  },
+  {
+   "strong": true,
+   "shows": [
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "strong": true,
+   "shows": [
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "strong": true,
+   "shows": [
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "strong": true,
+   "shows": [
+    false,
+    true,
+    true
+   ]
+  },
+  {
+   "strong": true,
+   "shows": [
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    true,
+    false,
+    true
+   ]
+  },
+  {
+   "strong": true,
+   "shows": [
+    true,
+    false,
+    true
+   ]
+  },
+  {
+   "strong": true,
+   "shows": [
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "strong": true,
+   "shows": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    true,
+    true
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    true,
+    true
+   ]
+  },
+  {
+   "strong": true,
+   "shows": [
+    false,
+    true,
+    true
+   ]
+  },
+  {
+   "strong": true,
+   "shows": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    true,
+    true
+   ]
+  },
+  {
+   "strong": true,
+   "shows": [
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "strong": true,
+   "shows": [
+    false,
+    true,
+    true
+   ]
+  },
+  {
+   "strong": true,
+   "shows": [
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "strong": true,
+   "shows": [
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    true,
+    false,
+    true
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "strong": true,
+   "shows": [
+    false,
+    true,
+    true
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "strong": true,
+   "shows": [
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    true,
+    true
+   ]
+  },
+  {
+   "strong": true,
+   "shows": [
+    true,
+    false,
+    true
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    true,
+    true
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "strong": true,
+   "shows": [
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "strong": true,
+   "shows": [
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "strong": true,
+   "shows": [
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "strong": false,
+   "shows": [
+    false,
+    true,
+    false
+   ]
+  }
+ ],
+ "review": {
+  "written": 19,
+  "rejected": 4,
+  "edited": 6
+ },
  "source": {
   "name": "Meta Ad Library",
   "country": "India",
@@ -11,77 +623,92 @@
   {
    "id": 1,
    "text": "Rahul 2 saal client calls pe chup raha. 8 weeks baad, weekly client call wahi lead karta hai.",
-   "opener": "story"
+   "opener": "story",
+   "edited": false
   },
   {
    "id": 2,
    "text": "4 interviews. 4 rejections. Phir Priya ne jawab dene ka tareeka badla. Week 6 mein job.",
-   "opener": "number_statement"
+   "opener": "number_statement",
+   "edited": true
   },
   {
    "id": 3,
    "text": "You made the whole deck. Someone else presented it to the client.",
-   "opener": "empathy_statement"
+   "opener": "empathy_statement",
+   "edited": false
   },
   {
    "id": 5,
    "text": "Naye saal ki pehli meeting. Apna point bologe, ya phir se \"No updates from my side\"?",
-   "opener": "timely_question"
+   "opener": "timely_question",
+   "edited": true
   },
   {
    "id": 6,
    "text": "Sneha avoided every presentation at the bank. In week 5, she gave her first one, to 20 people.",
-   "opener": "story"
+   "opener": "story",
+   "edited": false
   },
   {
    "id": 7,
    "text": "Client call khatam. Laptop band. Aur tabhi perfect answer yaad aata hai. There's a reason.",
-   "opener": "curiosity_statement"
+   "opener": "curiosity_statement",
+   "edited": false
   },
   {
    "id": 8,
    "text": "Client asked, \"Any concerns?\" Aapne unmute kiya, socha, phir mute kar diya.",
-   "opener": "story"
+   "opener": "story",
+   "edited": false
   },
   {
    "id": 9,
    "text": "For everyone who says \"I'll email you\" when the client wants the answer now.",
-   "opener": "callout"
+   "opener": "callout",
+   "edited": true
   },
   {
    "id": 11,
    "text": "Client ne English mein pucha. Aap Hindi se translate karte rahe, aur topic badal gaya.",
-   "opener": "pain_question"
+   "opener": "pain_question",
+   "edited": true
   },
   {
    "id": 13,
    "text": "Grammar app, YouTube, English movies. Sab try kiya. Phir bhi client call pe chup?",
-   "opener": "pain_question"
+   "opener": "pain_question",
+   "edited": true
   },
   {
    "id": 14,
    "text": "What if your manager said, \"Quick update?\" and you already knew your first line?",
-   "opener": "what_if"
+   "opener": "what_if",
+   "edited": false
   },
   {
    "id": 16,
    "text": "Aap mann mein line banate rahe. Meeting mein kisi aur ne wahi point bol diya.",
-   "opener": "story"
+   "opener": "story",
+   "edited": false
   },
   {
    "id": 17,
    "text": "For everyone on the team call thinking, \"Please, mera naam mat lena.\"",
-   "opener": "callout"
+   "opener": "callout",
+   "edited": false
   },
   {
    "id": 18,
    "text": "Chai break pe poora issue samjha diya. Meeting mein wahi baat English mein atak gayi.",
-   "opener": "empathy_statement"
+   "opener": "empathy_statement",
+   "edited": false
   },
   {
    "id": 19,
    "text": "What if \"Tell me about yourself\" pe ratta hua answer nahi, apni asli baat nikle?",
-   "opener": "what_if"
+   "opener": "what_if",
+   "edited": true
   }
  ],
  "top": [

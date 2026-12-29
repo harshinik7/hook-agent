@@ -303,6 +303,10 @@ class PublicSite(Base):
         self.assertEqual([h["id"] for h in data["approved"]], ids[2:])
         self.assertFalse(data["top_picked_by_person"])
         self.assertNotIn("offer", data)
+        self.assertEqual(data["review"], {"written": 15, "rejected": 1, "edited": 0})
+        for n, row in enumerate(data["patterns"]):  # the drawing and the numbers must agree
+            for strong, count in ((True, row["strong"]), (False, row["other"])):
+                self.assertEqual(sum(a["shows"][n] for a in data["ads_seen"] if a["strong"] == strong), count)
         self.assertEqual(before, {f.name: f.read_bytes() for f in self.p.out.iterdir() if f.is_file()})
 
     def test_site_file_matches_the_saved_hooks(self):
