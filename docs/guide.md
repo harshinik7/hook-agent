@@ -11,7 +11,8 @@ The [README](../README.md) is the short version. This page has the details.
 - [Private client links](#private-client-links)
 - [Put it online](#put-it-online)
 - [The API](#the-api)
-- [The list of real ads](#the-list-of-real-ads)
+- [Live search](#live-search)
+- [The saved ads](#the-saved-ads)
 - [MCP](#mcp)
 - [All commands](#all-commands)
 - [The older app](#the-older-app)
@@ -79,7 +80,7 @@ The tests use made-up Apify replies, so they never spend money. Check the ads yo
 
 ## The public example
 
-The website is the same page with two finished examples: **AI at Work** and **Speak Up at Work**. A switch at the top changes the example. Each one keeps its own choices while the page is open. The website has no keys, no Claude calls and no live ads. Visitors pick their own top 3 from an empty page. Nothing they do is saved.
+The website is the same page with two finished examples: **AI at Work** and **Speak Up at Work**. A switch at the top changes the example. Each one keeps its own choices while the page is open. The website makes no Claude calls. Its only paid part is [live search](#live-search). Visitors pick their own top 3 from an empty page. Nothing they do is saved.
 
 - We saved 53 hooks from 31 brands from Meta Ad Library on 29 December 2026. They are in `data/competitor_ads.json`, with a link to each real ad. The example uses 24 of them, from 8 brands.
 - Each saved hook is the first line of the ad text. Some are shortened. The saved bodies are short summaries, not the full ad text.
@@ -154,25 +155,51 @@ Anyone can read the approved example ads. No key is needed, and nothing can be c
 | `/api/hooks?move=fear` | Ads that use that move |
 | `/api/top3` | The saved top 3 and why |
 | `/api/examples` | The names of both examples |
-| `/api/competitors` | Real saved ads, 10 on each page. Filters: `word`, `brand`, `field`, `language` and `page` |
+| `/api/competitors` | Our 142 saved ads, not a live search. 10 on each page. Filters: `word`, `brand`, `field`, `language` and `page` |
 | `/api/hooks?example=speak-up` | The Speak Up at Work ads. This also works with `/api/hooks/18` and `/api/top3` |
 
 Without `example`, you always get AI at Work.
 
 Example: [https://hook-agent.pt-adhooks.workers.dev/api/hooks/3](https://hook-agent.pt-adhooks.workers.dev/api/hooks/3)
 
-## The list of real ads
+## Live search
 
-Research has a list of 142 real ads that you can search: 53 from education brands, 73 from coaches and 16 from skincare brands (D2C). All were shown in India. You can filter by brand, field and language.
+In Research, type any brand, product or topic, such as "yoga coach". In a minute or two you see about 20 ads that run in India now, from Meta Ad Library. It works in any language. Nothing in the results is written in advance.
+
+- Each ad shows the brand, hook, body, CTA, start date, days running, live copies and the Meta link. If Meta did not give a part, the page says "Not given".
+- You can put the longest running ads first, and find words inside the results. A long-running ad is a clue, not proof.
+- **Open this search on Meta** shows the same search there. It is always free.
+- In the app on your computer, press **Use this ad** to add an ad to your own offer. Claude learns from it when you make your plan.
+
+**The rules, the same on the website and in the app**
+
+- It uses the Apify Actor `curious_coder/facebook-ads-library-scraper`, with a normal word search. Price on 30 December 2026: $0.00075 for each ad and $0.00005 for each start. So 20 ads cost about $0.015.
+- One search can never cost more than $0.02. Apify is told to stop there.
+- 10 new searches a day. The day starts at midnight in India. The website counts all visitors together. Your computer has its own 10. So the website can never cost more than $0.20 a day.
+- The same words within 24 hours use the saved result and cost nothing. One press never starts two runs.
+- We save only the words, the time, the count and the short results, for 24 hours. The website deletes old ones every hour. Nothing about the visitor is saved. The app keeps its results in `projects/searches.json`.
+- People can send only words, 2 to 80 characters, never a web address.
+
+**Turn it on for the website**
+
+```bash
+npx wrangler@4.177.0 secret put APIFY_TOKEN   # paste your token when it asks. It stays hidden
+python3 agent.py live                         # puts the page online
+python3 agent.py live-search on               # turns the search on
+```
+
+`python3 agent.py live-search off` turns it off at once. `python3 agent.py live-search` shows if it is on and how many searches were used. The token is a Cloudflare secret. It is never in the page, a file, a log or Git. In the app on your computer, set the token as shown in [Get live ads with Apify](#get-live-ads-with-apify-optional).
+
+## The saved ads
+
+The breakdown and both examples learned from ads that we saved. They are in `data/`, as proof. The API and MCP give 142 of them: 53 from education brands, 73 from coaches and 16 from skincare brands (D2C). They are saved ads, not a live search.
 
 - The coach ads were saved on 26 December 2026. The others were saved on 29 December 2026. The days running are counted up to then.
-- A long-running ad is a clue, not proof that it works.
-- We did not save the body or CTA of the coach ads, so the page says "Not saved".
-- The full body of an ad is never public. You see a short summary in our words and the Meta link.
-- The skincare ads are in `data/d2c_ads.json`. They are only there to look at. They are never used as lessons for a coach.
-- In the app on your computer, new ads from Apify or from paste keep their full body and CTA. They stay in `projects/`.
+- We did not save the body or CTA of the coach ads, so those are empty.
+- The full body of a saved ad is never public. You get a short summary in our words and the Meta link.
+- The skincare ads are in `data/d2c_ads.json`. They are never used as lessons for a coach.
 
-`python3 agent.py build` makes the public list, `site/competitors.json`.
+`python3 agent.py build` makes the list for the API and MCP, `cloudflare/saved_ads.json`.
 
 ## MCP
 
@@ -190,7 +217,7 @@ claude mcp add --transport http hook-agent https://hook-agent.pt-adhooks.workers
 | `get_hook` | One ad, by `id` |
 | `get_top3` | The saved example top 3 and why |
 | `get_skill` | A writing guide: `hook`, `ad` or `profit` |
-| `search_competitors` | Real saved ads, with the same filters as `/api/competitors` |
+| `search_competitors` | Our 142 saved ads, not a live search, with the same filters as `/api/competitors` |
 
 The first 3 tools also take `example`: `ai-at-work` or `speak-up`. Without it, you get AI at Work.
 
@@ -212,6 +239,7 @@ Run these from the project folder. On Windows, type `python` instead of `python3
 | `python3 agent.py build --yes` | Updates it with the words you saved in the app |
 | `python3 agent.py setup` | Makes the online database, once. Needs Node.js |
 | `python3 agent.py live` | Puts it online. Needs Node.js |
+| `python3 agent.py live-search on` | Turns live search on the website on. Type `off` to turn it off, or nothing to see how it is |
 | `python3 agent.py test` | Runs all tests, including the client links, the API and MCP, on your computer only. Needs Node.js. The tests never call Claude and never spend money |
 | `python3 agent.py old` | Opens the older app, with 73 coach ads and 15 hooks for a speaking coach. |
 | `python3 agent.py demo` | Tries the older app with a made-up coach. No Claude needed. |
@@ -384,15 +412,18 @@ No advertisements were published or run as part of this project. Synthetic stude
 | `app/apify.py` | Gets live ads, with cost limits |
 | `app/links.py` | Client links, the database and going online |
 | `app/commands.py` | The commands `ads`, `top3`, `search` and `help` |
-| `app/build_site.py` | Makes the 3 data files for the public website |
+| `app/build_site.py` | Makes the 2 data files for the public website and the saved ads for the API |
 | `app/pick_ads.py` | Scores the competitor ads and picks the top 3 |
 | `app/profit.py` | Works out if an ad made money |
 | `cloudflare/worker.js` | Runs on Cloudflare: client links and the API |
 | `cloudflare/mcp.js` | MCP: 5 tools that only read |
-| `cloudflare/competitors.js` | The search in the saved real ads, for the API and MCP |
+| `cloudflare/search.js` | Live search on the website |
+| `app/search.py` | Live search in the app |
+| `cloudflare/competitors.js` | The search in the saved ads, for the API and MCP |
 | `cloudflare/examples.js` | The two examples, for the API and MCP |
-| `cloudflare/schema.sql` | The database for client links |
+| `cloudflare/schema.sql` | The database for client links and live search |
 | `tests/tests.py` | Tests for the app |
-| `tests/tests_links.py` | Tests for client links, the API and MCP |
+| `tests/tests_links.py` | Tests for client links, live search, the API and MCP |
+| `tests/fake_apify.py` | A made-up Apify, so tests never cost money |
 | `wrangler.jsonc` | Settings for Cloudflare |
 | `requirements.txt` | Only needed for the older app with an API key |

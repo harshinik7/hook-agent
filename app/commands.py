@@ -18,6 +18,7 @@ python3 agent.py profit 10000 100 30 10 12999   Work out profit from ad spend, c
 python3 agent.py build           Update the public example. It stops and shows you when words would change. Add --yes to change them.
 python3 agent.py setup           Make the online database, once.
 python3 agent.py live            Put the page, the links, the API and MCP online.
+python3 agent.py live-search on  Turn live search on the website on. Type off to turn it off, or nothing to see how it is.
 python3 agent.py test            Run all tests.
 
 Add --json to ads, top3 or search to get JSON."""

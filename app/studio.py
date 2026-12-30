@@ -22,6 +22,7 @@ import agent
 import apify
 import facts
 import links
+import search
 from agent import AgentError
 
 PROJECTS = agent.ROOT / "projects"
@@ -702,6 +703,29 @@ Do not include these: {data([b["name"] for b in have] + state["removed"] + [offe
                 state["ads"] = self.tidy(rest + apify.order(apify.merge(mine + these))[:max(0, min(apify.PER_BRAND, free))])
         self.change(edit)
 
+    def use_ad(self, found):
+        """Add one live search result to this offer, with its full text, so Claude can learn from it."""
+        self.own()
+        name = line(found["page_name"], 80)
+        if not name or not found["hook"]:
+            raise ValueError("This ad has no brand or no text, so Claude cannot learn from it.")
+
+        def edit(state):
+            if any(found["ids"][0] in a["ids"] for a in state["ads"]):
+                raise ValueError("This ad is already in your offer.")
+            if len(state["ads"]) >= apify.PER_CLIENT:
+                raise ValueError(f"You can have up to {apify.PER_CLIENT} ads. Remove a brand first.")
+            brand = next((b for b in state["brands"] if apify.plain(b["name"]) == apify.plain(name)), None)
+            if brand is None:
+                if len(state["brands"]) >= MAX_BRANDS:
+                    raise ValueError(f"You can have up to {MAX_BRANDS} brands. Remove one first.")
+                state["removed"] = [n for n in state["removed"] if n != name]
+                brand = {"name": name, "local": False, "link": "", "page": found["page_link"], "from": "you"}
+                self.put_brand(state, brand)
+            belongs(state)
+            state["ads"] = self.tidy(state["ads"] + [{**found, "brand": brand["name"], "from": "search"}])
+        self.change(edit)
+
     def paste_ads(self, brand, text):
         self.own()
         text = str(text).strip()
@@ -1343,7 +1367,7 @@ def explain(view):
 
 class Studio:
     def __init__(self):
-        self.open, self.lock = {}, threading.RLock()
+        self.open, self.lock, self.search = {}, threading.RLock(), search.LiveSearch(PROJECTS / "searches.json")
         if not (PROJECTS / EXAMPLE / "project.json").exists():
             Client(EXAMPLE).save(saved_example())
         for row in self.names():  # make the two files for clients saved before the files existed
@@ -1393,7 +1417,7 @@ def act(studio, action, body):
         "sheet": lambda: c.read_sheet(body.get("text", "")), "brands": lambda: c.find_brands(body.get("field", "")),
         "add-brand": lambda: c.add_brand(body.get("name", ""), body.get("page", "")), "drop-brand": lambda: c.drop_brand(body.get("name", "")),
         "ads": lambda: c.get_ads(body.get("agreed")), "page": lambda: c.settle_page(body.get("brand"), body.get("page"), body.get("ours")),
-        "paste": lambda: c.paste_ads(body.get("brand", ""), body.get("text", "")), "study": c.study, "plan": c.plan, "allow": lambda: c.allow(body.get("fact"), body.get("remove") is True), "write": c.write,
+        "use-ad": lambda: c.use_ad(studio.search.ad(body.get("word"), body.get("id"))), "paste": lambda: c.paste_ads(body.get("brand", ""), body.get("text", "")), "study": c.study, "plan": c.plan, "allow": lambda: c.allow(body.get("fact"), body.get("remove") is True), "write": c.write,
         "choose": lambda: c.choose(body), "undo": lambda: c.undo(body.get("id")), "top": lambda: c.save_top(body.get("top")), "draft": lambda: c.draft(body), "last-ads": lambda: c.sort_last(body.get("keep") is True),
         "link": lambda: c.make_link(body.get("agreed")), "look": c.see_choices, "keep": lambda: c.keep(body.get("which"), body.get("whose")),
         "turn-link": lambda: c.turn_link(body.get("off")), "delete-link": c.delete_link, "retry": c.retry,
@@ -1407,7 +1431,7 @@ def act(studio, action, body):
     return {}
 
 
-FILES = {"/competitors.json": "application/json; charset=utf-8", "/facts.js": "text/javascript; charset=utf-8", "/fonts/inter-latin.woff2": "font/woff2", "/fonts/newsreader-latin.woff2": "font/woff2", "/fonts/plex-mono-latin.woff2": "font/woff2", "/fonts/OFL.txt": "text/plain; charset=utf-8", "/app.webp": "image/webp"}
+FILES = {"/facts.js": "text/javascript; charset=utf-8", "/fonts/inter-latin.woff2": "font/woff2", "/fonts/newsreader-latin.woff2": "font/woff2", "/fonts/plex-mono-latin.woff2": "font/woff2", "/fonts/OFL.txt": "text/plain; charset=utf-8", "/app.webp": "image/webp"}
 
 
 def page_for(studio):
@@ -1447,6 +1471,9 @@ def page_for(studio):
                 return self.send(200, page.encode(), "text/html; charset=utf-8")
             if url.path in FILES:
                 return self.send(200, (SITE / url.path[1:]).read_bytes(), FILES[url.path])
+            if url.path == "/search":
+                asked = parse_qs(url.query, keep_blank_values=True)
+                return self.answer(lambda: studio.search.look(asked["word"][0]) if "word" in asked else studio.search.ready())
             if url.path == "/api/state":
                 slug = parse_qs(url.query).get("client", [EXAMPLE])[0]
                 return self.answer(lambda: {**studio.client(slug).view(), "clients": studio.names()})
@@ -1461,6 +1488,8 @@ def page_for(studio):
                 if not 0 <= size <= 200_000:
                     raise ValueError("That text is too long.")
                 body = json.loads(self.rfile.read(size))
+                if isinstance(body, dict) and self.path == "/search":
+                    return studio.search.start(body.get("word"))
                 if not isinstance(body, dict) or not self.path.startswith("/api/"):
                     raise ValueError("Bad request")
                 extra = act(studio, self.path[5:], body)

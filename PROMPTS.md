@@ -1004,6 +1004,41 @@ PART 4. FINAL CHECK
 At the end, give me one short report: what is done, what is not, anything you decided for me, and the exact steps for me to test one new offer with real Claude and record my 3-minute video.
 `````
 
+## 2026-12-30, prompt 30
+
+`````text
+I do not want the fixed "Search all saved real ads" list. Replace it with a real live search, where a person can type anything and get live ads. Nothing in the results may be hardcoded.
+
+WHAT THE PERSON SEES
+1. In Research, one search box: "Search any brand, product or topic". Below it, a few words to try. Remove the old saved list and its brand, field and language filters from the page.
+2. They type anything, such as "yoga coach" or "Mamearth", and press Search. The page shows clear progress, then about 20 live ads from Meta Ad Library in India.
+3. Each ad shows: brand, hook, the start of the body with "Show more", CTA, start date, days running, live copies if known, and the Meta Ad Library link. If something is missing, show "Not given". Never make it up.
+4. Let people sort by longest running, and filter by words inside the results.
+5. If there are no ads, an error, or today's limit is reached, say so clearly. Always show a button that opens the same search on Meta Ad Library, which is free.
+6. Say that a long-running ad is a clue, not proof.
+
+HOW IT WORKS
+- Use the Apify tool that app/apify.py already uses, with a normal keyword search, country India, active ads only. Check the official docs and today's price first.
+- It must work on the public website and in the Mac app, with the same rules and the same look.
+- Website: the Cloudflare Worker starts the search and the browser asks for the result every few seconds. The Apify token is a Cloudflare secret. It never goes to the browser, a file, a log, Git or this chat.
+- The Worker builds the Meta search address itself. People can send only a search word, 2 to 80 characters. Never accept a web address from them.
+- Cost safety: 20 ads for each search, a hard price limit on each run, and 10 new searches a day for the whole website, counted safely in D1. The same word within 24 hours uses the saved result and costs nothing. One press must never start two runs. Add an on/off switch.
+- Save only the search word, date, count and the short ad results for 24 hours. Save nothing about the visitor.
+- Keep the work on Cloudflare small, because the free plan allows 10 ms of computer time. Ask Apify only for the parts we need. Measure it.
+- Show ad text as plain text only, so an ad can never run code on our page.
+- In the Mac app, let me press "Use this ad" to add a result to my own offer, so Claude can learn from it.
+
+WHAT STAYS
+- Keep the saved ads in the data folder. They are the proof behind our breakdown and "Learned from". Both examples must work as before.
+- /api/competitors and the MCP tool still give the saved ads. Say clearly there that they are saved ads. Do not let the API or MCP start paid searches.
+
+Update README.md, the guide and the home page: say "live search", and use "142 saved ads" only where we talk about the breakdown.
+
+Test with made-up Apify replies: normal words, Hindi words, strange characters, no results, a slow reply, an error, the daily limit, the same word twice, and a double press. Test at laptop and phone size, and on Python 3.9 (/usr/bin/python3) and my newer Python.
+
+Do not commit, push, deploy or spend Apify credit yet. When the tests pass, show me what changed and guide me through adding the Apify token as a Cloudflare secret, one command at a time. I will type it myself. Then tell me the cost and wait for my yes before one real search. Save this message word for word in PROMPTS.md. Do not add Claude as author or co-author.
+`````
+
 # Prompts inside the app
 
 These are the prompts that the app sends to Claude, copied from the code. The parts in { } are filled in when the app runs, for example with the offer. No client data is shown here. The writing rules come from `skills/hook.md` and `skills/ad.md`.

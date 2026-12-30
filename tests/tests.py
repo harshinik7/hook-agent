@@ -25,6 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # agent.py is o
 import agent
 import apify
 import build_site
+import fake_apify
 import commands
 import facts
 import pick_ads
@@ -318,10 +319,10 @@ class PublicSite(unittest.TestCase):
         return re.search(rf"(?<!\w){re.escape(words)}(?!\w)", self.text, re.I)
 
     def test_only_these_files_are_public(self):
-        self.assertEqual(set(self.files), {"index.html", "data.json", "speak-up.json", "competitors.json", "facts.js", "app.webp", "fonts/inter-latin.woff2", "fonts/newsreader-latin.woff2", "fonts/plex-mono-latin.woff2", "fonts/OFL.txt"})
+        self.assertEqual(set(self.files), {"index.html", "data.json", "speak-up.json", "facts.js", "app.webp", "fonts/inter-latin.woff2", "fonts/newsreader-latin.woff2", "fonts/plex-mono-latin.woff2", "fonts/OFL.txt"})
 
     def test_the_list_of_real_ads(self):
-        ads = agent.read_json(build_site.LIST_SITE)["ads"]
+        ads = agent.read_json(build_site.SAVED_LIST)["ads"]
         self.assertEqual({"ads": ads}, build_site.ad_list())
         kinds = {k: [a for a in ads if a["kind"] == k] for k in ("education", "coach", "d2c")}
         self.assertEqual([len(k) for k in kinds.values()], [53, 73, 16])
@@ -476,7 +477,8 @@ class PublicSite(unittest.TestCase):
         self.assertEqual((settings["name"], settings["main"], settings["assets"]), ("hook-agent", "cloudflare/worker.js", {"directory": "./site", "binding": "ASSETS"}))
         self.assertEqual(settings["observability"], {"enabled": False})  # no visitor logs
         self.assertRegex(settings["d1_databases"][0]["database_id"], r"^(not-made-yet|[0-9a-f-]{36})$")
-        self.assertLessEqual(set(settings), {"name", "main", "compatibility_date", "workers_dev", "preview_urls", "send_metrics", "observability", "assets", "d1_databases", "rules"})
+        self.assertLessEqual(set(settings), {"name", "main", "compatibility_date", "workers_dev", "preview_urls", "send_metrics", "observability", "assets", "d1_databases", "rules", "triggers"})
+        self.assertNotIn("APIFY", text)                                 # the token is a Cloudflare secret, never in a file
 
 
 def too_new(source):
@@ -674,7 +676,7 @@ class Commands(unittest.TestCase):
 
     def test_help_names_every_command(self):
         out = self.run_it("help")[1]
-        for word in ("ads", "top3", "search", "help", "profit", "build", "setup", "live", "test", "old", "demo", "check", "label"):
+        for word in ("ads", "top3", "search", "help", "profit", "build", "setup", "live", "live-search", "test", "old", "demo", "check", "label"):
             self.assertIn(f"agent.py {word}", out)
 
     def test_profit(self):
@@ -1141,6 +1143,90 @@ class ApifyAds(ClientBase):
             REAL_ASK("hi", True)
         self.assertNotIn("APIFY_TOKEN", run.call_args[1]["env"])
         self.assertNotIn(TOKEN, str(run.call_args))
+
+
+class LiveSearch(ClientBase):
+    """The same live search in the app, with a made-up Apify. tests_links.py checks the website."""
+    def setUp(self):
+        super().setUp()
+        self.fake = fake_apify.Fake()
+        self.addCleanup(self.fake.close)
+        mock.patch.stopall()                       # this test may talk to its own made-up Apify, and to nothing else
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        for patch in (mock.patch.object(apify, "API", self.fake.url), mock.patch.dict("os.environ", {"APIFY_TOKEN": TOKEN}),
+                      mock.patch.object(studio, "PROJECTS", Path(folder.name)), mock.patch.object(studio, "ask_claude", side_effect=AssertionError("a test tried to call Claude"))):
+            patch.start()
+            self.addCleanup(patch.stop)
+        self.studio = studio.Studio()
+        self.c = self.studio.client(self.studio.add("Neem & Co"))
+        self.c.save_offer(GOOD)
+        self.live = self.studio.search
+
+    def finish(self, word):
+        for _ in range(100):
+            got = self.live.look(word)
+            if got["state"] != "running":
+                return got
+            time.sleep(0.1)
+        self.fail("still running")
+
+    def test_a_search_and_the_same_word_again(self):
+        self.assertEqual(self.live.look("yoga"), {"state": "none"})
+        self.assertEqual(self.live.start("yoga"), {"state": "running", "left": 9})
+        got = self.finish("Yoga")
+        self.assertEqual((got["state"], len(got["ads"])), ("done", 20))
+        self.assertEqual(self.live.start(" YOGA ")["count"], 20)
+        self.assertEqual((len(self.fake.log), self.live.ready()), (1, {"state": "ready", "left": 9}))
+        self.assertIn("maxTotalChargeUsd=0.02", self.fake.log[0]["path"])
+        self.assertNotIn(TOKEN, self.live.path.read_text(encoding="utf-8"))
+
+    def test_presses_limits_and_errors(self):
+        got = []
+        people = [threading.Thread(target=lambda: got.append(self.live.start("योग कोच")["state"])) for _ in range(6)]
+        [p.start() for p in people], [p.join() for p in people]
+        self.assertEqual((set(got), len(self.fake.log)), ({"running"}, 1))
+        self.assertEqual(self.finish("योग कोच")["state"], "done")
+        self.assertEqual(self.live.start("https://evil.example"), {"state": "bad"})
+        self.live.start("nothing"), self.live.start("slow"), self.live.start("broken")
+        self.assertEqual((self.finish("nothing")["count"], self.live.look("slow")["state"], self.finish("broken")["state"]), (0, "running", "failed"))
+        self.assertEqual(self.finish("slow")["state"], "done")
+        no = self.live.start("no credit")
+        self.assertIn("no credit left", no["why"])
+        self.assertNotIn(TOKEN, json.dumps(no))
+        self.assertEqual(self.live.ready()["left"], 6)              # a clear no does not count
+        self.assertEqual((self.live.start("lost")["state"], self.live.ready()["left"]), ("failed", 5))
+        self.assertEqual([self.live.start(f"word {n}")["state"] for n in range(6)], ["running"] * 5 + ["limit"])
+
+    def test_no_token(self):
+        with mock.patch.dict("os.environ", {"APIFY_TOKEN": ""}):
+            self.assertEqual((self.live.start("yoga"), self.live.ready()["state"]), ({"state": "off"}, "off"))
+        self.assertEqual(self.fake.log, [])
+
+    def test_old_results_go_away(self):
+        self.live.start("yoga")
+        self.finish("yoga")
+        with mock.patch.object(time, "time", return_value=time.time() + 86401):
+            self.assertEqual(self.live.look("yoga"), {"state": "none"})
+        self.assertEqual(agent.read_json(self.live.path)["words"], {})
+
+    def test_use_this_ad(self):
+        self.live.start("yoga")
+        self.finish("yoga")
+        use = lambda n: studio.act(self.studio, "use-ad", {"client": self.c.slug, "word": "yoga", "id": n})
+        use("900000000006")
+        state = self.c.state()
+        ad = state["ads"][0]
+        self.assertEqual((ad["brand"], ad["from"], ad["link"], [b["name"] for b in state["brands"]]), ("Long", "search", apify.LIBRARY + "900000000006", ["Long"]))
+        self.assertGreater(len(ad["body"]), 1501)                   # the full text, not only the part on the page
+        with self.assertRaisesRegex(ValueError, "already"):
+            use("900000000006")
+        with self.assertRaisesRegex(ValueError, "not saved any more"):
+            use("1")
+        with self.assertRaises(ValueError):                         # the example is locked
+            studio.act(self.studio, "use-ad", {"client": studio.EXAMPLE, "word": "yoga", "id": "910000000001"})
+        self.c.change(lambda s: s["ads"].append({**s["ads"][0], "ids": ["5"], "hook": "Old", "body": "Old pull", "from": "apify"}))
+        self.assertEqual(len(self.c.view()["ads"]), 2)
 
 
 class PastedAds(ClientBase):

@@ -1,4 +1,4 @@
-"""Get a brand's live ads from Meta Ad Library, through one Apify Actor. Used only by studio.py.
+"""Get a brand's live ads from Meta Ad Library, through one Apify Actor. Used by studio.py and search.py.
 
 Docs read on 2026-12-29: https://apify.com/curious_coder/facebook-ads-library-scraper
 The token is read from the APIFY_TOKEN environment variable each time. It is never saved, printed or put in an error message.
@@ -206,7 +206,7 @@ def split_text(text):
     return hook, "\n".join(rest)
 
 
-def read_ad(item):
+def read_ad(item, zone=None):
     """Our own short copy of one Apify item, or None if it is not a live ad. Missing parts stay empty."""
     if not isinstance(item, dict) or item.get("error") or item.get("is_active") is False:
         return None
@@ -222,7 +222,7 @@ def read_ad(item):
     stamp, copies = item.get("start_date"), item.get("collation_count")
     started = ""
     if isinstance(stamp, (int, float)) and not isinstance(stamp, bool) and stamp > 0:
-        started = datetime.fromtimestamp(stamp).date().isoformat()
+        started = datetime.fromtimestamp(stamp, zone).date().isoformat()
     elif re.match(r"\d{4}-\d\d-\d\d", str(item.get("start_date_formatted") or "")):
         started = item["start_date_formatted"][:10]
     return {"ids": [number], "hook": hook[:500], "body": body, "cta": first("cta_text"), "started": started,

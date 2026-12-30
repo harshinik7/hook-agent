@@ -129,6 +129,21 @@ def live():
     print(f'\nYour page is online: {url}\nThe API: {url}/api\nMCP: claude mcp add --transport http hook-agent {url}/mcp\nNow you can use "Share with client" in the app.')
 
 
+def live_search(word=""):
+    """The on/off switch of live search on the website. It works at once, without going online again."""
+    if word not in ("", "on", "off"):
+        raise AgentError("Type on or off, like this: python3 agent.py live-search off")
+    if word:
+        sql(f"INSERT INTO settings (name, value) VALUES ('live-search', '{word}') ON CONFLICT(name) DO UPDATE SET value = excluded.value")
+    value, days, bad = sql("SELECT value FROM settings WHERE name = 'live-search'", "SELECT day, used FROM search_days ORDER BY day DESC LIMIT 1",
+                           "SELECT run FROM searches WHERE state = 'failed' ORDER BY made DESC LIMIT 1")
+    print(f"Live search on the website is {value[0]['value'] if value else 'off'}.")
+    if days:
+        print(f"New searches on {days[0]['day']}: {days[0]['used']} of 10.")
+    if bad:
+        print(f"The last problem: {bad[0]['run']}. Error 401 or 403 means the token is wrong. Error 402 means no Apify credit.")
+
+
 # ---------- one client's link ----------
 
 def share(state):

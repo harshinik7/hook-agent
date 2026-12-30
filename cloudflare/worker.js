@@ -1,6 +1,7 @@
 // Runs on Cloudflare. It serves private client links (/c/<code>), a small read-only API of the two public examples (/api) and MCP (/mcp).
-// All other pages are plain files from site/.
+// Live search is at /search. All other pages are plain files from site/.
 import { search, KINDS } from "./competitors.js";
+import { liveSearch, forget } from "./search.js";
 import { EXAMPLES, FIRST } from "./examples.js";
 import { checkFacts } from "../site/facts.js";
 import { mcp } from "./mcp.js";
@@ -26,10 +27,23 @@ export default {
     const url = new URL(request.url), parts = url.pathname.split("/").slice(1);
     if (parts[0] === "c") return client(request, env, url, parts);
     if (url.pathname === "/mcp") return mcp(request, url);
+    if (url.pathname === "/search") return liveAds(request, env, url);
     if (parts[0] === "api") return api(request, url, parts);
     return html(plainPage("There is no page here.", '<a href="/">Go to Hook Agent</a>'), 404, SAFE);
   },
+  async scheduled(event, env) { await forget(env.DB); },
 };
+
+/* ---------- live search ---------- */
+async function liveAds(request, env, url) {
+  const send = (code, body) => new Response(body, { status: code, headers: { ...PRIVATE, "Content-Type": "application/json; charset=utf-8" } });
+  try { return send(...await liveSearch(request, env, url, readBody)); }
+  catch (e) {
+    if (e instanceof Stop) return send(e.code, '{"state":"bad"}');
+    console.error("Problem:", e.name);   // never the word or the token
+    return send(500, '{"state":"failed"}');
+  }
+}
 
 /* ---------- client links ---------- */
 async function client(request, env, url, parts) {
@@ -188,6 +202,6 @@ function apiPage(origin) {
 <section><h2>API example</h2><p>Open <a href="/api/hooks/${first?.id ?? 1}">${at}/api/hooks/${first?.id ?? 1}</a> and you get:</p><pre>${escape(JSON.stringify(first ?? {}, null, 2))}</pre></section>
 <section><h2>Addresses</h2><ul><li><a href="/api/hooks">/api/hooks</a> gives all ${HOOKS.length} ads.</li><li><a href="/api/hooks?word=email">/api/hooks?word=email</a> gives the ads with that word.</li>${moves[0] ? `<li><a href="/api/hooks?move=${encodeURIComponent(moves[0])}">/api/hooks?move=${escape(moves[0])}</a> gives the ads that use that move.</li>` : ""}</ul></section>
 <section><h2>The second example</h2><p>Speak Up at Work is a spoken English coach. <b>${escape(EXAMPLES["speak-up"].note)}</b></p><ul><li><a href="/api/examples">/api/examples</a> lists both examples.</li><li><a href="/api/hooks?example=speak-up">/api/hooks?example=speak-up</a> gives its ${EXAMPLES["speak-up"].ads.length} ads.</li><li><a href="/api/hooks/18?example=speak-up">/api/hooks/18?example=speak-up</a> gives one ad.</li><li><a href="/api/top3?example=speak-up">/api/top3?example=speak-up</a> gives the top 3 and why.</li></ul></section>
-<section><h2>Real competitor ads</h2><p>These are real ads that we saved from Meta Ad Library in India. You get 10 at a time. The body is a short summary in our words. null means not saved. A long-running ad is a clue, not proof.</p><ul><li><a href="/api/competitors">/api/competitors</a> gives the first 10.</li><li><a href="/api/competitors?page=2">/api/competitors?page=2</a> gives the next 10.</li><li><a href="/api/competitors?word=free&amp;field=education&amp;language=english">/api/competitors?word=free&amp;field=education&amp;language=english</a> uses filters. You can also use brand.</li><li>field can be ${Object.keys(KINDS).join(", ")}, or a smaller field such as career.</li></ul></section>
+<section><h2>Saved competitor ads</h2><p>These are saved ads, not a live search. We saved them from Meta Ad Library in India on 26 and 29 December 2026. You get 10 at a time. The body is a short summary in our words. null means not saved. A long-running ad is a clue, not proof.</p><ul><li><a href="/api/competitors">/api/competitors</a> gives the first 10.</li><li><a href="/api/competitors?page=2">/api/competitors?page=2</a> gives the next 10.</li><li><a href="/api/competitors?word=free&amp;field=education&amp;language=english">/api/competitors?word=free&amp;field=education&amp;language=english</a> uses filters. You can also use brand.</li><li>field can be ${Object.keys(KINDS).join(", ")}, or a smaller field such as career.</li></ul></section>
 <section><h2>Moves</h2><p>A move is the way a hook starts.</p><ul>${moves.map(m => `<li>${escape(m)}</li>`).join("")}</ul><p>Both examples are invented. Please do not run these ads.</p></section></div>`);
 }

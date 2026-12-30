@@ -12,7 +12,7 @@ import studio
 SITE_DATA = studio.SITE / "data.json"
 FILES = agent.ROOT / "example"
 COACH_SITE = studio.SITE / "speak-up.json"
-LIST_SITE = studio.SITE / "competitors.json"
+SAVED_LIST = agent.ROOT / "cloudflare" / "saved_ads.json"
 D2C_ADS = agent.DATA / "d2c_ads.json"
 COACH_ADS, COACH_HOOKS = agent.DATA / "speak_up_ads.json", agent.ROOT / "output" / "new_hooks.json"   # "build" only reads these two
 INVENTED = "The coach and the students are invented. Please do not run these ads."
@@ -87,7 +87,7 @@ def coach_data():
 
 
 def ad_list():
-    """All saved real ads for the search list, the API and MCP. A missing part is None, never a guess. Full bodies are never in it."""
+    """All saved real ads, for the API and MCP. A missing part is None, never a guess. Full bodies are never in it."""
     known, rows = studio.education_labels(), []
     seen = lambda words: None if not words or words.lower() == "not seen" else words
     for a in agent.read_json(studio.RIVAL_ADS):
@@ -150,12 +150,12 @@ def main(yes=False):
     full = finished(data)
     studio.write_file(SITE_DATA, json.dumps(data, ensure_ascii=False, indent=1) + "\n")
     studio.write_file(COACH_SITE, json.dumps(coach, ensure_ascii=False, indent=1) + "\n")
-    studio.write_file(LIST_SITE, "{\"ads\": [\n" + ",\n".join(json.dumps(a, ensure_ascii=False) for a in others["ads"]) + "\n]}\n")
+    studio.write_file(SAVED_LIST, "{\"ads\": [\n" + ",\n".join(json.dumps(a, ensure_ascii=False) for a in others["ads"]) + "\n]}\n")
     studio.write_file(studio.EXAMPLE_ADS, json.dumps({"written": [{k: a[k] for k in ("id", "hook", "body", "cta")} for a in full], "top": data["top"]}, ensure_ascii=False, indent=1) + "\n")
     studio.write_file(FILES / "approved_ads.csv", studio.ads_file(state))
     studio.write_file(FILES / "report.md", studio.report_file(state, True))
     print(f"Saved AI at Work: {len(data['written'])} ads ({len(full)} with a body and CTA) and a top {len(data['top'])}.")
     print(f"Saved Speak Up at Work: {len(coach['written'])} ads and a top {len(coach['top'])}.")
-    print(f"Saved the list of {len(others['ads'])} real ads.")
+    print(f"Saved the list of {len(others['ads'])} saved ads for the API and MCP.")
     if len(full) < studio.HOW_MANY:
         print("Ads without your Yes stay on this Mac. Say Yes to them in the app, then run this again.")

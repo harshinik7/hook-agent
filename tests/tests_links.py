@@ -11,16 +11,22 @@ import socket
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
+import urllib.parse
 from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # agent.py is one folder up
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import agent
+import apify
 import build_site
 import facts
+import fake_apify
 import links
+import search
 import studio
 
 
@@ -31,13 +37,14 @@ def free_port():
 
 
 def setUpModule():
-    global FOLDER, SERVER, PORT, ENV
+    global FOLDER, SERVER, PORT, ENV, FAKE
+    FAKE = fake_apify.Fake()
     FOLDER, PORT = tempfile.mkdtemp(), free_port()
     ENV = mock.patch.dict(os.environ, {"HOOK_LINKS_LOCAL": FOLDER, "HOOK_LINKS_SITE": f"http://127.0.0.1:{PORT}"})
     ENV.start()
     links.tables()
     SERVER = subprocess.Popen([shutil.which("npx"), "--yes", links.WRANGLER, "dev", "--ip", "127.0.0.1", "--port", str(PORT), "--inspector-port", str(free_port()),
-                               "--persist-to", FOLDER, "--show-interactive-dev-session=false"], cwd=agent.ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+                               "--persist-to", FOLDER, "--test-scheduled", "--var", "APIFY_TOKEN:" + fake_apify.TOKEN, "--var", "APIFY_TEST:" + FAKE.url, "--show-interactive-dev-session=false"], cwd=agent.ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
     for _ in range(100):
         try:
             if call("GET", "/api/hooks")[0] == 200:
@@ -51,6 +58,7 @@ def setUpModule():
 def tearDownModule():
     os.killpg(SERVER.pid, signal.SIGTERM)
     SERVER.wait(10)
+    FAKE.close()
     ENV.stop()
     shutil.rmtree(FOLDER, ignore_errors=True)
 
@@ -327,11 +335,12 @@ class Api(unittest.TestCase):
         self.assertEqual(call("GET", f"/api/hooks?word={'x' * 51}")[0], 400)
 
     def test_competitors(self):
-        saved = agent.read_json(build_site.LIST_SITE)["ads"]
+        saved = agent.read_json(build_site.SAVED_LIST)["ads"]
         got = [call("GET", f"/api/competitors?page={n}")[1] for n in range(1, 17)]
         self.assertEqual((got[0]["count"], got[0]["pages"]), (len(saved), 15))
         self.assertEqual([a for g in got for a in g["ads"]], saved)            # every ad once. Page 16 is empty
         self.assertIn("a clue, not proof", got[0]["note"])
+        self.assertIn("not a live search", got[0]["note"])
         for query, count in (("field=education", 53), ("field=Coach", 73), ("field=d2c", 16), ("field=career", 7), ("language=tamil", 3), ("brand=plum", 1), ("word=zzzz", 0), ("field=d2c&language=hindi", 0)):
             self.assertEqual(call("GET", "/api/competitors?" + query)[1]["count"], count, query)
         self.assertEqual([call("GET", "/api/competitors" + q)[0] for q in ("?page=0", "?page=x", "?page=-1", "?word=" + "x" * 81, "/C01")], [400, 400, 400, 400, 404])
@@ -350,6 +359,142 @@ class Api(unittest.TestCase):
             text = json.dumps(call("GET", path)[1]).replace(code, "") if path.endswith(code) else json.dumps(call("GET", path)[1])
             self.assertNotIn("Secretclient", text)
             self.assertNotIn("/c/", text)
+
+
+def press(word, **headers):
+    return call("POST", "/search", {"word": word}, **{"Origin": f"http://127.0.0.1:{PORT}", **headers})
+
+
+def look(word):
+    return call("GET", "/search?" + urllib.parse.urlencode({"word": word}))[1]
+
+
+def finish(word, seconds=15):
+    until = time.monotonic() + seconds
+    while time.monotonic() < until:
+        got = look(word)
+        if got["state"] != "running":
+            return got
+        time.sleep(0.2)
+    raise AssertionError("still running")
+
+
+class LiveSearch(unittest.TestCase):
+    """The website's live search, with a made-up Apify."""
+    def setUp(self):
+        links.sql("DELETE FROM searches", "DELETE FROM search_days", "INSERT INTO settings (name, value) VALUES ('live-search', 'on') ON CONFLICT(name) DO UPDATE SET value = 'on'")
+        FAKE.log.clear()
+
+    def test_a_search(self):
+        self.assertEqual(call("GET", "/search")[1], {"state": "ready", "left": 10})
+        self.assertEqual(look("yoga coach"), {"state": "none"})
+        code, got, reply = press("  Yoga   coach ")
+        self.assertEqual((code, got), (200, {"state": "running", "left": 9}))
+        self.assertEqual(reply.getheader("Cache-Control"), "no-store")
+        got = finish("yoga coach")
+        self.assertEqual((got["state"], got["count"], len(got["ads"])), ("done", 20, 20))
+        sent = FAKE.log[0]
+        self.assertEqual(sent["token"], "Bearer " + fake_apify.TOKEN)
+        self.assertIn("maxTotalChargeUsd=0.02", sent["path"])
+        self.assertEqual((sent["body"]["count"], sent["body"]["limitPerSource"], sent["body"]["scrapeAdDetails"]), (20, 20, False))
+        self.assertEqual(sent["body"]["urls"], [{"url": search.meta_search("Yoga coach")}])          # India, active ads, normal words
+        self.assertEqual(sent["body"], {**sent["body"], "scrapePageAds.activeStatus": "active", "scrapePageAds.countryCode": "IN"})
+        self.assertEqual(press("YOGA COACH")[1]["count"], 20)                                       # saved: no new run, nothing counted
+        self.assertEqual((FAKE.started("Yoga coach"), len(FAKE.log), call("GET", "/search")[1]["left"]), (1, 1, 9))
+        self.assertNotIn(fake_apify.TOKEN, json.dumps(got))
+
+    def test_the_website_and_the_app_read_ads_the_same_way(self):
+        press("yoga")
+        got = finish("yoga")["ads"]
+        self.assertEqual(got, [search.show(a) for a in search.read_ads(fake_apify.items("yoga"), search.today())])
+        by = {a["id"]: a for a in got}
+        self.assertNotIn("900000000002", by)
+        self.assertNotIn("900000000005", by)
+        self.assertEqual({k: by["900000000003"][k] for k in ("hook", "body", "started", "days", "copies")}, {"hook": "Glow kit", "body": None, "started": None, "days": None, "copies": None})
+        self.assertEqual((by["900000000004"]["hook"], by["900000000004"]["body"], by["900000000004"]["cta"]), ("From a card", "More of it", "See details"))
+        self.assertTrue(1400 < len(by["900000000006"]["body"]) <= 1501 and by["900000000006"]["body"].endswith("\u2026"))
+        self.assertEqual((by["900000000008"]["started"], by["900000000009"]["days"]), ("2026-11-05", None))
+        self.assertIn("<script>", by["900000000001"]["hook"] + by["900000000001"]["body"])                 # kept as text. The page shows it as text
+
+    def test_words_in_other_scripts_and_strange_signs(self):
+        for word in ("योग कोच", "क्\u200dष शिक्षा", "తెలుగు క్లాస్", "50% off & \"free\" #1?", "'; DROP TABLE ads;--", "<script>x</script>", "🧘 yoga"):
+            self.assertEqual(press(word)[1]["state"], "running", word)
+            self.assertEqual(FAKE.log[-1]["word"], word)
+            self.assertEqual(finish(word)["state"], "done", word)
+        self.assertEqual(links.sql("SELECT count(*) AS n FROM searches")[0][0]["n"], 7)
+
+    def test_words_we_refuse(self):
+        for word in ("", "a", " a ", "!!", "🧘🧘", "x" * 81, "https://evil.example/x", "www.facebook.com", "facebook.com/ads", "a.co", "\u200b\u200b\u200b", 5, None, ["yoga"], {"url": "x"}):
+            self.assertEqual(press(word)[0], 400, word)
+            self.assertEqual(search.clean_word(word), "", word)
+        self.assertEqual(call("POST", "/search", {"word": "yoga", "url": "https://evil.example"}, Origin=f"http://127.0.0.1:{PORT}")[0], 400)
+        self.assertEqual(press("yoga", Origin="https://evil.example")[0], 403)
+        self.assertEqual(call("POST", "/search", {"word": "yoga"})[0], 403)
+        self.assertEqual([call(m, "/search?word=yoga")[0] for m in ("PUT", "DELETE")], [405, 405])
+        self.assertEqual(look("yoga"), {"state": "none"})                  # looking never starts a run
+        self.assertEqual((FAKE.log, call("GET", "/search")[1]["left"]), ([], 10))
+
+    def test_no_ads_a_slow_answer_and_errors(self):
+        press("nothing"), press("slow"), press("broken")
+        self.assertEqual({k: v for k, v in finish("nothing").items() if k != "made"}, {"state": "done", "count": 0, "ads": []})
+        self.assertEqual(look("slow"), {"state": "running"})
+        self.assertEqual(finish("slow")["state"], "done")
+        self.assertEqual(finish("broken"), {"state": "failed"})
+        self.assertEqual(press("no credit")[1], {"state": "failed"})       # a clear no: not counted, and no detail for the visitor
+        self.assertEqual(call("GET", "/search")[1]["left"], 7)
+        self.assertEqual(press("lost")[1], {"state": "failed"})            # we cannot tell, so it counts
+        self.assertEqual(call("GET", "/search")[1]["left"], 6)
+        self.assertEqual(FAKE.started("lost"), 1)
+
+    def test_many_presses_start_one_run(self):
+        got = []
+        people = [threading.Thread(target=lambda: got.append(press("yoga")[1]["state"])) for _ in range(8)]
+        [p.start() for p in people], [p.join() for p in people]
+        self.assertEqual((set(got), FAKE.started("yoga"), call("GET", "/search")[1]["left"]), ({"running"}, 1, 9))
+
+    def test_never_more_than_10_a_day(self):
+        got = []
+        people = [threading.Thread(target=lambda n=n: got.append(press(f"word {n}")[1]["state"])) for n in range(14)]
+        [p.start() for p in people], [p.join() for p in people]
+        self.assertEqual((got.count("running"), got.count("limit"), len(FAKE.log)), (10, 4, 10))
+        self.assertEqual(press("one more")[1], {"state": "limit", "left": 0})
+        again = FAKE.log[0]["word"]
+        self.assertEqual(finish(again)["state"], "done")                   # words from today still work
+        self.assertEqual(press(again)[1]["state"], "done")
+        self.assertEqual(len(FAKE.log), 10)
+
+    def test_the_switch(self):
+        with mock.patch("sys.stdout"):
+            links.live_search("off")
+        self.assertEqual((press("yoga")[1]["state"], call("GET", "/search")[1]["state"], FAKE.log), ("off", "off", []))
+        with mock.patch("sys.stdout"):
+            links.live_search("on")
+        self.assertEqual(press("yoga")[1]["state"], "running")
+        with self.assertRaises(agent.AgentError):
+            links.live_search("maybe")
+
+    def test_old_results_go_away(self):
+        press("yoga")
+        finish("yoga")
+        links.sql(f"UPDATE searches SET made = {int(time.time() * 1000) - 86400_000 - 1000}", "INSERT INTO search_days (day, used) VALUES ('2020-01-01', 10)")
+        self.assertEqual(look("yoga"), {"state": "none"})
+        self.assertEqual(call("GET", "/__scheduled?cron=0+*+*+*+*")[0], 200)
+        rows, days = links.sql("SELECT * FROM searches", "SELECT day FROM search_days")
+        self.assertEqual((rows, [d["day"] for d in days]), ([], [search.today()]))
+
+    def test_nothing_about_the_visitor_is_saved(self):
+        press("yoga", User_Agent="PRIVATEBROWSER", CF_Connecting_IP="203.0.113.9", Cookie="PRIVATECOOKIE")
+        text = json.dumps(links.sql("SELECT * FROM searches", "SELECT * FROM search_days", "SELECT * FROM settings"))
+        for word in ("PRIVATE", "203.0.113", fake_apify.TOKEN):
+            self.assertNotIn(word, text)
+        self.assertEqual(set(links.sql("SELECT * FROM searches")[0][0]), {"word", "claim", "made", "state", "run", "count", "ads"})
+
+    def test_the_api_and_mcp_never_start_a_search(self):
+        for path in ("/api/competitors?word=yoga", "/api/search?word=yoga", "/api/hooks?word=yoga"):
+            call("GET", path)
+        mcp("tools/call", {"name": "search_competitors", "arguments": {"word": "yoga"}})
+        self.assertIn("not a live search", json.dumps(mcp("tools/list")[1]))
+        self.assertEqual(FAKE.log, [])
 
 
 class FromTheApp(unittest.TestCase):
