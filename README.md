@@ -5,7 +5,6 @@ You say Yes, Edit or No to each ad, then pick your best 3.
 
 **[Open the website](https://hook-agent.pt-adhooks.workers.dev)** to try two finished examples: **AI at Work** (an AI course) and **Speak Up at Work** (a spoken English coach). Nothing you do there is saved.
 
-**3-minute video:** link coming soon
 
 [![The Create step, where you say Yes, Edit or No to each ad](site/app.webp)](https://hook-agent.pt-adhooks.workers.dev)
 
