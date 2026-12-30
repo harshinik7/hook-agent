@@ -380,7 +380,7 @@ The reviewer has already decided on some hooks. Learn their taste. Do not repeat
 <edited_by_reviewer>{json.dumps(edits, ensure_ascii=False)}</edited_by_reviewer>
 <rejected>{json.dumps([r["text"] for r in old], ensure_ascii=False)}</rejected>"""
         rules = f"""Rules for every hook:
-- About 12 words. Up to 18 is fine when the moment needs it. Never cut a good moment just to save words.
+- 12 words or fewer.
 - Use only facts, numbers and results from the offer sheet. Never invent or stretch a result.
 - Show one specific moment from this audience's day, not a general claim.
 - Do not open with the class: no "free", "webinar" or "masterclass".
@@ -724,19 +724,17 @@ def main():
     if sys.version_info < (3, 9):
         sys.exit("Stopped: this needs Python 3.9 or newer.")
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("step", nargs="?", default="app", choices=["app", "ads", "top3", "search", "help", "profit", "build", "setup", "live", "live-search", "test", "old", "demo", "check", "label"])
+    p.add_argument("step", nargs="?", default="app", choices=["app", "ads", "top3", "search", "help", "profit", "build", "setup", "live", "test", "old", "demo", "check", "label"])
     p.add_argument("words", nargs="*", help="the word to look for, with search, or the 5 numbers, with profit")
     p.add_argument("--json", action="store_true", help="for ads, top3 and search")
     p.add_argument("--yes", action="store_true", help="for build: use your saved words, even when the website has other words")
     p.add_argument("--port", type=int, default=8000)
     p.add_argument("--no-browser", action="store_true")
     a = p.parse_args()
-    if a.words and a.step not in ("search", "profit", "live-search"):
-        p.error(f'"{a.words[0]}" is only for search, profit or live-search')
+    if a.words and a.step not in ("search", "profit"):
+        p.error(f'"{a.words[0]}" is only for search or profit')
     if a.step == "search" and len(a.words) > 1:
         p.error('put quotes around the words, like this: search "free class"')
-    if a.step == "live-search" and len(a.words) > 1:
-        p.error("type only on or off")
     if a.yes and a.step != "build":
         p.error("--yes works only with build")
     if a.json and a.step not in ("ads", "top3", "search"):
@@ -756,9 +754,6 @@ def main():
         elif a.step == "build":
             import build_site
             build_site.main(a.yes)
-        elif a.step == "live-search":
-            import links
-            links.live_search(*a.words)
         elif a.step in ("setup", "live"):
             import links
             {"setup": links.setup, "live": links.live}[a.step]()

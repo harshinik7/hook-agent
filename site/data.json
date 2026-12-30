@@ -595,23 +595,6 @@
    ]
   },
   {
-   "title": "Point to a job",
-   "text": "They tie the class to getting a job or internship, which is what many readers want most.",
-   "ids": [
-    "L1319297410248736",
-    "L2020006605595943",
-    "L1180387721044130",
-    "L946000785174880",
-    "L1342113251332893",
-    "L1198823739246059"
-   ],
-   "example": "L1319297410248736",
-   "second": "L2020006605595943",
-   "why": "A job is a big reason to join a class.",
-   "skip": "You cannot promise a job. We cannot, so we do not use it.",
-   "ours": []
-  },
-  {
    "title": "Warn about falling behind",
    "text": "They say the old way of working is no longer enough, so the reader may stop out of worry.",
    "ids": [
@@ -631,6 +614,23 @@
     9,
     12
    ]
+  },
+  {
+   "title": "Point to a job",
+   "text": "They tie the class to getting a job or internship, which is what many readers want most.",
+   "ids": [
+    "L1319297410248736",
+    "L2020006605595943",
+    "L1180387721044130",
+    "L946000785174880",
+    "L1342113251332893",
+    "L1198823739246059"
+   ],
+   "example": "L1319297410248736",
+   "second": "L2020006605595943",
+   "why": "A job is a big reason to join a class.",
+   "skip": "You cannot promise a job. We cannot, so we do not use it.",
+   "ours": []
   },
   {
    "title": "Make starting feel easy",

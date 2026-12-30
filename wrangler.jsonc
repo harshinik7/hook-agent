@@ -12,7 +12,7 @@
   "assets": { "directory": "./site", "binding": "ASSETS" },
   // The MCP server reads the skills as plain text.
   "rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": true }],
-  // Every hour: delete live search results older than 24 hours. The Apify token is a Cloudflare secret, so it is not in this file.
+  // Every hour: delete the counts of yesterday. The Claude key is a Cloudflare secret called ANTHROPIC_API_KEY, so it is not in this file.
   "triggers": { "crons": ["0 * * * *"] },
   // "python3 agent.py setup" fills in the id.
   "d1_databases": [{ "binding": "DB", "database_name": "hook-agent-links", "database_id": "4f3b705b-47b2-4f5b-b2dc-b3caa7f240fa" }]

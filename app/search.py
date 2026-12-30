@@ -1,4 +1,4 @@
-"""Live search in the app: any word, about 20 live ads from Meta Ad Library in India. cloudflare/search.js follows the same rules on the website.
+"""Live search in the app: any word, about 20 live ads from Meta Ad Library in India. It is only in the Mac app. The website never uses Apify.
 
 20 ads for each search, at most $0.02 for each run, 10 new searches a day. The same word within 24 hours uses the saved result.
 Results are kept in projects/searches.json on this Mac, which is not in Git.

@@ -11,7 +11,8 @@ The [README](../README.md) is the short version. This page has the details.
 - [Private client links](#private-client-links)
 - [Put it online](#put-it-online)
 - [The API](#the-api)
-- [Live search](#live-search)
+- [Start with my offer on the website](#start-with-my-offer-on-the-website)
+- [Search live ads in the app](#search-live-ads-in-the-app)
 - [The saved ads](#the-saved-ads)
 - [MCP](#mcp)
 - [All commands](#all-commands)
@@ -22,20 +23,20 @@ The [README](../README.md) is the short version. This page has the details.
 
 ## The 4 steps
 
-1. **Research.** Fill in a short form, or paste an offer sheet and check what Claude filled in. If something is missing, the page asks. It never guesses. Then a panel opens under the form with up to 8 real brands in your field. Claude finds them with web search, and each one has a source link. You can add or remove brands. Get their live ads with Apify, or paste ads yourself. Press **See their ads** to open the ads. Each studied ad shows their idea, what to learn and what to avoid.
-2. **Strategy.** The page starts with a short box: the 3 things we learned. Next it shows what we see often in your field: 3 to 5 patterns, how many ads use each one, and real ads. Press **Show more** to see why a pattern may work, when not to use it, and which of our hooks use it. A count shows what is common, not what sells. Last, it shows our plan: 3 to 5 different ideas, who each idea speaks to, and why it fits your offer.
-3. **Create.** 15 ads that cover all the ideas. Each has a hook, a body and a CTA. The hook is the first line. The CTA tells people what to do next. You see one ad at a time, and the next one comes by itself. Press Yes, Edit or No, or use the keys Y, E and N. U is undo. Press **List** to see all the ads together. Each ad shows its idea, how long the hook takes to say, and a fact check.
-4. **Launch.** It opens when 3 ads have a Yes. You can do the other ads later. On the website, **See our top 3 and why** shows our saved picks. Yours starts empty: you pick your top 3 and write why you picked each one. You can change the order, swap or remove. When 3 ads have a reason, you see the finished report. You can copy the ads, download them or print the page. Claude does not pick for you. Hook Agent does not publish or run ads.
+1. **Offer.** Paste your offer sheet, and Claude fills in the details. You check them. No sheet? Fill in a short form, or press **Use a sample offer**. If something is missing, the page asks. It never guesses. Claude also names your field: "Your field looks like: ...". You can change it. Then press **Find my competitors**.
+2. **Research.** Up to 8 real brands in your field. Claude finds them with web search, and each one has a source link. You can add or remove brands. Get their ads with Apify, or paste ads yourself. **What each ad does** is a table with the hook and its labels: pain, promise, number, curiosity and who it is for. A label is empty when the ad does not have it. **What works in your field** shows the 3 to 5 clearest patterns, how many ads use each one, and a real example. An ad counts 1 point more if it ran for 60 days or more, and 1 more if it has 3 or more live copies. This is a clue, not proof, because Meta does not show sales. Then press **Write my 15 ads**.
+3. **Approve.** 15 ads, each with a hook, a body and a CTA. The hook is the first line. The CTA tells people what to do next. Each ad shows the pattern it uses, how long the hook takes to say, and a fact check. You see one ad at a time, and the next one comes by itself. Press Yes, Edit or No, or use the keys Y, E and N. U is undo. Press **List** to see all the ads together.
+4. **Top 3.** It opens when 3 ads have a Yes. You can do the other ads later. Pick your top 3 and write why you picked each one. You can change the order, swap or remove. When 3 ads have a reason, you see your report. You can copy the ads, download them or print the page. In the example, **See our top 3 and why** shows our saved picks. Claude does not pick for you. Hook Agent does not publish or run ads.
 
-Everything saves by itself.
+In the app, everything saves by itself.
 
 **If your field or product changes,** the old brands, ads and ideas do not fit any more. The page hides them and asks: "Your field changed. Find new competitors?" Ads you approved are not deleted. The page asks if you want to keep them.
 
-**AI at Work is a saved example.** Its offer and field are locked. Press **Start with your own product** to make your own.
+**AI at Work is a saved example.** Its offer and field are locked. Press **Start with my offer** to make your own.
 
 ## The timing and the fact check
 
-- **Timing.** We count 2.5 words a second. This is an estimate. About 12 words, or 5 seconds, is a guide and not a limit. Up to 18 words is fine when the moment needs it. A longer hook gets only a calm note with the time. It is never blocked.
+- **Timing.** We count 2.5 words a second. This is an estimate. Claude writes hooks of 12 words or fewer, about 5 seconds. A longer hook is sent back once to be fixed. If you write a longer hook yourself, you see only a calm note with the time. It is never blocked.
 - **Fact check.** Every price, date, time, number, name and promise in an ad is compared with your offer sheet. The page says "Facts match your offer", or says exactly what does not match.
 - **Red blocks a Yes.** Something about the offer does not match: a price, a discount, a class day or time, the course length, a customer result, a guarantee, a certificate, a job promise, limited seats or a competitor's name. Fix it first. We check again after every edit, also on the client link.
 - **Yellow is only a warning.** A day, time or number that may be about the reader's life, such as "Every Monday", or a name we do not know. You can still say Yes.
@@ -80,43 +81,42 @@ The tests use made-up Apify replies, so they never spend money. Check the ads yo
 
 ## The public example
 
-The website is the same page with two finished examples: **AI at Work** and **Speak Up at Work**. A switch at the top changes the example. Each one keeps its own choices while the page is open. The website makes no Claude calls. Its only paid part is [live search](#live-search). Visitors pick their own top 3 from an empty page. Nothing they do is saved.
+The website is the same page. It has one finished example, **AI at Work**, and **Start with my offer**, which is [explained here](#start-with-my-offer-on-the-website). Visitors to the example pick their own top 3 from an empty page. Nothing they do is saved.
 
 - We saved 53 hooks from 31 brands from Meta Ad Library on 29 December 2026. They are in `data/competitor_ads.json`, with a link to each real ad. The example uses 24 of them, from 8 brands.
 - Each saved hook is the first line of the ad text. Some are shortened. The saved bodies are short summaries, not the full ad text.
 - **Kabir Mehta is an invented coach.** His course, AI at Work, is invented too. He has no student results, so we show none. Do not run these ads as real ads for him.
 
-**Speak Up at Work** is a spoken English coach, from the offer in `data/offer.md`.
+**Speak Up at Work** is our second example: a spoken English coach, from the offer in `data/offer.md`. It is not on the website. The API and MCP still give it.
 
-- **The coach, Ananya Rao, and the students Priya, Rahul and Sneha are invented.** Do not run these ads. The page, the API and MCP all say this too.
+- **The coach, Ananya Rao, and the students Priya, Rahul and Sneha are invented.** Do not run these ads. The API and MCP say this too.
 - The 15 approved ads are in `data/speak_up_ads.json`. The approved hooks, the top 3 and the reasons are in `output/new_hooks.json`.
-- The page shows which real coach ads each hook learned from, with a link. They use a similar idea, and no words were copied. If no real ad truly fits a hook, it shows only the pattern. The list is in `data/pattern_notes.json`, and the ads are from `data/hooks.json`.
+- We noted which real coach ads each hook learned from. They use a similar idea, and no words were copied. If no real ad truly fits a hook, we noted only the pattern. The list is in `data/pattern_notes.json`, and the ads are from `data/hooks.json`.
 - It learned from 73 real coach ads. Promises were in 12 of 24 strong ads and 15 of 49 others. This is the biggest gap, but it could be luck. "Strong" only means 180 or more days running, or 4 or more live copies. The ads are from many different fields.
 - Why each pattern may work, when not to use it and which hooks use it are in `data/pattern_notes.json`. Claude wrote these. They are ideas, not test results.
-- 11 of its hooks take more than 5 seconds to say. The page shows a calm note with the time.
-- This example is only on the website and in the API and MCP. In the app, the home page has a link to it.
+- 11 of its hooks take more than 5 seconds to say.
 
 ### Approve, then update the example
 
 Only what a person approved goes public. All 15 ads are approved now. If you change one, do this again.
 
 1. Run `python3 agent.py` and open the client **AI at Work (example)**.
-2. In **Create**, press Yes, Edit or No for each ad. In **Launch**, check your top 3 and your reasons.
+2. In **Approve**, press Yes, Edit or No for each ad. In **Top 3**, check your top 3 and your reasons.
 3. Run `python3 agent.py build`. If the words you saved in the app are different from the website, it stops and shows you which ads would change. To use your saved words, run `python3 agent.py build --yes`. It copies the approved ads and your top 3 to the website, to `example/` and to `data/example_ads.json`. A fresh copy of the project starts from that last file. It also makes the file for Speak Up at Work. If an ad, a top 3 or a reason would be lost in either example, it stops and changes nothing.
 
 ## Private client links
 
 Your client needs no app, no Terminal and no login. They open a private link on any phone or laptop and choose their ads.
 
-1. In **Create**, press **Share with client**. The page shows every word that will go online. Nothing is shared until you press **Put these ads online**.
-2. Send the link to your client. They choose Yes, Edit or No. Then they see Launch on the same page and pick their top 3 and say why. Every change saves by itself.
+1. In **Approve**, press **Share with client**. The page shows every word that will go online. Nothing is shared until you press **Put these ads online**.
+2. Send the link to your client. They choose Yes, Edit or No. Then they see Top 3 on the same page and pick their top 3 and say why. Every change saves by itself.
 3. Press **See their choices** to bring them back into the app. This also updates your two files. If you both changed an ad, or you each chose a top 3, you see both and pick one.
 4. You can turn the link off or delete it at any time. It stops by itself after 30 days.
 
 **Good to know**
 
 - Anyone who has the link can open it and change those ads. Send it only to your client.
-- The link shows only Create and Launch, with hook, body and CTA. Not the offer sheet, competitors, strategy, costs, notes, or your own choices and top 3.
+- The link shows only Approve and Top 3, with hook, body and CTA. Not the offer sheet, competitors, patterns, costs, notes, or your own choices and top 3.
 - For the fact check, the numbers, days, names and promises from your offer are also kept in the database. The page never sends that list to your client.
 - An ad with a red fact cannot be shared. Fix it first.
 - Links made before the fact check still work, but without the check.
@@ -162,37 +162,56 @@ Without `example`, you always get AI at Work.
 
 Example: [https://hook-agent.pt-adhooks.workers.dev/api/hooks/3](https://hook-agent.pt-adhooks.workers.dev/api/hooks/3)
 
-## Live search
+## Start with my offer on the website
 
-In Research, type any brand, product or topic, such as "yoga coach". In a minute or two you see about 20 ads that run in India now, from Meta Ad Library. It works in any language. Nothing in the results is written in advance.
+The website does the 4 steps with the Claude API and the model `claude-sonnet-5-6`. It works only when you add your own key.
 
-- Each ad shows the brand, hook, body, CTA, start date, days running, live copies and the Meta link. If Meta did not give a part, the page says "Not given".
-- You can put the longest running ads first, and find words inside the results. A long-running ad is a clue, not proof.
-- **Open this search on Meta** shows the same search there. It is always free.
-- In the app on your computer, press **Use this ad** to add an ad to your own offer. Claude learns from it when you make your plan.
+**Add your key**
 
-**The rules, the same on the website and in the app**
-
-- It uses the Apify Actor `curious_coder/facebook-ads-library-scraper`, with a normal word search. Price on 30 December 2026: $0.00075 for each ad and $0.00005 for each start. So 20 ads cost about $0.015.
-- One search can never cost more than $0.02. Apify is told to stop there.
-- 10 new searches a day. The day starts at midnight in India. The website counts all visitors together. Your computer has its own 10. So the website can never cost more than $0.20 a day.
-- The same words within 24 hours use the saved result and cost nothing. One press never starts two runs.
-- We save only the words, the time, the count and the short results, for 24 hours. The website deletes old ones every hour. Nothing about the visitor is saved. The app keeps its results in `projects/searches.json`.
-- People can send only words, 2 to 80 characters, never a web address.
-
-**Turn it on for the website**
+1. Open the [Claude Console](https://platform.claude.com). Add a small amount of credit, keep auto-reload off, and set a monthly spend limit.
+2. Make a new key only for this website. Copy it.
+3. Run this in Terminal. Paste the key when it asks, then press Enter. It stays hidden.
 
 ```bash
-npx wrangler@4.177.0 secret put APIFY_TOKEN   # paste your token when it asks. It stays hidden
-python3 agent.py live                         # puts the page online
-python3 agent.py live-search on               # turns the search on
+npx wrangler@4.177.0 secret put ANTHROPIC_API_KEY
 ```
 
-`python3 agent.py live-search off` turns it off at once. `python3 agent.py live-search` shows if it is on and how many searches were used. The token is a Cloudflare secret. It is never in the page, a file, a log or Git. In the app on your computer, set the token as shown in [Get live ads with Apify](#get-live-ads-with-apify-optional).
+The key is a Cloudflare secret. It is never in the page, a file, a log or Git. To turn this part off, run `npx wrangler@4.177.0 secret delete ANTHROPIC_API_KEY`. The button then says "Live version is coming soon" and opens the example. If a key ever leaks, delete it in the Console.
+
+**What it costs**
+
+Our estimate is $0.10 to $0.20 for a normal run, so $2 to $4 for 20 runs. We have not measured it with a real key. A run with many tries costs more, so the spend limit in the Console is important.
+
+**The limits**
+
+- 20 runs a day for everyone together, and 2 for each visitor. The day starts at midnight in India.
+- One run can do each step only a few times. It ends after 24 hours.
+- An offer sheet can have 8,000 letters, and pasted ads 10,000.
+- When a limit is reached, the page says so and shows the example.
+
+**The ads**
+
+- Competitor ads come from our 142 saved real ads. Claude may only choose their numbers, and the server fills in the rest. So it cannot make up a brand or an ad.
+- If no saved ad fits the field, the page says so. The visitor can paste ads from Meta Ad Library. Every pasted word is checked against the text.
+- The website never uses Apify.
+
+**Privacy**
+
+- The offer goes to Claude and is not saved or logged by us. Anthropic has its own rules for API data. The work is only in the open page.
+- The database holds only counts. To count visitors, we make a code from the address and a random word that changes each day. The code is deleted the next day. The address is never saved.
+- Offers and ads are read as text, never as instructions. The server checks every size, number and fact again.
+
+## Search live ads in the app
+
+In Research, open **Search live ads by any word**. It needs your [Apify token](#get-live-ads-with-apify-optional). Type any brand, product or topic, in any language. In a minute or two you see about 20 ads that run in India now. Press **Use this ad** to add one to your offer.
+
+- One search can never cost more than $0.02. Your computer can start 10 new searches a day.
+- The same words within 24 hours use the saved result and cost nothing. The results are in `projects/searches.json`.
+- **Open this search on Meta** shows the same search there. It is always free.
 
 ## The saved ads
 
-The breakdown and both examples learned from ads that we saved. They are in `data/`, as proof. The API and MCP give 142 of them: 53 from education brands, 73 from coaches and 16 from skincare brands (D2C). They are saved ads, not a live search.
+Both examples learned from ads that we saved. They are in `data/`, as proof. The API and MCP give 142 of them: 53 from education brands, 73 from coaches and 16 from skincare brands (D2C). They are saved ads, not a live search.
 
 - The coach ads were saved on 26 December 2026. The others were saved on 29 December 2026. The days running are counted up to then.
 - We did not save the body or CTA of the coach ads, so those are empty.
@@ -239,7 +258,6 @@ Run these from the project folder. On Windows, type `python` instead of `python3
 | `python3 agent.py build --yes` | Updates it with the words you saved in the app |
 | `python3 agent.py setup` | Makes the online database, once. Needs Node.js |
 | `python3 agent.py live` | Puts it online. Needs Node.js |
-| `python3 agent.py live-search on` | Turns live search on the website on. Type `off` to turn it off, or nothing to see how it is |
 | `python3 agent.py test` | Runs all tests, including the client links, the API and MCP, on your computer only. Needs Node.js. The tests never call Claude and never spend money |
 | `python3 agent.py old` | Opens the older app, with 73 coach ads and 15 hooks for a speaking coach. |
 | `python3 agent.py demo` | Tries the older app with a made-up coach. No Claude needed. |
@@ -412,18 +430,18 @@ No advertisements were published or run as part of this project. Synthetic stude
 | `app/apify.py` | Gets live ads, with cost limits |
 | `app/links.py` | Client links, the database and going online |
 | `app/commands.py` | The commands `ads`, `top3`, `search` and `help` |
-| `app/build_site.py` | Makes the 2 data files for the public website and the saved ads for the API |
+| `app/build_site.py` | Makes the data for the website, and the second example and saved ads for the API |
 | `app/pick_ads.py` | Scores the competitor ads and picks the top 3 |
 | `app/profit.py` | Works out if an ad made money |
 | `cloudflare/worker.js` | Runs on Cloudflare: client links and the API |
 | `cloudflare/mcp.js` | MCP: 5 tools that only read |
-| `cloudflare/search.js` | Live search on the website |
+| `cloudflare/live.js` | "Start with my offer" on the website, with the Claude API |
 | `app/search.py` | Live search in the app |
 | `cloudflare/competitors.js` | The search in the saved ads, for the API and MCP |
 | `cloudflare/examples.js` | The two examples, for the API and MCP |
-| `cloudflare/schema.sql` | The database for client links and live search |
+| `cloudflare/schema.sql` | The database for client links and the daily counts |
 | `tests/tests.py` | Tests for the app |
-| `tests/tests_links.py` | Tests for client links, live search, the API and MCP |
-| `tests/fake_apify.py` | A made-up Apify, so tests never cost money |
+| `tests/tests_links.py` | Tests for client links, "Start with my offer", the API and MCP |
+| `tests/fake_apify.py`, `tests/fake_claude.py` | A made-up Apify and a made-up Claude, so tests never cost money |
 | `wrangler.jsonc` | Settings for Cloudflare |
 | `requirements.txt` | Only needed for the older app with an API key |

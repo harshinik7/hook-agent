@@ -18,7 +18,6 @@ python3 agent.py profit 10000 100 30 10 12999   Work out profit from ad spend, c
 python3 agent.py build           Update the public example. It stops and shows you when words would change. Add --yes to change them.
 python3 agent.py setup           Make the online database, once.
 python3 agent.py live            Put the page, the links, the API and MCP online.
-python3 agent.py live-search on  Turn live search on the website on. Type off to turn it off, or nothing to see how it is.
 python3 agent.py test            Run all tests.
 
 Add --json to ads, top3 or search to get JSON."""
@@ -76,7 +75,7 @@ def run(step, word="", as_json=False):
 # ---------- the prompts inside the app, for PROMPTS.md ----------
 
 WHERE = [("app/studio.py", "read_sheet", "Read a pasted offer sheet"), ("app/studio.py", "work_out_field", "Name the field"), ("app/studio.py", "find_brands", "Find competitors"),
-         ("app/studio.py", "paste_ads", "Split pasted ads"), ("app/studio.py", "break_down", "Study each competitor ad"), ("app/studio.py", "study", "Find what works in the field"),
+         ("app/studio.py", "paste_ads", "Split pasted ads"), ("app/studio.py", "break_down", "Study each competitor ad"), ("app/studio.py", "study_ads", "Find what works in the field"),
          ("app/studio.py", "make_plan", "Plan the ideas, and match ads to them"), ("app/studio.py", "write", "Write 15 ads, and fix problems"),
          ("app/studio.py", "ask_list", "Ask again when an answer cannot be used"),
          ("agent.py", "label", "Older app: label the hooks and find patterns"), ("agent.py", "ask_for_hooks", "Older app: write, pick and fix hooks"), ("agent.py", "ask_for_list", "Older app: ask again when an answer cannot be used"),
@@ -102,4 +101,6 @@ def prompts():
                         found.append((n.lineno, text))
         if found:
             out.append((f"{title} ({file}, {name})", [t for _, t in sorted(set(found))]))
+    live = (agent.ROOT / "cloudflare" / "live.js").read_text(encoding="utf-8")   # the website asks Claude in fewer, shorter steps
+    out.append(("The website: every prompt (cloudflare/live.js)", [t for pair in re.findall(r'const RULE = "(.*?)";|(?:\bask: |const rules = |, sheet = )`(.*?)`', live, re.S) for t in pair if t]))
     return out

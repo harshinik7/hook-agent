@@ -1,19 +1,18 @@
 # Hook Agent
 
-You tell Hook Agent what you sell. It studies real ads from other brands and writes 15 new ads for you.
+Paste your offer. Hook Agent studies real ads in your field and writes 15 new ads for you.
 You say Yes, Edit or No to each ad, then pick your best 3.
 
-**[Open the website](https://hook-agent.pt-adhooks.workers.dev)** to try two finished examples: **AI at Work** (an AI course) and **Speak Up at Work** (a spoken English coach). Your choices there are not saved.
+**[Open the website](https://hook-agent.pt-adhooks.workers.dev)** and press **Start with my offer**, or look at a finished example: **AI at Work**, an AI course.
 
-
-[![The Create step, where you say Yes, Edit or No to each ad](site/app.webp)](https://hook-agent.pt-adhooks.workers.dev)
+[![The Approve step, where you say Yes, Edit or No to each ad](site/app.webp)](https://hook-agent.pt-adhooks.workers.dev)
 
 ## How it works
 
-1. **Research:** fill in your offer and see who else is talking to your customers. You can also use **live search**: type any brand, product or topic and see ads that run in India now.
-2. **Strategy:** see what we often see in those ads, and 3 to 5 ideas for your own.
-3. **Create:** get 15 ads. Press Yes, Edit or No. A fact check looks for anything that is not in your offer.
-4. **Launch:** pick your top 3, say why, then copy or download your ads. Hook Agent does not publish them.
+1. **Offer:** paste your offer sheet, or fill in a short form. Claude fills in the details and names your field. You check them.
+2. **Research:** see real ads from brands in your field, what each ad does, and the 3 to 5 clearest patterns.
+3. **Approve:** get 15 ads. Press Yes, Edit or No. A fact check looks for anything that is not in your offer.
+4. **Top 3:** pick your top 3, say why, then copy or download your ads. Hook Agent does not publish them.
 
 Each ad has a **hook** (the first line), a **body** (the main text) and a **CTA** (what to do next).
 
@@ -31,14 +30,21 @@ The app opens in your browser. To stop it, press Control and C in Terminal. On W
 
 ## Make ads for a new offer
 
-1. In the app, press **Start with your own product** and type your brand name.
-2. Fill in the form, or paste an offer sheet. Press **Find competitors**.
-3. Add real ads. Search live ads and press **Use this ad**, which needs [your Apify token](docs/guide.md#live-search). Or press **Paste ads yourself**, which is free.
-4. Press **Continue to strategy**. Claude studies the ads and shows 3 to 5 ideas.
-5. Go on to **Create**. Claude writes 15 ads. Say Yes to at least 3.
-6. In **Launch**, pick your top 3 and write why.
+1. Press **Start with my offer** and paste your offer sheet. Press **Fill in the details** and check them.
+2. Press **Find my competitors**. Claude looks for real brands in your field.
+3. Add their real ads. Press **Get ads**, which needs [your Apify token](docs/guide.md#get-live-ads-with-apify-optional) and shows the cost first. Or press **Paste ads yourself**, which is free.
+4. Look at the patterns. Press **Write my 15 ads**. It takes about 2 minutes.
+5. Say Yes to at least 3 ads. In **Top 3**, pick your best 3 and write why.
 
-Your own offers stay on your computer, in the `projects/` folder. They never go to GitHub.
+In the app, your offers stay in the `projects/` folder on your computer. They never go to GitHub.
+
+## Your offer on the website
+
+- The website does the same 4 steps with the Claude API. Your offer is sent to Claude to write your ads. We do not save it.
+- Your work is only in the open page. Copy or download it before you close the page.
+- Competitor ads come from our 142 saved real ads, and only when they fit your field. If none fit, the page says so and you can paste ads from Meta Ad Library.
+- There are 20 runs a day for everyone together, and 2 for each visitor.
+- The owner must [add a key](docs/guide.md#start-with-my-offer-on-the-website) first. Without it, the button says "Live version is coming soon".
 
 ## Our top 3 hooks
 
@@ -48,7 +54,7 @@ Your own offers stay on your computer, in the `projects/` folder. They never go 
 | 2 | Never used AI? Good. No bad habits to fix. | Rahul 2 saal client calls pe chup raha. 8 weeks baad, weekly client call wahi lead karta hai. |
 | 3 | Busy all day. Why does your real work start at 6 PM? | For everyone on the team call thinking, "Please, mera naam mat lena." |
 
-A person picked these. The reasons are on the website, in Launch.
+A person picked these. The reasons for AI at Work are on the website, in Top 3. Speak Up at Work, a spoken English coach, is our second example. It is only in the API and MCP.
 
 ## 3 things we learned
 
@@ -63,7 +69,7 @@ We learned this from 97 of our 142 saved ads: 73 from coaches and 24 from educat
 - The courses, the coach and the students in the examples are invented. Please do not run these ads.
 - A long-running ad is a clue, not proof. Nobody outside the brand can see its sales.
 - Our ads have not run yet, so we have no results.
-- Live search can start 10 new searches a day on the website, because each one costs money. After that, a button opens the same search on Meta.
+- Our saved ads cover courses, coaches and skincare. For other fields on the website, you need to paste ads.
 - The fact check compares words and numbers. It cannot tell if a sentence is true, so please read each ad.
 
 ## API and MCP
@@ -88,5 +94,5 @@ More: [the full guide](docs/guide.md) and [every prompt we used](PROMPTS.md).
 
 ## What I would build next
 
-- A step after Launch that shows which ads made money, with [`profit.md`](skills/profit.md).
-- A website version for your own offer. It is planned, but not built, because each run costs money.
+- A step after Top 3 that shows which ads made money, with [`profit.md`](skills/profit.md).
+- More saved ads, so the website knows more fields.

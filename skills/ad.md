@@ -6,7 +6,7 @@ Turns one approved hook into a full ad with three parts: Hook, Body and CTA. CTA
 
 ## What it needs from you
 
-- One hook you said Yes to. About 12 words is a good guide, and up to 18 is fine. We say about 2.5 words a second
+- One hook you said Yes to. It has 12 words or fewer, so it takes about 5 seconds to say
 - The idea it belongs to, and who that idea speaks to
 - The offer sheet
 - What people should do next, such as join a free webinar

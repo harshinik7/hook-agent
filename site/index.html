@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Search live ads. See how one offer becomes 15 new ones. You choose the best 3.">
+<meta name="description" content="Paste your offer. See your competitors. Get 15 new ads.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#171614">
 <title>Hook Agent</title>
@@ -104,13 +104,13 @@ main { padding:0 var(--gap) 56px } .home { display:grid; grid-template-columns:m
 .three { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px 36px; margin-top:20px } .three dt { margin-bottom:4px } .three dd { line-height:1.55 }
 .chips { display:flex; flex-wrap:wrap; gap:8px } .chips .btn { text-transform:none }
 
-/* 2 Strategy */
+/* 2 Research: patterns */
 .patterns li { display:grid; grid-template-columns:44px minmax(0,1fr) minmax(0,1.1fr); gap:10px 28px; padding:30px 0; border-top:1px solid var(--line) } .patterns li:last-child { padding-bottom:0 } .patterns .mono:first-child { padding-top:6px } .patterns h3 + p { margin:8px 0 } .patterns blockquote { padding:4px 0 4px 26px; border-left:3px solid var(--peri); align-self:start } .patterns .quote { font-size:clamp(21px,1.7vw,24px); margin-bottom:8px } .patterns blockquote .meta { margin:0 }
 .more .open, .more[open] .shut { display:none } .more[open] .open { display:inline } .patterns .more { grid-column:2 / -1 } .patterns .more .three { margin:8px 0 26px } .both { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 36px } .both .mono:first-child { padding:0 0 8px } .uses ul { display:grid; gap:8px } .patterns .uses li { display:block; padding:0; border:0 }
 .learnt ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px 36px } .learnt li { display:grid; gap:6px; align-content:start } .labels { display:grid; gap:6px; margin-top:16px } .labels > div { display:grid; grid-template-columns:110px minmax(0,1fr); gap:12px; align-items:baseline }
 .ideas li { padding:34px 0; border-top:1px solid var(--line) } .ideas li:first-child { border:0; padding-top:0 } .ideas li:last-child { padding-bottom:0 } .ideas .name { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 20px } .ideas h3 { font-size:clamp(28px,2.9vw,38px); font-weight:300; line-height:1.15 } .ideas .name .mono:last-child { margin-left:auto }
 
-/* 3 Create */
+/* 3 Approve */
 .bar { position:sticky; top:calc(var(--head,66px) + 8px); z-index:4; display:flex; flex-wrap:wrap; align-items:center; gap:4px 18px; padding:7px 10px 7px 20px; min-height:60px; justify-self:center; width:min(100%,800px); border-radius:12px; background:#2B2926; border:1px solid #4A463F; color:#FFFCEE } .bar b { font-weight:500; font-variant-numeric:tabular-nums; white-space:nowrap } .bar > .plain { margin-left:auto; padding:0 12px; color:#CFCFFB } .bar .plain:disabled { color:#D2CDBE }
 .filters { display:flex; gap:2px } .filters button { min-height:44px; padding:0 14px; border:0; border-radius:7px; background:none; color:#FFFCEE; cursor:pointer; white-space:nowrap } .filters button:hover { background:#3B3833 } .filters [aria-pressed=true] { background:var(--cream) !important; color:#171614 }
 .ads { display:grid; gap:12px } .ad { display:grid; grid-template-columns:40px minmax(0,1fr) 132px; gap:12px clamp(16px,2.4vw,36px); padding:clamp(22px,3vw,42px); scroll-margin-top:calc(var(--head,66px) + 84px); overflow-wrap:anywhere } .ad:focus { outline:3px solid var(--peri); outline-offset:3px }
@@ -129,7 +129,7 @@ main { padding:0 var(--gap) 56px } .home { display:grid; grid-template-columns:m
 #savedtop .because { max-width:44em } #savedtop .cta + .mono { margin-top:14px } .learned { width:100% } .learned ul { display:grid; gap:18px; padding:10px 0 6px } .made { display:grid; gap:0 } .made > li { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:14px 48px; padding:26px 0; border-top:1px solid var(--line) } .made ul { display:grid; gap:18px }
 .keys { text-align:center } @media (hover:none) { .keys { display:none } }
 
-/* 4 Launch: three places, then the finished report */
+/* 4 Top 3: three places, then the finished report */
 .places { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px } .place { display:grid; align-content:start; gap:14px; padding:24px; border-radius:14px; background:#F9F4E2; border:1px solid var(--line); min-width:0; overflow-wrap:anywhere } .place.empty { min-height:210px; align-content:center; justify-items:center; text-align:center; background:none; border:2px dashed var(--edge) } .place.on { border-color:#171614; box-shadow:inset 0 0 0 1px #171614; background:var(--peri) } .place .hook { font:400 25px/1.22 var(--serif); letter-spacing:-.01em } .place .tools { display:flex; flex-wrap:wrap; gap:0 18px } .place label { margin-bottom:6px }
 .options { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr)); gap:12px } .option { display:grid; gap:10px; align-content:start; width:100%; height:100%; padding:24px; border:1px solid var(--line); border-radius:12px; background:#F9F4E2; text-align:left; cursor:pointer; overflow-wrap:anywhere } .option:hover:not(:disabled) { border-color:#171614; background:var(--soft) } .option:disabled { cursor:default } .option .hook { font:400 25px/1.22 var(--serif); letter-spacing:-.01em } .option .say { font-size:17px } .option .add { justify-self:start; margin-top:4px; padding:7px 14px; border:1px solid var(--edge); border-radius:6px; font:400 15px/1.4 var(--mono); text-transform:uppercase } .option:disabled .add { border-color:transparent; padding-inline:0 }
 .first { display:grid; gap:14px } .first > li { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr); border-radius:clamp(18px,2vw,26px); overflow:hidden; background:var(--card) } .show { display:grid; align-content:space-between; gap:32px; padding:clamp(24px,3.4vw,50px); border-radius:0; overflow-wrap:anywhere } .first li:nth-child(2) .show { background:linear-gradient(#FFFCEE 20%,#F9E9A2) } .first li:nth-child(3) .show { background:linear-gradient(#FFFCEE 20%,#CBE9CF) }
@@ -175,6 +175,9 @@ footer { padding:0 var(--gap) 40px; text-align:center }
   .first { display:block; margin:0 0 12pt } .first > li { display:block; border-top:1px solid #ccc !important; padding:8pt 0 !important; break-inside:avoid } .show { display:block } .show .hook { font-size:16pt; line-height:1.15; margin:0 0 4pt } .say { font-size:9.5pt; max-width:none } .show .cta { border:0; padding:0; margin-top:3pt } .side { display:block; padding:3pt 0 0 } .side .because { font-size:9.5pt; margin:0 }
   .sheet > .body { margin-top:4pt } .list { columns:2; column-gap:22pt } .list li { display:block; padding:6pt 0; font-size:8.5pt; line-height:1.35; break-inside:avoid } .list .hook { font-size:11.5pt; margin-bottom:2pt } .list .say { font-size:8.5pt } .list .cta { font-size:8.5pt; margin-top:2pt } .mono { font-size:7.5pt }
 }
+.begin { display:grid; justify-items:center; gap:14px } .h2 { font:300 clamp(30px,3.2vw,42px)/1.12 var(--serif,Newsreader,Georgia,serif); letter-spacing:-.022em; display:block; margin-bottom:18px } #details { scroll-margin-top:calc(var(--head,66px) + 14px) } .pastebox .row { align-items:center; gap:14px 24px; margin-top:18px } .pastebox .small { margin-top:12px } .hero > .lead, .hero .lead { text-wrap:balance; max-width:44em } .plainform { display:block } .fieldsay { font-size:20px; display:block; margin-bottom:12px; font-weight:400 } .fieldsay b { font-weight:550 }
+.tablebox { overflow-x:auto } .tablebox table { width:100%; border-collapse:collapse; font-size:17px; line-height:1.45 } .tablebox th, .tablebox td { text-align:left; vertical-align:top; padding:18px 18px 18px 0; border-top:1px solid var(--line); font-weight:400; overflow-wrap:anywhere } .tablebox thead th { border:0; padding-block:0 12px; font:400 14px/1.4 "Plex Mono",ui-monospace,Menlo,monospace; text-transform:uppercase; color:var(--grey) } .tablebox tbody th { width:32% } .tablebox td { width:13.6% } .tablebox .quote { font-size:20px; margin-bottom:6px }
+@media (max-width:820px) { .tablebox thead { display:none } .tablebox table, .tablebox tbody, .tablebox tr, .tablebox td, .tablebox tbody th { display:block; width:auto; border:0; padding:0 } .tablebox tr { border-top:1px solid var(--line); padding:20px 0 } .tablebox td { margin-top:10px } .tablebox td::before { content:attr(data-name); display:block; font:400 14px/1.4 "Plex Mono",ui-monospace,Menlo,monospace; text-transform:uppercase; color:var(--grey) } .tablebox td.none { display:none } }
 </style>
 </head>
 <body>
@@ -189,35 +192,30 @@ footer { padding:0 var(--gap) 40px; text-align:center }
 
 <script>
 const MODE = document.documentElement.dataset.mode;   // "app" on the Mac, "client" on a private client link, "example" on the public website
-const mine = () => APP && !S.example;   // the example is locked, also in the app
-const APP = MODE === "app", CLIENT = MODE === "client", CALM = matchMedia("(prefers-reduced-motion:reduce)");
+const mine = () => !CLIENT && !S.example;   // your own offer. The example is locked, also in the app
+const APP = MODE === "app", WEB = MODE === "example", CLIENT = MODE === "client", CALM = matchMedia("(prefers-reduced-motion:reduce)");
 const $ = id => document.getElementById(id);
 const el = (tag, props, ...kids) => {
   const n = document.createElement(tag);
   for (const [k, v] of Object.entries(props || {})) if (k in n && k !== "list") n[k] = v; else n.setAttribute(k, v);
   n.append(...kids.flat().filter(x => x !== null && x !== undefined && x !== false && x !== "")); return n;
 };
-/* ---------- the two finished examples on the public website. Each keeps its own choices, so nothing gets mixed ---------- */
-const EXAMPLES = [{ slug: "", name: "AI at Work", file: "/data.json", what: "A course that helps working people use AI. The hooks are in English." },
-  { slug: "speak-up", name: "Speak Up at Work", file: "/speak-up.json", what: "Spoken English coaching for people at work. Most hooks mix Hindi and English." }];
-const LIVE = "https://hook-agent.pt-adhooks.workers.dev", WORLDS = {}; let which = "";   // the example on the screen
-const asked4 = () => { const slug = new URLSearchParams(location.search).get("example") || ""; return Object.hasOwn(WORLDS, slug) ? slug : ""; };
-function swapTo(slug) {   // puts this example away as it is, and takes the other one out
+/* ---------- the website keeps two things apart: the finished example, and the visitor's own offer, which lives only in this open page ---------- */
+const WORLDS = {}; let which = "";   // "" is the example, "own" is the visitor's offer
+const NEW = () => ({ web: true, example: false, offer: {}, field: "", sheet: "", brands: [], ads: [], patterns: [], ideas: [], written: [], top: [], allowed: [], unsure: [], missing: Object.keys(NEED), busy: null, error: null, undo: 0, moved: false, none: false, was: null, run: undefined });
+const asked4 = () => new URLSearchParams(location.search).has("own") ? "own" : "";
+function swapTo(slug) {   // puts this one away as it is, and takes the other one out
   if (slug === which) return;
   Object.assign(WORLDS[which], { S, past, now, filter, open: [...open], typed: { ...typed }, drafts: { ...draftChecks } });
   Object.values(lookTimers).forEach(clearTimeout); open.clear(); for (const o of [typed, draftChecks]) for (const k in o) delete o[k];
   const w = WORLDS[which = slug]; S = w.S; past = w.past || []; now = w.now ?? null; filter = w.filter || "all"; looking = "";
   (w.open || []).forEach(id => open.add(id)); Object.assign(typed, w.typed); Object.assign(draftChecks, w.drafts);
 }
-function openExample(slug, n) {   // words still being saved go first, so they stay with their own example
+function openWorld(slug, n) {   // words still being saved go first, so they stay where they belong
   Object.keys(timers).forEach(saveNow);
-  return inTurn(() => { swapTo(slug); history.pushState(null, "", (slug ? "/?example=" + slug : "/") + "#" + n); show(true); say(`This is ${EXAMPLES.find(e => e.slug === slug).name}.`); });
+  return inTurn(() => { swapTo(slug); history.pushState(null, "", (slug ? "/?own" : "/") + "#" + n); show(true); });
 }
-function switcher() {
-  if (MODE !== "example") return null;
-  return el("div", { className: "which" }, el("div", { className: "views screen", role: "group", ariaLabel: "Choose an example" }, ...EXAMPLES.map(e => { const b = button(e.name, () => openExample(e.slug, step).then(() => document.querySelector(".which [aria-pressed=true]")?.focus({ preventScroll: true })), ""); b.setAttribute("aria-pressed", String(e.slug === which)); return b; })),
-    S.note && el("p", { className: "invented" }, icon(STOP), el("span", { textContent: S.note })));
-}
+addEventListener("beforeunload", e => { const own = which === "own" ? S : WORLDS.own?.S; if (own && (own.written.length || own.ads.length || own.busy)) e.preventDefault(); });   // the work is only in this page
 let S = null, step = 0, CHECK = null;   // S is what we know about this client. CHECK is the fact check on the public website
 
 /* ---------- talking to the app on the Mac ---------- */
@@ -232,6 +230,7 @@ async function ask(action, body) {
 }
 let sending = false;
 async function run(action, body, where) {   // one change, then draw the page again. "where" shows a problem next to its button
+  if (WEB) return webRun(action, body, where);
   if (sending) return false;
   sending = true; if (where) where.textContent = "";
   try { S = await ask(action, body); drawStep(); watch(); return true; }
@@ -241,22 +240,70 @@ async function run(action, body, where) {   // one change, then draw the page ag
 let timer = 0;
 function watch() {   // ask how it is going while Claude, Apify or Cloudflare works
   clearTimeout(timer);
-  if (!S?.busy) return;
+  if (!APP || !S?.busy) return;
   timer = setTimeout(async () => {
     try {
       const got = await ask(), was = S.busy; S = got;
       if (S.busy) { const b = $("busysay"); if (b) { b.textContent = S.busy.say; $("busytime").textContent = howLong(S.busy.seconds); } if (was.say !== S.busy.say) say(S.busy.say); }
-      else { picks = null; reasons = {}; drawStep(); say(S.error ? S.error.say : "Done."); }
+      else { picks = null; reasons = {}; drawStep(); say(S.error ? S.error.say : "Done."); if (was.job === "sheet") toDetails(); }
     } catch (e) { alertBox(e.message); return; }
     watch();
   }, 1000);
 }
-const howLong = s => s < 60 ? `${s} seconds` : `${Math.floor(s / 60)} min ${s % 60} s`;
+const howLong = s => s < 60 ? many(s, "second") : `${Math.floor(s / 60)} min ${s % 60} s`;
 const say = text => { $("live").textContent = text; };
 function alertBox(text) { $("oops")?.remove(); $("work").querySelector(".head")?.after(el("div", { className: "box alert", id: "oops", role: "alert" }, el("p", { textContent: text }))); }
 
+/* ---------- your own offer on the website. The server asks Claude, and this page keeps the work ---------- */
+let LIVE = null;   // is the live version on? null until the server has said it. The key itself stays on the server
+const asking = WEB ? fetch("/live", { cache: "no-store" }).then(r => r.json()).catch(() => null).then(got => { LIVE = got?.state === "ready"; drawMain(); }) : null;
+const SENT = "Your offer is sent to Claude to write your ads. We do not save it.";
+async function askLive(w, step, body) {
+  const r = await fetch("/live/" + step, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, run: w.run }) }).catch(() => { throw new Error("Check your internet, then try again. Your work is still here."); });
+  const got = await r.json().catch(() => ({ error: "Something went wrong. Your work is still here. Please try again." }));
+  if (got.run) w.run = got.run; if (got.error || !r.ok) throw new Error(got.error || "Something went wrong. Please try again.");
+  return got;
+}
+const forAsk = w => w.ads.filter(a => a.hook).map(a => a.saved ? a.key : { id: a.key, brand: a.brand, hook: a.hook, body: a.body, days: a.days, copies: a.copies, ...(a.labels && { labels: a.labels }) });
+const inWeb = (w, a, key, own) => ({ key, saved: !own, brand: a.brand, hook: a.hook, body: a.summary || "", cta: a.cta || "", days: a.days ?? null, copies: a.copies ?? null, link: a.link, labels: a.labels });
+const brandsOf = ads => [...new Set(ads.map(a => a.brand))].map(name => ({ name, from: "saved", look: onMeta(name) }));
+function lacks(w) { w.missing = Object.keys(NEED).filter(k => !(w.offer[k] || "").trim()); w.moved = !!w.was && (w.offer.sell !== w.was.sell || w.field !== w.was.field); }
+async function studyWeb(w) {
+  tell(w, "Looking for what these ads share"); const got = await askLive(w, "study", { ads: forAsk(w) });
+  w.ads.forEach(a => { if (got.labels[a.key]) a.labels = got.labels[a.key]; }); w.patterns = got.patterns; w.studied = w.ads.map(a => a.key).join();
+}
+function tell(w, words) { w.busy.say = words; if (w === S && $("busysay")) $("busysay").textContent = words; say(words); }
+const JOBS = {   // the slow steps. Each one asks the server
+  sheet: async (w, b) => { w.sheet = b.text; tell(w, "Reading your offer"); const got = await askLive(w, "sheet", { text: b.text }); w.offer = got.offer; w.field = got.field || w.field; lacks(w); },
+  field: async w => { tell(w, "Looking at your offer"); w.field = (await askLive(w, "field", { offer: w.offer })).field; lacks(w); },
+  brands: async (w, b) => {
+    if (b?.field !== undefined) w.field = b.field.trim(); tell(w, "Looking for brands in your field"); const got = await askLive(w, "match", { offer: w.offer, field: w.field });
+    Object.assign(w, { ads: got.ads.map(a => inWeb(w, a, a.id)), patterns: [], written: [], top: [], ideas: [], none: !got.ads.length, was: { sell: w.offer.sell, field: w.field }, moved: false }); if (w === S) past = []; w.undo = 0; w.brands = brandsOf(w.ads);
+    if (w.ads.length) { w.busy.job = "study"; await studyWeb(w); }
+  },
+  paste: async (w, b) => {
+    tell(w, "Splitting the ads into hook, body and CTA"); w.pasted = b.text; const got = await askLive(w, "paste", { brand: b.brand, text: b.text }), old = new Set(w.ads.map(a => a.hook)); let n = w.ads.filter(a => !a.saved).length;
+    w.ads = [...w.ads, ...got.ads.filter(a => !old.has(a.hook)).map(a => inWeb(w, a, "p" + ++n, true))].slice(0, 48); w.pasted = ""; w.brands = brandsOf(w.ads); w.was ||= { sell: w.offer.sell, field: w.field }; w.busy.job = "study"; await studyWeb(w);
+  },
+  study: studyWeb,
+  write: async w => { if (!w.patterns.length || w.studied !== w.ads.map(a => a.key).join()) await studyWeb(w); tell(w, "Writing 15 ads and checking every fact"); const got = await askLive(w, "write", { offer: w.offer, patterns: w.patterns, ads: forAsk(w) }); w.written = got.written.map(a => ({ ...a, status: "waiting", draft: null })); w.top = []; w.undo = 0; if (w === S) { past = []; now = null; view = "one"; filter = "all"; setChecks(); } else { w.fresh = true; } },
+};
+async function webRun(action, body, where) {
+  const w = S; if (w.busy) return false; if (where) where.textContent = "";
+  if (action === "offer") { w.offer = { ...body.offer }; if (body.field !== undefined) w.field = body.field.trim(); lacks(w); drawStep(); return true; }
+  if (action === "sample") { w.offer = { ...WORLDS[""].sample.offer }; w.field = WORLDS[""].sample.field; w.sheet = ""; lacks(w); drawStep(); return true; }
+  if (action === "drop-brand") { w.ads = w.ads.filter(a => a.brand !== body.name); w.brands = brandsOf(w.ads); w.patterns = w.patterns.map(p => ({ ...p, ids: p.ids.filter(k => w.ads.some(a => a.key === k)) })).filter(p => p.ids.includes(p.example)); drawStep(); return true; }
+  if (action === "retry") { action = w.error.job; body = w.error.body; }
+  w.busy = { job: action, say: "Starting", since: Date.now(), seconds: 0 }; w.error = null; drawStep();
+  const clock = setInterval(() => { w.busy.seconds = Math.round((Date.now() - w.busy.since) / 1000); if (w === S && $("busytime")) $("busytime").textContent = howLong(w.busy.seconds); }, 1000);
+  try { await JOBS[action](w, body); } catch (e) { w.error = { job: w.busy.job, body, say: e.message }; }
+  clearInterval(clock); w.busy = null; picks = null; reasons = {};
+  if (w === S) { drawStep(); say(w.error ? w.error.say : "Done."); $("work").querySelector(w.error ? "#oops" : "h1")?.focus({ preventScroll: true }); if (action === "sheet") toDetails(); }
+  return !w.error;
+}
+
 /* ---------- small parts ---------- */
-const NAMES = ["", "Research", "Strategy", "Create", "Launch"];
+const NAMES = ["", "Offer", "Research", "Approve", "Top 3"];
 const button = (text, onclick, className = "btn") => el("button", { type: "button", className, textContent: text, onclick });
 const problem = () => el("p", { className: "bad", role: "alert" });
 const mono = (text, tag = "p") => el(tag, { className: "mono", textContent: text });
@@ -267,13 +314,13 @@ const icon = path => { const s = document.createElementNS("http://www.w3.org/200
 const TICK = "M3.5 9.5l3.5 3.5 7.5-8", CLOCK = "M9 16.2a7.2 7.2 0 100-14.4 7.2 7.2 0 000 14.4zM9 5v4.3l2.8 1.6", STOP = "M9 16.2a7.2 7.2 0 100-14.4 7.2 7.2 0 000 14.4zM9 5.2v4.6M9 12.6v.1";
 const grow = box => { const fit = () => { box.style.height = "0"; box.style.height = box.scrollHeight + 2 + "px"; }; box.addEventListener("input", fit); box.fit = fit; return box; };
 const fitAll = () => { document.documentElement.style.setProperty("--head", $("top").offsetHeight + "px"); document.querySelectorAll("textarea").forEach(b => b.fit?.()); glide(); };
-const stepOf = { sheet: 1, brands: 1, ads: 1, paste: 1, study: 2, plan: 2, write: 3, link: 3 };
+const stepOf = { sheet: 1, field: 1, brands: 2, ads: 2, paste: 2, study: 2, write: 3, link: 3 };
 function statusPanel() {
   if (S.busy) return el("div", { className: "box busy" }, el("b", { id: "busysay", textContent: S.busy.say }), el("span", { className: "small grey", id: "busytime", textContent: howLong(S.busy.seconds) }), el("div", { className: "track" }, el("i", {})));
   if (S.error && stepOf[S.error.job] === step) return el("div", { className: "box alert", id: "oops", role: "alert" }, el("p", { textContent: S.error.say }), el("div", { className: "row" }, button("Try again", () => run("retry"), "go")));
   return APP && S.note ? el("div", { className: "box alert", role: "alert" }, el("p", { textContent: S.note })) : null;
 }
-const page = (title, lead, side, ...kids) => el("div", { className: "wrap" }, step && switcher(), el("div", { className: "light head" }, el("div", {}, mono(CLIENT ? `Step ${step - 2} of 2` : `Step ${step} of 4`), el("h1", { tabIndex: -1, textContent: title }), lead && el("p", { className: "lead", textContent: lead })), side), statusPanel(), ...kids);
+const page = (title, lead, side, ...kids) => el("div", { className: "wrap" }, el("div", { className: "light head" }, el("div", {}, mono(CLIENT ? `Step ${step - 2} of 2` : `Step ${step} of 4`), el("h1", { tabIndex: -1, textContent: title }), lead && el("p", { className: "lead", textContent: lead })), side), statusPanel(), ...kids);
 const sheet = (title, lead, look, ...kids) => el("section", { className: "sheet " + look }, el("h2", { textContent: title }), lead && el("p", { className: "grey" }, ...[lead].flat()), el("div", { className: "body" }, ...kids));
 
 /* ---------- home ---------- */
@@ -281,33 +328,35 @@ const ICONS = { go: "M3.5 9h11M10 4.5L14.5 9 10 13.5", find: "M8 3.2a4.8 4.8 0 1
   who: "M9 9a2.7 2.7 0 100-5.4A2.7 2.7 0 009 9zM3.8 15c.4-2.6 2.5-4 5.2-4s4.800 1.400 5.200 4", link: "M7.500 10.500l3-3M8 5.500l1.700-1.700a3 3 0 014.300 4.300L12.300 9.800M10 12.500l-1.700 1.700A3 3 0 014 9.900l1.700-1.700", print: "M5.500 6.500v-4h7v4M5.500 12.500h-2v-6h11v6h-2M5.500 10.500h7v5h-7z" };
 const withIcon = (b, name) => { b.append(icon(ICONS[name])); return b; };
 const card = a => el("li", { className: "hookcard" }, el("span", { className: "idea", textContent: a.tag }), el("p", { className: "serif", textContent: a.hook }), el("p", { className: "who" }, icon(ICONS.who), el("span", { textContent: a.who })));
+function startMine() {   // the main button
+  if (APP) return ask("begin", {}).then(got => { if (got.client === S.client) { S = got; go(1); } else location.href = "/?client=" + got.client + "#1"; }).catch(e => alertBox(e.message));
+  return asking.then(() => LIVE ? openWorld("own", 1) : openExample());
+}
+function openExample() { const example = APP && S.clients.find(c => c.example); if (example && example.slug !== S.client) location.href = "/?client=" + example.slug + "#1"; else if (APP) go(1); else openWorld("", 1); }
+const mainText = () => LIVE !== false || APP ? "Start with my offer" : "Live version is coming soon";
+function drawMain() { document.querySelectorAll("[data-main]").forEach(b => { b.firstChild.textContent = mainText(); }); }
 function home() {
   const first = WORLDS[""]?.S || S, ideas = new Map((first.ideas || []).map(i => [i.id, i])), all = first.preview || first.written.filter(a => a.body).map(a => ({ ...a, tag: ideas.get(a.idea)?.title || "", who: ideas.get(a.idea)?.who || "" }));
-  const three = []; for (const a of all) if (three.length < 3 && a.tag && !three.some(b => b.tag === a.tag)) three.push(a);   // one hook from each of 3 ideas
+  const three = []; for (const a of all) if (three.length < 3 && a.tag && !three.some(b => b.tag === a.tag)) three.push(a);   // one hook for each of 3 kinds of people
   const shown = all.find(a => a.id === 2)?.hook;   // Never used AI? Good. No bad habits to fix.
-  const open = () => { const example = APP && S.clients.find(c => c.example); if (example && example.slug !== S.client) location.href = "/?client=" + example.slug + "#1"; else if (APP) go(1); else openExample("", 1); };
-  const start = (look = "go big") => withIcon(button("See an example", open, look), "go"), tag = text => el("p", { className: "tag", textContent: text }), rise = (n, late = 0) => { n.dataset.rise = ""; n.style.setProperty("--late", late * 0.13 + "s"); return n; };
+  const start = (look = "go big") => { const b = withIcon(button(mainText(), startMine, look), "go"); b.dataset.main = ""; return el("div", { className: "begin" }, b, button("See an example", openExample, "plain")); };
+  const tag = text => el("p", { className: "tag", textContent: text }), rise = (n, late = 0) => { n.dataset.rise = ""; n.style.setProperty("--late", late * 0.13 + "s"); return n; };
   const words = "Ads that stop the scroll.".split(" ").flatMap((w, i) => [i ? " " : "", el("span", { className: "word", textContent: w, style: `animation-delay:${i * 90}ms` })]);
-  const steps = [["find", "Research", "Fill in a short form. See other brands in your field. Search live ads for any word."], ["plan", "Strategy", "See what those ads have in common. Get 3 to 5 different ideas for your own ads."], ["pen", "Create", "Read 15 new ads. Say Yes, Edit or No to each one."], ["copy", "Launch", "Pick your top 3 and say why. Then copy them, download them or print them."]];
-  const features = [["find", "Live search", "Type any brand, product or topic. See ads that run in India now, each with a link to Meta."], ["plan", "Different ideas", "The 15 ads cover 3 to 5 ideas. Each idea speaks to a different person."], ["tick", "Fact check", "Every price, date, number and promise is compared with your offer."], ["clock", "Short hooks", "You see how long each hook takes to say. About 5 seconds is a good guide, not a rule."], ["link", "A private client link", "Your client can choose ads on their phone. They need no login."], ["print", "Ready to use", "Copy one ad, download them all, or print a short report."]];
-  const asks = [["Does Hook Agent publish my ads?", "No. It writes ads that you can copy. You put them in Meta Ads or any other place yourself."], ["Will these ads bring me more sales?", "We cannot promise that. The ads are new and have not run yet. Test a few and see what your own customers do."], ["Where do the competitor ads come from?", "From Meta Ad Library, which is open to everyone. It shows how long an ad has been running, but not what it sells. So a long-running ad is a clue, not proof. Live search asks Meta Ad Library again. Our two examples learned from ads that we saved in December 2026."], ["Are the examples real businesses?", "No. The courses, the coaches and the students are invented, so please do not run these ads. The ads we learned from are real, and each one has a link."], ["Can I use it for my own product?", APP ? "Yes. Press \u201cYour own product\u201d at the top of this page and fill in the form." : "Yes, on your own computer. The code is free on GitHub, and it needs Claude Code. This website shows the examples and live search. We save only the words you search for, for 24 hours, and nothing about you."]];
+  const steps = [["pen", "Offer", "Paste your offer sheet, or fill in a short form. We ask when something is missing."], ["find", "Research", "See real ads in your field, what each one does, and what they have in common."], ["tick", "Approve", "Read 15 new ads. Say Yes, Edit or No to each one."], ["copy", "Top 3", "Pick your best 3 and say why. Then copy or download them."]];
+  const features = [["find", "Real ads", "Every competitor ad is real and has a link to Meta Ad Library."], ["plan", "Clear patterns", "See the 3 to 5 things ads in your field do most, with a real example of each."], ["tick", "Fact check", "Every price, date, number and promise is compared with your offer."], ["clock", "Short hooks", "Each new hook has 12 words or fewer, so it takes about 5 seconds to say."], ["link", "A private client link", "In the Mac app, your client can choose ads on their phone. They need no login."], ["print", "Ready to use", "Copy one ad, download them all, or print a short report."]];
+  const asks = [["Does Hook Agent publish my ads?", "No. It writes ads that you can copy. You put them in Meta Ads or any other place yourself."], ["Will these ads bring me more sales?", "We cannot promise that. The ads are new and have not run yet. Test a few and see what your own customers do."], ["Where do the competitor ads come from?", APP ? "From Meta Ad Library, which is open to everyone. You get them with Apify or paste them yourself. The library shows how long an ad has been running, but not what it sells. So a long-running ad is a clue, not proof." : "From Meta Ad Library, which is open to everyone. This website uses ads that we saved in December 2026. If none are from your field, we say so, and you can paste ads yourself. The library shows how long an ad has been running, but not what it sells. So a long-running ad is a clue, not proof."], ["Is the example a real business?", "No. The course in it is invented, so please do not run its ads. The ads we learned from are real, and each one has a link."], ["What happens to my offer?", APP ? "It stays on this Mac. It is sent to Claude to write your ads." : "It is sent to Claude to write your ads. We do not save it. Your work is only in the open page, so copy or download your ads before you close it. We only count runs. For your limit of 2 runs a day, we keep a code that is deleted the next day."]];
   return el("div", { className: "home" },
-    el("section", { className: "light hero" }, mono("Hook Agent"), el("h1", { tabIndex: -1 }, ...words), el("p", { className: "lead", textContent: "Search live ads. See how one offer becomes 15 new ones. You choose the best 3." }), start(), shown && el("figure", { className: "sample" }, mono("From our example", "figcaption"), el("blockquote", { className: "serif", textContent: shown }))),
-    el("section", { className: "dark", id: "examples" }, rise(el("div", { className: "mid" }, tag("Examples"), el("h2", { textContent: "Two finished examples" }), el("p", { className: "text", textContent: "Open one and try all 4 steps. You can switch at any time." }), MODE === "example" && el("p", { className: "text", id: "ownoffer" }, "These are finished examples. To make ads for your own offer, ", outside("https://github.com/harshinik7/hook-agent#run-it-on-your-computer", "run the free app on your computer"), "."))), el("ul", { className: "pair" }, ...EXAMPLES.map((e, i) => {
-      const w = WORLDS[e.slug]?.S, top = w?.saved?.[0]?.hook;
-      return rise(el("li", { className: "paper" }, el("div", {}, el("h3", { textContent: e.name }), el("p", { textContent: e.what }), top && el("p", { className: "quote", textContent: top }), el("p", { className: "small grey", textContent: w?.note || "The business is invented. Please do not run these ads." })),
-        e.slug && APP ? outside(`${LIVE}/?example=${e.slug}`, "See it on the website") : withIcon(button("Open " + e.name, e.slug ? () => openExample(e.slug, 1) : open, "go"), "go")), i); }))),
-    el("section", { className: "dark" }, el("div", { className: "side2" }, rise(el("div", {}, tag("What you get"), el("h2", { textContent: "Hooks for different people, not one line for everyone" }), el("p", { className: "text", textContent: "A hook is the first line of an ad. Each of yours starts from one clear idea and speaks to one kind of person. These 3 are from AI at Work." }))), el("ul", { className: "pile" }, ...three.map((a, i) => rise(card(a), i + 1))))),
-    el("section", { className: "dark" }, rise(el("div", { className: "mid" }, tag("How it works"), el("h2", { textContent: "From your offer to your top 3 ads" }), el("p", { className: "text", textContent: "Four steps. You make every choice." }))), el("ol", { className: "story" }, ...steps.map(([pic, name, say], i) => rise(el("li", {}, el("div", { className: "tile" }, el("span", {}, icon(ICONS[pic]))), el("h3", { textContent: name }), el("p", { textContent: say })), i)))),
+    el("section", { className: "light hero" }, mono("Hook Agent"), el("h1", { tabIndex: -1 }, ...words), el("p", { className: "lead", textContent: "Paste your offer. See your competitors. Get 15 new ads." }), start(), shown && el("figure", { className: "sample" }, mono("From our example", "figcaption"), el("blockquote", { className: "serif", textContent: shown }))),
+    el("section", { className: "dark" }, rise(el("div", { className: "mid" }, tag("How it works"), el("h2", { textContent: "From your offer to your top 3 ads" }), el("p", { className: "text", textContent: "Four steps. You make every choice." }))), el("ol", { className: "story" }, ...steps.map(([pic, name, say], i) => rise(el("li", {}, el("div", { className: "tile" }, el("span", {}, icon(pic === "tick" ? TICK : ICONS[pic]))), el("h3", { textContent: name }), el("p", { textContent: say })), i)))),
+    el("section", { className: "dark" }, el("div", { className: "side2" }, rise(el("div", {}, tag("What you get"), el("h2", { textContent: "Hooks for different people, not one line for everyone" }), el("p", { className: "text", textContent: "A hook is the first line of an ad. Each of these 3 speaks to one kind of person. They are from our example, AI at Work." }))), el("ul", { className: "pile" }, ...three.map((a, i) => rise(card(a), i + 1))))),
     el("section", { className: "dark" }, el("div", { className: "side2" }, rise(el("div", {}, tag("Fact check"), el("h2", { textContent: "A wrong price cannot get a Yes" }), el("p", { className: "text", textContent: "Red means something about your offer is wrong, like a price, a class day or a promise. Fix it first. Yellow means please look. It may be about your reader\u2019s life, so you can still say Yes." }))), rise(el("div", { className: "paper proof" }, mono("From our example"), el("p", { className: "serif", textContent: "Busy all day. Why does your real work start at 6 PM?" }), el("p", { className: "care" }, icon(STOP), el("span", { textContent: "\u201c6 PM\u201d is not in your offer. You can still say Yes." }))), 1))),
-    el("section", { className: "cream" }, rise(el("div", { className: "mid" }, tag("What is inside"), el("h2", { textContent: "Simple tools that help you choose" }))), el("ul", { className: "features" }, ...features.map(([pic, name, say], i) => rise(el("li", {}, el("div", { className: "icon" }, icon({ tick: TICK, clock: CLOCK }[pic] || ICONS[pic])), el("h3", { textContent: name }), el("p", { textContent: say })), i % 3))),
-      rise(el("div", { className: "butter" }, el("h2", { textContent: "Look at a finished example" }), el("p", { textContent: "See the research, the plan and all the ads." }), start("btn")))),
+    el("section", { className: "cream" }, rise(el("div", { className: "mid" }, tag("What is inside"), el("h2", { textContent: "Simple tools that help you choose" }))), el("ul", { className: "features" }, ...features.map(([pic, name, say], i) => rise(el("li", {}, el("div", { className: "icon" }, icon({ tick: TICK, clock: CLOCK }[pic] || ICONS[pic])), el("h3", { textContent: name }), el("p", { textContent: say })), i % 3)))),
     el("section", { className: "cream" }, el("div", { className: "faq" }, rise(el("div", {}, tag("Questions"), el("h2", { textContent: "Good to know" }), el("p", { textContent: "Short, honest answers." }))), rise(el("div", {}, ...asks.map(([q, a]) => el("details", {}, el("summary", { textContent: q }), el("p", { textContent: a })))), 1))),
-    el("section", { className: "dark end" }, rise(el("div", { className: "mid" }, tag("Start here"), el("h2", { textContent: "See all 4 steps" }), el("p", { className: "text", textContent: "Open the example. Read the ads, try the buttons and pick your own top 3." }), start())), rise(el("img", { className: "shot", src: "/app.webp", width: 1440, height: 860, alt: "The Create step in Hook Agent, with an ad and the buttons Yes, Edit and No" }), 1)),
-    el("div", { className: "foot" }, el("p", { textContent: "Hook Agent. The examples are invented." }), el("nav", { ariaLabel: "More" }, MODE === "example" && el("a", { href: "/api", textContent: "API and MCP" }), outside("https://github.com/harshinik7/hook-agent", "GitHub"))));
+    el("section", { className: "dark end" }, rise(el("div", { className: "mid" }, tag("Start here"), el("h2", { textContent: "Your offer in, 15 ads out" }), el("p", { className: "text", textContent: "Try it with your own offer, or look at the finished example first." }), start())), rise(el("img", { className: "shot", src: "/app.webp", width: 1440, height: 860, alt: "The Approve step in Hook Agent, with an ad and the buttons Yes, Edit and No" }), 1)),
+    el("div", { className: "foot" }, el("p", { textContent: "Hook Agent. The example is invented." }), el("nav", { ariaLabel: "More" }, WEB && el("a", { href: "/api", textContent: "API and MCP" }), outside("https://github.com/harshinik7/hook-agent", "GitHub"))));
 }
 
-/* ---------- 1. research ---------- */
+/* ---------- 1. offer ---------- */
 const FORM = [["Product", [["name", "Brand name", 1], ["price", "Price", 1], ["sell", "What do you sell?", 2], ["get", "What does the customer get?", 2]]],
   ["Customer", [["who", "Who is it for?", 2], ["problem", "What is their biggest problem?", 2], ["city", "City", 1], ["language", "Language of the ads", 1]]],
   ["Offer", [["first_step", "What should people do first?"], ["first_step_more", "Day, time or place", 2, 1], ["results", "Real customer results", 2, 1], ["rivals", "Competitors you know", 2, 1]]]];
@@ -316,26 +365,28 @@ let asked = false, looking = "";   // the brand whose ads are open
 const complete = () => !S.missing?.length;
 function readForm() { const f = $("form"), o = {}; for (const [, fields] of FORM) for (const [k] of fields) o[k] = k === "first_step" ? f.querySelector("[name=first_step]:checked")?.value || "" : f.elements[k].value; return o; }
 function exampleNote() {   // saved data: nobody can change its offer or field
-  return el("div", { className: "box butterbox note" }, el("div", {}, el("b", { textContent: "This is a saved example." }), el("p", { textContent: APP ? "Its offer and field are locked. You can still choose ads in Create and Launch." : "You can look at everything and try the buttons in Create and Launch." })), APP && el("div", { className: "row" }, button("Start with your own product", ownProduct, "go")));
+  return el("div", { className: "box butterbox note" }, el("div", {}, el("b", { textContent: "This is a saved example." }), el("p", { textContent: APP ? "Its offer and research are locked. You can still choose ads in Approve and Top 3." : "You can look at everything, and try the buttons in Approve and Top 3." })), (APP || LIVE !== false) && el("div", { className: "row" }, button("Start with my offer", startMine, "go")));
 }
-function ownProduct() { if (step !== 1) go(1); setTimeout(() => { if (document.querySelector("#client")) newClient(); document.querySelector(".client")?.scrollIntoView({ block: "center" }); }, step === 1 ? 0 : 60); }
-async function saveForm(offer, was) {   // saves while a person types. The brands under the form follow the field and product
-  const before = !!S.moved, field = $("field")?.value; await change("offer", { offer, typing: true, field });
+async function saveForm(offer, was) {   // saves while a person types. The field box follows the form
+  const before = !!S.moved, field = $("field")?.value;
+  if (WEB) { S.offer = { ...offer }; if (field !== undefined) S.field = field.trim(); lacks(S); } else await change("offer", { offer, typing: true, field });
   if (was === complete() && before === !!S.moved) return;
-  const at = document.activeElement?.id === "field" && document.activeElement.selectionStart; $("rivals")?.replaceWith(rivalPanel(true)); if (at !== false && $("field")) { $("field").focus({ preventScroll: true }); $("field").setSelectionRange(at, at); }
-  document.querySelector(".wrap > .next")?.remove(); marks();
+  const at = document.activeElement?.id === "field" && document.activeElement.selectionStart; $("fieldbox")?.replaceWith(fieldBox()); if (at !== false && $("field")) { $("field").focus({ preventScroll: true }); $("field").setSelectionRange(at, at); } marks();
 }
 const fieldTyped = () => later("offer", () => $("form") && saveForm(readForm(), complete()));
 function movedNote() {   // the old brands, ads and ideas are for another field, so they are never shown here
   const wrong = problem();
-  return el("div", { className: "box butterbox note", role: "status" }, el("div", {}, el("b", { textContent: "Your field changed. Find new competitors?" }), el("p", { textContent: "The last brands, ads and ideas do not fit any more, so we will replace them. Ads you approved stay saved." }), wrong), el("div", { className: "row" }, button("Find new competitors", () => step === 1 ? findBrands() : run("brands", { field: S.field }, wrong), "go")));
+  return el("div", { className: "box butterbox note", role: "status" }, el("div", {}, el("b", { textContent: "Your field changed. Find new competitors?" }), el("p", { textContent: "The last brands, ads and ideas do not fit any more, so we will replace them. " + (WEB ? "Your last 15 ads go too, so copy the ones you like first." : "Ads you approved stay saved.") }), wrong), el("div", { className: "row" }, button("Find new competitors", () => step === 1 ? findBrands() : run("brands", { field: S.field }, wrong), "go")));
 }
+const toDetails = () => { if (step === 1 && !S.error) $("details")?.scrollIntoView({ block: "start", behavior: CALM.matches ? "instant" : "smooth" }); };   // the filled form is under the box
+const blank = o => !Object.entries(o).some(([k, v]) => v && k !== "name");
+let formOpen = false;   // the short form stays closed until a person asks for it or the sheet has been read
 function step1() {
-  const o = S.offer, form = el("form", { id: "form", className: "sheet paper", noValidate: true, autocomplete: "off" });
+  const o = S.offer, form = el("form", { id: "form", className: "plainform", noValidate: true, autocomplete: "off" });
   for (const [title, fields] of FORM) {
     const box = el("div", { className: "fields" });
     for (const [k, name, size, optional] of fields) {
-      const label = k === "results" && S.compared ? "Customer results (invented)" : name;
+      const label = name;
       const lack = el("p", { className: "bad", id: "need-" + k, textContent: asked && S.missing?.includes(k) ? NEED[k] : "" });
       if (k === "first_step") {
         box.append(el("fieldset", { className: "wide" }, el("legend", { className: "label", textContent: label }), el("div", { className: "pick" }, ...[["class", "Join a free class"], ["call", "Call or message"], ["buy", "Buy now"]].map(([v, t]) =>
@@ -352,12 +403,21 @@ function step1() {
   }
   if (mine()) form.oninput = () => later("offer", async () => { if (!$("form")) return; const offer = readForm(), was = complete(); await saveForm(offer, was); });
   form.onsubmit = e => { e.preventDefault(); findBrands(); };
-  const paste = grow(el("textarea", { className: "in", id: "sheet", rows: 5, value: S.sheet || "", maxLength: 20000, style: "min-height:140px" })), wrong = problem();
-  paste.setAttribute("aria-label", "Your offer sheet");
-  const ready = S.ads.length || S.ideas.length || (mine() && S.brands.length);
-  return page("Research", mine() ? "Tell us what you sell. Then see who else is talking to your customers." : "What we sell, who it is for, and who else is talking to them.", APP && clientPicker(),
-    !APP && finder(), !mine() && exampleNote(), mine() && el("details", { className: "box paste", ontoggle: fitAll }, el("summary", { textContent: "Paste an offer sheet instead" }), paste, wrong, el("div", { className: "row" }, button("Fill in the form", () => { asked = true; run("sheet", { text: paste.value }, wrong); }))),
-    form, rivalPanel(), APP && finder(), ready && !S.moved && el("div", { className: "row next" }, button("Continue to strategy", toStrategy, "go big")));
+  if (!mine()) return page("Offer", "What we sell and who it is for.", APP && clientPicker(), exampleNote(), el("section", { className: "sheet paper" }, el("h2", { textContent: "The offer" }), el("div", { className: "body" }, form)), fieldBox());
+  const paste = grow(el("textarea", { className: "in", id: "sheet", rows: 8, value: S.sheet || "", maxLength: WEB ? 8000 : 20000, style: "min-height:220px", placeholder: "Paste everything you have: what you sell, who it is for, the price, the next step\u2026", oninput: () => { if (WEB) S.sheet = paste.value; } })), wrong = problem();
+  const empty = blank(o), inside = [el("h2", { textContent: empty ? "No offer sheet? Fill in this short form" : "Check the details" }), !empty && el("p", { className: "grey", textContent: S.missing?.length ? "Something is missing. Please fill in the empty parts marked below. We never guess." : "Is everything right? You can change any part." }), el("div", { className: "body" }, form)];
+  if (!empty) asked = true;
+  return page("Offer", "Paste your offer sheet. We fill in the details, and you check them.", APP && clientPicker(),
+    el("section", { className: "sheet paper pastebox" }, el("label", { htmlFor: "sheet", className: "h2", textContent: "Paste your offer sheet" }), paste, wrong, WEB && el("p", { className: "small grey", id: "sent", textContent: SENT }),
+      el("div", { className: "row" }, button("Fill in the details", () => { asked = true; formOpen = true; run("sheet", { text: paste.value }, wrong); }, empty ? "go" : "btn"), button("Use a sample offer", async () => { formOpen = true; if (await run("sample", {}, wrong)) toDetails(); }, "plain"), empty && !formOpen && button("I have no sheet. Show the short form", () => { formOpen = true; drawStep(); $("f-name").focus(); }, "plain"))),
+    (!empty || formOpen) && el("section", { className: "sheet paper", id: "details" }, ...inside), (!empty || formOpen) && fieldBox());
+}
+function fieldBox() {   // the field, and the way to step 2
+  const wrong = problem(), have = S.brands.length > 0 && !S.moved, sure = S.field.trim();
+  const box = !mine() ? el("section", { className: "box" }, el("p", { className: "fieldsay" }, "Your field looks like: ", el("b", { textContent: S.field })), el("div", { className: "row next" }, button("See the competitors", () => go(2), "go big")))
+    : el("section", { className: "box" }, sure ? el("div", { style: "max-width:760px" }, el("label", { htmlFor: "field", className: "fieldsay", textContent: "Your field looks like:" }), el("input", { className: "in", id: "field", value: S.field, maxLength: 80, oninput: fieldTyped, onkeydown: e => { if (e.key === "Enter") findBrands(); } }), el("p", { className: "small grey", style: "margin-top:10px", textContent: "You can change it. We look for competitors in this field." })) : el("p", { className: "grey", textContent: "First we work out your field, and you can check it." }),
+      S.moved && el("div", { style: "margin-top:18px" }, movedNote()), WEB && el("p", { className: "small grey", style: "margin-top:14px", textContent: SENT }), wrong, !S.moved && el("div", { className: "row next" }, have ? button("Continue to research", () => go(2), "go big") : button(sure ? "Find my competitors" : "Work out my field", findBrands, "go big")));
+  box.id = "fieldbox"; return box;
 }
 async function sendOffer() {   // false when something is missing
   asked = true; forget("offer");
@@ -365,11 +425,10 @@ async function sendOffer() {   // false when something is missing
   if (S.missing.length) { const first = S.missing[0]; (first === "first_step" ? document.querySelector("[name=first_step]") : $("f-" + first)).focus(); say(NEED[first]); return false; }
   return true;
 }
-async function findBrands() { if (!mine() || S.busy) return; const field = $("field")?.value || ""; if (await sendOffer()) run("brands", { field }); }
-async function toStrategy() {
-  if (!mine()) return go(2);
-  if (S.busy || !await sendOffer()) return;
-  go(2); if (!S.ideas.length) run(S.ads.some(a => a.hook) ? "study" : "plan");
+async function findBrands() {   // no field yet: show it first, so the person can correct it
+  if (!mine() || S.busy) return; const field = $("field")?.value.trim() || ""; if (!await sendOffer()) return;
+  if (!field) { if (await run("field") && WEB) $("field")?.focus(); return; }
+  go(2); run("brands", { field });
 }
 function clientPicker() {
   const pick = el("select", { className: "in", id: "client", onchange: () => { location.href = "/?client=" + pick.value + "#1"; } }, ...S.clients.map(c => el("option", { value: c.slug, textContent: c.name + (c.example ? " (example)" : ""), selected: c.slug === S.client })));
@@ -380,14 +439,45 @@ function newClient() {
   const make = async () => { try { const got = await ask("new", { name: box.value }); location.href = "/?client=" + got.client + "#1"; } catch (e) { wrong.textContent = e.message; } };
   document.querySelector(".client").replaceWith(el("form", { className: "client", onsubmit: e => { e.preventDefault(); make(); } }, el("label", { htmlFor: "newname", textContent: "Brand name" }), el("div", { className: "row" }, box, button("Add", make, "go"), button("Cancel", () => drawStep())), wrong)); box.focus();
 }
-function rivalPanel(opens) {
-  if (!complete() && !S.brands.length && !S.moved) return el("section", { className: "box", id: "rivals" }, el("p", { textContent: "Fill in your offer. Then we look for other brands in your field." }), mine() && el("div", { className: "row" }, button("Find competitors", findBrands, "go")));
-  const wrong = problem(), add = !S.moved && mine() && addBrand();
-  const box = sheet(S.moved ? "Your field" : S.compared ? "Real coach ads we learned from" : "In your field, we're looking at these", S.compared ? "These coaches work in many fields, not only in spoken English." : "", "paper " + (opens && !CALM.matches ? "opens" : ""),
-    mine() ? el("div", { style: "max-width:760px;margin-bottom:28px" }, el("label", { htmlFor: "field" }, S.moved ? "New field" : "Your field", el("small", { textContent: S.field ? " (correct it if it is not right)" : " (leave it empty and we work it out)" })), el("div", { className: "row" }, el("div", { style: "flex:1 1 260px" }, el("input", { className: "in", id: "field", value: S.field, maxLength: 80, oninput: fieldTyped, onkeydown: e => { if (e.key === "Enter") findBrands(); } })), !S.moved && button(S.brands.length ? "Find more brands" : "Find competitors", findBrands, S.brands.length ? "btn" : "go")), S.moved && el("div", { style: "margin-top:18px" }, movedNote()), wrong)
-      : el("p", { className: "grey", style: "margin:-20px 0 28px", textContent: "Field: " + S.field }),
-    S.brands.length > 0 && el("ul", { className: "brands" }, ...S.brands.flatMap(brandCard)), add, mine() && S.unsure.length > 0 && unsurePages(), mine() && S.brands.length > 0 && getAds());
+/* ---------- 2. research ---------- */
+const library = () => onMeta(S.field || S.offer.sell || "");
+function step2() {
+  const kids = [], top = "We study ads in your field, so your new ads start from what others already use.", hooks = S.ads.filter(a => a.hook);
+  if (mine() && S.moved) return page("Research", top, null, movedNote());
+  if (mine() && !complete()) return page("Research", top, null, el("div", { className: "box" }, el("p", { textContent: "Fill in your offer first. Then we look for other brands in your field." }), el("div", { className: "row" }, button("Go to offer", () => go(1), "go"))));
+  if (mine() && !S.brands.length && !S.none && !S.busy) kids.push(el("div", { className: "row next" }, button("Find my competitors", () => S.field ? run("brands", { field: S.field }) : go(1), "go big")));
+  if (S.none && !S.ads.length) kids.push(sheet("We have no saved ads for your field yet", "We never show ads from another field. You can paste ads yourself. It is free.", "paper", el("div", { className: "row" }, el("a", { className: "btn", href: library(), target: "_blank", rel: "noopener noreferrer", textContent: "Open Meta Ad Library" })), webPaste(true)));
+  if (S.brands.length) kids.push(rivalPanel());
+  if (APP && mine() && S.brands.length) kids.push(el("details", { className: "box paste", id: "more", open: !!FIND.state }, el("summary", { textContent: "Search live ads by any word" }), finder()));
+  if (hooks.some(a => a.labels && Object.keys(a.labels).length)) kids.push(whatTheyDo(hooks));
+  else if (APP && mine() && hooks.length && !S.busy) kids.push(el("div", { className: "row next" }, button("Study these ads", () => run("study"), "go")));
+  if (S.patterns.length) kids.push(sheet("What works in your field", "This is a clue, not proof, because Meta does not show sales. Ads that ran longer or have more copies count more.", "paper",
+    mine() && hooks.length < 10 && el("p", { style: "margin-bottom:20px" }, `Only ${many(hooks.length, "ad")} so far, so these clues are weak. 10 or more is better.`), el("ol", { className: "patterns" }, ...S.patterns.map(pattern)),
+    mine() && (APP ? S.stale : S.studied !== S.ads.map(a => a.key).join()) && el("div", { className: "row", style: "margin-top:28px" }, button("Study the new ads", () => run("study"), "btn"))));
+  if (S.ideas.length) kids.push(el("details", { className: "box paste", id: "plan" }, el("summary", { textContent: "Our ideas for the 15 ads" }), el("ol", { className: "ideas" }, ...S.ideas.map((idea, i) => el("li", {}, el("div", { className: "name" }, mono(two(i + 1), "span"), el("h3", { textContent: idea.title })), el("dl", { className: "three" }, ...[["The idea", "idea"], ["Who it speaks to", "who"], ["Why it fits", "why"]].map(([k, v]) => el("div", {}, mono(k, "dt"), el("dd", { textContent: idea[v] })))))))));
+  if (S.written.length) kids.push(el("div", { className: "row next" }, button("Continue to approve", () => go(3), "go big")));
+  else if (S.patterns.length || APP && S.brands.length && !hooks.length) kids.push(el("div", { className: "row next" }, !hooks.length && el("p", { className: "grey", textContent: "No real ads yet. You can still write, but your ads will use only your offer." }), button("Write my 15 ads", writeAds, hooks.length ? "go big" : "btn")));
+  return page("Research", top, null, ...kids);
+}
+function writeAds() { if (S.busy) return; go(3); run("write"); }
+function rivalPanel() {
+  const own = mine(), box = sheet("Your competitors", own ? `Brands in your field: ${S.field}.` + (WEB ? " These are real ads we saved from Meta Ad Library in December 2026." : "") : "Real brands that teach AI and work skills, and their real ads. We saved them from Meta Ad Library in December 2026.", "paper",
+    el("ul", { className: "brands" }, ...S.brands.flatMap(brandCard)), APP && own && el("div", { className: "row", style: "margin-top:18px" }, button("Find more brands", () => run("brands", { field: S.field }), "btn slim")), APP && own && addBrand(), APP && own && S.unsure.length > 0 && unsurePages(), APP && own && getAds(), WEB && own && webPaste(false));
   box.id = "rivals"; return box;
+}
+function webPaste(open) {   // on the website: ads that the visitor copied from Meta Ad Library
+  const name = el("input", { className: "in", id: "pastebrand", maxLength: 80 }), text = grow(el("textarea", { className: "in", id: "pastetext", rows: 5, maxLength: 10000, value: S.pasted || "", style: "min-height:140px" })), wrong = problem();
+  const add = () => { if (!name.value.trim()) { wrong.textContent = "Type the brand name."; return name.focus(); } if (text.value.trim().length < 15) { wrong.textContent = "Paste at least one ad."; return text.focus(); } run("paste", { brand: name.value, text: text.value }, wrong); };
+  return el("details", { open: open || !!S.pasted, style: "margin-top:18px", ontoggle: fitAll }, el("summary", { textContent: "Paste ads yourself" }), el("p", { className: "small grey", style: "margin-bottom:14px" }, "Copy ads from ", outside(library(), "Meta Ad Library"), " and paste them here. The text is sent to Claude. We do not save it."), el("div", { className: "fields" }, el("div", {}, el("label", { htmlFor: "pastebrand", textContent: "Brand" }), name), el("div", { className: "wide" }, el("label", { htmlFor: "pastetext", textContent: "One or more ads" }), text)), wrong, el("div", { className: "row", style: "margin-top:14px" }, button("Add these ads", add, open ? "go" : "btn")));
+}
+const PARTS = [["Pain", "pain"], ["Promise", "promise"], ["Number", "number"], ["Curiosity", "curiosity"], ["Who it is for", "who"]]; let allRows = false;
+function whatTheyDo(ads) {   // one row for each ad. A part that the ad does not have stays empty
+  const big = t => t ? t[0].toUpperCase() + t.slice(1) : "", rows = allRows ? ads : ads.slice(0, 6);
+  const cell = (name, ...inside) => { const td = el("td", { "data-name": name }, ...inside); if (!inside.some(Boolean)) td.className = "none"; return td; };
+  const box = sheet("What each ad does", "An empty box means the ad does not have that part.", "paper", el("div", { className: "tablebox", tabIndex: 0, role: "region", ariaLabel: "What each ad does" }, el("table", {}, el("thead", {}, el("tr", {}, ...["Hook", ...PARTS.map(p => p[0])].map(t => el("th", { scope: "col", textContent: t })))),
+    el("tbody", {}, ...rows.map(a => el("tr", {}, el("th", { scope: "row" }, el("p", { className: "quote", textContent: a.hook }), el("p", { className: "small grey" }, a.brand, a.link && " \u00b7 ", a.link && outside(a.link, "View ad", "View ad by " + a.brand))), ...PARTS.map(([t, k]) => cell(t, big(a.labels?.[k])))))))),
+    ads.length > 6 && el("div", { className: "row", style: "margin-top:18px" }, button(allRows ? "Show fewer" : `Show all ${ads.length} ads`, () => { allRows = !allRows; stay(); $("does").querySelector(".btn")?.focus({ preventScroll: true }); }, "btn slim")));
+  box.id = "does"; return box;
 }
 /* ---------- live search: any word, live ads from Meta Ad Library. Nothing here is written in advance ---------- */
 const FIND = { text: "", word: "", state: "", why: "", ads: [], made: 0, sort: "", filter: "", since: 0, on: null, left: null }, TRY = ["yoga coach", "Mamearth", "spoken English class"];
@@ -414,8 +504,8 @@ async function liveSearch() {
 }
 function finder() {
   const input = el("input", { className: "in", id: "findword", type: "search", maxLength: 80, value: FIND.text, placeholder: "Type a word", enterKeyHint: "search", autocomplete: "off", oninput: e => { FIND.text = e.target.value; } });
-  const box = sheet("Search live ads", "See the ads that run in India now, from Meta Ad Library.", "paper finder",
-    el("form", { onsubmit: e => { e.preventDefault(); liveSearch(); } }, el("label", { htmlFor: "findword", textContent: "Search any brand, product or topic" }), el("div", { className: "row" }, el("div", { style: "flex:1 1 260px" }, input), el("button", { className: "btn go", id: "findgo", textContent: "Search" }))),
+  const box = el("div", { className: "finder" }, el("p", { className: "grey", style: "margin-bottom:18px", textContent: "See ads that run in India now. Each new search costs up to $0.02 of your Apify credit." }),
+    el("form", { onsubmit: e => { e.preventDefault(); liveSearch(); } }, el("label", { htmlFor: "findword", textContent: "Search any brand, product or topic" }), el("div", { className: "row" }, el("div", { style: "flex:1 1 260px" }, input), el("button", { className: "btn go", id: "findgo", textContent: "Search (up to $0.02)" }))),
     el("div", { className: "chips", style: "margin-top:14px;align-items:center" }, el("span", { className: "small grey", textContent: "Try:" }), ...TRY.map(w => button(w, () => { input.value = FIND.text = w; input.focus(); }, "btn slim"))),
     el("p", { className: "small grey", id: "findleft", style: "margin-top:14px" }), el("div", { id: "found" }));
   box.id = "finder"; drawFound(box);
@@ -425,12 +515,12 @@ function finder() {
 setInterval(() => { if (FIND.state === "running" && $("findtime")) $("findtime").textContent = howLong(Math.round((Date.now() - FIND.since) / 1000)); }, 1000);
 function drawFound(root = document) {
   const out = root.querySelector("#found"), left = root.querySelector("#findleft"); if (!out) return; const { state, word } = FIND, busy = state === "running";
-  root.querySelector("#findgo").disabled = busy; left.textContent = FIND.on === false ? "" : `${APP ? "This Mac can" : "All visitors together can"} start 10 new searches a day.${FIND.left === null ? "" : ` ${FIND.left} left today.`} The same words within 24 hours do not count again.`;
+  root.querySelector("#findgo").disabled = busy; left.textContent = FIND.on === false ? "" : `This Mac can start 10 new searches a day.${FIND.left === null ? "" : ` ${FIND.left} left today.`} The same words within 24 hours do not count again.`;
   const meta = el("a", { className: "btn", id: "onmeta", href: onMeta(word), target: "_blank", rel: "noopener noreferrer", textContent: "Open this search on Meta (free)" });
   const tell = (title, ...more) => out.replaceChildren(el("div", { className: "box note", role: "alert" }, el("div", {}, el("b", { id: "foundhead", tabIndex: -1, textContent: title }), ...more), word.length > 1 && state !== "bad" && meta));
   const line = text => el("p", { textContent: text });
   if (!state) { if (FIND.on === false) off(); else out.replaceChildren(); return; }
-  function off() { tell(APP ? "Live search needs your Apify token." : "Live search is off right now.", APP && S.token_steps?.length ? el("details", {}, el("summary", { textContent: "How to turn it on" }), steps(S.token_steps)) : line("You can still search on Meta Ad Library.")); }
+  function off() { tell("Live search needs your Apify token.", S.token_steps?.length ? el("details", {}, el("summary", { textContent: "How to turn it on" }), steps(S.token_steps)) : line("You can still search on Meta Ad Library.")); }
   if (busy) return out.replaceChildren(el("div", { className: "box busy" }, el("b", { textContent: `Searching live ads for \u201c${word}\u201d` }), el("span", { className: "small grey", textContent: "This can take a minute or two. You can stay on this page." }), el("span", { className: "small grey", id: "findtime", textContent: howLong(Math.round((Date.now() - FIND.since) / 1000)) }), el("div", { className: "track" }, el("i", {}))), el("div", { className: "row" }, meta));
   if (state === "bad") return tell("Type 2 to 80 letters.", line("Use a name or a topic, not a web address."));
   if (state === "off") return off();
@@ -446,7 +536,6 @@ function drawFound(root = document) {
   };
   const when = new Date(FIND.made).toLocaleString("en-GB", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
   out.replaceChildren(el("h3", { id: "foundhead", tabIndex: -1, textContent: `${many(FIND.ads.length, "live ad")} for \u201c${word}\u201d` }), el("p", { className: "grey", textContent: `Searched on ${when}. A long-running ad is a clue, not proof that it works.` }), el("div", { className: "row", style: "margin-top:14px" }, meta),
-    APP && !mine() && el("p", { className: "small grey", style: "margin-top:12px", textContent: "To use these ads for your own offer, press \u201cYour own product\u201d first." }) || "",
     el("div", { className: "search" }, el("div", {}, el("label", { htmlFor: "findin", textContent: "Find words in these ads" }), el("input", { className: "in", id: "findin", type: "search", maxLength: 80, value: FIND.filter, oninput: e => { FIND.filter = e.target.value; fill(); } })),
       el("div", {}, el("label", { htmlFor: "findsort", textContent: "Order" }), el("select", { className: "in", id: "findsort", onchange: e => { FIND.sort = e.target.value; fill(); } }, el("option", { value: "", textContent: "As Meta shows them" }), el("option", { value: "days", textContent: "Longest running first", selected: FIND.sort === "days" })))), said, list);
   fill();
@@ -462,14 +551,14 @@ function liveAd(a) {   // only plain text goes on the page, so an ad can never r
 function brandCard(b) {
   const ads = S.ads.filter(a => a.brand === b.name), on = looking === b.name && ads.length > 0;
   const see = ads.length ? el("button", { type: "button", className: "plain", textContent: on ? "Close" : `See their ads (${ads.length})`, ariaExpanded: String(on), ariaLabel: `${on ? "Close" : "See"} the ads of ${b.name}`, "data-brand": b.name, onclick: () => { looking = on ? "" : b.name; stay(); document.querySelector(`[data-brand="${CSS.escape(b.name)}"]`)?.focus({ preventScroll: true }); } }) : outside(b.look, "Look on Meta", `Look for ads of ${b.name} in Meta Ad Library`);
-  const card = el("li", { className: "brand" + (on ? " on" : "") }, el("div", {}, el("h3", { textContent: b.name }), el("p", { className: "small grey", textContent: b.about ? "Field: " + b.about : b.from === "you" ? "Added by you" : b.local ? S.offer.city : "India" })),
+  const card = el("li", { className: "brand" + (on ? " on" : "") }, el("div", {}, el("h3", { textContent: b.name }), el("p", { className: "small grey", textContent: b.from === "you" ? "Added by you" : b.from === "saved" ? many(ads.length, "saved ad") : b.local ? S.offer.city : "India" })),
     el("div", { className: "links" }, see, b.link && outside(b.link, "Source", "Source for " + b.name), b.page && outside(b.page, "Facebook", "Facebook page of " + b.name), mine() && el("button", { type: "button", className: "plain", textContent: "Remove", ariaLabel: "Remove " + b.name, onclick: () => run("drop-brand", { name: b.name }) })));
   return on ? [card, el("li", { className: "paper seen" }, el("ul", {}, ...ads.map(theirAd)))] : [card];
 }
-const theirLabels = a => Object.keys(a.labels || {}).length > 0 && el("dl", { className: "labels" }, ...[["Pain", "pain"], ["Promise", "promise"], ["Number", "number"], ["Curiosity", "curiosity"], ["Target", "who"]].filter(([, v]) => a.labels[v]).map(([k, v]) => el("div", {}, mono(k, "dt"), el("dd", { textContent: a.labels[v][0].toUpperCase() + a.labels[v].slice(1) }))));
+const theirLabels = a => Object.keys(a.labels || {}).length > 0 && el("dl", { className: "labels" }, ...[["Pain", "pain"], ["Promise", "promise"], ["Number", "number"], ["Curiosity", "curiosity"], ["Who it is for", "who"]].filter(([, v]) => a.labels[v]).map(([k, v]) => el("div", {}, mono(k, "dt"), el("dd", { textContent: a.labels[v][0].toUpperCase() + a.labels[v].slice(1) }))));
 const theirAd = a => el("li", {}, el("p", { className: "quote", textContent: a.hook || "No text in this ad" }), el("div", { className: "meta" }, mono(a.days === null ? "Start date not known" : `Running for ${many(a.days, "day")}`), a.copies > 1 && mono(many(a.copies, "copy", "copies")), a.link && outside(a.link, "View ad", "View ad by " + a.brand)),
   theirLabels(a),
-  a.breakdown ? el("details", { className: "more" }, showMore(), el("dl", { className: "three" }, ...[["Their idea", "idea"], ["What to learn", "learn"], ["What to avoid", "avoid"]].map(([k, v]) => el("div", {}, mono(k, "dt"), el("dd", { textContent: a.breakdown[v] }))))) : !S.compared && el("p", { className: "small grey", style: "margin-top:12px", textContent: "We study this ad when you continue to Strategy." }));
+  a.breakdown ? el("details", { className: "more" }, showMore(), el("dl", { className: "three" }, ...[["Their idea", "idea"], ["What to learn", "learn"], ["What to avoid", "avoid"]].map(([k, v]) => el("div", {}, mono(k, "dt"), el("dd", { textContent: a.breakdown[v] }))))) : null);
 function addBrand() {
   const name = el("input", { className: "in", id: "addname", maxLength: 80 }), link = el("input", { className: "in", id: "addpage", inputMode: "url", maxLength: 300 }), wrong = problem(), add = () => run("add-brand", { name: name.value, page: link.value.trim() }, wrong);
   return el("details", { style: "margin-top:18px" }, el("summary", { textContent: "Add a brand" }), el("form", { className: "fields", style: "margin-top:10px", onsubmit: e => { e.preventDefault(); add(); } }, el("div", {}, el("label", { htmlFor: "addname", textContent: "Brand name" }), name), el("div", {}, el("label", { htmlFor: "addpage" }, "Facebook page link", el("small", { textContent: " (optional)" })), link), el("div", { className: "wide" }, el("button", { className: "btn", textContent: "Add brand" }), wrong)));
@@ -499,54 +588,37 @@ function pasteBox(open) {
     el("div", { className: "wide" }, el("label", { htmlFor: "pastetext", textContent: "One or more ads" }), text)), wrong, el("div", { className: "row", style: "margin-top:14px" }, button("Add these ads", () => run("paste", { brand: brand.value, text: text.value }, wrong))));
 }
 
-/* ---------- 2. strategy ---------- */
-function step2() {
-  const count = S.ads.filter(a => a.hook).length, few = mine() && count > 0 && count < 10, kids = S.moved ? [movedNote()] : [];
-  const learned = S.learned || [...S.patterns].sort((a, b) => b.ids.length - a.ids.length).slice(0, 3).map(p => `${p.ids.length} of ${many(count, "ad")}: ${p.title}. ${p.text}`);
-  if (learned.length) kids.push(sheet(learned.length === 3 ? "The 3 things we learned" : "What we learned", "", "paper learnt", el("ol", {}, ...learned.map((t, i) => el("li", {}, mono(two(i + 1), "span"), el("p", { textContent: t }))))));
-  if (S.patterns.length || (mine() && count)) kids.push(sheet(S.compared ? "What we see often in coach ads" : "What we see often in your field", S.compared || "This only counts how often a style appears. It does not show what sells.", "paper",
-    few && el("p", { style: "margin-bottom:20px" }, `Only ${many(count, "ad")} so far, so these clues are weak. Add more ads in Research. 10 or more is better.`),
-    S.patterns.length > 0 && el("ol", { className: "patterns" }, ...S.patterns.map(pattern)),
-    mine() && (!S.patterns.length || S.stale) && el("div", { className: "row", style: "margin-top:28px" }, button(S.patterns.length ? "Study the new ads" : "Study their ads", () => run("study"), S.patterns.length ? "btn" : "go"))));
-  if (S.ideas.length) kids.push(sheet("Our plan for your ads", `${S.ideas.length} different ideas. Your 15 ads cover all of them.`, "paper", el("ol", { className: "ideas" }, ...S.ideas.map((idea, i) => { const n = S.written.filter(a => a.idea === idea.id).length;
-    return el("li", {}, el("div", { className: "name" }, mono(two(i + 1), "span"), el("h3", { textContent: idea.title }), n > 0 && mono(many(n, "ad"), "span")), el("dl", { className: "three" }, ...[["The idea", "idea"], ["Who it speaks to", "who"], ["Why it fits", "why"]].map(([k, v]) => el("div", {}, mono(k, "dt"), el("dd", { textContent: idea[v] }))))); })),
-    mine() && el("div", { className: "row", style: "margin-top:28px" }, button("Make a new plan", () => run("plan"), "btn slim"))));
-  else if (mine() && !S.moved) kids.push(sheet("Our plan for your ads", "3 to 5 different ideas, made for your offer.", "paper", el("div", { className: "row" }, button("Make the plan", () => run("plan"), S.patterns.length || !count ? "go" : "btn"))));
-  if (S.written.some(a => a.from)) kids.push(sheet("What each hook learned from", "Real ads that use a similar idea. No words were copied. If no real ad fits, you see only the pattern.", "paper", el("details", { className: "more" }, showMore(many(S.written.length, "hook")), el("ol", { className: "made" }, ...S.written.map(a => el("li", {}, el("div", {}, mono(a.move), el("p", { className: "quote", textContent: a.hook })), learnedList(a) || el("p", { className: "small grey", textContent: "Pattern only" })))))));
-  if (S.ideas.length || S.compared) kids.push(el("div", { className: "row next" }, button(S.written.length ? "Continue to create" : "Write 15 ads", () => { go(3); if (mine() && !S.busy && !S.written.length) run("write"); }, "go big")));
-  return page("Strategy", "What we learned, and the ideas we will use.", null, ...kids);
-}
-
 const showMore = (what = "") => el("summary", { className: "again" }, el("span", { className: "shut", textContent: "Show more" }), el("span", { className: "open", textContent: "Show less" }), what && el("span", { className: "grey small", textContent: ` (${what})` }));
 const theirLine = ad => el("blockquote", {}, el("p", { className: "quote", textContent: ad.hook }), el("div", { className: "meta" }, mono(ad.brand + (ad.days === null ? "" : `, running for ${many(ad.days, "day")}`)), ad.link && outside(ad.link, "View ad", "View ad by " + ad.brand)));
 function pattern(p, i) {
-  const seen = k => S.ads.find(a => a.key === k), first = seen(p.example), all = S.total || S.ads.filter(a => a.hook).length;
+  const seen = k => S.ads.find(a => a.key === k), first = seen(p.example), all = S.ads.filter(a => a.hook).length; p.longest = Math.max(0, ...p.ids.map(k => seen(k)?.days || 0));
   const second = p.second ? seen(p.second) : p.ids.map(seen).filter(a => a && a.key !== p.example).sort((a, b) => (a.brand === first.brand) - (b.brand === first.brand))[0];
-  const ours = S.written.filter(a => p.ours ? p.ours.includes(a.id) : a.move?.toLowerCase() === p.title.toLowerCase()), part = (name, text) => text && el("div", {}, mono(name, "dt"), el("dd", { textContent: text }));
-  const uses = ours.length === S.written.length && ours.length > 3 ? el("p", { textContent: `All ${ours.length} of our hooks` }) : ours.length ? el("ul", {}, ...ours.map(a => el("li", { textContent: a.hook }))) : p.ours && el("p", { textContent: "None of our hooks" });
-  return el("li", {}, mono(two(i + 1)), el("div", {}, el("h3", { textContent: p.title }), el("p", { className: "grey", textContent: p.text }), mono(`Seen in ${p.count ?? p.ids.length} of ${many(all, "ad")}`)), theirLine(first),
-    (p.why || second || uses) && el("details", { className: "more" }, showMore(), el("dl", { className: "three" }, part("Why it may work", p.why), part("When not to use it", p.skip), part("What to do", p.tip)),
-      el("div", { className: "both" }, second && el("div", {}, mono(p.shown || "Another real ad"), p.shown && el("p", { className: "small grey", textContent: "One is above. This is the other." }), theirLine(second)), uses && el("div", { className: "uses" }, mono(p.used || "Our hooks that use it"), uses))));
+  const ours = S.written.filter(a => uses(a) === p.title), part = (name, text) => text && el("div", {}, mono(name, "dt"), el("dd", { textContent: text }));
+  const mineUse = ours.length === S.written.length && ours.length > 3 ? el("p", { textContent: `All ${ours.length} of our hooks` }) : ours.length ? el("ul", {}, ...ours.map(a => el("li", { textContent: a.hook }))) : p.ours && el("p", { textContent: "None of our hooks" });
+  return el("li", {}, mono(two(i + 1)), el("div", {}, el("h3", { textContent: p.title }), el("p", { className: "grey", textContent: p.text }), mono(`${p.ids.length} of ${many(all, "ad")} use this`), p.longest > 0 && mono(`One has run for ${many(p.longest, "day")}`)), theirLine(first),
+    (p.why || second || mineUse) && el("details", { className: "more" }, showMore(), el("dl", { className: "three" }, part("Why it may work", p.why), part("When not to use it", p.skip), part("What to do", p.tip)),
+      el("div", { className: "both" }, second && el("div", {}, mono(p.shown || "Another real ad"), p.shown && el("p", { className: "small grey", textContent: "One is above. This is the other." }), theirLine(second)), mineUse && el("div", { className: "uses" }, mono(p.used || "Our hooks that use it"), mineUse))));
 }
+const uses = a => S.patterns?.find(p => p.ours ? p.ours.includes(a.id) : p.title.toLowerCase() === a.move?.toLowerCase())?.title || a.move;   // the pattern this ad uses
 const learnedList = a => a.from.length > 0 && el("ul", {}, ...a.from.map(k => (S.sources || S.ads).find(x => x.key === k)).map(x => el("li", {}, el("p", { textContent: x.hook }), el("div", { className: "meta" }, mono(x.brand), outside(x.link, "View ad", "View ad by " + x.brand)), theirLabels(x))));
 
-/* ---------- 3. create ---------- */
+/* ---------- 3. approve ---------- */
 let view = "one", now = null;   // one ad at a time, or the full list
 let filter = "all", sharing = false, deleting = false;
 const open = new Set(), typed = {};   // ads being edited, and words not saved yet
 const KEYS = ["hook", "body", "cta"], FIELD = { hook: ["Hook", 300], body: ["Body", 1200], cta: ["CTA", 200] };
 const FILTERS = [["all", "All", () => true], ["waiting", "To do", a => a.status === "waiting"], ["yes", "Yes", a => a.status === "yes"], ["no", "No", a => a.status === "no"]];
 const waiting = () => S.written.filter(a => a.status === "waiting").length;
-const yeses = () => S.written.filter(a => a.status === "yes").length, canLaunch = () => S.written.length > 0 && (yeses() >= 3 || !waiting());   // 3 ads are enough for a top 3
+const yeses = () => S.written.filter(a => a.status === "yes").length, canPick = () => S.written.length > 0 && (yeses() >= 3 || !waiting());   // 3 ads are enough for a top 3
 const isOpen = ad => open.has(ad.id) || !!ad.draft;
 const wrongFacts = ad => ad.check?.wrong || [];
 function step3() {
   const both = bothChanged(); if (both) return both;
-  if (!S.written.length) return page("Create", APP ? "We write 15 ads from your plan. Then you choose." : "Your ads will be here once they are written.", null, APP && S.moved && movedNote(), APP && !S.moved && el("div", { className: "row next" }, S.ideas.length ? button("Write 15 ads", () => run("write"), "go big") : button("Make your plan first", () => go(2), "go big")));
-  return page(CLIENT ? "Your ads" : "Create", "Choose Yes, Edit or No for each ad.", APP && S.link && !S.link.url && !sharing && button("Share with client", () => { sharing = true; drawStep(); $("linkbox").querySelector("h2").focus(); }), linkPanel(), APP && S.moved && movedNote(), APP && S.last_ads > 0 && lastAds(),
+  if (!S.written.length) return page("Approve", CLIENT ? "Your ads will be here once they are written." : S.busy ? "We are writing your ads. This can take a few minutes." : "Your 15 new ads will be here.", null, APP && S.moved && movedNote(), !CLIENT && !S.moved && !S.busy && !(S.error?.job === "write") && el("div", { className: "row next" }, S.patterns.length ? button("Write my 15 ads", writeAds, "go big") : button("Go to research", () => go(2), "go big")));
+  return page(CLIENT ? "Your ads" : "Approve", "Choose Yes, Edit or No for each ad.", APP && S.link && !S.link.url && !sharing && button("Share with client", () => { sharing = true; drawStep(); $("linkbox").querySelector("h2").focus(); }), linkPanel(), APP && S.moved && movedNote(), APP && S.last_ads > 0 && lastAds(),
     el("div", { className: "bar" }, el("b", { id: "count" }), el("div", { className: "views", id: "views", role: "group", ariaLabel: "How to show the ads" }), el("div", { className: "filters", id: "filters", role: "group", ariaLabel: "Show" }), button("Undo", undo, "plain")), el("ol", { className: "ads", id: "list" }), el("div", { className: "turn", id: "turn" }),
     el("p", { className: "small grey keys", textContent: "Keyboard: Y yes, E edit, N no, U undo, arrows to move." }),
-    el("div", { className: "row next" }, el("span", { id: "ready" }, button("Continue to launch", () => go(4), "go big")), mine() && !S.moved && !S.last_ads && !S.link?.url && S.written.some(a => a.status === "no" || a.status === "yes" && S.written.length < 15) && button(S.written.length < 15 ? "Write the rest" : "Replace the rest with new ads", () => run("write"))));
+    el("div", { className: "row next" }, el("span", { id: "ready" }, button("Continue to top 3", () => go(4), "go big")), APP && mine() && !S.moved && !S.last_ads && !S.link?.url && S.written.some(a => a.status === "no" || a.status === "yes" && S.written.length < 15) && button(S.written.length < 15 ? "Write the rest" : "Replace the rest with new ads", () => run("write"))));
 }
 function lastAds() {   // ads with a Yes from before the product changed. A person decides
   const wrong = problem(), n = S.last_ads, pick = keep => () => run("last-ads", { keep }, wrong);
@@ -555,7 +627,7 @@ function lastAds() {   // ads with a Yes from before the product changed. A pers
 function drawList() {   // the ads that fit the filter. The place of the cursor stays
   const list = $("list"); if (!list) return;
   const at = document.activeElement?.closest?.("#list > li"), id = at?.dataset.id, act = document.activeElement?.dataset.act, from = document.activeElement?.selectionStart, n = S.written.length;
-  $("count").textContent = `${n - waiting()} of ${n} done`; $("ready").hidden = !canLaunch();
+  $("count").textContent = `${n - waiting()} of ${n} done`; $("ready").hidden = !canPick();
   $("work").querySelector(".bar .plain").disabled = !S.undo;
   $("filters").replaceChildren(...FILTERS.map(([key, name, fits]) => { const b = button(`${name} ${S.written.filter(fits).length}`, () => { filter = key; drawList(); $("filters").querySelector("[aria-pressed=true]").focus(); }, ""); b.setAttribute("aria-pressed", String(filter === key)); return b; }));
   $("views").replaceChildren(...[["one", "One"], ["all", "List"]].map(([key, name]) => { const b = button(name, () => { view = key; drawList(); $("views").querySelector("[aria-pressed=true]").focus(); }, ""); b.setAttribute("aria-pressed", String(view === key)); return b; }));
@@ -571,7 +643,7 @@ const ctaLine = text => el("p", { className: "cta" }, mono("CTA", "span"), el("s
 const sayAd = ad => [el("p", { className: "hook", textContent: ad.hook }), ad.body && el("p", { className: "say", textContent: ad.body }), ad.cta && ctaLine(ad.cta)];
 function adCard(ad, n) {
   const act = (name, text, cls, onclick, pressed) => { const b = button(text, onclick, "btn " + cls); b.dataset.act = name; b.setAttribute("aria-label", `${text}: ad ${n + 1}`); if (pressed !== undefined) b.setAttribute("aria-pressed", String(pressed)); return b; };
-  const editing = isOpen(ad), idea = S.ideas?.find(i => i.id === ad.idea), words = typed[ad.id] || ad.draft || ad, label = idea && el("p", { className: "tag", textContent: "Idea: " + idea.title });
+  const editing = isOpen(ad), words = typed[ad.id] || ad.draft || ad, label = !CLIENT && uses(ad) && el("p", { className: "tag", textContent: "Pattern: " + uses(ad) });
   const li = el("li", { className: `ad paper ${editing ? "" : ad.status}`, tabIndex: -1, id: "ad-" + ad.id }, el("span", { className: "mono num", textContent: two(n + 1) }));
   li.dataset.id = ad.id; li.setAttribute("aria-label", `Ad ${n + 1}, ${{ yes: "Yes", no: "No", waiting: "to do" }[ad.status]}`);
   if (editing) {
@@ -606,7 +678,6 @@ function checksLine(ad, words, check) {
     if (look.length) line.append(el("div", { className: "care" }, icon(STOP), el("div", {}, el("b", { textContent: bad.length ? "Please also look at this." : "Please look. You can still say Yes." }), ...look.map(t => el("p", { textContent: t })))));
   }
   if (ad.from?.length) line.append(el("details", { className: "full learned" }, el("summary", { textContent: `Learned from ${many(ad.from.length, "real ad")}` }), el("p", { className: "small grey", textContent: "Real ads that use a similar idea. No words were copied." }), learnedList(ad)));
-  else if (ad.from) line.append(el("p", { className: "small grey full", textContent: "Pattern: " + ad.move }));
   if (ad.warnings?.length) line.append(...ad.warnings.map(w => el("div", { className: "full grey" }, w)));
   return line;
 }
@@ -638,6 +709,7 @@ const decide = (id, status, words, move) => inTurn(() => decideNow(id, status, w
 async function decideNow(id, status, words, move) {
   const ad = adNow(id), left = waiting(); if (!ad) return; if (ad.status === status && !words) { if (move || view === "one") nextTo(id); return; }
   if (status === "yes") {
+    if (WEB && ad.warnings?.some(w => /too close to a real ad/.test(w)) && (!words || words.hook === ad.hook)) return wrongIn(id, "This is too close to a real ad. Edit it first.");
     let check = ad.check;
     if (words) { try { check = draftChecks[id] = await factCheck({ hook: ad.hook, body: ad.body, cta: ad.cta, ...words }); } catch (e) { return wrongIn(id, e.message); } $("ad-" + id)?.querySelector(".checks")?.replaceWith(checksLine(ad, { ...ad, ...words }, check)); }
     if (check?.wrong.length) return wrongIn(id, "Fix the facts first. " + check.wrong.map(w => w.say).join(" "));
@@ -698,7 +770,7 @@ function linkPanel() {
   }
   const cancel = button("Cancel", () => { sharing = false; stay(); });
   if (!L.online) return panel("First, put the page online", steps(L.steps), el("div", { className: "row" }, cancel));
-  return panel("Check what your client will see", el("p", { className: "grey", textContent: `${many(L.share.length, "ad")} with hook, body and CTA. They do not see your offer sheet, competitors, strategy, costs, notes, top 3 or your choices.` }),
+  return panel("Check what your client will see", el("p", { className: "grey", textContent: `${many(L.share.length, "ad")} with hook, body and CTA. They do not see your offer sheet, competitors, research, costs, notes, top 3 or your choices.` }),
     el("ol", { className: "list", style: "margin-top:18px;max-height:420px;overflow:auto;border:1px solid var(--line);border-width:1px 0" }, ...L.share.map((a, i) => el("li", {}, el("span", { className: "mono num", textContent: two(i + 1) }), el("div", {}, ...sayAd(a))))),
     el("p", { style: "margin-top:18px", textContent: `The link works for ${L.days} days. Anyone with the link can open it and change these ads.` }), el("p", { className: "small grey", style: "margin-top:8px", textContent: "For the fact check, the numbers, days, names and promises in your offer are also kept in the database. The link never shows them." }), wrong,
     el("div", { className: "row" }, button("Put these ads online", () => run("link", { agreed: L.share }, wrong).then(ok => { if (ok) { sharing = false; drawStep(); scrollTo(0, 0); } }), "go"), cancel));
@@ -820,7 +892,7 @@ function bothChanged() {
   return null;
 }
 
-/* ---------- 4. launch: a person picks the top 3 ---------- */
+/* ---------- 4. top 3: a person picks ---------- */
 let picks = null, reasons = {}, changing = false, swapping = -1;
 const topDone = () => S.top.length === 3 && S.top.every(t => t.why.trim());
 const approved = () => { const yes = S.written.filter(a => a.status === "yes"), first = S.top.map(t => yes.find(a => a.id === t.id)).filter(Boolean); return [...first, ...yes.filter(a => !first.includes(a))]; };
@@ -833,29 +905,28 @@ function showDone() {   // the client sees this only when the database has every
 function step4() {
   const both = bothChanged(); if (both) return both;
   const n = S.written.length, left = waiting(), yes = approved();
-  if (!canLaunch()) return page("Launch", n ? `This page opens when 3 ads have a Yes. You have ${yes.length}.` : "This page opens when your ads are written and approved.", null, el("div", { className: "row next" }, button("Go to create", () => go(3), "go big")), savedTop());
+  if (!canPick()) return page("Top 3", n ? `This page opens when 3 ads have a Yes. You have ${yes.length}.` : "This page opens when your ads are written and approved.", null, el("div", { className: "row next" }, button("Go to approve", () => go(3), "go big")), savedTop());
   if (!picks) { picks = S.top.map(t => t.id); S.top.forEach(t => { reasons[t.id] = t.why; }); }
   setTimeout(showDone);
-  if (!yes.length) return page("Launch", "No ads are approved. Go back to Create and change a No to Yes.", null, el("div", { className: "row next" }, button("Go to create", () => go(3), "go big")), savedTop());
+  if (!yes.length) return page("Top 3", "No ads are approved. Go back to Approve and change a No to Yes.", null, el("div", { className: "row next" }, button("Go to approve", () => go(3), "go big")), savedTop());
   const ready = topDone() && !changing, unsure = APP ? yes.filter(a => wrongFacts(a).length).length : 0;
   const tools = el("div", { className: "row screen" }, button("Download file", download, "btn slim"), ready && button("Print or save as PDF", () => print(), "btn slim"));
-  const rest = left > 0 && el("div", { className: "box screen note" }, el("p", { textContent: `${many(left, "ad still needs", "ads still need")} a Yes or a No. You can do that later.` }), el("div", { className: "row" }, button("Back to create", () => go(3))));
-  const warn = unsure > 0 && el("div", { className: "box screen note" }, el("p", { textContent: `${many(unsure, "approved ad has", "approved ads have")} something that is not in your offer. Your Yes is kept. Please check before you use ${unsure === 1 ? "it" : "them"}.` }), el("div", { className: "row" }, button("Check in Create", () => { filter = "all"; go(3); setTimeout(() => focusRow(yes.map(a => a.id).sort((a, b) => a - b).find(id => wrongFacts(adNow(id)).length)), 400); })));
+  const rest = left > 0 && el("div", { className: "box screen note" }, el("p", { textContent: `${many(left, "ad still needs", "ads still need")} a Yes or a No. You can do that later.` }), el("div", { className: "row" }, button("Back to approve", () => go(3))));
+  const warn = unsure > 0 && el("div", { className: "box screen note" }, el("p", { textContent: `${many(unsure, "approved ad has", "approved ads have")} something that is not in your offer. Your Yes is kept. Please check before you use ${unsure === 1 ? "it" : "them"}.` }), el("div", { className: "row" }, button("Check in Approve", () => { filter = "all"; go(3); setTimeout(() => focusRow(yes.map(a => a.id).sort((a, b) => a - b).find(id => wrongFacts(adNow(id)).length)), 400); })));
   const all = el("p", { className: "done", id: "alldone", hidden: true, textContent: "All done. We have your choices." });
-  if (yes.length < 3) return page("Launch", `Ready to copy into your ads. ${yes.length} of ${n} approved.`, tools, savedTop(), all, warn, el("div", { className: "box" }, el("p", { textContent: `You approved ${many(yes.length, "ad")}. A top 3 needs at least 3.` })), everyAd(yes));
-  if (ready) return page("Your top 3", "Ready to copy into your ads. They have not run yet, so these are your picks, not results.", tools, savedTop(), all, rest, warn,
+  if (yes.length < 3) return page("Top 3", `Ready to copy into your ads. ${yes.length} of ${n} approved.`, tools, savedTop(), all, warn, el("div", { className: "box" }, el("p", { textContent: `You approved ${many(yes.length, "ad")}. A top 3 needs at least 3.` })), everyAd(yes));
+  if (ready) return page("Your top 3", "Here is your report, ready to copy or download. The ads have not run yet, so these are your picks, not results.", tools, savedTop(), all, rest, warn,
     el("section", { className: "launch" }, el("ol", { className: "first", id: "top3" }, ...picks.map(finished4)), el("div", { className: "row next screen" }, button("Change my top 3", () => { changing = true; drawStep(); scrollTo(0, 0); }))), everyAd(yes));
-  return page("Launch", "Pick the 3 ads you want to use first. Then say why.", tools, savedTop(), all, rest, warn, picker(), options(yes));
+  return page("Top 3", "Pick the 3 ads you want to use first. Then say why.", tools, savedTop(), all, rest, warn, picker(), options(yes));
 }
 let ourTop = false;   // open or closed. It starts closed
 const savedTop = () => S.saved?.length > 0 && el("details", { className: "box paste screen", id: "ourtop", open: ourTop, ontoggle: e => { ourTop = e.target.open; } }, el("summary", { textContent: "See our top 3 and why" }), el("p", { className: "grey", textContent: "A person picked these 3 and wrote the reasons. The ads have not run, so these are picks, not results. You pick your own top 3 too." }),
   el("ol", { className: "list", id: "savedtop" }, ...S.saved.map((a, i) => el("li", {}, el("span", { className: "mono num", textContent: two(i + 1) }), el("div", {}, ...sayAd(a), mono("Why we picked it"), el("p", { className: "because", textContent: a.why }))))));
-const ideaOf = ad => S.ideas?.find(x => x.id === ad?.idea);
 const everyAd = yes => sheet("All approved ads", "", "paper", el("ol", { className: "list" }, ...yes.map((a, i) => el("li", {}, el("span", { className: "mono num", textContent: two(i + 1) }), el("div", {}, ...sayAd(a)), copyButton(a, "btn slim")))));
 function finished4(id, i) {
-  const ad = adNow(id), idea = ideaOf(ad);
+  const ad = adNow(id);
   return el("li", {}, el("div", { className: "light show" }, el("div", {}, mono(`Ad ${i + 1}`), el("p", { className: "hook", textContent: ad.hook }), el("p", { className: "say", textContent: ad.body })), ctaLine(ad.cta)),
-    el("div", { className: "side" }, el("div", {}, mono("Why you picked it"), el("p", { className: "because", textContent: reasons[id] })), idea && el("div", { className: "screen" }, mono("Idea"), el("p", { textContent: idea.title })), copyButton(ad, "go")));
+    el("div", { className: "side" }, el("div", {}, mono("Why you picked it"), el("p", { className: "because", textContent: reasons[id] })), !CLIENT && uses(ad) && el("div", { className: "screen" }, mono("Pattern"), el("p", { textContent: uses(ad) })), copyButton(ad, "go")));
 }
 function picker() {   // three places. Tap an ad below to fill one
   const places = [0, 1, 2].map(i => {
@@ -895,16 +966,16 @@ function copyButton(ad, look) { const b = copier("Copy", () => KEYS.map(k => ad[
 function download() {
   const safe = t => /^\s*([=@]|[+-](?![\d\s]))/.test(t) ? "'" + t : t;   // a spreadsheet must never run ad text as a formula
   const cell = t => '"' + safe(t || "").replaceAll('"', '""') + '"', rows = [KEYS, ...approved().map(a => KEYS.map(k => a[k]))].map(r => r.map(cell).join(","));
-  const url = URL.createObjectURL(new Blob(["\ufeff" + rows.join("\r\n") + "\r\n"], { type: "text/csv" })), a = el("a", { href: url, download: S.compared ? "invented_example_do_not_run.csv" : "approved_ads.csv" });
+  const url = URL.createObjectURL(new Blob(["\ufeff" + rows.join("\r\n") + "\r\n"], { type: "text/csv" })), a = el("a", { href: url, download: WEB && S.example ? "example_do_not_run.csv" : "approved_ads.csv" });
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
 }
 
 /* ---------- moving between steps ---------- */
 const SHOWN = CLIENT ? [3, 4] : [1, 2, 3, 4], slide = el("span", { className: "glide", ariaHidden: "true" });
 $("steps").append(...SHOWN.map((n, i) => { const b = button("", () => go(n), ""); b.append(el("i", { textContent: i + 1 }), NAMES[n]); return el("li", {}, b); })); $("nav").prepend(slide);
-const finished = n => n === 1 ? (APP ? complete() && S.brands.length > 0 : true) : n === 2 ? S.ideas?.length > 0 || !!S.compared : n === 3 ? S.written.length > 0 && !waiting() : topDone();
+const finished = n => n === 1 ? !mine() || complete() && !!S.field : n === 2 ? S.patterns?.length > 0 : n === 3 ? S.written.length > 0 && !waiting() : topDone();
 function marks() {   // a tick on every finished step
-  [...$("steps").children].forEach((li, i) => { const n = SHOWN[i], b = li.firstChild, done = finished(n) && n !== step && (n < step || APP || CLIENT); if (n === step) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); b.firstChild.replaceWith(done ? icon(TICK) : el("i", { textContent: i + 1 })); b.setAttribute("aria-label", NAMES[n] + (done ? ", finished" : "")); });
+  [...$("steps").children].forEach((li, i) => { const n = SHOWN[i], b = li.firstChild, done = finished(n) && n !== step && (n < step || !S.example); if (n === step) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); b.firstChild.replaceWith(done ? icon(TICK) : el("i", { textContent: i + 1 })); b.setAttribute("aria-label", NAMES[n] + (done ? ", finished" : "")); });
 }
 function glide() { const b = $("steps").querySelector("[aria-current]"); slide.hidden = !b; if (b) { const from = $("nav").getBoundingClientRect(), to = b.getBoundingClientRect(); slide.style.width = to.width + "px"; slide.style.transform = `translate(${to.left - from.left - 1}px,${to.top - from.top - 1}px)`; } }
 const go = n => { if (location.hash === "#" + n) show(true); else location.hash = n || "home"; };
@@ -913,7 +984,7 @@ function show(move) {
   Object.keys(timers).forEach(saveNow); 
   const was = step, asks = /^#[1-4]$/.test(location.hash) ? +location.hash[1] : 0;
   step = CLIENT ? (asks > 2 ? asks : waiting() ? 3 : 4) : asks; picks = null; reasons = {};
-  $("nav").hidden = !step; $("start").hidden = CLIENT || !!step; $("saved").hidden = !step; if (step !== 4) { changing = false; swapping = -1; } document.body.classList.toggle("bare", !step); $("ask").hidden = MODE !== "example" || !step; if (S.compared) $("ask").firstChild.textContent = `This is an example. ${S.note} Nothing you do here is saved.`; else if (MODE === "example") $("ask").firstChild.textContent = "This is an example. The course is invented, and nothing you do here is saved.";
+  $("nav").hidden = !step; $("start").hidden = CLIENT || !!step; $("saved").hidden = !step; if (step !== 4) { changing = false; swapping = -1; } document.body.classList.toggle("bare", !step); $("ask").hidden = MODE !== "example" || !step; $("ask").firstChild.textContent = which === "own" ? "Your work is only in this open page. Copy or download your ads before you close it." : "This is an example. The course is invented, and nothing you do here is saved.";
   document.title = CLIENT ? "Your ads" : step ? `${NAMES[step]} \u00b7 Hook Agent` : "Hook Agent";
   drawStep(); scrollTo(0, 0);
   if (!CALM.matches) {
@@ -929,13 +1000,13 @@ function drawStep() {
   fitAll();
 }
 if (CLIENT) $("logo").removeAttribute("href");
-$("start").textContent = APP ? "Your own product" : "See an example"; $("start").onclick = () => APP ? ownProduct() : openExample("", 1);
+$("start").append(el("span", { textContent: mainText() })); $("start").dataset.main = ""; $("start").onclick = startMine;
 addEventListener("resize", fitAll);
-(APP ? ask() : CLIENT ? loadClient() : Promise.all([import("/facts.js"), ...EXAMPLES.map(e => fetch(e.file).then(r => { if (!r.ok) throw new Error("Check your internet, then refresh this page."); return r.json(); }))]).then(([check, ...all]) => { CHECK = check; return all; })).then(d => {
+(APP ? ask() : CLIENT ? loadClient() : Promise.all([import("/facts.js"), fetch("/data.json").then(r => { if (!r.ok) throw new Error("Check your internet, then refresh this page."); return r.json(); }), asked4() && asking]).then(([check, data]) => { CHECK = check; return data; })).then(d => {
   if (MODE === "example") {
-    d.forEach((x, i) => { S = x; Object.assign(S, { busy: null, error: null, undo: 0, unsure: [], allowed: [], example: true, saved: S.top.map(t => ({ ...S.written.find(a => a.id === t.id), why: t.why })), top: [] }); setChecks(); WORLDS[EXAMPLES[i].slug] = { S }; });
-    S = WORLDS[""].S; swapTo(asked4());
-    addEventListener("popstate", () => { if (asked4() === which) return; Object.keys(timers).forEach(saveNow); inTurn(() => { swapTo(asked4()); show(true); }); });   // the Back button
+    S = d; const sample = { offer: d.offer, field: d.field }; Object.assign(S, { busy: null, error: null, undo: 0, unsure: [], allowed: [], example: true, saved: S.top.map(t => ({ ...S.written.find(a => a.id === t.id), why: t.why })), top: [] }); setChecks();
+    WORLDS[""] = { S, sample }; WORLDS.own = { S: NEW() }; if (LIVE) swapTo(asked4());
+    addEventListener("popstate", () => { const to = LIVE ? asked4() : ""; if (to === which) return; Object.keys(timers).forEach(saveNow); inTurn(() => { swapTo(to); show(true); }); });   // the Back button
   } else S = d;
   show(false); watch(); if (CLIENT) { saved(Object.keys(box().todo).length ? "Saving\u2026" : ""); post(); }
   addEventListener("hashchange", () => show(true));

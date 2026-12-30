@@ -26,23 +26,29 @@ CREATE TABLE IF NOT EXISTS facts (
   link TEXT PRIMARY KEY,
   facts TEXT NOT NULL
 );
--- Live search. Only the word, the time, the count and the short ad results, for 24 hours. Nothing about the visitor.
-CREATE TABLE IF NOT EXISTS searches (
-  word TEXT PRIMARY KEY,
-  claim TEXT NOT NULL,
-  made INTEGER NOT NULL,
-  state TEXT NOT NULL DEFAULT 'starting',
-  run TEXT NOT NULL DEFAULT '',
-  count INTEGER NOT NULL DEFAULT 0,
-  ads TEXT NOT NULL DEFAULT '[]'
-);
--- How many new searches started today, for the whole website.
-CREATE TABLE IF NOT EXISTS search_days (
+-- "Start with my offer": only counts. Never an offer, an ad or an address of a visitor. Old rows are deleted every hour.
+CREATE TABLE IF NOT EXISTS live_days (
   day TEXT PRIMARY KEY,
+  used INTEGER NOT NULL DEFAULT 0,
+  salt TEXT NOT NULL
+);
+-- "who" is a code made from the address and the random "salt" of that day. After the day it cannot be matched with anybody.
+CREATE TABLE IF NOT EXISTS live_people (
+  who TEXT PRIMARY KEY,
+  day TEXT NOT NULL,
   used INTEGER NOT NULL DEFAULT 0
 );
--- The on/off switch of live search. It is off until you turn it on.
-CREATE TABLE IF NOT EXISTS settings (
-  name TEXT PRIMARY KEY,
-  value TEXT NOT NULL
+CREATE TABLE IF NOT EXISTS live_runs (
+  run TEXT PRIMARY KEY,
+  made INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS live_steps (
+  run TEXT NOT NULL,
+  step TEXT NOT NULL,
+  used INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (run, step)
+);
+-- The website has no live search any more. These held only search words and results, for 24 hours.
+DROP TABLE IF EXISTS searches;
+DROP TABLE IF EXISTS search_days;
+DROP TABLE IF EXISTS settings;

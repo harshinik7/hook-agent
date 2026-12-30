@@ -17,7 +17,7 @@ If something is missing, ask for it.
 1. Read the offer sheet. Find one moment this person knows well.
 2. Pick one idea from the plan (see below), then one move or one pattern.
 3. Write the hook the way this person talks.
-4. Count the words. We say about 2.5 words a second, so 12 words take about 5 seconds. This is an estimate and a guide, not a limit. Up to 18 words is fine when the moment needs it. Never cut a good moment just to save words.
+4. Count the words. We say about 2.5 words a second, so 12 words take about 5 seconds. This is an estimate. If the hook has more than 12 words, cut some.
 5. Check every fact against the offer sheet (see below).
 6. Show the hooks. A person says Yes, Edit or No.
 
@@ -70,7 +70,7 @@ Never say an ad is winning. Nobody outside the brand knows what it sells.
 
 ## Rules
 
-- Aim for about 12 words, so it takes about 5 seconds to say. Up to 18 is fine when the moment needs it.
+- 12 words or fewer, so it takes about 5 seconds to say.
 - Never copy a real ad. Learn the move, then write your own words.
 - Never invent a result, a number or a student.
 - Use an emoji only if it shows a feeling.

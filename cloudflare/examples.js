@@ -1,6 +1,6 @@
-// The two finished examples, for the API and MCP. Without a name you always get AI at Work, as before.
+// The two finished examples, for the API and MCP. The website itself shows only AI at Work. Without a name you always get AI at Work, as before.
 import work from "../site/data.json";
-import coach from "../site/speak-up.json";
+import coach from "./speak_up.json";
 
 const full = data => data.written.filter(a => a.body && a.cta).map(({ id, hook, body, cta, move }) => ({ id, hook, body, cta, move }));
 const seconds = hook => Math.round(hook.split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length / 2.5 * 10) / 10;   // the same estimate as on the page: 2.5 words a second

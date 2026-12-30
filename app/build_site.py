@@ -1,4 +1,4 @@
-"""Build the two public examples: AI at Work and Speak Up at Work. Only what a person said Yes to goes in.
+"""Build the public example, AI at Work, and the ads of Speak Up at Work for the API and MCP. Only what a person said Yes to goes in.
 
   python3 agent.py build
 """
@@ -11,7 +11,7 @@ import studio
 
 SITE_DATA = studio.SITE / "data.json"
 FILES = agent.ROOT / "example"
-COACH_SITE = studio.SITE / "speak-up.json"
+COACH_SITE = agent.ROOT / "cloudflare" / "speak_up.json"   # only for the API and MCP. The website shows AI at Work
 SAVED_LIST = agent.ROOT / "cloudflare" / "saved_ads.json"
 D2C_ADS = agent.DATA / "d2c_ads.json"
 COACH_ADS, COACH_HOOKS = agent.DATA / "speak_up_ads.json", agent.ROOT / "output" / "new_hooks.json"   # "build" only reads these two
@@ -27,7 +27,7 @@ def current():
 
 
 def public_data(state=None):
-    """Research and Strategy come from our saved files, never from a live pull. Create and Launch come from the choices made on this Mac."""
+    """The research comes from our saved files, never from a live pull. The ads and the top 3 come from the choices made on this Mac."""
     seed = studio.example_state()
     if state is None:
         state = current()
@@ -45,7 +45,7 @@ def public_data(state=None):
     view["written"] = ads
     view = studio.explain(view)
     return {**{k: view[k] for k in ("offer", "field", "brands", "ads", "learned", "patterns", "ideas", "written", "sources")},
-            # the top 3 a person saved, shown when a visitor reaches Launch
+            # the top 3 a person saved, shown in the closed part of the Top 3 step
             "top": [t for t in state["top"] if any(a["id"] == t["id"] and a["body"] for a in ads)] if len(state["top"]) == 3 else []}
 
 
@@ -155,7 +155,7 @@ def main(yes=False):
     studio.write_file(FILES / "approved_ads.csv", studio.ads_file(state))
     studio.write_file(FILES / "report.md", studio.report_file(state, True))
     print(f"Saved AI at Work: {len(data['written'])} ads ({len(full)} with a body and CTA) and a top {len(data['top'])}.")
-    print(f"Saved Speak Up at Work: {len(coach['written'])} ads and a top {len(coach['top'])}.")
-    print(f"Saved the list of {len(others['ads'])} saved ads for the API and MCP.")
+    print(f"Saved Speak Up at Work for the API and MCP: {len(coach['written'])} ads and a top {len(coach['top'])}.")
+    print(f"Saved the list of {len(others['ads'])} saved ads for the website, the API and MCP.")
     if len(full) < studio.HOW_MANY:
         print("Ads without your Yes stay on this Mac. Say Yes to them in the app, then run this again.")
