@@ -33,7 +33,6 @@ DATA = ROOT / "data"
 sys.path.insert(1, str(ROOT / "app"))  # the other Python files are in app/
 MODEL = os.environ.get("HOOK_MODEL", "claude-opus-5-6")
 HOW_MANY = 15
-MAX_WORDS = 25
 # Ad results are private, so we use public signs that an advertiser keeps paying for a hook.
 STRONG_DAYS, STRONG_LIVE = 180, 4
 
@@ -268,8 +267,6 @@ def alike(a, b):
 def warnings_for(text, offer, hooks, others=()):
     """Things a person should look at before saying yes."""
     found = []
-    if len(text.split()) > MAX_WORDS:
-        found.append(f"Longer than {MAX_WORDS} words, so it may be cut off")
     extra = numbers_in(text) - numbers_in(offer)
     if extra:
         found.append(f"This number is not in the offer sheet: {', '.join(sorted(extra))}")
@@ -383,7 +380,7 @@ The reviewer has already decided on some hooks. Learn their taste. Do not repeat
 <edited_by_reviewer>{json.dumps(edits, ensure_ascii=False)}</edited_by_reviewer>
 <rejected>{json.dumps([r["text"] for r in old], ensure_ascii=False)}</rejected>"""
         rules = f"""Rules for every hook:
-- At most {MAX_WORDS} words. Under 15 is better.
+- About 12 words. Up to 18 is fine when the moment needs it. Never cut a good moment just to save words.
 - Use only facts, numbers and results from the offer sheet. Never invent or stretch a result.
 - Show one specific moment from this audience's day, not a general claim.
 - Do not open with the class: no "free", "webinar" or "masterclass".

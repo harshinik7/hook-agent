@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Tell us what you sell. Get 15 ads made for your customers.">
+<meta name="description" content="Search live ads. See how one offer becomes 15 new ones. You choose the best 3.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#171614">
 <title>Hook Agent</title>
@@ -70,7 +70,7 @@ summary { cursor:pointer; color:var(--link); font-weight:500; padding:9px 0; wid
 main { padding:0 var(--gap) 56px } .home { display:grid; grid-template-columns:minmax(0,1fr) }
 .hero { margin-top:14px; min-height:min(76vh,720px); padding:clamp(64px,10vh,110px) clamp(18px,4vw,56px); display:grid; align-content:center; justify-items:center; text-align:center; gap:26px } .hero h1 { font-size:clamp(50px,7.2vw,104px); line-height:1.02; letter-spacing:-.03em; max-width:11em } .hero .lead { font-size:clamp(19px,1.5vw,22px); line-height:1.5; max-width:25em; white-space:pre-line; margin-bottom:10px }
 .word { display:inline-block; animation:word .9s var(--ease) both } @keyframes word { from { opacity:0; transform:translateY(.3em) } }
-.dark { padding:clamp(80px,13vh,140px) clamp(6px,3vw,56px); border-top:1px solid var(--line) } .hero + .dark { border:0 } .dark > * { max-width:1280px; margin-inline:auto } .dark .text { font-size:19px; line-height:1.6; color:var(--grey); max-width:31em; text-wrap:pretty }
+.dark { padding:clamp(80px,13vh,140px) clamp(6px,3vw,56px); border-top:1px solid var(--line) } .hero + .dark { border:0 } .sample { margin:14px 0 0; display:grid; gap:10px } .sample blockquote { margin:0; font-size:clamp(28px,3.1vw,46px); line-height:1.15; letter-spacing:-.015em; text-wrap:balance } .dark > * { max-width:1280px; margin-inline:auto } .dark .text { font-size:19px; line-height:1.6; color:var(--grey); max-width:31em; text-wrap:pretty }
 .side2 { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:48px clamp(40px,7vw,120px); align-items:center } .side2 > div:first-child, .mid { display:grid; gap:20px } .mid { justify-items:center; text-align:center }
 .pile { display:grid; gap:0; padding:8px 0 } .hookcard { position:relative; width:86%; padding:34px 28px 38px; border-radius:14px; background:var(--cream); box-shadow:0 18px 40px -18px rgba(0,0,0,.8); --ink:#171614; --grey:#48443A; color:#171614 } .hookcard + .hookcard { margin-top:-6px } .hookcard:nth-child(2) { justify-self:end; z-index:1 } .hookcard:nth-child(3) { z-index:2; margin-left:4%; padding-bottom:28px }
 .hookcard .serif { font-size:clamp(24px,2.1vw,31px); line-height:1.2; font-weight:400; letter-spacing:-.012em } .hookcard .idea { position:absolute; top:-15px; right:24px; padding:5px 14px; border-radius:99px; font-size:17px; line-height:1.4; font-weight:500; background:var(--peri) } .hookcard:nth-child(2) .idea { right:auto; left:24px; background:var(--mint) } .hookcard:nth-child(3) .idea { background:var(--butter) }
@@ -284,14 +284,15 @@ const card = a => el("li", { className: "hookcard" }, el("span", { className: "i
 function home() {
   const first = WORLDS[""]?.S || S, ideas = new Map((first.ideas || []).map(i => [i.id, i])), all = first.preview || first.written.filter(a => a.body).map(a => ({ ...a, tag: ideas.get(a.idea)?.title || "", who: ideas.get(a.idea)?.who || "" }));
   const three = []; for (const a of all) if (three.length < 3 && a.tag && !three.some(b => b.tag === a.tag)) three.push(a);   // one hook from each of 3 ideas
+  const shown = all.find(a => a.id === 2)?.hook;   // Never used AI? Good. No bad habits to fix.
   const open = () => { const example = APP && S.clients.find(c => c.example); if (example && example.slug !== S.client) location.href = "/?client=" + example.slug + "#1"; else if (APP) go(1); else openExample("", 1); };
   const start = (look = "go big") => withIcon(button("See an example", open, look), "go"), tag = text => el("p", { className: "tag", textContent: text }), rise = (n, late = 0) => { n.dataset.rise = ""; n.style.setProperty("--late", late * 0.13 + "s"); return n; };
   const words = "Ads that stop the scroll.".split(" ").flatMap((w, i) => [i ? " " : "", el("span", { className: "word", textContent: w, style: `animation-delay:${i * 90}ms` })]);
   const steps = [["find", "Research", "Fill in a short form. See other brands in your field. Search live ads for any word."], ["plan", "Strategy", "See what those ads have in common. Get 3 to 5 different ideas for your own ads."], ["pen", "Create", "Read 15 new ads. Say Yes, Edit or No to each one."], ["copy", "Launch", "Pick your top 3 and say why. Then copy them, download them or print them."]];
-  const features = [["find", "Live search", "Type any brand, product or topic. See ads that run in India now, each with a link to Meta."], ["plan", "Different ideas", "The 15 ads cover 3 to 5 ideas. Each idea speaks to a different person."], ["tick", "Fact check", "Every price, date, number and promise is compared with your offer."], ["clock", "Short hooks", "You see how long each hook takes to say. We suggest 5 seconds or less."], ["link", "A private client link", "Your client can choose ads on their phone. They need no login."], ["print", "Ready to use", "Copy one ad, download them all, or print a short report."]];
+  const features = [["find", "Live search", "Type any brand, product or topic. See ads that run in India now, each with a link to Meta."], ["plan", "Different ideas", "The 15 ads cover 3 to 5 ideas. Each idea speaks to a different person."], ["tick", "Fact check", "Every price, date, number and promise is compared with your offer."], ["clock", "Short hooks", "You see how long each hook takes to say. About 5 seconds is a good guide, not a rule."], ["link", "A private client link", "Your client can choose ads on their phone. They need no login."], ["print", "Ready to use", "Copy one ad, download them all, or print a short report."]];
   const asks = [["Does Hook Agent publish my ads?", "No. It writes ads that you can copy. You put them in Meta Ads or any other place yourself."], ["Will these ads bring me more sales?", "We cannot promise that. The ads are new and have not run yet. Test a few and see what your own customers do."], ["Where do the competitor ads come from?", "From Meta Ad Library, which is open to everyone. It shows how long an ad has been running, but not what it sells. So a long-running ad is a clue, not proof. Live search asks Meta Ad Library again. Our two examples learned from ads that we saved in December 2026."], ["Are the examples real businesses?", "No. The courses, the coaches and the students are invented, so please do not run these ads. The ads we learned from are real, and each one has a link."], ["Can I use it for my own product?", APP ? "Yes. Press \u201cYour own product\u201d at the top of this page and fill in the form." : "Yes, on your own computer. The code is free on GitHub, and it needs Claude Code. This website shows the examples and live search. We save only the words you search for, for 24 hours, and nothing about you."]];
   return el("div", { className: "home" },
-    el("section", { className: "light hero" }, mono("Hook Agent"), el("h1", { tabIndex: -1 }, ...words), el("p", { className: "lead", textContent: "Tell us what you sell.\nGet 15 ads made for your customers." }), start()),
+    el("section", { className: "light hero" }, mono("Hook Agent"), el("h1", { tabIndex: -1 }, ...words), el("p", { className: "lead", textContent: "Search live ads. See how one offer becomes 15 new ones. You choose the best 3." }), start(), shown && el("figure", { className: "sample" }, mono("From our example", "figcaption"), el("blockquote", { className: "serif", textContent: shown }))),
     el("section", { className: "dark", id: "examples" }, rise(el("div", { className: "mid" }, tag("Examples"), el("h2", { textContent: "Two finished examples" }), el("p", { className: "text", textContent: "Open one and try all 4 steps. You can switch at any time." }), MODE === "example" && el("p", { className: "text", id: "ownoffer" }, "These are finished examples. To make ads for your own offer, ", outside("https://github.com/harshinik7/hook-agent#run-it-on-your-computer", "run the free app on your computer"), "."))), el("ul", { className: "pair" }, ...EXAMPLES.map((e, i) => {
       const w = WORLDS[e.slug]?.S, top = w?.saved?.[0]?.hook;
       return rise(el("li", { className: "paper" }, el("div", {}, el("h3", { textContent: e.name }), el("p", { textContent: e.what }), top && el("p", { className: "quote", textContent: top }), el("p", { className: "small grey", textContent: w?.note || "The business is invented. Please do not run these ads." })),
@@ -590,12 +591,12 @@ function adCard(ad, n) {
 
 /* ---------- timing and the fact check ---------- */
 const draftChecks = {}, lookTimers = {};
-function timing(hook, calm) {   // 2.5 words a second, so this is only an estimate
+function timing(hook) {   // 2.5 words a second, so this is only an estimate
   const n = hook.split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length, s = n / 2.5, near = Math.max(1, Math.round(s));
-  return { long: s > 5, text: s > 5 && calm ? `About ${(+s.toFixed(1))} seconds to say (estimate). Our goal is 5, so this hook is a little long.` : s > 5 ? `${near > 5 ? `About ${near} seconds` : "Just over 5 seconds"} to say (estimate). Make the hook shorter by ${many(n - 12, "word")}.` : `About ${many(near, "second")} to say (estimate)` };
+  return { long: s > 5, text: `About ${many(near, "second")} to say (estimate)` };
 }
 function checksLine(ad, words, check) {
-  const t = timing(words.hook, S.compared), line = el("div", { className: "checks" }, el("div", { className: t.long ? S.compared ? "grey" : "off" : "fit" }, icon(CLOCK), el("span", { textContent: t.text })));
+  const t = timing(words.hook), line = el("div", { className: "checks" }, el("div", { className: t.long ? "grey" : "fit" }, icon(CLOCK), el("span", { textContent: t.text })));
   if (check) {
     const bad = check.wrong;
     const maybe = check.maybe || [];
@@ -835,18 +836,20 @@ function step4() {
   if (!canLaunch()) return page("Launch", n ? `This page opens when 3 ads have a Yes. You have ${yes.length}.` : "This page opens when your ads are written and approved.", null, el("div", { className: "row next" }, button("Go to create", () => go(3), "go big")), savedTop());
   if (!picks) { picks = S.top.map(t => t.id); S.top.forEach(t => { reasons[t.id] = t.why; }); }
   setTimeout(showDone);
-  if (!yes.length) return page("Launch", "No ads are approved. Go back to Create and change a No to Yes.", null, el("div", { className: "row next" }, button("Go to create", () => go(3), "go big")));
+  if (!yes.length) return page("Launch", "No ads are approved. Go back to Create and change a No to Yes.", null, el("div", { className: "row next" }, button("Go to create", () => go(3), "go big")), savedTop());
   const ready = topDone() && !changing, unsure = APP ? yes.filter(a => wrongFacts(a).length).length : 0;
   const tools = el("div", { className: "row screen" }, button("Download file", download, "btn slim"), ready && button("Print or save as PDF", () => print(), "btn slim"));
   const rest = left > 0 && el("div", { className: "box screen note" }, el("p", { textContent: `${many(left, "ad still needs", "ads still need")} a Yes or a No. You can do that later.` }), el("div", { className: "row" }, button("Back to create", () => go(3))));
   const warn = unsure > 0 && el("div", { className: "box screen note" }, el("p", { textContent: `${many(unsure, "approved ad has", "approved ads have")} something that is not in your offer. Your Yes is kept. Please check before you use ${unsure === 1 ? "it" : "them"}.` }), el("div", { className: "row" }, button("Check in Create", () => { filter = "all"; go(3); setTimeout(() => focusRow(yes.map(a => a.id).sort((a, b) => a - b).find(id => wrongFacts(adNow(id)).length)), 400); })));
   const all = el("p", { className: "done", id: "alldone", hidden: true, textContent: "All done. We have your choices." });
-  if (yes.length < 3) return page("Launch", `Ready to copy into your ads. ${yes.length} of ${n} approved.`, tools, all, warn, el("div", { className: "box" }, el("p", { textContent: `You approved ${many(yes.length, "ad")}. A top 3 needs at least 3.` })), everyAd(yes));
-  if (ready) return page("Your top 3", "Ready to copy into your ads. They have not run yet, so these are your picks, not results.", tools, all, rest, warn,
+  if (yes.length < 3) return page("Launch", `Ready to copy into your ads. ${yes.length} of ${n} approved.`, tools, savedTop(), all, warn, el("div", { className: "box" }, el("p", { textContent: `You approved ${many(yes.length, "ad")}. A top 3 needs at least 3.` })), everyAd(yes));
+  if (ready) return page("Your top 3", "Ready to copy into your ads. They have not run yet, so these are your picks, not results.", tools, savedTop(), all, rest, warn,
     el("section", { className: "launch" }, el("ol", { className: "first", id: "top3" }, ...picks.map(finished4)), el("div", { className: "row next screen" }, button("Change my top 3", () => { changing = true; drawStep(); scrollTo(0, 0); }))), everyAd(yes));
-  return page("Launch", "Pick the 3 ads you want to use first. Then say why.", tools, all, rest, warn, picker(), options(yes), savedTop());
+  return page("Launch", "Pick the 3 ads you want to use first. Then say why.", tools, savedTop(), all, rest, warn, picker(), options(yes));
 }
-const savedTop = () => S.compared && sheet("The top 3 we saved", "A person picked these 3 and wrote the reasons. The ads have not run, so these are picks, not results.", "paper screen", el("ol", { className: "list", id: "savedtop" }, ...S.saved.map((a, i) => el("li", {}, el("span", { className: "mono num", textContent: two(i + 1) }), el("div", {}, ...sayAd(a), mono("Why we picked it"), el("p", { className: "because", textContent: a.why }))))));
+let ourTop = false;   // open or closed. It starts closed
+const savedTop = () => S.saved?.length > 0 && el("details", { className: "box paste screen", id: "ourtop", open: ourTop, ontoggle: e => { ourTop = e.target.open; } }, el("summary", { textContent: "See our top 3 and why" }), el("p", { className: "grey", textContent: "A person picked these 3 and wrote the reasons. The ads have not run, so these are picks, not results. You pick your own top 3 too." }),
+  el("ol", { className: "list", id: "savedtop" }, ...S.saved.map((a, i) => el("li", {}, el("span", { className: "mono num", textContent: two(i + 1) }), el("div", {}, ...sayAd(a), mono("Why we picked it"), el("p", { className: "because", textContent: a.why }))))));
 const ideaOf = ad => S.ideas?.find(x => x.id === ad?.idea);
 const everyAd = yes => sheet("All approved ads", "", "paper", el("ol", { className: "list" }, ...yes.map((a, i) => el("li", {}, el("span", { className: "mono num", textContent: two(i + 1) }), el("div", {}, ...sayAd(a)), copyButton(a, "btn slim")))));
 function finished4(id, i) {

@@ -103,7 +103,7 @@ class Checks(unittest.TestCase):
         self.assertIn("health", self.warn("Overweight and shy?"))
         self.assertIn("real ad", self.warn("Your knowledge is not the problem"))
         self.assertIn("class", self.warn("Join my webinar"))
-        self.assertIn("words", self.warn("go " * 26))
+        self.assertEqual(self.warn("go " * 26), "")                  # a long hook is not a problem
         self.assertIn("another hook", self.warn("Silent in calls again?", ["Silent in calls again"]))
 
     def test_true_facts_pass(self):
@@ -394,6 +394,9 @@ class PublicSite(unittest.TestCase):
             self.assertEqual((s["hook"], s["brand"], s["link"]), (real[s["key"]]["hook"], real[s["key"]]["brand"], real[s["key"]]["ads"][0]["link"]))
         self.assertNotIn("What works in", self.page)
         self.assertIn("Real ads that use a similar idea. No words were copied.", self.page)
+        self.assertNotIn("Make the hook shorter", self.page)
+        self.assertEqual(self.page.count("Search live ads. See how one offer becomes 15 new ones. You choose the best 3."), 2)
+        self.assertEqual(self.page.count("See our top 3 and why"), 1)
         notes = agent.read_json(studio.NOTES)["speak-up"]["sources"]
         self.assertEqual({str(a["id"]): a["from"] for a in coach["written"]}, notes)
         labels, more = studio.education_labels(), agent.read_json(studio.LABELS)
@@ -443,7 +446,7 @@ class PublicSite(unittest.TestCase):
             self.assertFalse(self.has(words), words)
 
     def test_the_page_says_the_agreed_words(self):
-        for words in ("Ads that stop the scroll.", "Tell us what you sell. Get 15 ads made for your customers.", "See an example", "How it works", "This is an example."):
+        for words in ("Ads that stop the scroll.", "Search live ads. See how one offer becomes 15 new ones. You choose the best 3.", "From our example", "See an example", "How it works", "This is an example."):
             self.assertIn(words, self.page)
         for words in ("We'll run it", "Want this for your product", "2 of 15"):
             self.assertNotIn(words, self.page)
@@ -749,7 +752,6 @@ class Skills(unittest.TestCase):
         for move, text in shown:
             self.assertEqual(hooks[text]["move"], move)
         for h in hooks.values():
-            self.assertLessEqual(facts.word_count(h["text"]), studio.HOOK_WORDS, h["text"])
             if h["learned_from"]:                        # a move from a real ad is in the list of 10
                 self.assertIn(h["move"], {m for m, _ in shown})
 
@@ -1380,6 +1382,19 @@ class Fifteen(ClientBase):
         self.assertIn("same words", look("Traffic is slow again."))
         self.assertEqual(look("Your chai gets cold. Let the report write itself."), "")
         self.assertEqual(studio.repeats("You don't need a big office.", ["You don't have to hurry."]), [])
+
+    def test_a_long_hook_is_never_a_problem(self):
+        ads, long = my_ads(15), "You told the whole story over chai, and then in the meeting your words just would not come out again"
+        ads[4]["hook"] = long
+        m = self.write_ads(ads)                       # one call: nothing was sent back to be fixed
+        self.assertEqual(m.call_count, 1)
+        self.assertIn("about 12 words", m.call_args[0][0])
+        self.assertIn("Up to 18 words is fine when the moment needs it. Never cut a good moment just to save words.", m.call_args[0][0])
+        ad = self.c.state()["written"][4]
+        self.assertEqual((ad["hook"], ad["warnings"]), (long, []))
+        self.c.choose({"id": ad["id"], "status": "yes"})
+        self.assertEqual(self.c.state()["written"][4]["status"], "yes")
+        self.assertEqual(agent.warnings_for(long + " and again and again and again and again", OFFER, []), [])
 
     def test_claude_must_fix_a_repeated_body(self):
         bad = my_ads(15)

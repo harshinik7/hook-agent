@@ -25,7 +25,7 @@ The [README](../README.md) is the short version. This page has the details.
 1. **Research.** Fill in a short form, or paste an offer sheet and check what Claude filled in. If something is missing, the page asks. It never guesses. Then a panel opens under the form with up to 8 real brands in your field. Claude finds them with web search, and each one has a source link. You can add or remove brands. Get their live ads with Apify, or paste ads yourself. Press **See their ads** to open the ads. Each studied ad shows their idea, what to learn and what to avoid.
 2. **Strategy.** The page starts with a short box: the 3 things we learned. Next it shows what we see often in your field: 3 to 5 patterns, how many ads use each one, and real ads. Press **Show more** to see why a pattern may work, when not to use it, and which of our hooks use it. A count shows what is common, not what sells. Last, it shows our plan: 3 to 5 different ideas, who each idea speaks to, and why it fits your offer.
 3. **Create.** 15 ads that cover all the ideas. Each has a hook, a body and a CTA. The hook is the first line. The CTA tells people what to do next. You see one ad at a time, and the next one comes by itself. Press Yes, Edit or No, or use the keys Y, E and N. U is undo. Press **List** to see all the ads together. Each ad shows its idea, how long the hook takes to say, and a fact check.
-4. **Launch.** It opens when 3 ads have a Yes. You can do the other ads later. It starts empty: you pick your top 3 and write why you picked each one. You can change the order, swap or remove. When 3 ads have a reason, you see the finished report. You can copy the ads, download them or print the page. Claude does not pick for you. Hook Agent does not publish or run ads.
+4. **Launch.** It opens when 3 ads have a Yes. You can do the other ads later. On the website, **See our top 3 and why** shows our saved picks. Yours starts empty: you pick your top 3 and write why you picked each one. You can change the order, swap or remove. When 3 ads have a reason, you see the finished report. You can copy the ads, download them or print the page. Claude does not pick for you. Hook Agent does not publish or run ads.
 
 Everything saves by itself.
 
@@ -35,7 +35,7 @@ Everything saves by itself.
 
 ## The timing and the fact check
 
-- **Timing.** We count 2.5 words a second. This is an estimate. Over 5 seconds means more than 12 words, and the page suggests how many words to cut.
+- **Timing.** We count 2.5 words a second. This is an estimate. About 12 words, or 5 seconds, is a guide and not a limit. Up to 18 words is fine when the moment needs it. A longer hook gets only a calm note with the time. It is never blocked.
 - **Fact check.** Every price, date, time, number, name and promise in an ad is compared with your offer sheet. The page says "Facts match your offer", or says exactly what does not match.
 - **Red blocks a Yes.** Something about the offer does not match: a price, a discount, a class day or time, the course length, a customer result, a guarantee, a certificate, a job promise, limited seats or a competitor's name. Fix it first. We check again after every edit, also on the client link.
 - **Yellow is only a warning.** A day, time or number that may be about the reader's life, such as "Every Monday", or a name we do not know. You can still say Yes.
