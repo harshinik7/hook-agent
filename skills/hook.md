@@ -7,6 +7,7 @@ Writes hooks. A hook is what people hear or read in the first 0-5 seconds. Its j
 ## What it needs from you
 
 - The offer sheet: who it is for, what they get, and real student results, if there are any
+- The city or area. If the sheet has none, ask once. "All India" is fine. Never guess
 - The language: English, Hindi or Hinglish
 - How many hooks you want
 
@@ -77,6 +78,20 @@ Never say an ad is winning. Nobody outside the brand knows what it sells.
 - No guarantees.
 - Do not shame people. Do not point at their health or money problems.
 - One idea in each hook.
+
+**Mix the hooks.** In every set of 15:
+
+- At most 5 hooks are questions.
+- Use all of these too: a short statement, a small story, a surprise, a direct call to one kind of person, and "not this, but that".
+- No two hooks start with the same word.
+
+**Make some hooks local.** When the offer is for one city, 5 to 7 of the 15 ads have one local detail, in the hook or the body.
+
+- Use a well-known area, road, food, weather or daily habit that fits this person. An office area fits office staff. A student area fits students.
+- Use the same detail in 2 ads at most.
+- If you are not sure it is real, leave it out.
+- It is only about the reader's day. Never say the business is in that place, unless the offer says so.
+- For "All India", name no city or area.
 
 ## Example
 

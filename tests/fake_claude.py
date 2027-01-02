@@ -1,6 +1,6 @@
 """A made-up Claude API for the tests of cloudflare/live.js. Nothing here reaches the real one, so the tests cost nothing.
 
-Words in the offer or the pasted text choose what goes wrong: FAKE-BUSY, FAKE-CREDIT, FAKE-REFUSE, FAKE-SCHEMA, FAKE-JUNK, FAKE-INVENT, FAKE-LONG, FAKE-SLOW.
+Words in the offer or the pasted text choose what goes wrong: FAKE-BUSY, FAKE-CREDIT, FAKE-REFUSE, FAKE-SCHEMA, FAKE-JUNK, FAKE-INVENT, FAKE-LONG, FAKE-SLOW, FAKE-GUESS, FAKE-SAME.
 """
 import json
 import re
@@ -17,10 +17,14 @@ def inside(ask, tag):
     return found[1] if found else ""
 
 
-def ads(count, pattern, start=0, long=False):
-    words = "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen red blue green gold pink white black brown silver grey violet amber coral navy plum".split()
-    return [{"pattern": pattern(n), "hook": f"Morning {words[start + n]}. The work waits again." + (" And it waits and waits and waits, all day long" if long and n == 1 else ""),
-             "body": f"Story {words[start + n]} starts here. You know this feeling. This can help.", "cta": f"Join the class, part {words[start + n]}."} for n in range(count)]
+STYLES = ["question", "statement", "story", "surprise", "callout", "contrast"]
+LOCAL = {2: "Hinjewadi", 4: "Kothrud", 6: "misal pav", 8: "Baner", 10: "Swargate"}   # for Pune, the city of the made-up offer
+
+
+def ads(count, pattern, start=0, long=False, local=False):
+    words = "mango lemon rose mint honey aloe neem basil papaya almond lotus melon guava cherry tulsi red blue green gold pink white black brown silver grey violet amber coral navy plum".split()
+    return [{"pattern": pattern(n), "hook": f"{words[start + n].title()} and the work waits again" + ("?" if n % 6 == 0 and start < 15 else ".") + (" And it waits and waits and waits, all day long" if long and n == 1 else ""),
+             "body": f"Story {words[start + n]} starts here. You know this feeling" + (f" after {LOCAL[n]}" if local and n in LOCAL else "") + ". This can help.", "cta": f"Buy it for {words[start + n]}.", "style": STYLES[n % 6], "local": LOCAL.get(n, "") if local else ""} for n in range(count)]
 
 
 def answer(ask):
@@ -28,7 +32,7 @@ def answer(ask):
         sheet = json.loads(inside(ask, "sheet"))
         price = re.search(r"Rs [\d,]+", sheet)
         return {"name": "Test Shop", "sell": "Handmade soap", "who": "Busy parents", "problem": "Dry skin", "get": "Three soaps", "price": ("Rs 5" if "FAKE-INVENT" in sheet else price[0] if price else ""),
-                "first_step": "buy", "first_step_more": "", "city": "Pune", "language": "English", "results": "", "rivals": "", "field": "Skincare"}
+                "first_step": "buy", "first_step_more": "", "city": "Pune" if "FAKE-GUESS" in sheet or "Pune" in sheet else "", "language": "English", "results": "", "rivals": "", "field": "Skincare"}
     if "Name the field" in ask:
         return {"field": "Skincare"}
     if "Which of these saved ads" in ask:
@@ -48,7 +52,10 @@ def answer(ask):
     titles = [p["title"] for p in json.loads(inside(ask, "patterns"))]
     if "Fix these ads" in ask:
         return {"ads": ads(len(json.loads(inside(ask, "ads_to_fix"))), lambda n: titles[0], 15)}
-    made = ads(15, lambda n: titles[n % len(titles)], long="FAKE-LONG" in ask)
+    made = ads(15, lambda n: titles[n % len(titles)], long="FAKE-LONG" in ask, local=json.loads(inside(ask, "offer"))["city"] == "Pune")
+    if "FAKE-SAME" in ask:
+        for ad in made[11:]:
+            ad["hook"] = "Soap for " + ad["hook"][0].lower() + ad["hook"][1:]
     if "FAKE-INVENT" in ask:
         made[0]["body"] = "Only Rs 77 today."
     if "FAKE-CODE" in ask:

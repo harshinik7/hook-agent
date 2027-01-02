@@ -77,6 +77,7 @@ def run(step, word="", as_json=False):
 WHERE = [("app/studio.py", "read_sheet", "Read a pasted offer sheet"), ("app/studio.py", "work_out_field", "Name the field"), ("app/studio.py", "find_brands", "Find competitors"),
          ("app/studio.py", "paste_ads", "Split pasted ads"), ("app/studio.py", "break_down", "Study each competitor ad"), ("app/studio.py", "study_ads", "Find what works in the field"),
          ("app/studio.py", "make_plan", "Plan the ideas, and match ads to them"), ("app/studio.py", "write", "Write 15 ads, and fix problems"),
+         ("app/mix.py", "how_to", "Local details, the mix of hooks and the CTAs. The website uses the same words"),
          ("app/studio.py", "ask_list", "Ask again when an answer cannot be used"),
          ("agent.py", "label", "Older app: label the hooks and find patterns"), ("agent.py", "ask_for_hooks", "Older app: write, pick and fix hooks"), ("agent.py", "ask_for_list", "Older app: ask again when an answer cannot be used"),
          ("agent.py", "check", "Older app: test question")]

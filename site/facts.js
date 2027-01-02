@@ -1,3 +1,4 @@
+import PLACES from "./places.js";
 // The fact check for the website. app/facts.py is the same check for the Mac app. A test compares the two.
 // It looks for prices, dates, numbers, names and promises that the offer does not have. It never calls Claude.
 // Red ("wrong") blocks a Yes: something about the offer does not match. Yellow ("maybe" and "names") is only a warning: it may be about the reader's life.
@@ -54,14 +55,14 @@ const ALWAYS = ["seat", "review", "star", "learner", "student", "member"], SOME 
 const KNOWN = new Set("i ok ai am pm rs inr cta emi faq whatsapp facebook instagram google youtube zoom monday tuesday wednesday thursday friday saturday sunday somvaar mangalvaar budhvaar guruvaar shukravaar shanivaar ravivaar itvaar january february march april may june july august september october november december".split(" "));
 const FULL = ["name", "city", "language", "first_step_more", "results"];   // every word here may be a name
 
-const tidy = text => String(text ?? "").replace(/[०-९]/g, d => String(d.charCodeAt(0) - 0x966)).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim();
+export const tidy = text => String(text ?? "").replace(/[०-९]/g, d => String(d.charCodeAt(0) - 0x966)).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim();
 const amount = (raw, big) => {
   const size = !big ? 1 : /^k/i.test(big) ? 1e3 : /^l/i.test(big) ? 1e5 : 1e7, low = raw.toLowerCase();
   return String(Math.round((WORDS[low] ?? HINDI[low] ?? Number(raw.replaceAll(",", ""))) * size * 100) / 100);
 };
 const show = text => text.trim().replace(/[\s,.-]+$/, "");
 
-function read(text) {   // every number and date in a text, with its kind
+export function read(text) {   // every number and date in a text, with its kind
   const found = [];
   for (const [kind, pattern] of FIND) text = text.replace(pattern, (all, ...more) => {
     const [a, b, c, d] = more.slice(0, -2), at = more.at(-2), add = (key, ...plain) => found.push({ key, plain, show: show(all), at, end: at + all.length });
@@ -122,7 +123,46 @@ function aboutOffer(text, found) {   // for each number in a hook or body: is it
   });
 }
 
-export function factsOf(offer, allowed = []) {
+/* ---------- places ---------- */
+const forms = name => name.split("|"), literal = words => words.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[ -]/g, "[ -]");
+const oneOf = names => new RegExp(`(?<![A-Za-z0-9])(?:${names.flatMap(forms).sort((a, b) => b.length - a.length).map(literal).join("|")})(?![A-Za-z0-9])`, "gi");
+const CITY = Object.fromEntries(Object.entries(PLACES.cities).map(([key, c]) => [key, { ...c, names: [c.name, ...c.also], own: c.areas.map(d => d[0]).filter(n => !PLACES.shared.includes(n)) }]));
+for (const c of Object.values(CITY)) { c.named = oneOf(c.names); c.inside = oneOf(c.own); }   // made once, because a new pattern is slow
+const READ_CITY = new Map();
+const EVERY = oneOf([...Object.values(CITY).flatMap(c => [...c.names, ...c.areas.map(d => d[0])]), ...PLACES.more]);
+const same = (a, b) => a.toLowerCase().replace(/-/g, " ") === b.toLowerCase().replace(/-/g, " ");
+export const allIndia = city => /\b(?:all|pan|whole|entire|across|anywhere in)[ -]*(?:of |over )?india\b|^\s*(?:india|online)\s*$/i.test(tidy(city));
+export function citiesOf(city) {   // the cities of our list that an offer names. An area is enough when only one city has it
+  const text = tidy(city); if (READ_CITY.has(text)) return READ_CITY.get(text);
+  let found = Object.keys(CITY).filter(k => text.search(CITY[k].named) >= 0);
+  if (!found.length && text && !allIndia(text)) { found = Object.keys(CITY).filter(k => text.search(CITY[k].inside) >= 0); if (found.length !== 1) found = []; }
+  if (READ_CITY.size > 200) READ_CITY.clear(); READ_CITY.set(text, found); return found;
+}
+const SEEK = new Map();
+export function detailsIn(text, cities, more = []) {   // local places, food and habits in a text: { name, kind, at, end }. A place needs a capital letter
+  const id = JSON.stringify([cities, more]); text = tidy(text);
+  if (!SEEK.has(id)) { if (SEEK.size > 200) SEEK.clear(); const known = cities.flatMap(k => ["areas", "food", "life"].flatMap(kind => CITY[k][kind].map(d => [d[0], kind === "areas" ? "place" : kind]))).concat(more.filter(Boolean).map(m => [m.replaceAll("|", " "), "other"])); SEEK.set(id, [known, known.length ? oneOf(known.map(k => k[0])) : null]); }
+  const [known, pattern] = SEEK.get(id); if (!pattern) return [];
+  return [...text.matchAll(pattern)].map(m => { const [name, kind] = known.find(k => forms(k[0]).some(f => same(f, m[0]))); return { name: forms(name)[0], kind, at: m.index, end: m.index + m[0].length }; }).filter(d => d.kind !== "place" || /[A-Z]/.test(text[d.at]));
+}
+export const placesIn = text => [...tidy(text).matchAll(EVERY)].filter(m => /[A-Z]/.test(m[0][0])).map(m => m[0]);   // any Indian city or area that we know
+export const cityNames = key => CITY[key].names, cityOf = key => CITY[key];
+export const shortCity = city => { const key = citiesOf(city)[0]; return !tidy(city) || allIndia(city) ? "" : key ? CITY[key].name : tidy(city).split(",")[0].trim(); };   // for a search. "" means all of India
+const NEAR = new Map();
+export function nearTo(ad, city) {   // proof that an ad or its brand is from this city: { say, link }. No proof gives null
+  if (!shortCity(city)) return null;
+  if (!NEAR.has(city)) { const keys = citiesOf(city), names = keys.length ? keys.flatMap(k => [...CITY[k].names, ...CITY[k].own]) : tidy(city).split(/,| and /).map(n => n.trim()).filter(n => n.length > 3); if (NEAR.size > 200) NEAR.clear(); NEAR.set(city, names.length ? oneOf(names) : null); }
+  const pattern = NEAR.get(city), hit = words => pattern && [...tidy(words || "").matchAll(pattern)].find(m => /[A-Z]/.test(m[0][0]))?.[0]; let name;
+  if (ad.place && hit(ad.place.city)) return { say: ad.place.proof, link: ad.place.source };
+  if (name = hit(ad.page)) return { say: `Its page names ${name}`, link: ad.link || "" };
+  return (name = hit([ad.hook, ad.body, ad.cta].join("\n"))) ? { say: `Its ad names ${name}`, link: ad.link || "" } : null;
+}
+const YOURS = "(?:branch(?:es)?|cent(?:re|er)s?|campus|studio|clinic|institute|academy|showroom|outlet|class(?:es)?|batch(?:es)?|workshops?|training|trainers?|students|learners|customers|clients|members)";
+const AFTER = new RegExp(`^\\s+${YOURS}\\b`, "i"), BEFORE = new RegExp(`\\b(?:our\\b[^.!?]*|visit(?: us)?|come to|located|find us|meet us|we (?:are|teach|meet|train|deliver|open)\\b[^.!?]*|${YOURS}(?: \\w+){0,2}) (?:(?:in|at|near|from|across|to) )?(?:the )?$`, "i");
+const PAST = /\b(?:remember|first|last|old|used to|another|other|every|any)\b/i;   // "your first class in Ameerpet" is the reader's own past
+const asAddress = (text, d) => { const before = text.slice(0, d.at).split(/[.!?]/).at(-1); return !PAST.test(before) && (AFTER.test(text.slice(d.end)) || BEFORE.test(before)); };   // a place that sounds like where the business is
+
+export function factsOf(offer, allowed = [], local = []) {   // local: words that Claude used for a city that is not in our list
   const parts = Object.entries(offer).filter(([k]) => !["rivals", "first_step"].includes(k)).map(([k, v]) => [k, tidy(v)]).concat(allowed.map(a => ["allowed", tidy(a)]));
   const keys = new Set(), says = new Set(offer.first_step === "class" ? ["free"] : []), words = new Set();
   for (const [k, text] of parts) {
@@ -131,7 +171,7 @@ export function factsOf(offer, allowed = []) {
     for (const w of text.match(FULL.includes(k) || k === "allowed" ? /[A-Za-z][A-Za-z0-9]+/g : /\b[A-Z][A-Za-z0-9]+/g) || []) words.add(w.toLowerCase());
   }
   if (tidy(offer.results)) says.add("result");
-  return { keys: [...keys].sort(), says: [...says].sort(), words: [...words].sort() };
+  return { keys: [...keys].sort(), says: [...says].sort(), words: [...words].sort(), cities: citiesOf(offer.city), local: !shortCity(offer.city) || citiesOf(offer.city).length ? [] : [...new Set(local.filter(Boolean))].sort() };
 }
 
 function people(text, words) {   // names that say who is behind the offer
@@ -157,10 +197,10 @@ function names(text, words) {   // other names, such as places. They are only sh
 // wrong (red): something about the offer does not match, so the ad cannot get a Yes. "fact" is there when a person may add it to the offer.
 // maybe (yellow): a day, time or number that may be about the reader's life. names (yellow): names the offer does not have. A Yes still works.
 export function checkFacts(ad, facts, rivals = []) {
-  const keys = new Set(facts.keys), says = new Set(facts.says), words = new Set(facts.words), wrong = new Map(), maybe = new Map(), other = new Set();
+  const keys = new Set(facts.keys), says = new Set(facts.says), words = new Set(facts.words), wrong = new Map(), maybe = new Map(), other = new Set(), near = new Map();
   const add = (text, fact) => { if (!wrong.has(text.toLowerCase())) wrong.set(text.toLowerCase(), { say: `“${text}” is not in your offer.`, fact }); };
   for (const part of ["hook", "body", "cta"]) {
-    const text = tidy(ad[part]), found = read(text), about = aboutOffer(text, found);
+    let text = tidy(ad[part]); const found = read(text), about = aboutOffer(text, found);
     for (const [i, x] of found.entries()) {
       const clock = x.key.startsWith("clock ") && x.key.slice(6), fits = clock ? keys.has(x.key) || keys.has(`time ${clock}a`) || keys.has(`time ${clock}p`) : keys.has(x.key);
       if (fits) continue;
@@ -168,11 +208,16 @@ export function checkFacts(ad, facts, rivals = []) {
       else if (!maybe.has(x.show.toLowerCase())) maybe.set(x.show.toLowerCase(), { say: `“${x.show}” is not in your offer.` });
     }
     for (const p of promises(text)) if (!says.has(p.key)) add(p.show, "");
+    for (const d of detailsIn(text, facts.cities || [], facts.local || [])) {   // a local detail is about the reader's day, so it is only a note
+      const said = text.slice(d.at, d.end), mine = said.toLowerCase().split(/[ -]/).every(w => words.has(w));
+      if (!mine && (d.kind === "place" || d.kind === "other" && /^[A-Z]/.test(said)) && (part === "cta" || asAddress(text, d))) add(said, said); else if (!mine && !near.has(d.name)) near.set(d.name, [said, d.kind === "other" ? `${said} (please check that this is right)` : said]);
+      if (!mine) text = text.slice(0, d.at) + "x".repeat(d.end - d.at) + text.slice(d.end);
+    }
     const who = people(text, words), theirs = rivals.filter(r => r && !r.toLowerCase().split(" ").every(w => words.has(w)) && ` ${text.replace(/[^A-Za-z0-9 ]/g, " ")} `.includes(` ${r} `));
     who.forEach(n => other.add(n)); theirs.forEach(n => add(n, ""));
     for (const n of names(text, words)) if (![...who, ...theirs].some(w => w.includes(n) || n.includes(w))) other.add(n);
   }
-  return { wrong: [...wrong.values()], maybe: [...maybe].filter(([k]) => !wrong.has(k)).map(([, v]) => v), names: [...other] };
+  return { wrong: [...wrong.values()], maybe: [...maybe].filter(([k]) => !wrong.has(k)).map(([, v]) => v), names: [...other], local: [...near.values()].filter(([said]) => !wrong.has(said.toLowerCase())).map(n => n[1]) };
 }
 
 // 2.5 words a second. This is an estimate

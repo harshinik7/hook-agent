@@ -118,7 +118,7 @@ class ClientLinks(unittest.TestCase):
     def test_the_check_shows_only_your_own_words(self):
         code = new_link("Dev")
         status, got, _ = call("POST", f"/c/{code}/check", {"hook": "Every Tuesday, again", "body": "", "cta": "Join in 9 days"})
-        self.assertEqual((status, got), (200, {"check": {"wrong": [{"say": "“9 days” is not in your offer.", "fact": ""}], "maybe": [{"say": "“Tuesday” is not in your offer."}], "names": []}}))
+        self.assertEqual((status, got), (200, {"check": {"wrong": [{"say": "“9 days” is not in your offer.", "fact": ""}], "maybe": [{"say": "“Tuesday” is not in your offer."}], "names": [], "local": []}}))
         self.assertNotRegex(json.dumps(call("GET", f"/c/{code}/data")[1]).lower(), "4,?999|secretword|sunday")
         for body in ({"hook": "x"}, {"hook": 1, "body": "", "cta": ""}, {"hook": "x", "body": "", "cta": "", "more": 1}):
             self.assertEqual(call("POST", f"/c/{code}/check", body)[0], 400)
@@ -362,7 +362,7 @@ class Api(unittest.TestCase):
 
 
 OFFER = {"name": "Test Shop", "sell": "Handmade soap", "who": "Busy parents", "problem": "Dry skin", "get": "Three soaps", "price": "Rs 499", "first_step": "buy", "first_step_more": "", "city": "Pune", "language": "English", "results": "", "rivals": ""}
-SHEET = "We sell handmade soap for busy parents. Three soaps for Rs 499. Buy it online. "
+SHEET = "We sell handmade soap for busy parents. Three soaps for Rs 499. Buy it online or in our shop in Pune. "
 
 
 def step(name, body=None, who="203.0.113.1", **headers):
@@ -400,6 +400,27 @@ class Live(unittest.TestCase):
         self.assertEqual(sent["body"]["output_config"]["format"]["type"], "json_schema")
         self.assertEqual(call("GET", "/live")[1]["left"], 18)
         self.assertNotIn(fake_claude.KEY, json.dumps([got, ads, found, made]))
+
+    def test_the_city_is_never_guessed(self):
+        self.assertEqual(step("sheet", {"text": SHEET.replace("Pune", "town") + "FAKE-GUESS"})[1]["offer"]["city"], "")
+
+    def test_brands_near_you_come_first_with_proof(self):
+        offer = {**OFFER, "city": "Hyderabad"}
+        got = step("match", {"offer": offer, "field": "education"})[1]["ads"]
+        near = [bool(facts.near_to({**a, "body": a["summary"]}, "Hyderabad")) for a in got]
+        self.assertEqual(near, sorted(near, reverse=True))
+        self.assertEqual({a["brand"] for a, n in zip(got, near) if n and a.get("place")}, {"NxtWave", "Innomatics", "VCube", "Sivasoft", "C-DAC Hyderabad"})
+        self.assertIn("When it is from another field, leave it out", FAKE.log[-1]["ask"])
+        step("match", {"offer": {**OFFER, "city": "All India"}, "field": "education"})
+        self.assertNotIn("near this customer", FAKE.log[-1]["ask"])
+
+    def test_only_the_ads_that_break_a_rule_go_back_once(self):
+        made = self.whole(" FAKE-SAME")[3]["written"]
+        asks = [x["ask"] for x in FAKE.log if "complete ads" in x["ask"] or "Fix these ads" in x["ask"]]
+        self.assertEqual(len(asks), 2)
+        self.assertIn("Hinjewadi (office and IT staff)", asks[0])
+        self.assertEqual(len(json.loads(fake_claude.inside(asks[1], "ads_to_fix"))), 3)
+        self.assertEqual(len({a["hook"].split()[0] for a in made}), 15)
 
     def test_no_ads_for_this_field(self):
         got = step("match", {"offer": OFFER, "field": "Boat engines"})[1]
@@ -484,7 +505,7 @@ class Live(unittest.TestCase):
         step("field", {"offer": OFFER}, User_Agent="PRIVATEBROWSER", Cookie="PRIVATECOOKIE")
         names = [r["name"] for r in links.sql("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE '\\_%' ESCAPE '\\' AND name NOT LIKE 'sqlite%'")[0]]
         text = json.dumps([links.sql(f"SELECT * FROM {n}") for n in names])
-        for word in ("PRIVATE", "203.0.113", "soap", "Morning", fake_claude.KEY):
+        for word in ("PRIVATE", "203.0.113", "soap", "waits again", fake_claude.KEY):
             self.assertNotIn(word, text)
             self.assertNotIn(word, LOG.read_text(encoding="utf-8", errors="replace"))
         self.assertEqual({n for n in names if n.startswith("live")}, {"live_days", "live_people", "live_runs", "live_steps"})
@@ -509,7 +530,7 @@ class Live(unittest.TestCase):
         code = f"""import {{ readFileSync, writeFileSync }} from "node:fs";
         let s = readFileSync({json.dumps(str(agent.ROOT / "cloudflare" / "live.js"))}, "utf8");
         const at = {json.dumps(str(agent.ROOT))};
-        s = s.replace(/import (\\w+) from "\\.\\/saved_ads.json";/, (_, n) => `const ${{n}} = ${{readFileSync(at + "/cloudflare/saved_ads.json", "utf8")}};`).replace(/import (\\w+) from "(\\.\\.\\/skills[^"]+)";/g, (_, n) => `const ${{n}} = "";`).replace("../site/facts.js", at + "/site/facts.js");
+        s = s.replace(/import (\\w+) from "\\.\\/saved_ads.json";/, (_, n) => `const ${{n}} = ${{readFileSync(at + "/cloudflare/saved_ads.json", "utf8")}};`).replace(/import (\\w+) from "(\\.\\.\\/skills[^"]+)";/g, (_, n) => `const ${{n}} = "";`).replace(/import (\\w+) from "\\.\\.\\/data\\/ad_cities.json";/, (_, n) => `const ${{n}} = ${{readFileSync(at + "/data/ad_cities.json", "utf8")}};`).replace("../site/facts.js", at + "/site/facts.js").replace("./mix.js", at + "/cloudflare/mix.js");
         writeFileSync(process.argv[1], s); const m = await import(process.argv[1]); let asked = 0; globalThis.fetch = () => {{ asked++; }};
         const url = new URL("http://x/live"), out = [];
         for (const key of [undefined, "", "short", "bad key with spaces in it"]) {{

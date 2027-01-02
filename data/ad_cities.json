@@ -1,0 +1,17 @@
+{
+"note": "Cities for our saved ads. A city is here only when the ad, the page name or a saved source proves it. from: ad, page or source. We checked the sources on 2026-12-30. Orion AI (C53) is not here, because we found no proof.",
+"ads": {
+"C13": {"city": "Hyderabad", "from": "source", "proof": "Based in Hyderabad", "source": "https://coursetakers.com/institute/vcube-software-solutions"},
+"C16": {"city": "Kumbakonam", "from": "ad", "proof": "Its ad names Kumbakonam", "source": "https://www.facebook.com/ads/library/?id=1911377323645985"},
+"C30": {"city": "Patna", "from": "ad", "proof": "Its ad names Patna", "source": "https://www.facebook.com/ads/library/?id=1510502111222480"},
+"C34": {"city": "Panaji", "from": "page", "proof": "Its page names Panaji", "source": "https://www.facebook.com/ads/library/?id=1436023985117932"},
+"C35": {"city": "Maraimalai Nagar", "from": "page", "proof": "Its page names Maraimalai Nagar", "source": "https://www.facebook.com/ads/library/?id=1727293939021012"},
+"C46": {"city": "Hyderabad", "from": "source", "proof": "Based in Hyderabad", "source": "https://inc42.com/company/nxtwave"},
+"C47": {"city": "Hyderabad", "from": "source", "proof": "Based in Hyderabad", "source": "https://inc42.com/company/nxtwave"},
+"C48": {"city": "Hyderabad", "from": "source", "proof": "Based in Hyderabad", "source": "https://inc42.com/company/nxtwave"},
+"C49": {"city": "Hyderabad", "from": "source", "proof": "Based in Hyderabad", "source": "https://www.innomatics.in/contact-us/"},
+"C50": {"city": "Hyderabad", "from": "source", "proof": "Based in Hyderabad", "source": "https://www.innomatics.in/contact-us/"},
+"C51": {"city": "Hyderabad", "from": "ad", "proof": "Its ad names Ameerpet", "source": "https://www.facebook.com/ads/library/?id=1342113251332893"},
+"C52": {"city": "Hyderabad", "from": "page", "proof": "Its page names Hyderabad", "source": "https://www.facebook.com/ads/library/?id=1108350862218481"}
+}
+}

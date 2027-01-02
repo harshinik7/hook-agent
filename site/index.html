@@ -265,11 +265,13 @@ async function askLive(w, step, body) {
   return got;
 }
 const forAsk = w => w.ads.filter(a => a.hook).map(a => a.saved ? a.key : { id: a.key, brand: a.brand, hook: a.hook, body: a.body, days: a.days, copies: a.copies, ...(a.labels && { labels: a.labels }) });
-const inWeb = (w, a, key, own) => ({ key, saved: !own, brand: a.brand, hook: a.hook, body: a.summary || "", cta: a.cta || "", days: a.days ?? null, copies: a.copies ?? null, link: a.link, labels: a.labels });
+const inWeb = (w, a, key, own) => ({ key, saved: !own, brand: a.brand, hook: a.hook, body: a.summary || "", cta: a.cta || "", days: a.days ?? null, copies: a.copies ?? null, link: a.link, labels: a.labels, place: a.place });
+const nearOf = a => a.near !== undefined ? a.near : CHECK ? CHECK.nearTo(a, S.offer.city) : null, brandNear = b => b.near !== undefined ? b.near : S.ads.filter(a => a.brand === b.name).map(nearOf).find(Boolean) || null;   // proof that it is from the customer's city, or null
+const here = () => S.place ?? (CHECK ? CHECK.shortCity(S.offer.city) : "");   // "" means all of India
 const brandsOf = ads => [...new Set(ads.map(a => a.brand))].map(name => ({ name, from: "saved", look: onMeta(name) }));
 function lacks(w) { w.missing = Object.keys(NEED).filter(k => !(w.offer[k] || "").trim()); w.moved = !!w.was && (w.offer.sell !== w.was.sell || w.field !== w.was.field); }
 async function studyWeb(w) {
-  tell(w, "Looking for what these ads share"); const got = await askLive(w, "study", { ads: forAsk(w) });
+  tell(w, "Looking for what these ads share"); const got = await askLive(w, "study", { ads: forAsk(w), city: w.offer.city || "" });
   w.ads.forEach(a => { if (got.labels[a.key]) a.labels = got.labels[a.key]; }); w.patterns = got.patterns; w.studied = w.ads.map(a => a.key).join();
 }
 function tell(w, words) { w.busy.say = words; if (w === S && $("busysay")) $("busysay").textContent = words; say(words); }
@@ -358,9 +360,9 @@ function home() {
 
 /* ---------- 1. offer ---------- */
 const FORM = [["Product", [["name", "Brand name", 1], ["price", "Price", 1], ["sell", "What do you sell?", 2], ["get", "What does the customer get?", 2]]],
-  ["Customer", [["who", "Who is it for?", 2], ["problem", "What is their biggest problem?", 2], ["city", "City", 1], ["language", "Language of the ads", 1]]],
+  ["Customer", [["who", "Who is it for?", 2], ["problem", "What is their biggest problem?", 2], ["city", "City or area", 1], ["language", "Language of the ads", 1]]],
   ["Offer", [["first_step", "What should people do first?"], ["first_step_more", "Day, time or place", 2, 1], ["results", "Real customer results", 2, 1], ["rivals", "Competitors you know", 2, 1]]]];
-const NEED = { name: "Add your brand name.", sell: "Add what you sell.", who: "Add who it is for.", problem: "Add their biggest problem.", get: "Add what the customer gets.", price: "Add the price.", first_step: "Choose what people should do first.", city: "Add your city.", language: "Add the language of the ads." };
+const NEED = { name: "Add your brand name.", sell: "Add what you sell.", who: "Add who it is for.", problem: "Add their biggest problem.", get: "Add what the customer gets.", price: "Add the price.", first_step: "Choose what people should do first.", city: "Which city or area is it for? Type it, or press \u201cAll India\u201d.", language: "Add the language of the ads." };
 let asked = false, looking = "";   // the brand whose ads are open
 const complete = () => !S.missing?.length;
 function readForm() { const f = $("form"), o = {}; for (const [, fields] of FORM) for (const [k] of fields) o[k] = k === "first_step" ? f.querySelector("[name=first_step]:checked")?.value || "" : f.elements[k].value; return o; }
@@ -396,7 +398,7 @@ function step1() {
       if (size === 2) { input.rows = 1; grow(input); }
       if (!mine() && !o[k]) input.placeholder = "Nothing added";
       input.setAttribute("aria-describedby", lack.id);
-      box.append(el("div", { className: size === 2 ? "wide" : "" }, el("label", { htmlFor: input.id }, label, optional && el("small", { textContent: " (optional)" })), input, lack));
+      box.append(el("div", { className: size === 2 ? "wide" : "" }, el("label", { htmlFor: input.id }, label, optional && el("small", { textContent: " (optional)" })), input, k === "city" && mine() && el("div", { style: "margin-top:10px" }, button("All India", () => { input.value = "All India"; input.dispatchEvent(new Event("input", { bubbles: true })); lack.textContent = ""; input.focus(); }, "btn slim")), lack));
     }
     if (title === "Offer" && S.allowed?.length) box.append(el("div", { className: "wide" }, el("p", { className: "label", textContent: "Facts you said are right" }), el("div", { className: "chips" }, ...S.allowed.map(f => { const b = button(f + " \u00d7", () => allow(f, true), "btn slim"); b.setAttribute("aria-label", "Remove " + f); return b; }))));
     form.append(el("section", { className: "group" }, el("h3", { textContent: title }), box));
@@ -440,7 +442,7 @@ function newClient() {
   document.querySelector(".client").replaceWith(el("form", { className: "client", onsubmit: e => { e.preventDefault(); make(); } }, el("label", { htmlFor: "newname", textContent: "Brand name" }), el("div", { className: "row" }, box, button("Add", make, "go"), button("Cancel", () => drawStep())), wrong)); box.focus();
 }
 /* ---------- 2. research ---------- */
-const library = () => onMeta(S.field || S.offer.sell || "");
+const library = () => onMeta([S.field || S.offer.sell, here()].filter(Boolean).join(" "));   // the field, and the city when there is one
 function step2() {
   const kids = [], top = "We study ads in your field, so your new ads start from what others already use.", hooks = S.ads.filter(a => a.hook);
   if (mine() && S.moved) return page("Research", top, null, movedNote());
@@ -462,8 +464,13 @@ function step2() {
 function writeAds() { if (S.busy) return; go(3); run("write"); }
 function rivalPanel() {
   const own = mine(), box = sheet("Your competitors", own ? `Brands in your field: ${S.field}.` + (WEB ? " These are real ads we saved from Meta Ad Library in December 2026." : "") : "Real brands that teach AI and work skills, and their real ads. We saved them from Meta Ad Library in December 2026.", "paper",
-    el("ul", { className: "brands" }, ...S.brands.flatMap(brandCard)), APP && own && el("div", { className: "row", style: "margin-top:18px" }, button("Find more brands", () => run("brands", { field: S.field }), "btn slim")), APP && own && addBrand(), APP && own && S.unsure.length > 0 && unsurePages(), APP && own && getAds(), WEB && own && webPaste(false));
+    ...brandGroups(), APP && own && el("div", { className: "row", style: "margin-top:18px" }, button("Find more brands", () => run("brands", { field: S.field }), "btn slim")), APP && own && addBrand(), APP && own && S.unsure.length > 0 && unsurePages(), APP && own && getAds(), WEB && own && webPaste(false));
   box.id = "rivals"; return box;
+}
+function brandGroups() {   // "Near you" needs proof. Without a city there is only one group
+  const cards = list => el("ul", { className: "brands" }, ...list.flatMap(brandCard)), near = S.brands.filter(brandNear), far = S.brands.filter(b => !brandNear(b)); if (!here()) return [cards(S.brands)];
+  const none = el("div", { className: "sub" }, el("p", { textContent: APP ? `We found no brands from ${here()} that we are sure about. Here are brands across India.` : "We have no saved ads near you yet. Here are brands across India." }), el("div", { className: "row", style: "margin-top:14px" }, el("a", { className: "btn slim", href: library(), target: "_blank", rel: "noopener noreferrer", textContent: `Search ${here()} on Meta Ad Library` })));
+  return [near.length ? sub("Near you", cards(near)) : mine() && none, far.length > 0 && sub("Across India", cards(far))];
 }
 function webPaste(open) {   // on the website: ads that the visitor copied from Meta Ad Library
   const name = el("input", { className: "in", id: "pastebrand", maxLength: 80 }), text = grow(el("textarea", { className: "in", id: "pastetext", rows: 5, maxLength: 10000, value: S.pasted || "", style: "min-height:140px" })), wrong = problem();
@@ -549,10 +556,10 @@ function liveAd(a) {   // only plain text goes on the page, so an ad can never r
     el("dl", { className: "labels" }, el("div", {}, mono("CTA", "dt"), el("dd", { className: a.cta ? "" : "grey", textContent: a.cta || none }))), use && el("div", { className: "row", style: "margin-top:14px" }, use, wrong));
 }
 function brandCard(b) {
-  const ads = S.ads.filter(a => a.brand === b.name), on = looking === b.name && ads.length > 0;
+  const ads = S.ads.filter(a => a.brand === b.name), near = brandNear(b), on = looking === b.name && ads.length > 0;
   const see = ads.length ? el("button", { type: "button", className: "plain", textContent: on ? "Close" : `See their ads (${ads.length})`, ariaExpanded: String(on), ariaLabel: `${on ? "Close" : "See"} the ads of ${b.name}`, "data-brand": b.name, onclick: () => { looking = on ? "" : b.name; stay(); document.querySelector(`[data-brand="${CSS.escape(b.name)}"]`)?.focus({ preventScroll: true }); } }) : outside(b.look, "Look on Meta", `Look for ads of ${b.name} in Meta Ad Library`);
-  const card = el("li", { className: "brand" + (on ? " on" : "") }, el("div", {}, el("h3", { textContent: b.name }), el("p", { className: "small grey", textContent: b.from === "you" ? "Added by you" : b.from === "saved" ? many(ads.length, "saved ad") : b.local ? S.offer.city : "India" })),
-    el("div", { className: "links" }, see, b.link && outside(b.link, "Source", "Source for " + b.name), b.page && outside(b.page, "Facebook", "Facebook page of " + b.name), mine() && el("button", { type: "button", className: "plain", textContent: "Remove", ariaLabel: "Remove " + b.name, onclick: () => run("drop-brand", { name: b.name }) })));
+  const card = el("li", { className: "brand" + (on ? " on" : "") }, el("div", {}, el("h3", { textContent: b.name }), el("p", { className: "small grey" }, [near?.say, b.from === "you" ? "Added by you" : b.from === "saved" ? many(ads.length, ads.some(x => x.saved === false) ? "ad you pasted" : "saved ad", ads.some(x => x.saved === false) ? "ads you pasted" : undefined) : near ? "" : "India"].filter(Boolean).join(" \u00b7 "))),
+    el("div", { className: "links" }, see, (near?.link || b.link) && outside(near?.link || b.link, "Source", "Source for " + b.name), b.page && outside(b.page, "Facebook", "Facebook page of " + b.name), mine() && el("button", { type: "button", className: "plain", textContent: "Remove", ariaLabel: "Remove " + b.name, onclick: () => run("drop-brand", { name: b.name }) })));
   return on ? [card, el("li", { className: "paper seen" }, el("ul", {}, ...ads.map(theirAd)))] : [card];
 }
 const theirLabels = a => Object.keys(a.labels || {}).length > 0 && el("dl", { className: "labels" }, ...[["Pain", "pain"], ["Promise", "promise"], ["Number", "number"], ["Curiosity", "curiosity"], ["Who it is for", "who"]].filter(([, v]) => a.labels[v]).map(([k, v]) => el("div", {}, mono(k, "dt"), el("dd", { textContent: a.labels[v][0].toUpperCase() + a.labels[v].slice(1) }))));
@@ -591,11 +598,11 @@ function pasteBox(open) {
 const showMore = (what = "") => el("summary", { className: "again" }, el("span", { className: "shut", textContent: "Show more" }), el("span", { className: "open", textContent: "Show less" }), what && el("span", { className: "grey small", textContent: ` (${what})` }));
 const theirLine = ad => el("blockquote", {}, el("p", { className: "quote", textContent: ad.hook }), el("div", { className: "meta" }, mono(ad.brand + (ad.days === null ? "" : `, running for ${many(ad.days, "day")}`)), ad.link && outside(ad.link, "View ad", "View ad by " + ad.brand)));
 function pattern(p, i) {
-  const seen = k => S.ads.find(a => a.key === k), first = seen(p.example), all = S.ads.filter(a => a.hook).length; p.longest = Math.max(0, ...p.ids.map(k => seen(k)?.days || 0));
+  const seen = k => S.ads.find(a => a.key === k), first = seen(p.example), all = S.ads.filter(a => a.hook).length, local = p.ids.map(seen).filter(a => a && nearOf(a)).length; p.longest = Math.max(0, ...p.ids.map(k => seen(k)?.days || 0));
   const second = p.second ? seen(p.second) : p.ids.map(seen).filter(a => a && a.key !== p.example).sort((a, b) => (a.brand === first.brand) - (b.brand === first.brand))[0];
   const ours = S.written.filter(a => uses(a) === p.title), part = (name, text) => text && el("div", {}, mono(name, "dt"), el("dd", { textContent: text }));
   const mineUse = ours.length === S.written.length && ours.length > 3 ? el("p", { textContent: `All ${ours.length} of our hooks` }) : ours.length ? el("ul", {}, ...ours.map(a => el("li", { textContent: a.hook }))) : p.ours && el("p", { textContent: "None of our hooks" });
-  return el("li", {}, mono(two(i + 1)), el("div", {}, el("h3", { textContent: p.title }), el("p", { className: "grey", textContent: p.text }), mono(`${p.ids.length} of ${many(all, "ad")} use this`), p.longest > 0 && mono(`One has run for ${many(p.longest, "day")}`)), theirLine(first),
+  return el("li", {}, mono(two(i + 1)), el("div", {}, el("h3", { textContent: p.title }), el("p", { className: "grey", textContent: p.text }), mono(`${p.ids.length} of ${many(all, "ad")} use this`), local > 0 && mono(local === p.ids.length ? "Seen only in ads near you" : `${local} of them ${local === 1 ? "is" : "are"} near you`), p.longest > 0 && mono(`One has run for ${many(p.longest, "day")}`)), theirLine(first),
     (p.why || second || mineUse) && el("details", { className: "more" }, showMore(), el("dl", { className: "three" }, part("Why it may work", p.why), part("When not to use it", p.skip), part("What to do", p.tip)),
       el("div", { className: "both" }, second && el("div", {}, mono(p.shown || "Another real ad"), p.shown && el("p", { className: "small grey", textContent: "One is above. This is the other." }), theirLine(second)), mineUse && el("div", { className: "uses" }, mono(p.used || "Our hooks that use it"), mineUse))));
 }
@@ -676,14 +683,15 @@ function checksLine(ad, words, check) {
     if (bad.length) line.append(el("div", { className: "off full" }, icon(STOP), el("div", {}, el("b", { textContent: CLIENT ? "Please change this before you say Yes." : "This does not match your offer." }), ...bad.map(w => el("p", {}, w.say, w.fact && !CLIENT && (() => { const b = button("This is right", () => allow(w.fact), "plain"); b.setAttribute("aria-label", `${w.fact} is right`); return b; })())))));
     const look = [...maybe.map(w => w.say), check.names.length && `Not in your offer: ${check.names.join(", ")}. Make sure ${check.names.length === 1 ? "this name is" : "these names are"} right.`].filter(Boolean);
     if (look.length) line.append(el("div", { className: "care" }, icon(STOP), el("div", {}, el("b", { textContent: bad.length ? "Please also look at this." : "Please look. You can still say Yes." }), ...look.map(t => el("p", { textContent: t })))));
+    if (check.local?.length) line.append(el("div", { className: "full small grey", textContent: "Local detail: " + check.local.join(", ") }));
   }
   if (ad.from?.length) line.append(el("details", { className: "full learned" }, el("summary", { textContent: `Learned from ${many(ad.from.length, "real ad")}` }), el("p", { className: "small grey", textContent: "Real ads that use a similar idea. No words were copied." }), learnedList(ad)));
   if (ad.warnings?.length) line.append(...ad.warnings.map(w => el("div", { className: "full grey" }, w)));
   return line;
 }
-function setChecks() { if (CHECK) { const known = CHECK.factsOf(S.offer, S.allowed), rivals = S.brands.map(b => b.name); S.written.forEach(a => { a.check = CHECK.checkFacts(a, known, rivals); }); } }
+function setChecks() { if (CHECK) { const known = CHECK.factsOf(S.offer, S.allowed, S.written.map(a => a.local)), rivals = S.brands.map(b => b.name); S.written.forEach(a => { a.check = CHECK.checkFacts(a, known, rivals); }); } }
 async function factCheck(words) {   // the same check everywhere: on the Mac, on the client link, and here for the public example
-  if (CHECK) return CHECK.checkFacts(words, CHECK.factsOf(S.offer, S.allowed), S.brands.map(b => b.name));
+  if (CHECK) return CHECK.checkFacts(words, CHECK.factsOf(S.offer, S.allowed, S.written.map(a => a.local)), S.brands.map(b => b.name));
   if (APP) return (await ask("check", words)).check;
   const r = await fetch(HOME + "/check", { method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(15000), body: JSON.stringify(words) }).catch(() => { throw new Error("We need the internet to check the facts. Your words are kept."); });
   if (!r.ok) throw new Error("We could not check the facts now. Your words are kept. Please try again."); return (await r.json()).check;

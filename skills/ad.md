@@ -28,6 +28,9 @@ If something is missing, ask for it.
 - Use only facts from the offer sheet. If a fact is not there, leave it out or ask.
 - Never invent reviews, results, discounts or "only a few seats left".
 - No guarantees.
+- Every CTA has the same true first step, day and time, but a different reason to act. No false hurry.
+- A local detail is only about the reader's day. Do not put a place in the CTA, unless the class or shop is really there.
+- Never say the business has a branch, a class, students or customers in a place, unless the offer says so.
 - Every body must have its own idea and its own first words. Do not repeat the same sentence or list across the 15 ads.
 - Do not shame people.
 - If the coach or students are invented, say so and do not run the ad.

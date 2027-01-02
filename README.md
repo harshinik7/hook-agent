@@ -16,6 +16,8 @@ You say Yes, Edit or No to each ad, then pick your best 3.
 
 Each ad has a **hook** (the first line), a **body** (the main text) and a **CTA** (what to do next).
 
+For an offer in one city, 5 to 7 of the 15 ads use local details, and Research shows brands near you first, with proof.
+
 ## Run it on your computer
 
 You need a Mac, [Python](https://www.python.org/downloads/) 3.9 or newer, and [Claude Code](https://code.claude.com/docs/en/overview) (type `claude` once and log in). Copy these lines into Terminal:
@@ -48,13 +50,13 @@ In the app, your offers stay in the `projects/` folder on your computer. They ne
 
 ## Our top 3 hooks
 
-| | AI at Work | Speak Up at Work |
-|---|---|---|
-| 1 | Gachibowli traffic takes an hour. Your weekly report shouldn't. | Chai break pe poora issue samjha diya. Meeting mein wahi baat English mein atak gayi. |
-| 2 | Never used AI? Good. No bad habits to fix. | Rahul 2 saal client calls pe chup raha. 8 weeks baad, weekly client call wahi lead karta hai. |
-| 3 | Busy all day. Why does your real work start at 6 PM? | For everyone on the team call thinking, "Please, mera naam mat lena." |
+For AI at Work, an AI course in Hyderabad:
 
-A person picked these. The reasons for AI at Work are on the website, in Top 3. Speak Up at Work, a spoken English coach, is our second example. It is only in the API and MCP.
+1. Gachibowli traffic takes an hour. Your weekly report shouldn't.
+2. Never used AI? Good. No bad habits to fix.
+3. Busy all day. Why does your real work start at 6 PM?
+
+A person picked these. The reasons are on the website, in Top 3. Our second example, Speak Up at Work, is in the API and MCP.
 
 ## 3 things we learned
 

@@ -30,6 +30,7 @@ import commands
 import facts
 import pick_ads
 import links
+import mix
 import profit
 import studio
 
@@ -319,7 +320,7 @@ class PublicSite(unittest.TestCase):
         return re.search(rf"(?<!\w){re.escape(words)}(?!\w)", self.text, re.I)
 
     def test_only_these_files_are_public(self):
-        self.assertEqual(set(self.files), {"index.html", "data.json", "facts.js", "app.webp", "fonts/inter-latin.woff2", "fonts/newsreader-latin.woff2", "fonts/plex-mono-latin.woff2", "fonts/OFL.txt"})
+        self.assertEqual(set(self.files), {"index.html", "data.json", "facts.js", "places.js", "app.webp", "fonts/inter-latin.woff2", "fonts/newsreader-latin.woff2", "fonts/plex-mono-latin.woff2", "fonts/OFL.txt"})
 
     def test_the_list_of_real_ads(self):
         ads = agent.read_json(build_site.SAVED_LIST)["ads"]
@@ -897,8 +898,13 @@ WORDS = "mango neem tulsi rose lemon mint honey aloe turmeric sandal papaya coco
 
 
 def my_ads(count, start=0):
-    return [{"hook": f"{IDEAS[(n + start) % len(IDEAS)]} today", "body": f"{IDEAS[(n + start) % len(IDEAS)]}, we know. It smells of {WORDS[(n + start) % len(IDEAS)]}. Pick the {WORDS[(n + start) % len(IDEAS)]} one.", "cta": "Buy it now.",
-             "move": "Name the moment", "idea": n % 3 + 1} for n in range(count)]
+    """Ads that keep every rule for a set, for an offer in Pune."""
+    here, out = {2: "Hinjewadi", 5: "Kothrud", 8: "misal pav", 10: "Baner", 12: "Swargate", 14: "FC Road"}, []
+    for n in range(count):
+        i = (n + start) % len(IDEAS)
+        out.append({"hook": f"{WORDS[i].title()}: {IDEAS[i].lower()} today" + ("?" if i % 6 == 0 else ""), "body": f"{IDEAS[i]}, we know{' after ' + here[i] if i in here else ''}. It smells of {WORDS[i]}. Pick the {WORDS[i]} one.",
+                    "cta": f"Buy the {WORDS[i]} one now.", "move": "Name the moment", "idea": n % 3 + 1, "style": list(mix.STYLES)[i % 6], "local": here.get(i, "")})
+    return out
 
 
 IDEAS_FOR_US = [{"title": "The noon shine", "idea": "Show the moment the skin turns oily.", "who": "People with oily skin", "why": "It is the problem in the offer."},
@@ -969,13 +975,13 @@ class Offers(ClientBase):
 
 
 class Brands(ClientBase):
-    FOUND = 'Links: [{"title":"Plum Goodness","url":"https://a.in/plum"},{"title":"Vilvah","url":"https://a.in/vilvah"},{"title":"x","url":"https://www.facebook.com/plumgoodness"}]'
+    FOUND = 'Links: [{"title":"Plum Goodness","url":"https://a.in/plum"},{"title":"Vilvah","url":"https://a.in/vilvah"},{"title":"x","url":"https://www.facebook.com/plumgoodness"}] Vilvah is a skincare brand from Pune.'
 
     def test_only_brands_from_the_search_are_kept(self):
         reply = [{"name": "Plum Goodness", "local": False, "link": "https://a.in/plum", "page": "https://www.facebook.com/plumgoodness"},
                  {"name": "Made Up Co", "local": True, "link": "https://a.in/plum", "page": ""},          # the name is not in the results
                  {"name": "Vilvah", "local": True, "link": "https://a.in/other", "page": ""},             # the link is not in the results
-                 {"name": "Vilvah", "local": True, "link": "https://a.in/vilvah", "page": "https://www.facebook.com/guess"}]
+                 {"name": "Vilvah", "local": True, "link": "https://a.in/vilvah", "page": "https://www.facebook.com/guess", "proof": "Vilvah is a skincare brand from Pune"}]
         with self.claude(reply, found=self.FOUND) as m:
             self.c.find_brands("Natural skincare")
             self.assertIsNone(self.done())
@@ -1402,6 +1408,101 @@ class WhatWorks(ClientBase):
         self.assertEqual([a["n"] for a in apify.order(ads)], [1, 2, 0, 3])
 
 
+class LocalAndMixed(unittest.TestCase):
+    """Local details, local competitors, and 15 ads that are not all alike."""
+    def test_a_city_is_read_but_never_guessed(self):
+        for city, sheet, right in (("Ameerpet, Hyderabad", "Class in Ameerpet, Hyderabad", "Ameerpet, Hyderabad"), ("Hyderabad", "We teach in Telugu", ""), ("All India", "Online for all of India", "All India"), ("All India", "Online class", ""), ("", "Pune", "")):
+            self.assertEqual(studio.city_in(city, sheet), right)
+        for city, right in (("Bangalore", ["bengaluru"]), ("Ameerpet", ["hyderabad"]), ("MG Road", []), ("Marine Drive", []), ("Rohini", []), ("pan-India", []), ("Kumbakonam", [])):
+            self.assertEqual(facts.cities_of(city), right, city)
+        self.assertEqual([facts.short_city(c) for c in ("Ameerpet", "All India", "online", "Warangal, Telangana", "")], ["Hyderabad", "", "", "Warangal", ""])
+
+    def test_the_list_of_places(self):
+        for key, city in facts.CITY.items():
+            names = [f.lower() for kind in ("areas", "food", "life") for d in city[kind] for f in facts.forms(d[0])]
+            self.assertEqual(len(names), len(set(names)), key)
+            self.assertTrue(all(len(d) == 2 and all(d) for kind in ("areas", "food", "life") for d in city[kind]), key)
+            self.assertGreaterEqual(len(names), 5, key)
+
+    def look(self, hook="", body="", cta="", **offer):
+        return facts.check_facts({"hook": hook, "body": body, "cta": cta}, facts.facts_of({**GOOD, "city": "Hyderabad", **offer}))
+
+    def test_a_local_detail_is_a_note_and_a_wrong_address_is_red(self):
+        for words in ("Gachibowli traffic again.", "You cross Ameerpet every day.", "Irani chai first.", "Remember your first class in Ameerpet?"):
+            found = self.look(words)
+            self.assertEqual((found["wrong"], found["names"], len(found["local"])), ([], [], 1), words)
+        for words in ("Our Gachibowli branch is open.", "Join our class in Madhapur.", "We teach in Kukatpally."):
+            found = self.look(words)
+            self.assertEqual((len(found["wrong"]), found["local"]), (1, []), words)
+        self.assertTrue(self.look(cta="Meet us in Gachibowli.")["wrong"])
+        self.assertEqual(self.look(cta="Come to our class in Ameerpet.", city="Ameerpet, Hyderabad")["wrong"], [])   # the offer says so
+        self.assertEqual(self.look("Koramangala traffic again.")["local"], [])                                         # another city
+        far = facts.facts_of({**GOOD, "city": "Warangal"}, local=["Bhadrakali Temple"])
+        self.assertEqual(facts.check_facts({"hook": "You pass Bhadrakali Temple daily.", "body": "", "cta": ""}, far)["local"], ["Bhadrakali Temple (please check that this is right)"])
+
+    def problems(self, ads, **offer):
+        return [" ".join(p) for p in mix.problems(ads, {**GOOD, **offer})]
+
+    def test_the_rules_for_15_ads(self):
+        good = my_ads(15)
+        self.assertEqual(self.problems(good), [""] * 15)
+
+        def changed(n, **new):
+            return self.problems([{**a, **(new if i == n else {})} for i, a in enumerate(good)])
+        self.assertIn("also starts with", changed(3, hook="Mango waits.")[3])
+        self.assertIn("nearly the same CTA", changed(3, cta=good[0]["cta"])[3])
+        self.assertIn("false hurry", changed(3, cta="Buy the honey one now. Last chance.")[3])
+        self.assertIn("not a place we know in Pune", changed(3, body="You sit in Koramangala.")[3])
+        self.assertIn("already in 2 other ads", self.problems([{**a, "body": a["body"].replace("Kothrud", "Baner").replace("misal pav", "Baner")} for a in good])[10])
+        self.assertEqual(sum("Too many hooks are questions" in p for p in self.problems([{**a, "hook": a["hook"].strip("?") + "?"} for a in good])), 10)
+        plain = [{**a, "body": f"{WORDS[n]} is here.", "local": ""} for n, a in enumerate(good)]
+        self.assertEqual(sum("Too few ads are local" in p for p in self.problems(plain)), 5)
+        full = [{**a, "body": f"{WORDS[n]} after {('Hinjewadi', 'Baner', 'Wakad', 'Kharadi', 'Kothrud')[n % 5]}." if n < 10 else WORDS[n]} for n, a in enumerate(good)]
+        self.assertEqual(sum("Too many ads are local" in p for p in self.problems(full)), 3)
+        self.assertEqual(sum("No hook is" in p for p in self.problems([{**a, "style": "story"} for a in good])), 5)
+        self.assertEqual(self.problems(plain, city="All India"), [""] * 15)
+        self.assertIn("for all of India. Take out Hinjewadi", self.problems(good, city="All India")[2])
+        self.assertIn("must say the day and time", self.problems(plain, city="All India", first_step_more="Sunday, 11 AM")[0])
+
+    def test_what_claude_is_told(self):
+        self.assertIn("Gachibowli (office and IT staff)", mix.how_to({**GOOD, "city": "Hyderabad"}))
+        self.assertNotIn("Gachibowli", mix.how_to({**GOOD, "city": "Pune"}))
+        self.assertIn("sure are real", mix.how_to({**GOOD, "city": "Warangal"}))
+        self.assertIn("Do not name any city", mix.how_to({**GOOD, "city": "All India"}))
+
+    def test_every_saved_city_has_proof(self):
+        ads, known = {a["id"]: a for a in agent.read_json(studio.RIVAL_ADS)}, agent.read_json(agent.DATA / "ad_cities.json")["ads"]
+        for key, row in known.items():
+            ad = ads[key]
+            self.assertIn(row["from"], ("ad", "page", "source"))
+            self.assertTrue(row["source"].startswith("https://"))
+            if row["from"] != "source":
+                self.assertIn(row["proof"].split("names ")[1].lower(), f"{ad['page']} {ad['hook']} {ad['body_summary']}".lower())
+        self.assertNotIn("C53", known)   # we found no proof
+
+    def test_near_needs_proof(self):
+        ad = {"hook": "Learn tailoring", "body": "", "cta": "", "page": "Stitch School", "link": "https://x.in"}
+        self.assertIsNone(facts.near_to(ad, "Hyderabad"))
+        self.assertEqual(facts.near_to({**ad, "body": "Near Ameerpet metro"}, "Hyderabad")["say"], "Its ad names Ameerpet")
+        self.assertEqual(facts.near_to({**ad, "page": "Stitch School Secunderabad"}, "Hyderabad")["say"], "Its page names Secunderabad")
+        self.assertIsNone(facts.near_to({**ad, "body": "Near Ameerpet metro"}, "All India"))
+        self.assertIsNone(facts.near_to({**ad, "body": "Ask Rohini today"}, "Delhi"))   # a name, not proof
+        view = studio.public_view(studio.saved_example())
+        self.assertEqual([b["name"] for b in view["brands"] if b["near"]], ["NxtWave", "Innomatics", "VCube", "Sivasoft"])
+
+    def test_the_website_has_the_same_rules(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("Node.js is missing")
+        odd = [{"hook": "Hurry! Gachibowli lunch near Koramangala?", "body": "You see Moon Bazaar daily.", "cta": "Join on Sunday, 11 AM. Last chance", "style": "story", "local": "Moon Bazaar"}] * 3
+        sets, offers = [my_ads(15), my_ads(15) + odd, odd, my_ads(4)], [{**GOOD, "city": c, "first_step_more": "Sunday, 11 AM"} for c in ("Pune", "Hyderabad", "All India", "Warangal", "Bangalore and Pune", "")]
+        code = """import {mixer,howTo} from %s;import {nearTo,shortCity,citiesOf} from %s;let t="";for await(const c of process.stdin)t+=c;const [offers,sets]=JSON.parse(t);
+            console.log(JSON.stringify(offers.map(o=>[howTo(o),sets.map(s=>mixer(o)(s)),shortCity(o.city),citiesOf(o.city),sets[1].map(a=>nearTo({...a,page:"X Pune"},o.city))])))""" % tuple(json.dumps((agent.ROOT / p).as_uri()) for p in ("cloudflare/mix.js", "site/facts.js"))
+        done = subprocess.run([node, "--input-type=module", "-e", code], input=json.dumps([offers, sets]), capture_output=True, text=True, encoding="utf-8")
+        ours = [[mix.how_to(o), [mix.problems(s, o) for s in sets], facts.short_city(o["city"]), facts.cities_of(o["city"]), [facts.near_to({**a, "page": "X Pune"}, o["city"]) for a in sets[1]]] for o in offers]
+        self.assertEqual(json.loads(done.stdout or "null"), ours, done.stderr)
+
+
 class Fifteen(ClientBase):
     def setUp(self):
         super().setUp()
@@ -1591,7 +1692,7 @@ class Facts(ClientBase):
         self.assertEqual(self.look(hook="Every Monday. Same report.", cta="Join on Monday.")[:2], (["\u201cMonday\u201d is not in your offer."], []))   # red wins
 
     def test_names_are_shown_but_do_not_stop_a_yes(self):
-        self.assertEqual(self.look(hook="Then go get Irani chai.", body="Ask in Hyderabad."), ([], [], ["Irani"]))
+        self.assertEqual(self.look(hook="Then go get Irani chai.", body="Ask in Hyderabad."), ([], [], []))   # a local detail is a small note, not a name
         self.assertEqual(self.look(body="Learn with Ananya Rao."), ([], [], ["Ananya Rao"]))
 
     # Hinglish, for the "Speak Up at Work" offer: free webinar, Sunday 11 AM, 90 minutes, 8 weeks, and "No guarantees"
@@ -1622,7 +1723,7 @@ class Facts(ClientBase):
         self.assertEqual({a["status"] for a in saved["written"]}, {"approved"})
         known = facts.facts_of(saved["offer"])
         for n, a in enumerate(saved["written"]):
-            self.assertEqual(facts.check_facts(a, known), {"wrong": [], "maybe": [], "names": []}, a["hook"])
+            self.assertEqual(facts.check_facts(a, known), {"wrong": [], "maybe": [], "names": [], "local": []}, a["hook"])
             self.assertEqual(studio.repeats(a["body"], [b["body"] for b in saved["written"][:n]]), [])
             for words in ("free", "live", "zoom", "sunday", "11 am"):
                 self.assertIn(words, a["cta"].lower())

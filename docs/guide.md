@@ -45,6 +45,18 @@ In the app, everything saves by itself.
 - If you change your offer later, a saved Yes is never taken away. The page shows a warning.
 - **It has limits.** It is a simple word check, not Claude. It cannot tell if a sentence is true. It also misses some names, such as a place name at the start of a sentence. A wrong course length can be yellow if no word near it says "course" or "class". So please read the yellow notes too. It knows common Hinglish words, such as "Somvaar", "5 baje", "do hafte" and "pakki job", but not every spelling.
 
+## Local ads and a good mix
+
+**City or area.** Hook Agent reads it from your offer sheet. If the sheet has none, it asks. You can press **All India**. It never guesses.
+
+**Local ads.** For an offer in one city, 5 to 7 of the 15 ads have one local detail, such as an area, a snack or a road. They come from a list of well-known places in 25 cities, in [`site/places.js`](../site/places.js). For any other city, Claude uses only places it is sure about, and the page asks you to check them. For All India, the ads name no city.
+
+**The fact check.** "Local detail: Gachibowli" is only a small note. But "our Gachibowli branch" is a mistake, unless your offer says so.
+
+**Near you.** Research shows brands near you first, then brands across India. A brand is near you only with proof: it is based in your city, or its ad or page names the city or area. The page says which one. The proof for our saved ads is in [`data/ad_cities.json`](../data/ad_cities.json).
+
+**A good mix.** In 15 hooks, at most 5 are questions, and no two start with the same word. Each CTA has the same first step, day and time, but a different reason to act. If a set breaks a rule, Claude gets only those ads back, once. If you want to keep an ad that breaks one, you can.
+
 ## Your files
 
 Each client has a folder, `projects/<client-name>/`. The app keeps two files there up to date:
@@ -427,6 +439,7 @@ No advertisements were published or run as part of this project. Synthetic stude
 | `agent.py` | Starts everything. Also holds the older app |
 | `app/studio.py` | The 4 steps for each client |
 | `app/facts.py` | The fact check and the timing. `site/facts.js` does the same on the website |
+| `app/mix.py`, `cloudflare/mix.js` | The rules for local ads and the mix of hooks |
 | `app/apify.py` | Gets live ads, with cost limits |
 | `app/links.py` | Client links, the database and going online |
 | `app/commands.py` | The commands `ads`, `top3`, `search` and `help` |

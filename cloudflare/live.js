@@ -4,7 +4,9 @@
 import saved from "./saved_ads.json";
 import hookSkill from "../skills/hook.md";
 import adSkill from "../skills/ad.md";
-import { factsOf, checkFacts, wordCount } from "../site/facts.js";
+import cities from "../data/ad_cities.json";
+import { factsOf, checkFacts, wordCount, allIndia, nearTo, shortCity } from "../site/facts.js";
+import { mixer, howTo, STYLES } from "./mix.js";
 
 const MODEL = "claude-sonnet-5-6", CLAUDE = "https://api.anthropic.com/v1/messages", VERSION = "2026-10-21";
 const DAY = 86_400_000, INDIA = 5.5 * 3_600_000, LIBRARY = "https://www.facebook.com/ads/library/?";
@@ -42,7 +44,11 @@ function readOffer(value, whole = true) {
   if (whole && NEED.some(k => !offer[k])) throw new Say("need");
   return offer;
 }
-const BY_ID = new Map(saved.ads.map(a => [a.id, a]));
+const BY_ID = new Map(saved.ads.map(a => [a.id, a])), placeOfAd = id => cities.ads[id];   // the city of a saved ad, only with proof
+function cityIn(city, sheet) {   // the city or area only when the sheet really has it. If not, the page asks
+  if (allIndia(city)) return /\bindia\b/i.test(sheet) ? "All India" : "";
+  const words = sheet.toLowerCase(); return (city.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []).every(w => w === "and" || words.includes(w)) ? city : "";
+}
 function readAds(value) {   // our own saved ads come as numbers, so nobody can change them. Pasted ads come as text
   if (!Array.isArray(value) || value.length > MOST_ADS * 2) throw new Say("bad");
   const seen = new Set();
@@ -133,7 +139,7 @@ const WORK = {
 - price: the price as written
 - first_step: "class" for a free class or webinar, "call" for a call or message, "buy" for buying directly, or ""
 - first_step_more: day, time, length or place of the first step
-- city
+- city: the city or area of the business, or of its class, as the sheet writes it. "All India" only if the sheet says it is for all of India. "" if the sheet names no city or area. Never guess it from anything else
 - language: the language the ads should be in
 - results: only real customer results. "" if there are none, or if the sheet says they are invented
 - rivals: competitors it names, with commas between them
@@ -142,6 +148,7 @@ const WORK = {
 <sheet>${data(sheet)}</sheet>` }, got => {
       const offer = Object.fromEntries(Object.entries(OFFER).map(([k, limit]) => [k, line(got[k], limit)])), known = digits(sheet);
       const extra = [...digits(Object.values(offer).join(" "))].filter(n => !known.has(n)); if (extra.length) wrong(`these numbers are not in the sheet: ${extra}`);
+      offer.city = cityIn(offer.city, sheet);
       return { offer, field: line(got.field, 80) };
     });
   },
@@ -152,9 +159,11 @@ const WORK = {
   },
   // 2. research: saved real ads from the same field. The answer holds only our own ad numbers, so a brand or an ad can never be invented
   async match(env, body) {
-    const offer = readOffer(body.offer), field = text(body.field, 80); if (!field) throw new Say("need");
+    const offer = readOffer(body.offer), field = text(body.field, 80), here = shortCity(offer.city); if (!field) throw new Say("need");
+    const near = here ? saved.ads.filter(a => nearTo({ ...a, body: a.summary, place: placeOfAd(a.id) }, offer.city)).map(a => a.id) : [];
     return askTwice(env, { most: 3000, shape: object({ ids: list(str) }), ask: `Which of these saved ads are from the same field as this offer? An ad fits only when its brand sells the same kind of thing to the same kind of buyer, so the brand is a real competitor. A coach for another skill does not fit. If the offer and the field do not fit together, follow the field.
-Give the ids, the best fit first, at most ${MOST_ADS}. Give an empty list when none fits. That is a good answer: never fill the list with ads from another field.
+Give the ids, the best fit first, at most ${MOST_ADS}. Give an empty list when none fits. That is a good answer: never fill the list with ads from another field.${near.length ? `
+These ads are from near this customer: ${near.join(", ")}. When one of them fits the field, always include it. When it is from another field, leave it out.` : ""}
 
 <field>${data(field)}</field>
 <offer>${data({ sell: offer.sell, who: offer.who, problem: offer.problem })}</offer>
@@ -162,7 +171,8 @@ Give the ids, the best fit first, at most ${MOST_ADS}. Give an empty list when n
 ${LIST}
 </saved_ads>` }, got => {
       const ids = [...new Set(got.ids)]; if (!ids.every(id => BY_ID.has(id))) wrong("use only ids from the list");
-      return { ads: ids.slice(0, MOST_ADS).map(id => ({ ...BY_ID.get(id), kind: undefined })) };
+      const isNear = new Set(near); ids.sort((a, b) => isNear.has(b) - isNear.has(a));   // near you first
+      return { ads: ids.slice(0, MOST_ADS).map(id => ({ ...BY_ID.get(id), kind: undefined, place: placeOfAd(id) })) };
     });
   },
   // ads that the visitor copied from Meta Ad Library. Every word must be in the pasted text
@@ -194,7 +204,8 @@ Leave out page furniture such as "Sponsored", "Active", "Platforms" and "See ad 
   },
   // what each ad does, and what these ads have in common
   async study(env, body) {
-    const ads = readAds(body.ads).filter(a => a.hook).slice(0, MOST_ADS * 2), ids = new Set(ads.map(a => a.id)); if (!ads.length) throw new Say("need");
+    const ads = readAds(body.ads).filter(a => a.hook).slice(0, MOST_ADS * 2), ids = new Set(ads.map(a => a.id)), city = text(body.city, OFFER.city); if (!ads.length) throw new Say("need");
+    const near = new Set(ads.filter(a => nearTo({ ...a, place: placeOfAd(a.id) }, city)).map(a => a.id));
     const todo = ads.filter(a => !a.labels), low = ads.length >= 3 ? 3 : 1, high = ads.length >= 3 ? 5 : 3;
     return askTwice(env, { most: 9000, shape: object({ labels: list(object({ id: str, ...Object.fromEntries(LABELS.map(k => [k, str])) })), patterns: list(object({ title: str, text: str, why: str, skip: str, ids: list(str), example: str })) }), ask: `Study how these ads start.
 
@@ -205,7 +216,7 @@ First, labels. Give one row for each ad in "to_label" and no other ad. Use only 
 - curiosity: the question it leaves open
 - who: the person it names
 
-Then, the ${low} to ${high} clearest patterns in all the ads. Prefer patterns shared by different brands, and by ads that run longer or have more copies. Write for a busy shop owner. No marketing terms and no counts. Never say an ad is winning, successful or proven: nobody knows which ads sell.
+Then, the ${low} to ${high} clearest patterns in all the ads. Prefer patterns shared by different brands, and by ads that run longer or have more copies.${near.size ? " Look at both groups: ads from the customer's own city (near is true) and ads from the rest of India." : ""} Write for a busy shop owner. No marketing terms and no counts. Never say an ad is winning, successful or proven: nobody knows which ads sell.
 - title: the move, in 2 to 5 words, such as "Call out one person"
 - text: one short sentence that says what they do
 - why: one short sentence on why a reader may stop
@@ -214,7 +225,7 @@ Then, the ${low} to ${high} clearest patterns in all the ads. Prefer patterns sh
 - example: the id of the clearest one
 
 <to_label>${data(todo.map(a => a.id))}</to_label>
-<ads>${data(ads.map(a => ({ id: a.id, brand: a.brand, hook: a.hook, days_running: a.days, copies: a.copies })))}</ads>` }, got => {
+<ads>${data(ads.map(a => ({ id: a.id, brand: a.brand, hook: a.hook, days_running: a.days, copies: a.copies, ...(near.has(a.id) && { near: true }) })))}</ads>` }, got => {
       const labels = Object.fromEntries(got.labels.filter(l => todo.some(a => a.id === l.id)).map(l => [l.id, Object.fromEntries(LABELS.map(k => [k, line(l[k], 200)]))]));
       if (todo.some(a => !labels[a.id])) wrong("every ad in to_label needs one row");
       if (got.patterns.length < low || got.patterns.length > high) wrong(`give ${low} to ${high} patterns`);
@@ -236,34 +247,41 @@ Then, the ${low} to ${high} clearest patterns in all the ads. Prefer patterns sh
 - Every body must have its own idea and its own first words. Do not repeat the same sentence or list across the ads. Not every body needs every fact.
 - cta: one action only, using the first step from the offer and its day, time or place if given. Do not invent one.
 - pattern: the pattern this ad uses. Copy one title from the patterns exactly.
+${howTo(offer)}
 Everything must be about this offer and nothing else. Use only facts, prices, days, times, numbers, names and promises from the offer. A number about the offer that is not in the offer is wrong. If results is empty, there are no customer results, so do not hint at any. No guarantees. Do not shame anyone. Do not point at a person's health or money.
 Never copy or lightly change a competitor's words. Write in this language: ${data(offer.language)}.`, sheet = `<how_we_write>${GUIDE}</how_we_write>
 <offer>${data(mine)}</offer>
 <patterns>${data(patterns)}</patterns>
 <competitor_hooks>${data(ads.map(a => a.hook))}</competitor_hooks>`;
-    const shape = object({ ads: list(object({ pattern: { type: "string", enum: patterns.map(p => p.title) }, hook: str, body: str, cta: str })) });
+    const shape = object({ ads: list(object({ pattern: { type: "string", enum: patterns.map(p => p.title) }, style: { type: "string", enum: Object.keys(STYLES) }, hook: str, body: str, cta: str, local: str })) });
     const tidy = (got, count) => {
       if (got.ads.length !== count) wrong(`give exactly ${count} ads, not ${got.ads.length}`);
-      const out = got.ads.map(a => ({ move: titles.get(flat(a.pattern)) || wrong("pattern must be one of the titles"), hook: line(a.hook, 300), body: line(a.body, 1200), cta: line(a.cta, 200) }));
+      const out = got.ads.map(a => ({ move: titles.get(flat(a.pattern)) || wrong("pattern must be one of the titles"), hook: line(a.hook, 300), body: line(a.body, 1200), cta: line(a.cta, 200), style: a.style, local: line(a.local, 60) }));
       if (out.some(a => !a.hook || !a.body || !a.cta)) wrong("hook, body and cta cannot be empty");
       if (new Set(out.map(a => flat(a.hook))).size !== count) wrong("two hooks are the same");
       return out;
     };
-    const look = a => [...checkFacts(a, known, brands).wrong.map(w => w.say), ...(wordCount(a.hook) > HOOK_WORDS ? [`The hook has more than ${HOOK_WORDS} words.`] : []), ...warnings(a, real)];
+    const problems = mixer(offer), seen = new WeakMap(), sum = lists => lists.reduce((n, l) => n + l.length, 0);
+    const look = a => seen.get(a) || seen.set(a, [...checkFacts(a, known, brands).wrong.map(w => w.say), ...(wordCount(a.hook) > HOOK_WORDS ? [`The hook has more than ${HOOK_WORDS} words.`] : []), ...warnings(a, real)]).get(a), lookAll = ads => { const set = problems(ads); return ads.map((a, n) => [...look(a), ...set[n]]); };
     let made = await askTwice(env, { most: 14_000, effort: "medium", shape, ask: `Write ${HOW_MANY} complete ads for this offer, for Facebook and Instagram in India. Make all the hooks different: different moments and different people who could need this. Use every pattern that is honest for this offer.\n\n${rules}\n\n${sheet}` }, got => tidy(got, HOW_MANY));
-    const bad = made.map((a, n) => [n, look(a)]).filter(([, w]) => w.length);
+    const bad = lookAll(made).map((w, n) => [n, w]).filter(([, w]) => w.length);
     if (bad.length) {
       try {
-        const better = tidy(await askClaude(env, { most: 9000, shape, ask: `Fix these ads so the listed problems are gone. Keep the same order, the same number of ads and the same idea.\n\n${rules}\n\n<ads_to_fix>${data(bad.map(([n, problems]) => ({ pattern: made[n].move, hook: made[n].hook, body: made[n].body, cta: made[n].cta, problems })))}</ads_to_fix>\n${sheet}` }), bad.length);
-        bad.forEach(([n, was], i) => { const other = made.some((a, m) => m !== n && flat(a.hook) === flat(better[i].hook)); if (!other && look(better[i]).length < was.length) made[n] = better[i]; });
+        const better = tidy(await askClaude(env, { most: 9000, shape, ask: `Fix these ads so the listed problems are gone. Keep the same order, the same number of ads and the same idea. The new hooks must also start differently from each other and from other_hooks.\n\n${rules}\n\n<ads_to_fix>${data(bad.map(([n, problems]) => ({ pattern: made[n].move, hook: made[n].hook, body: made[n].body, cta: made[n].cta, style: made[n].style, local: made[n].local, problems })))}</ads_to_fix>\n<other_hooks>${data(made.filter((_, n) => !bad.some(b => b[0] === n)).map(a => a.hook))}</other_hooks>\n${sheet}` }), bad.length);
+        let now = sum(lookAll(made));
+        bad.forEach(([n], i) => {   // a new ad is used only when the whole set gets better and its own facts do not get worse
+          if (made.some((a, m) => m !== n && flat(a.hook) === flat(better[i].hook)) || look(better[i]).length > look(made[n]).length) return;
+          const trial = made.with(n, better[i]), then = sum(lookAll(trial)); if (then < now) { made = trial; now = then; }
+        });
       } catch { /* the ads we have stay. The page shows what to check */ }
     }
-    return { written: made.map((a, n) => ({ id: n + 1, ...a, warnings: warnings(a, real) })) };
+    return { written: made.map(({ style, ...a }, n) => ({ id: n + 1, ...a, warnings: warnings(a, real) })) };
   },
 };
 const LIST = saved.ads.map(a => JSON.stringify([a.id, a.field, a.brand, a.hook.slice(0, 160)]).replaceAll("<", "\\u003c")).join("\n");
 // The first fact check is slow, so the server does one while it starts. A visit on the free plan may use only 10 ms
 for (const words of ["Only Rs 499 for 4 weeks, Sunday 11 AM. Free class for 20 students.", "No coding needed. Join on 5 May at 18:00, 50% off."]) checkFacts({ hook: words, body: words.repeat(3), cta: words }, factsOf({ name: "Shop", get: words.repeat(5), price: "Rs 499" }), ["Other Shop"]);
+for (const city of ["Hyderabad", "All India"]) { const offer = { city, first_step_more: "Sunday, 11 AM", get: "A class" }, ads = Array.from({ length: HOW_MANY }, (_, n) => ({ hook: `${n} Gachibowli again?`, body: "Irani chai first. You wait.", cta: `Join ${n} on Sunday, 11 AM.`, style: "story", local: "Gachibowli" })); mixer(offer)(ads); checkFacts(ads[0], factsOf(offer), ["Other Shop"]); }
 const GUIDE = data([hookSkill, adSkill].join("\n\n").replace(/^ {3}- .*\n/gm, ""));   // without the example hooks, which belong to another offer
 
 const TOUCHY = /\b(diabet\w*|overweight|obes\w*|depress\w*|anxiety|thyroid|menopause|infertil\w*|in debt|bankrupt\w*)\b/i;
